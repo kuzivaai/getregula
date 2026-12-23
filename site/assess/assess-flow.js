@@ -110,17 +110,11 @@
     }
     activeJurisdiction = jurisdiction;
     document.querySelectorAll(".jurisdiction-btn").forEach(button => {
-      button.style.border = "1px solid var(--border)";
-      button.style.background = "transparent";
-      button.style.color = "var(--text-dim)";
       button.classList.remove("selected");
       button.setAttribute("aria-pressed", "false");
     });
     const button = byId("jur-" + jurisdiction);
     if (button) {
-      button.style.border = "1px solid var(--border-active)";
-      button.style.background = "var(--accent-dim)";
-      button.style.color = "var(--accent)";
       button.classList.add("selected");
       button.setAttribute("aria-pressed", "true");
     }
@@ -189,9 +183,10 @@
 
     const position = isReadiness ? currentQuestion - decisions + 1 : currentQuestion + 1;
     const total = isReadiness ? order.length - decisions : decisions;
-    const eyebrow = isReadiness
-      ? copy.optionalEyebrow(position, total)
-      : copy.questionEyebrow(position, total);
+    const region = byId("jur-" + activeJurisdiction).textContent;
+    const progress = isReadiness
+      ? copy.optionalProgress(position, total)
+      : copy.progress(position, total);
 
     let banner = "";
     if (isReadiness && position === 1) {
@@ -203,8 +198,8 @@
     container.innerHTML = `
       ${banner}
       <div class="q-card" role="group" aria-labelledby="${qId}-text">
-        <div class="q-number" aria-hidden="true">${escapeHtml(eyebrow)}</div>
-        <div class="q-text" id="${qId}-text">${question.text}</div>
+        <div class="q-number" id="${qId}-region">${escapeHtml(region)}</div>
+        <h1 class="q-text" id="${qId}-text" aria-describedby="${qId}-region progressText">${question.text}</h1>
         <div class="q-help" id="${qId}-help">${question.help}</div>
         <div class="q-article">${question.article}</div>
         <div class="answers" role="group" aria-label="${escapeHtml(copy.answerGroupLabel)}" aria-describedby="${qId}-help">
@@ -226,9 +221,8 @@
     const pct = Math.round(((position) / total) * 100);
     byId("progressBar").style.width = pct + "%";
     byId("progressPct").textContent = pct + "%";
-    byId("progressText").textContent = isReadiness
-      ? copy.optionalProgress(position, total)
-      : copy.progress(position, total);
+    byId("progressText").textContent = progress;
+    byId("progressWrap").setAttribute("aria-valuetext", progress);
     byId("progressWrap").setAttribute("aria-valuenow", pct);
 
     byId("prevBtn").disabled = currentQuestion === 0;

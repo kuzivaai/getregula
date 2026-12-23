@@ -75,6 +75,56 @@ def esc(text: str) -> str:
     return html.escape(str(text), quote=True)
 
 
+# The illustration is decorative and self-contained. Keep the question, example
+# and all the actions in native text controls, independent of this drawing.
+REVIEW_ART = """<svg class="review-art" aria-hidden="true" focusable="false" width="480" height="354" viewBox="0 0 480 354" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <defs>
+        <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+          <circle cx="10" cy="10" r="1" fill="#4c9286"/>
+        </pattern>
+        <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse">
+          <path d="M0 5 5 0" stroke="#88f3ce" stroke-width=".8"/>
+        </pattern>
+        <path id="sheet" d="m79 148 146-78q6-3 12 0l146 78q6 3 0 6l-146 78q-6 3-12 0L79 154q-6-3 0-6Z"/>
+      </defs>
+      <rect x="10" y="10" width="460" height="330" fill="url(#dots)" opacity=".52"/>
+      <g stroke="#68c9aa" stroke-width="1.25">
+        <path d="M27 174 231 64l205 110-205 110Zm51-23v90m306-90v90M231 68V20m0 212v104" stroke-dasharray="3 6"/>
+        <use href="#sheet" y="83" fill="#0b3435"/>
+        <use href="#sheet" y="83" fill="url(#hatch)" opacity=".6"/>
+        <use href="#sheet" y="62" fill="#13534c"/>
+        <use href="#sheet" y="34" fill="#217964"/>
+        <path d="m93 186 138 73 139-74M93 214l138 73 139-74" stroke-dasharray="2 5"/>
+        <path d="M141 84 91 57H39m290 172 48 25h63M117 257l-45 24H22"/>
+        <g fill="#0e2426" stroke-width="2">
+          <circle cx="39" cy="57" r="5"/><circle cx="141" cy="84" r="3"/>
+          <circle cx="440" cy="254" r="5"/><circle cx="22" cy="281" r="5"/>
+        </g>
+      </g>
+      <use href="#sheet" y="6" fill="#57bd9f" stroke="#9eeaca" stroke-width="2"/>
+      <use href="#sheet" fill="#e2f8e9" stroke="#c4ffe4" stroke-width="2"/>
+      <g transform="matrix(1 .535 -1 .535 231 68)">
+        <path d="M18 19h119v114H18Z" stroke="#6dac99"/>
+        <path d="M33 40h45" stroke="#0e554e" stroke-width="9" stroke-linecap="butt"/>
+        <path d="M33 58h84m-84 12h70M33 82h90m-90 12h61m-61 12h83m-83 12h57" stroke="#49897e" stroke-width="4"/>
+        <path d="M64 79h55" stroke="#ffb442" stroke-width="10"/>
+      </g>
+      <g stroke="#092e2e" stroke-width="4">
+        <path d="m309 142 97 55q10 6 2 18t-19 5l-95-57Z" fill="#f7bd59"/>
+        <path d="m338 157-15 22m25-17-15 23m68 12-14 21" stroke-width="2"/>
+        <circle cx="263" cy="111" r="67" fill="#207567"/>
+        <circle cx="263" cy="104" r="67" fill="#a0f2d3"/>
+        <circle cx="263" cy="104" r="54" fill="#f2f9e9"/>
+      </g>
+      <g transform="rotate(28 263 104)" stroke="#116457" stroke-width="7">
+        <path d="M236 78h47m-47 16h61m-61 17h52m-52 16h35"/>
+        <path d="M237 111h49" stroke="#e7a338" stroke-width="13"/>
+        <path d="M237 111h49" stroke="#173f39" stroke-width="4"/>
+      </g>
+      <path d="M113 12v22m-11-11h22M416 76v22m-11-11h22M312 302v18m-9-9h18" stroke="#fcce7d" stroke-width="2.5"/>
+    </svg>"""
+
+
 def _question(index: int, q: dict) -> str:
     qid = esc(q["id"])
     options = "\n".join(
@@ -89,7 +139,7 @@ def _question(index: int, q: dict) -> str:
         f'      <li class="qual-q" id="qual-{qid}">\n'
         f'        <fieldset>\n'
         f'          <legend><span class="qual-n" aria-hidden="true">'
-        f'{index}/5</span>{esc(q["legend"])}</legend>\n'
+        f'{index}/5 · {esc(q["topic"])}</span>{esc(q["legend"])}</legend>\n'
         f'          <p class="qual-help" id="help-{qid}">{esc(q["help"])}</p>\n'
         f'          <div class="qual-opts">\n{options}\n          </div>\n'
         f'        </fieldset>\n'
@@ -118,6 +168,9 @@ def render(key: str, copy: dict) -> str:
         for item in copy["nojsItems"]
     )
     routes = copy["routes"]
+    before, emphasis, after = copy["h1"].partition(copy["emphasis"])
+    heading = f"{esc(before)}<span>{esc(emphasis)}</span>{esc(after)}"
+
     # Keep the plain links usable before the questionnaire loads.
     # `</` is escaped so the blob can never terminate its own <script>.
     blob = json.dumps(copy, ensure_ascii=False, sort_keys=True).replace("</", "<\\/")
@@ -128,51 +181,61 @@ def render(key: str, copy: dict) -> str:
   <div class="brief-intro">
     <div class="brief-copy">
       <p class="qual-audience">{esc(copy["audience"])}</p>
-      <h1 id="qual-h1">{esc(copy["h1"])}</h1>
+      <h1 id="qual-h1">{heading}</h1>
       <p class="qual-sub">{esc(copy["sub"])}</p>
       <div class="brief-actions">
         <a class="brief-primary" href="#quick-check">{esc(copy["start"])} <span aria-hidden="true">↓</span></a>
         <a class="brief-link" href="{esc(routes["free"]["href"])}">{esc(copy["full"])} <span aria-hidden="true">→</span></a>
       </div>
-      <p class="qual-meta">{esc(copy["meta"])}</p>
-    </div>
-    <aside class="brief-paper" aria-labelledby="brief-example">
-      <div class="brief-rule"><span id="brief-example">{esc(copy["sample"])}</span>
-        <svg aria-hidden="true" viewBox="0 0 50 28" width="50" height="28" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M1 9 17 1l16 8-16 8zM1 14l16 8 16-8M1 19l16 8 16-8M37 5h12M37 10h8"/>
+      <p class="brief-privacy">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/>
         </svg>
-      </div>
-      <h2>{esc(copy["app"])}</h2>
-      <dl>
-        <dt>{esc(copy["signal"])}</dt><dd>{esc(copy["exampleSignal"])}</dd>
-        <dt>{esc(copy["check"])}</dt><dd>{esc(copy["exampleCheck"])}</dd>
-        <dt>{esc(copy["ask"])}</dt><dd>{esc(copy["exampleAsk"])}</dd>
-      </dl>
-    </aside>
+        {esc(copy["privacy"])}
+      </p>
+    </div>
+    {REVIEW_ART}
   </div>
-  <div class="qual" id="quick-check" tabindex="-1">
-    <form id="qual-form" autocomplete="off" novalidate>
+  <div class="worksheet" id="quick-check" tabindex="-1">
+    <form id="qual-form" class="qual" autocomplete="off" novalidate>
       <div class="brief-guide">
         <h2>{esc(copy["intro"])}</h2>
-        <p>{esc(copy["hint"])}</p>
         <div class="brief-progress" hidden id="brief-progress">
           <span id="brief-count" role="status"></span>
           <progress id="brief-meter" aria-label="{esc(copy["progress"])}" max="5" value="0"></progress>
         </div>
-        <a class="brief-link" href="{esc(routes["paid"]["href"])}">{esc(routes["paid"]["cta"])} <span aria-hidden="true">→</span></a>
+        <p>{esc(copy["hint"])}</p>
+        <details class="brief-paper">
+          <summary>
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <path d="M14 2H5v20h14V7l-5-5Zm0 0v6h5M8 12h8m-8 4h6"/>
+            </svg>
+            {esc(copy["sample"])}
+          </summary>
+          <h3>{esc(copy["app"])}</h3>
+          <dl>
+            <dt>{esc(copy["signal"])}</dt><dd>{esc(copy["exampleSignal"])}</dd>
+            <dt>{esc(copy["check"])}</dt><dd>{esc(copy["exampleCheck"])}</dd>
+            <dt>{esc(copy["ask"])}</dt><dd>{esc(copy["exampleAsk"])}</dd>
+          </dl>
+        </details>
       </div>
       <div class="brief-fields">
       <ol class="qual-qs">
 {questions}
       </ol>
+      <p class="qual-meta">{esc(copy["meta"])}</p>
       <p class="qual-err" id="qual-error" role="alert" hidden></p>
       <div class="qual-actions" id="qual-actions" hidden>
         <button type="submit" class="qual-go">{esc(copy["submit"])}</button>
         <button type="button" class="qual-quiet" id="qual-reset">{esc(copy["reset"])}</button>
       </div>
+        <a class="brief-link" href="{esc(routes["paid"]["href"])}">{esc(routes["paid"]["cta"])} <span aria-hidden="true">→</span></a>
       </div>
     </form>
 
+  </div>
+  <div class="qual">
     <div class="qual-nojs" id="qual-nojs" role="note">
       <p>{esc(copy["nojsTitle"])}</p>
       <p>{esc(copy["nojsLead"])}</p>

@@ -1,3 +1,5 @@
+@import url("/assets/navigation.css");
+
 /* =============================================================
    Regula — shared design system
    One source of truth for dark-mode tokens and components.
@@ -9,13 +11,13 @@
    ============================================================= */
 
 /* ===== VIEW TRANSITIONS ===== */
-@view-transition {
-    navigation: auto;
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
 }
 
 /* ===== RESET ===== */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-/* scroll-padding-top clears the 56px sticky .nav so anchor targets and
+/* scroll-padding-top clears the 64px sticky .nav so anchor targets and
    keyboard-focused elements are never hidden behind it (WCAG 2.2 AA 2.4.11
    Focus Not Obscured; also fixes in-page anchor jumps landing under the nav). */
 html { scroll-behavior: smooth; overflow-x: hidden; scroll-padding-top: 72px; }
@@ -128,19 +130,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 
 /* ===== ACCESSIBILITY ===== */
-.skip-link {
-    position: absolute;
-    left: -9999px;
-    top: 0;
-    background: var(--accent);
-    color: #fff;
-    padding: var(--s3) var(--s5);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    z-index: 1000;
-    border-radius: 0 0 var(--r-sm) 0;
-}
-.skip-link:focus { left: 0; }
 .sr-only {
     position: absolute;
     width: 1px; height: 1px;
@@ -151,92 +140,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
     border: 0;
 }
 
-
-/* ===== GLOBAL NAV ===== */
-.nav {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: var(--bg);
-    height: 56px;
-    padding: 0 var(--s7);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid transparent;
-    transition: background 0.2s, border-color 0.2s, backdrop-filter 0.2s;
-}
-.nav.scrolled {
-    background: var(--nav-bg);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border-color: var(--border);
-}
-.nav-brand {
-    font-weight: 700;
-    font-size: 1rem;
-    color: var(--text);
-    letter-spacing: -0.02em;
-    text-decoration: none;
-}
-dialog.nav-right {
-    display: flex;
-    gap: var(--s5);
-    font-size: var(--fs-sm);
-    align-items: center;
-    border: none;
-    background: none;
-    padding: 0;
-    margin: 0;
-    position: static;
-    inset: unset;
-    max-width: none;
-    max-height: none;
-    width: auto;
-    height: auto;
-    color: inherit;
-}
-.nav-right a { color: var(--text-dim); }
-.nav-right a:hover { color: var(--text); }
-.nav-right .active { color: var(--text); font-weight: 600; }
-.nav-toggle {
-    display: none;
-    background: none;
-    border: none;
-    color: var(--text-dim);
-    font-size: var(--fs-lg);
-    cursor: pointer;
-    padding: 4px;
-    line-height: 1;
-    min-width: 44px;
-    min-height: 44px;
-    align-items: center;
-    justify-content: center;
-}
-@media (max-width: 768px) {
-    .nav-toggle { display: flex; }
-    dialog.nav-right {
-        display: none;
-        position: fixed;
-        top: 52px;
-        right: 0;
-        left: 0;
-        bottom: 0;
-        flex-direction: column;
-        gap: 0;
-        background: rgba(7, 7, 17, 0.97);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
-        border: none;
-        border-top: 1px solid rgba(255,255,255,0.07);
-        padding: 12px 32px 16px;
-        max-width: 100%;
-        max-height: 100%;
-    }
-    dialog.nav-right[open] { display: flex; }
-    dialog.nav-right::backdrop { background: transparent; }
-    .nav-right a, .nav-right .active { padding: 8px 0; font-size: 0.875rem; }
-}
 
 /* ===== HERO ===== */
 .hero-wrap { position: relative; overflow: hidden; }
@@ -610,9 +513,10 @@ a.card-base:hover { color: inherit; }
 }
 
 /* ===== ART GRID ===== */
+/* Reflow at text zoom even if the viewport still matches desktop rules. */
 .art-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
     gap: var(--s4);
 }
 
@@ -639,6 +543,8 @@ a.card-base:hover { color: inherit; }
 }
 
 .art-card {
+    min-width: 0;
+    overflow-wrap: anywhere;
     border-radius: var(--r-lg);
     padding: 22px 24px;
 }
@@ -981,14 +887,14 @@ footer {
 .term-panel pre hr { border: none; border-top: 1px solid rgba(255,255,255,0.06); margin: 4px 0; display: block; }
 
 /* Terminal colour classes (index.html variant) */
-.t-p { color: #8a8aa8; }  /* WCAG AA: 4.62:1 on --bg-elev (#101020) */
+.t-p { color: #b4cfcb; }
 .t-c { color: #e2e2f0; }
 .t-h { color: #38bdf8; font-weight: 500; }
 .t-g { color: #10b981; }
 .t-y { color: #eab308; }
 .t-r { color: #ef4444; }
 .t-m { color: #8a8aa8; }  /* WCAG AA: 4.62:1 on --bg-elev (#101020) */
-.t-b { color: #3b82f6; }
+.t-b { color: #91c7ff; }
 
 /* ===== STATS BAR (index.html variant) ===== */
 .stats-bar {
@@ -1165,7 +1071,7 @@ button.audience-fwd {
    aria-hidden="true" in the HTML so screen readers skip them, which
    also exempts them from axe-core's colour-contrast rule while
    keeping the visual subtlety the design calls for. */
-.social-proof .sp-sep { color: #2e2e3e; }
+.social-proof .sp-sep { color: var(--text-faint); }
 
 /* ===== PRICING GRID ===== */
 .pricing-grid {
@@ -1277,6 +1183,7 @@ button.audience-fwd {
 }
 /* Also show for prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
     .reveal { opacity: 1; transform: none; transition: none; }
     .reveal.visible > *, .hero-text > *, .hero .term-wrap { animation: none; }
 }
@@ -1676,27 +1583,8 @@ footer p a:hover {
 /* =============================================================
    QUALIFIER  —  the first view
    -------------------------------------------------------------
-   Five plain-language questions, one card, no progress indicator.
-   The absence of a progress bar is a deliberate, evidenced choice,
-   not an omission: Conrad, Couper, Tourangeau and Peytchev (2010),
-   "The impact of progress indicators on task completion",
-   Interacting with Computers 22(5) 417-427, measured breakoff at
-   21.8% for an early-discouraging indicator against 12.7% for no
-   indicator at all, replicated at 19.9% against 14.3%. A single
-   card showing all five questions makes remaining effort finite at
-   a glance, which is the encouraging first frame without the
-   instrument that can backfire. Rationale and the provenance
-   warning that travels with those figures: Conrad et al. (2010),
-   doi:10.1016/j.intcom.2010.03.001.
-
-   Typography here is deliberate rather than default: Fraunces for
-   the question the reader arrived with, DM Sans for the questions
-   they answer, JetBrains Mono reserved for numerals and for command
-   output so a number never reads as prose.
-
-   No decoration. There is no glow, no orb and no gradient band in
-   this component; every rule below either carries information or
-   creates the space that makes the information readable.
+   The full five-question list is available without scripts. JavaScript
+   enhances it with an answered count and a meter based on actual answers.
    ============================================================= */
 
 .qual-wrap {
@@ -2065,86 +1953,148 @@ footer p a:hover {
 }
 .qual-proof a { color: var(--text-dim); }
 
-/* Product review journey. Keep the example and form readable without JS. */
-.qual-wrap {
-    --mint: #8debd0;
-    --sheet: #f2f5ed;
-    background: #0b191d;
-    overflow-wrap: anywhere;
-}
-.brief-intro, .qual {
-    width: min(1120px, 90%);
-    margin: auto;
+/* Overview and worksheet. The artwork and progress meter are optional. */
+.brief-intro, .qual, .brief-research {
+    width: min(1160px, 90%);
     max-width: none;
+    margin-inline: auto;
     padding: 0;
 }
 .brief-intro, #qual-form, .brief-research {
     display: grid;
+    grid-template-columns: minmax(0, 1.36fr) minmax(0, 1fr);
     align-items: center;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    gap: clamp(32px, 6vw, 92px);
-    padding: clamp(44px, 6vw, 88px) 0;
+    gap: clamp(24px, 5vw, 80px);
+    padding-block: clamp(38px, 4vw, 64px);
 }
-.brief-copy h1, .brief-paper h2, .brief-guide h2, .brief-research h2 {
-    font: 600 clamp(2.6rem, 4.5vw, 4.1rem)/1.06 var(--font-serif);
-    letter-spacing: -.035em;
+.brief-copy h1, .brief-guide h2, .brief-research h2 {
+    font: 580 clamp(2.5rem, 4.6vw, 4.5rem)/1.04 var(--font-serif);
+    letter-spacing: -.045em;
     text-wrap: balance;
     color: #fcfcf6;
 }
-.brief-copy .qual-audience { color: var(--mint); letter-spacing: .13em; margin-bottom: 20px; }
-.brief-copy .qual-sub { margin: 22px 0; color: #d3e1df; font-size: 1.13rem; max-width: 47ch; }
-.brief-copy .qual-meta { margin: 18px 0 0; color: #acbfc2; font-size: .875rem; }
-.brief-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 23px; }
+.brief-copy h1 span { color: var(--mint); white-space: nowrap; }
+@media (max-width: 22em) { .brief-copy h1 span { white-space: normal; } }
+.brief-copy .qual-audience {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--mint);
+    font-size: .8rem;
+    letter-spacing: .1em;
+    margin-bottom: 16px;
+}
+.qual-audience::before { content: ""; width: 28px; height: 2px; background: currentColor; }
+.brief-copy .qual-sub { margin: 18px 0 24px; color: #d3e1df; font-size: 1.14rem; max-width: 48ch; }
+.brief-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 24px; }
 .brief-link, .brief-primary, .qual-wrap .qual-go {
     display: inline-flex; justify-content: center; align-items: center;
     gap: 12px; min-height: 46px; font: 650 1rem/1.4 var(--font-body);
-    color: var(--mint); text-decoration: underline; text-underline-offset: 5px;
+    color: var(--accent); text-decoration: underline; text-underline-offset: 5px;
 }
-.brief-link:hover { color: white; }
+.brief-link:hover { color: var(--accent-hover); }
 .brief-primary, .qual-wrap .qual-go {
-    background: var(--mint); color: #0b2623; padding: 14px 22px;
-    border-radius: 8px; border: 0; cursor: pointer; text-decoration: none;
+    background: var(--mint); color: #0b2623; padding: 15px 22px;
+    border-radius: 9px; border: 0; cursor: pointer; text-decoration: none;
 }
-.brief-primary:hover, .qual-wrap .qual-go:hover { background: #c3f8e8; color: #071915; }
-.qual-wrap :is(a,button):focus-visible, #quick-check:focus-visible {
-    outline: solid 3px #ffce76; outline-offset: 4px;
+.brief-primary:hover { background: #c3f8e8; color: #071915; }
+.brief-privacy {
+    display: flex; align-items: center; gap: 8px;
+    margin: 18px 0 0; font-size: .95rem; color: #c3dad6;
 }
-.brief-paper {
-    background: var(--sheet); border-radius: 5px; padding: clamp(20px, 2.6vw, 36px);
-    color: #173130; box-shadow: 7px 7px 0 #42736b, 14px 14px 0 #25413e;
-    margin: 0 14px 14px 0;
+.brief-privacy svg, .brief-paper svg { flex: none; }
+.review-art { display: block; width: 100%; height: auto; }
+.qual-wrap :is(a,button):focus-visible { outline: solid 3px #ffce76; outline-offset: 3px; }
+#quick-check { scroll-margin-top: 4px; }
+#quick-check:focus-visible { outline: solid 3px #145c54; outline-offset: -3px; }
+.worksheet {
+    color-scheme: light;
+    --text: #102c2c;
+    --text-2: #345456;
+    --text-dim: #455f61;
+    --text-faint: #526968;
+    --accent: #076358;
+    --accent-hover: #083e38;
+    --danger: #a12623;
+    --bg: #f4f7f4;
+    --bg-elev: white;
+    --border: #bfcecb;
+    --border-strong: #60817f;
+    --focus: #174eb0;
+    color: var(--text);
+    background: var(--bg);
 }
-.brief-rule, .brief-paper dt, #brief-count {
-    font: 600 .76rem/1.5 var(--font-mono); letter-spacing: .07em; text-transform: uppercase;
+#qual-form {
+    grid-template-columns: minmax(0, .68fr) minmax(0, 1.32fr);
+    align-items: start;
+    gap: clamp(40px, 8vw, 134px);
 }
-.brief-rule {
-    display: flex; justify-content: space-between; gap: 12px; align-items: center;
-    border-bottom: 1px solid #9db1ac; padding-bottom: 14px; color: #216458;
+.brief-guide h2, .brief-research h2 { color: var(--text); font-size: clamp(1.8rem,3vw,2.45rem); }
+.brief-guide p, .brief-research p { margin: 12px 0; color: var(--text-2); line-height: 1.6; }
+.brief-fields > .brief-link { font-size: .94rem; margin-top: 18px; }
+.brief-paper { margin-top: 20px; border-block: 1px solid var(--border); }
+.brief-paper summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-block: 14px;
+    font-weight: 650;
+    color: var(--accent);
+    cursor: pointer;
 }
-.brief-paper h2 { font-size: clamp(1.65rem, 2.4vw, 2.2rem); margin: 22px 0; color: #112e2b; }
-.brief-paper dt { color: #256257; margin-top: 18px; }
+.brief-paper summary::-webkit-details-marker { display: none; }
+.brief-paper summary::after { content: "+" / ""; margin-left: auto; font: 1.5rem/1 var(--font-body); }
+.brief-paper[open] summary::after { content: "−" / ""; }
+.brief-paper h3 { font-size: 1.35rem; }
+.brief-paper dl { margin-bottom: 20px; }
+.brief-paper dt, #brief-count, .brief-fields .qual-n {
+    font: 600 .8rem/1.45 var(--font-mono); letter-spacing: .065em; text-transform: uppercase;
+    color: var(--accent);
+}
+.brief-paper dt { margin-top: 12px; }
 .brief-paper dd { font-size: 1rem; line-height: 1.45; margin-top: 4px; }
-.brief-paper dt:last-of-type { border-top: 1px dashed #91aaa2; padding-top: 17px; }
 .brief-paper dd:last-child { font-weight: 650; }
-#qual-form { border-top: 1px solid #385055; grid-template-columns: minmax(0, .65fr) minmax(0, 1.35fr); align-items: start; }
-.brief-guide { position: sticky; top: 88px; }
-.brief-guide h2, .brief-research h2 { font-size: clamp(1.8rem,3vw,2.45rem); }
-.brief-guide p, .brief-research p { margin: 12px 0; color: #c1d2d3; line-height: 1.6; }
-#brief-count { color: var(--mint); }
-#brief-meter { display: block; margin: 10px 0 16px; height: 9px; width: 100%; accent-color: var(--mint); }
-.brief-progress { margin-top: 22px; }
+.brief-progress { margin-top: 14px; }
+#brief-meter {
+    width: 100%; display: block; height: 10px; margin-top: 8px;
+    border: 1px solid var(--border-strong); border-radius: 6px;
+    appearance: none; background: #dde9e6; overflow: hidden; accent-color: var(--accent);
+}
+#brief-meter::-webkit-progress-bar { background: #dde9e6; }
+#brief-meter::-webkit-progress-value { background: var(--accent); }
+#brief-meter::-moz-progress-bar { background: var(--accent); }
+.brief-progress[hidden], .qual-actions[hidden] { display: none; }
 .qual-q fieldset, .brief-fields, .qual-route { min-width: 0; }
-.qual-q + .qual-q { margin-top: 26px; padding-top: 26px; border-top: 1px solid #385055; }
-.qual-n { color: var(--mint); }
-.qual-q legend { color: #fcfcf6; font-size: 1.15rem; }
-.qual-help { color: #bcd0d1; }
-.qual-face { background: #13282e; color: #ecf5f3; border-color: #69888d; }
-.qual-opt input:checked + .qual-face { background: var(--mint); color: #0b2623; border-color: var(--mint); }
-.qual-opt input:checked + .qual-face::before { content: "✓"; margin-right: 5px; }
-.qual-opt input:focus-visible + .qual-face { outline-color: #ffce76; }
-.qual-wrap .qual-quiet { color: #c6d6d6; }
+.qual-q + .qual-q { margin-top: 30px; padding-top: 30px; border-top: 1px solid var(--border); }
+.brief-fields .qual-n { display: block; margin: 0 0 8px; }
+.qual-q legend { font-size: clamp(1.2rem, 1.9vw, 1.45rem); letter-spacing: -.02em; font-weight: 680; }
+.qual-help { max-width: 70ch; font-size: 1rem; margin: 10px 0 16px; }
+.qual-opt { display: flex; flex: 1 0 0; min-width: 0; }
+.qual-face { gap: 9px; width: 100%; min-width: 0; font-size: 1rem; font-weight: 600; padding: 11px; }
+#qual-q3 .qual-opt { flex-basis: max(46%, 14rem); max-width: 100%; }
+#qual-q3 .qual-face { justify-content: flex-start; padding-inline: 16px; }
+.qual-face::before {
+    content: "";
+    width: 16px; height: 16px; flex: 0 0 16px;
+    border-radius: 50%; border: 2px solid #577471;
+}
+.qual-opt input:checked + .qual-face {
+    background: #d3f4e7; color: #06443c; border-color: var(--accent);
+}
+.qual-opt input:checked + .qual-face::before {
+    border-color: var(--accent); background: var(--accent); box-shadow: inset 0 0 0 3px white;
+}
+.worksheet :is(a,button,summary):focus-visible, .qual-opt input:focus-visible + .qual-face {
+    outline: 3px solid var(--focus); outline-offset: 3px;
+}
+.qual-meta { font-size: .94rem; margin: 0; max-width: none; }
+.qual-actions { margin-top: 20px; }
+.worksheet .qual-go { background: var(--accent); color: #fff; }
+.worksheet .qual-go:hover { background: var(--accent-hover); }
+.worksheet .qual-quiet:disabled { color: var(--text-faint); opacity: 1; }
 .qual-result { max-width: 930px; margin: 0 auto; padding-bottom: 44px; }
-.qual-result h2 { font-size: 2.3rem; }
+.qual-result h2 { font-size: clamp(1.8rem,4vw,2.5rem); }
 .qual-result h3, .qual-result .qual-point-link { color: var(--mint); }
 .qual-result .qual-point p, .qual-result .qual-lede, .qual-result .qual-unsettled li { color: #c5d6d8; }
 .brief-task { border-left: 4px solid var(--mint); background: #142e32; padding: 24px; margin: 24px 0; }
@@ -2152,37 +2102,53 @@ footer p a:hover {
 .brief-task p { font-size: 1.2rem; line-height: 1.45; margin-bottom: 20px; }
 .brief-research { border-top: 1px solid #385055; padding: 42px 0; }
 .brief-research div + div p { font-size: .9rem; margin-top: 4px; }
-@media (max-width: 820px) {
-    .brief-intro, #qual-form, .brief-research { grid-template-columns: minmax(0,1fr); gap: 24px; padding: 32px 0; }
-    .brief-guide { position: static; }
-    .brief-copy h1 { font-size: clamp(2rem, 8vw, 3.3rem); }
-    .brief-copy .qual-sub { font-size: 1rem; margin: 14px 0; }
-    .brief-copy .qual-meta { margin-top: 12px; }
-    .brief-actions { gap: 6px 18px; }
-    .brief-paper { margin-right: 10px; box-shadow: 5px 5px 0 #42736b, 10px 10px 0 #25413e; }
-    .brief-paper dt { margin-top: 12px; }
-    .brief-guide .brief-link { font-size: .94rem; }
-    .qual-face { padding: 10px 13px; }
+@media screen and (min-width: 861px) and (min-height: 600px) {
+    .brief-guide:not(:has(details[open])) { position: sticky; top: 94px; }
+}
+@media (max-width: 860px) {
+    .brief-intro, #qual-form, .brief-research { grid-template-columns: minmax(0,1fr); gap: 22px; padding-block: 28px; }
+    .review-art { display: none; }
+    .brief-copy h1 { font-size: clamp(2.15rem, 8.7vw, 3.45rem); }
+    .brief-copy .qual-sub { font-size: 1rem; margin: 14px 0 18px; }
+    .brief-copy .qual-audience { font-size: .75rem; margin-bottom: 12px; }
+    .brief-copy .qual-audience::before { width: 22px; }
+    .brief-privacy { font-size: .9rem; margin-top: 10px; }
+    .brief-actions { gap: 4px 18px; }
+    .brief-guide { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px 10px; }
+    .brief-guide h2 { font-size: 1.65rem; }
+    .brief-progress { margin: 0; }
+    #brief-count { font-size: .73rem; }
+    #brief-meter { margin-top: 3px; height: 7px; }
+    .brief-guide p { grid-column: 1 / -1; margin: 4px 0 0; }
+    .brief-paper { grid-column: 1 / -1; margin-top: 4px; border-top: none; }
+    .brief-paper summary { padding-block: 8px; min-height: 44px; }
     .brief-task { padding: 16px; }
+
+}
+@media (max-width: 540px) {
+    .qual-face { font-size: .95rem; padding: 10px 6px; gap: 6px; }
+    .brief-guide { display: flex; flex-wrap: wrap; justify-content: space-between; }
+    .brief-guide p, .brief-paper { width: 100%; }
+    .brief-copy .brief-actions > a { width: 100%; }
+    .qual-opt { flex: 1 1 auto; max-width: 100%; }
+    .qual-q .qual-opts { gap: 10px; }
+    .qual-face { text-align: center; }
+    #qual-q3 .qual-opt { flex-basis: 100%; }
+    .qual-go { flex: 1 1 100%; }
+}
+@media (forced-colors: active) {
+    .qual-opt input:checked + .qual-face::before { background: Highlight; forced-color-adjust: none; border-color: Highlight; box-shadow: inset 0 0 0 3px Canvas; }
+    #brief-meter { appearance: auto; }
 }
 @media screen {
-    body:has(.brief-intro, .tool-intro, .pricing-hero) {
-        --mint: #8debd0; --bg: #0b191d; --bg-elev: #13282e; --bg-elev-2: #18353a;
-        --text-dim: #b9cdd0; --text-faint: #abc0c3; --border: #385055;
+    body {
+        --mint: #8debd0; --bg: #0a2023; --bg-elev: #132f32; --bg-elev-2: #1a383c;
+        --text: #f5fbf6; --text-2: #d2e2df; --text-dim: #b9cdd0; --text-faint: #abc0c3;
+        --accent: #91ecd1; --accent-hover: #dcfff4; --border: #38575a;
+        --border-strong: #759895;
     }
-    body:has(.brief-intro, .tool-intro, .pricing-hero) .nav {
-        background: #0b191d;
-        border-bottom: 1px solid #385055;
-    }
-    body:has(.brief-intro, .tool-intro, .pricing-hero) .nav-brand {
-        font-size: 1.16rem;
-    }
-    body:has(.brief-intro, .tool-intro, .pricing-hero) .nav-brand::before {
-        content: "◈" / "";
-        color: var(--mint);
-        margin-right: 8px;
-    }
-    .nav-right [aria-current="page"] { color: #8debd0; }
+    main :is(p, li, td, dd) a { text-decoration: underline; text-underline-offset: .2em; }
+    main :is(p, li, td, dd) a:hover { text-decoration-thickness: 2px; }
     .tool-intro { padding: 60px 0 12px; }
     .tool-intro .sec-head { font-size: clamp(2.2rem, 4vw, 3.5rem); max-width: 24ch; line-height: 1.1; }
     .tool-intro .brief-actions { margin-top: 26px; }
@@ -2192,19 +2158,7 @@ footer p a:hover {
     .qual-result .qual-route.is-open { border-color: var(--mint); }
     .qual-route .qual-route-cta { border-color: #708a8c; }
     .qual-route.is-open .qual-route-cta { color: #0b2623; background: var(--mint); }
-    .brief-guide, .brief-research, .brief-task, .brief-paper { scroll-margin-top: 10px; }
-    .brief-fields .qual-n { margin-right: 12px; }
-    .brief-fields .qual-q { scroll-margin-top: 12px; }
-    .qual-wrap .qual-face:before { flex-shrink: 0; }
-    .brief-progress[hidden], .qual-actions[hidden] { display: none; }
-    @media (max-width: 960px) {
-        .qual-opt { max-width: 100%; }
-        .qual-face { max-width: 100%; }
-        .brief-guide { position: static; }
-    }
 }
-
-#quick-check { scroll-margin-top: 80px; }
 .art-grid .art-card code { overflow-wrap: anywhere; white-space: normal; }
 
 /* Keep long references and install commands readable without widening the page.

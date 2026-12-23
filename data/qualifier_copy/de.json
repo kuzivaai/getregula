@@ -1,9 +1,9 @@
 {
   "lang": "de",
   "audience": "Kostenloser EU-KI-Check",
-  "h1": "Welche KI-Regeln sollten Sie zuerst prüfen?",
-  "sub": "Beantworten Sie fünf Fragen zu Ihrem Produkt. Sie erhalten eine Notiz mit relevanten Vorschriften, offenen Punkten, die ein Mensch noch klären muss, und einer Frage an Ihr Team.",
-  "meta": "Regula zeigt an, wo Sie hinsehen sollten. Es entscheidet nicht über Ihre Risikoklasse, Ihre Pflichten oder Ihre Rechtskonformität. Dies ist keine Rechtsberatung.",
+  "h1": "Welche KI-Regeln zuerst prüfen?",
+  "sub": "Fünf Antworten zu Ihrem Produkt ergeben eine Prüfnotiz mit relevanten Vorschriften und einer Frage an Ihr Team.",
+  "meta": "Der Check dient der Orientierung. Er legt weder Risikoklasse noch Pflichten oder Rechtskonformität fest und ersetzt keine Rechtsberatung.",
   "questions": [
     {
       "id": "q1",
@@ -22,7 +22,8 @@
           "value": "unsure",
           "label": "Nicht sicher"
         }
-      ]
+      ],
+      "topic": "EU-Bezug"
     },
     {
       "id": "q2",
@@ -41,7 +42,8 @@
           "value": "unsure",
           "label": "Nicht sicher"
         }
-      ]
+      ],
+      "topic": "KI im Einsatz"
     },
     {
       "id": "q3",
@@ -72,7 +74,8 @@
           "value": "none",
           "label": "Keine KI im Produkt"
         }
-      ]
+      ],
+      "topic": "Ihre Rolle"
     },
     {
       "id": "q4",
@@ -91,7 +94,8 @@
           "value": "unsure",
           "label": "Nicht sicher"
         }
-      ]
+      ],
+      "topic": "Interaktion"
     },
     {
       "id": "q5",
@@ -110,7 +114,8 @@
           "value": "unsure",
           "label": "Nicht sicher"
         }
-      ]
+      ],
+      "topic": "Entscheidungen"
     }
   ],
   "submit": "Prüfnotiz erstellen",
@@ -290,7 +295,7 @@
   "ask": "Frage an Ihr Team",
   "exampleAsk": "Was sehen neue Kunden vor ihrer ersten Nachricht?",
   "intro": "Ihr Produkt",
-  "hint": "Kein Konto nötig. Ihre Antworten bleiben im Browser. Bei offenen Fragen wählen Sie „Unsicher“.",
+  "hint": "Wählen Sie „Nicht sicher“, wenn Sie etwas noch klären müssen.",
   "progress": "beantwortet",
   "download": "Notiz speichern (.txt)",
   "edit": "Antworten ändern",
@@ -307,5 +312,7 @@
   "legacy": "Frühere Fragen waren anders formuliert. Prüfen Sie EU-Bezug, KI im Betrieb und Rollen. Alte Links mit Suchparametern erreichten bereits den Server.",
   "sources": "KI-Verordnung und Änderung · ausgewählte Vorschriften geprüft",
   "created": "Erstellt",
-  "conflict": "Ihre Angaben zur KI im fertigen Produkt widersprechen sich. Klären Sie die Funktion vor jeder Schlussfolgerung."
+  "conflict": "Ihre Angaben zur KI im fertigen Produkt widersprechen sich. Klären Sie die Funktion vor jeder Schlussfolgerung.",
+  "emphasis": "KI-Regeln",
+  "privacy": "Ohne Konto. Antworten bleiben im Browser."
 }

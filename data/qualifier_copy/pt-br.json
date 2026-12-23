@@ -1,9 +1,9 @@
 {
   "lang": "pt-BR",
-  "audience": "Verificação gratuita da Lei de IA da UE",
+  "audience": "Lei de IA da UE · Verificação grátis",
   "h1": "Quais regras de IA verificar primeiro?",
-  "sub": "Responda a cinco perguntas sobre o produto. Receba um resumo com regras relevantes, pontos que uma pessoa ainda precisa esclarecer e uma pergunta para sua equipe.",
-  "meta": "O Regula indica onde olhar. Ele não decide a sua classe de risco, as suas obrigações nem se você está em conformidade. Isto não é aconselhamento jurídico.",
+  "sub": "Responda a cinco perguntas sobre seu produto. Receba um resumo com regras relevantes e uma pergunta para sua equipe.",
+  "meta": "Esta verificação orienta a revisão. Ela não determina riscos, obrigações ou conformidade e não substitui orientação jurídica.",
   "questions": [
     {
       "id": "q1",
@@ -22,7 +22,8 @@
           "value": "unsure",
           "label": "Não tenho certeza"
         }
-      ]
+      ],
+      "topic": "Uso na UE"
     },
     {
       "id": "q2",
@@ -41,7 +42,8 @@
           "value": "unsure",
           "label": "Não tenho certeza"
         }
-      ]
+      ],
+      "topic": "Uso de IA"
     },
     {
       "id": "q3",
@@ -72,7 +74,8 @@
           "value": "none",
           "label": "Sem IA no produto"
         }
-      ]
+      ],
+      "topic": "Seu papel"
     },
     {
       "id": "q4",
@@ -91,7 +94,8 @@
           "value": "unsure",
           "label": "Não tenho certeza"
         }
-      ]
+      ],
+      "topic": "Interação"
     },
     {
       "id": "q5",
@@ -110,7 +114,8 @@
           "value": "unsure",
           "label": "Não tenho certeza"
         }
-      ]
+      ],
+      "topic": "Decisões"
     }
   ],
   "submit": "Gerar meu resumo",
@@ -290,7 +295,7 @@
   "ask": "Pergunte à equipe",
   "exampleAsk": "O que um novo cliente vê antes de enviar a primeira mensagem?",
   "intro": "Seu produto",
-  "hint": "Sem cadastro. As respostas ficam no navegador. Se tiver dúvidas, escolha “Não sei”.",
+  "hint": "Escolha “Não tenho certeza” para o que ainda precisa confirmar.",
   "progress": "respondidas",
   "download": "Salvar resumo (.txt)",
   "edit": "Editar respostas",
@@ -307,5 +312,7 @@
   "legacy": "As perguntas antigas eram diferentes. Confira uso na UE, IA em execução e funções. Links antigos com parâmetros de consulta já chegaram ao servidor.",
   "sources": "Regulamento da UE e alteração · trechos consultados",
   "created": "Gerado em",
-  "conflict": "As respostas divergem sobre IA no produto entregue. Confira a função antes de tirar conclusões."
+  "conflict": "As respostas divergem sobre IA no produto entregue. Confira a função antes de tirar conclusões.",
+  "emphasis": "regras de IA",
+  "privacy": "Sem cadastro. Respostas no navegador."
 }
