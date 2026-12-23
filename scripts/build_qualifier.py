@@ -151,7 +151,7 @@ def render(key: str, copy: dict) -> str:
     </aside>
   </div>
   <div class="qual" id="quick-check" tabindex="-1">
-    <form id="qual-form" novalidate>
+    <form id="qual-form" autocomplete="off" novalidate>
       <div class="brief-guide">
         <h2>{esc(copy["intro"])}</h2>
         <p>{esc(copy["hint"])}</p>
@@ -182,19 +182,10 @@ def render(key: str, copy: dict) -> str:
     </div>
 
     <section class="qual-result" id="qual-result" hidden></section>
-    <aside class="brief-research" id="review-feedback" aria-labelledby="review-feedback-title">
-      <div>
-        <h2 id="review-feedback-title">{esc(copy["feedback"])}</h2>
-        <p>{esc(copy["pitch"])}</p>
-      </div>
-      <div>
-        <a class="brief-link" href="mailto:support@getregula.com?subject=Regula%20technical%20review%20feedback">{esc(copy["email"])} <span aria-hidden="true">↗</span></a>
-        <p>{esc(copy["privacy"])}</p>
-      </div>
-    </aside>
   </div>
 </section>
 <script type="application/json" id="qual-copy">{blob}</script>
+<script src="/assets/answer-link.js" defer></script>
 <script src="/assets/qualifier.js" defer></script>
 {END}"""
 

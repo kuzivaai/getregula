@@ -68,46 +68,46 @@
     return config.scopeQuestionId[activeJurisdiction];
   }
 
+  function forgetProgress() {
+    try { sessionStorage.removeItem(STORAGE_KEY); } catch (_) { /* disabled */ }
+  }
+
+  // Store exactly one validated draft per tab. Viewing a shared result never
+  // writes the sender's answers to the recipient's session.
   function saveProgress() {
     try {
       sessionStorage.setItem(STORAGE_KEY, JSON.stringify({
-        currentQuestion, answers, assessmentStarted, activeJurisdiction,
+        version: 4, legacyAnswers, currentQuestion, activeJurisdiction, code: encodeAnswers(),
       }));
-    } catch (e) { /* quota or private browsing */ }
+    } catch (_) { forgetProgress(); }
   }
 
-  function loadProgress(jurisdictionFromUrl) {
+  function loadProgress(requested) {
     try {
-      const saved = sessionStorage.getItem(STORAGE_KEY);
-      if (!saved) return;
-      const data = JSON.parse(saved);
-      // An explicit ?j= in the address bar is a deliberate request for a
-      // jurisdiction and outranks whatever a previous visit left in session
-      // storage. Without this, a stored jurisdiction silently won and the link
-      // opened the wrong regulation. When the two disagree, the stored answers
-      // belong to a different question set, so the saved position is dropped
-      // rather than resumed against questions it was never given for.
-      if (jurisdictionFromUrl && data.activeJurisdiction &&
-          data.activeJurisdiction !== activeJurisdiction) {
-        return;
-      }
-      currentQuestion = data.currentQuestion || 0;
-      answers = data.answers || {};
-      assessmentStarted = data.assessmentStarted || false;
-      if (data.activeJurisdiction && !jurisdictionFromUrl) {
-        activeJurisdiction = data.activeJurisdiction;
-        selectJurisdiction(activeJurisdiction);
-      }
-      if (assessmentStarted) {
-        byId("heroSection").style.display = "none";
-        byId("questionnaireSection").style.display = "block";
-        byId("assessIntro").style.display = "block";
-        renderQuestion();
-      }
-    } catch (e) { /* ignore */ }
+      const data = JSON.parse(sessionStorage.getItem(STORAGE_KEY));
+      if (!data) return;
+      const region = data.activeJurisdiction;
+      if (data.version !== 4 || !Object.hasOwn(config.questions, region) ||
+          !Number.isInteger(data.currentQuestion) || data.currentQuestion < 0 ||
+          data.currentQuestion >= questionsFor(region).length ||
+          typeof data.code !== "string" || !data.code.startsWith("4")) return forgetProgress();
+      const saved = window.RegulaDecisionAdapters.decodeAnswers(region, data.code, questionsFor(region));
+      if (!saved) return forgetProgress();
+      if (requested && requested !== region) return;
+      selectJurisdiction(region);
+      currentQuestion = data.currentQuestion;
+      legacyAnswers = data.legacyAnswers === true;
+      answers = saved;
+      startAssessment();
+    } catch (_) { forgetProgress(); }
   }
 
   function selectJurisdiction(jurisdiction) {
+    if (!Object.hasOwn(config.questions, jurisdiction)) return;
+    if (jurisdiction !== activeJurisdiction) {
+      currentQuestion = 0;
+      answers = {};
+    }
     activeJurisdiction = jurisdiction;
     document.querySelectorAll(".jurisdiction-btn").forEach(button => {
       button.style.border = "1px solid var(--border)";
@@ -150,6 +150,12 @@
   }
 
   function startAssessment() {
+    clearResult();
+    byId("linkStatus").textContent = "";
+    if (new URLSearchParams(window.location.search).has("j")) {
+      try { window.history.replaceState(null, "", window.location.pathname + "?j=" + activeJurisdiction); }
+      catch (_) { /* disabled */ }
+    }
     assessmentStarted = true;
     byId("heroSection").style.display = "none";
     byId("questionnaireSection").style.display = "block";
@@ -175,6 +181,7 @@
     const decisions = decisionCount(activeJurisdiction);
     const question = questions[order[currentQuestion]];
     const existing = answers[question.id] || null;
+    const role = question.id === "co_role";
     const isReadiness = currentQuestion >= decisions;
     const container = byId("questionContainer");
     const qId = "q-" + question.id;
@@ -201,8 +208,9 @@
         <div class="q-help" id="${qId}-help">${question.help}</div>
         <div class="q-article">${question.article}</div>
         <div class="answers" role="group" aria-label="${escapeHtml(copy.answerGroupLabel)}" aria-describedby="${qId}-help">
-          <button type="button" class="ans-btn ${existing === "yes" ? "selected" : ""}" onclick="answer('yes', this)" aria-pressed="${existing === "yes"}">${escapeHtml(copy.answers.yes)}</button>
-          <button type="button" class="ans-btn ${existing === "no" ? "selected-no" : ""}" onclick="answer('no', this)" aria-pressed="${existing === "no"}">${escapeHtml(copy.answers.no)}</button>
+          <button type="button" class="ans-btn ${existing === "yes" ? "selected" : ""}" onclick="answer('yes', this)" aria-pressed="${existing === "yes"}">${escapeHtml(role ? copy.developer : copy.answers.yes)}</button>
+          <button type="button" class="ans-btn ${existing === "no" ? "selected-no" : ""}" onclick="answer('no', this)" aria-pressed="${existing === "no"}">${escapeHtml(role ? copy.deployer : copy.answers.no)}</button>
+          ${role ? `<button type="button" class="ans-btn ${existing === "both" ? "selected" : ""}" onclick="answer('both', this)" aria-pressed="${existing === "both"}">${escapeHtml(copy.both)}</button>` : ""}
           <button type="button" class="ans-btn ${existing === "unsure" ? "selected-unsure" : ""}" onclick="answer('unsure', this)" aria-pressed="${existing === "unsure"}">${escapeHtml(copy.answers.unsure)}</button>
           <button type="button" class="ans-btn ${existing === "not_applicable" ? "selected-na" : ""}" onclick="answer('not_applicable', this)" aria-pressed="${existing === "not_applicable"}">${escapeHtml(copy.answers.notApplicable)}</button>
         </div>
@@ -210,10 +218,7 @@
       </div>
     `;
 
-    if (currentQuestion > 0) {
-      const intro = byId("assessIntro");
-      if (intro) intro.style.display = "none";
-    }
+    byId("assessIntro").style.display = currentQuestion === 0 ? "block" : "none";
 
     // Progress counts the current question as in progress, so the bar starts
     // above zero and reaches full on the final question rather than showing
@@ -228,6 +233,7 @@
 
     byId("prevBtn").disabled = currentQuestion === 0;
     byId("nextBtn").disabled = !existing;
+    byId("nextBtn").removeAttribute("title");
     byId("nextBtn").textContent = currentQuestion === order.length - 1
       ? copy.seeResults : copy.next;
 
@@ -280,7 +286,7 @@
       other.setAttribute("aria-pressed", "false");
     });
     button.setAttribute("aria-pressed", "true");
-    if (value === "yes") button.className = "ans-btn selected";
+    if (value === "yes" || value === "both") button.className = "ans-btn selected";
     else if (value === "no") button.className = "ans-btn selected-no";
     else if (value === "unsure") button.className = "ans-btn selected-unsure";
     else button.className = "ans-btn selected-na";
@@ -313,18 +319,37 @@
       .evaluateQuestionnaireDecision(activeJurisdiction, answers);
   }
 
+  function clearResult() {
+    byId("shareUrl").value = "";
+    byId("shareSection").style.display = "none";
+    byId("shareStatus").textContent = "";
+    byId("resultsSection").classList.remove("active");
+    for (const id of ["tierResult", "obligationsList"]) {
+      byId(id).textContent = "";
+    }
+  }
+
+  function editAssessment() {
+    currentQuestion = 0;
+    startAssessment();
+    saveProgress();
+  }
+
+  function reviewOptions() {
+    return {
+      locale: document.documentElement.lang, questions: activeQuestions(),
+      answers, copy: config.copy, legacy: legacyAnswers,
+      tierElement: byId("tierResult"), detailsElement: byId("obligationsList"),
+    };
+  }
+
+  let legacyAnswers = false;
   function showResults() {
+    clearResult();
     byId("questionnaireSection").style.display = "none";
-    const results = calculateResults();
     byId("resultsSection").classList.add("active");
-    window.RegulaDecisionUI.renderQuestionnaireResult(results, {
-      locale: document.documentElement.lang,
-      questions: activeQuestions(),
-      tierElement: byId("tierResult"),
-      detailsElement: byId("obligationsList"),
-      nextElement: byId("nextStepsSection"),
-    });
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.RegulaDecisionUI.renderQuestionnaireResult(calculateResults(), reviewOptions());
+    window.scrollTo(0, 0);
   }
 
   function encodeAnswers() {
@@ -332,30 +357,35 @@
       .encodeAnswers(activeJurisdiction, answers, activeQuestions());
   }
 
-  function decodeAnswers(code) {
-    return window.RegulaDecisionAdapters
-      .decodeAnswers(activeJurisdiction, code, activeQuestions());
-  }
-
-  function copyShareLink() {
-    const code = encodeAnswers();
-    const jurParam = activeJurisdiction !== "eu" ? "&j=" + activeJurisdiction : "";
-    const url = window.location.origin + window.location.pathname + "?r=" + code + jurParam;
+  async function copyShareLink() {
+    const url = window.location.origin + window.location.pathname +
+      "#r=" + encodeAnswers() + "&j=" + activeJurisdiction;
     const input = byId("shareUrl");
     input.value = url;
     byId("shareSection").style.display = "block";
-    input.select();
-    navigator.clipboard.writeText(url).catch(() => {});
+    try {
+      await navigator.clipboard.writeText(url);
+      if (input.value === url) byId("shareStatus").textContent = config.copy.copied;
+    } catch (_) {
+      if (input.value !== url) return;
+      input.focus();
+      input.select();
+      byId("shareStatus").textContent = config.copy.manual;
+    }
   }
 
   function exportJSON() {
-    window.RegulaDecisionUI.exportResult(calculateResults(), {
-      locale: document.documentElement.lang,
-      answers: answers,
-    });
+    window.RegulaDecisionUI.exportResult(calculateResults(), reviewOptions());
   }
 
   function resetAssessment() {
+    clearResult();
+    legacyAnswers = false;
+    byId("questionContainer").textContent = "";
+    byId("earlyExit").textContent = "";
+    byId("linkStatus").textContent = "";
+    byId("scannerSection").style.display = "none";
+    if (window.resetScanner) window.resetScanner();
     currentQuestion = 0;
     answers = {};
     assessmentStarted = false;
@@ -364,16 +394,19 @@
     byId("resultsSection").classList.remove("active");
     byId("heroSection").style.display = "block";
     byId("questionnaireSection").style.display = "none";
-    window.history.replaceState(null, "", window.location.pathname);
-    try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) { /* ignore */ }
+    try { window.history.replaceState(null, "", window.location.pathname); } catch (_) { /* disabled */ }
+    forgetProgress();
+    byId("jur-eu").focus();
   }
 
   function handleKeydown(event) {
-    if (!assessmentStarted) return;
+    if (!assessmentStarted || event.ctrlKey || event.metaKey || event.altKey ||
+        !byId("questionContainer").contains(event.target)) return;
     const section = byId("questionnaireSection");
     if (!section || section.style.display === "none") return;
     const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
     const buttons = document.querySelectorAll(".ans-btn");
+    if (buttons.length === 5 && key.length === 1) return;
     const pick = index => {
       if (buttons.length > index) { buttons[index].click(); buttons[index].focus(); }
     };
@@ -403,6 +436,7 @@
     window.copyShareLink = copyShareLink;
     window.exportJSON = exportJSON;
     window.resetAssessment = resetAssessment;
+    window.editAssessment = editAssessment;
     window.updateAssessIntro = updateAssessIntro;
 
     // The scanner section still lives in each page and reads the active
@@ -415,28 +449,57 @@
 
     document.addEventListener("keydown", handleKeydown);
 
-    const params = new URLSearchParams(window.location.search);
-    const jurParam = params.get("j");
-    const jurisdictionFromUrl = Boolean(jurParam && config.jurisdictionInfo[jurParam]);
-    if (jurisdictionFromUrl) {
-      selectJurisdiction(jurParam);
-    } else {
-      selectJurisdiction(activeJurisdiction);
-    }
-
-    const code = params.get("r");
-    if (code) {
-      // Strip encoded answers from the address bar once decoded. The payload
-      // is user-derived data and should not remain in browser history.
-      try { history.replaceState(null, "", location.pathname); } catch (e) { /* ignore */ }
-      const decoded = decodeAnswers(code);
+    const readShared = () => {
+      const link = window.RegulaLinks.take(window.location, window.history, "r");
+      if (!link) return false;
+      const decoded = link.code && (link.legacy || link.code.startsWith("4")) &&
+        window.RegulaDecisionAdapters.decodeAnswers(link.region, link.code, questionsFor(link.region));
+      clearResult();
+      legacyAnswers = false;
+      byId("questionContainer").textContent = "";
+      byId("earlyExit").textContent = "";
+      answers = {};
+      currentQuestion = 0;
+      assessmentStarted = false;
+      byId("scannerSection").style.display = "none";
+      byId("questionnaireSection").style.display = "none";
+      byId("heroSection").style.display = decoded ? "none" : "block";
+      byId("linkStatus").textContent = decoded ? "" : config.copy.invalid;
       if (decoded) {
+        selectJurisdiction(link.region);
         answers = decoded;
-        assessmentStarted = true;
-        byId("heroSection").style.display = "none";
+        legacyAnswers = link.legacy;
         showResults();
+      } else {
+        byId("linkStatus").focus();
+      }
+      return true;
+    };
+    window.addEventListener("hashchange", () => {
+      if (readShared()) return;
+      if (window.location.hash === "#scanner") window.startScanner();
+      else if (byId("scannerSection").style.display === "block") window.backToHero();
+    });
+    // Print every group, then restore the reader's disclosure preferences.
+    let closed = [];
+    window.addEventListener("beforeprint", () => {
+      closed = Array.from(document.querySelectorAll("#resultsSection details:not([open])"));
+      closed.forEach(node => { node.open = true; });
+    });
+    window.addEventListener("afterprint", () => {
+      closed.forEach(node => { node.open = false; });
+      closed = [];
+    });
+    selectJurisdiction(activeJurisdiction);
+    if (readShared()) return;
+    const params = new URLSearchParams(window.location.search);
+    const jurisdictionFromUrl = params.get("j");
+    if (params.has("j")) {
+      if (!Object.hasOwn(config.questions, jurisdictionFromUrl) || params.getAll("j").length !== 1) {
+        byId("linkStatus").textContent = config.copy.invalid;
         return;
       }
+      selectJurisdiction(jurisdictionFromUrl);
     }
     // A deliberate scanner entry should not open a saved questionnaire.
     if (window.location.hash === "#scanner" && typeof window.startScanner === "function") {

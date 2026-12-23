@@ -68,8 +68,8 @@
   };
 
   function normaliseAnswer(answer) {
-    if (answer === "unsure") return "unknown";
-    if (["yes", "no", "not_applicable"].includes(answer)) return answer;
+    if (answer === "unsure" || answer === "not_applicable") return "unknown";
+    if (["yes", "no"].includes(answer)) return answer;
     throw new kernel.DecisionInputError(`invalid questionnaire answer: ${answer}`);
   }
 
@@ -86,7 +86,10 @@
   function mapRoleAnswers(facts, jurisdiction, answers, now) {
     if (jurisdiction !== "co" || answers.co_role === undefined) return;
     const answer = answers.co_role;
-    if (answer === "yes") {
+    if (answer === "both") {
+      addFact(facts, "role_provider", "yes", jurisdiction, "co_role", now);
+      addFact(facts, "role_deployer", "yes", jurisdiction, "co_role", now);
+    } else if (answer === "yes") {
       addFact(facts, "role_provider", "yes", jurisdiction, "co_role", now);
       addFact(facts, "role_deployer", "no", jurisdiction, "co_role", now);
     } else if (answer === "no") {
@@ -134,46 +137,54 @@
     return factId ? [factId] : [];
   }
 
+  const STATES = { y: "yes", n: "no", u: "unsure", a: "not_applicable", b: "both" };
+
+  function fingerprint(jurisdiction, ids, payload) {
+    return globalThis.RegulaLinks.check([jurisdiction, ...ids, payload].join("/"));
+  }
+
   function encodeAnswers(jurisdiction, answers, questions) {
-    const payload = questions.map(question => {
-      const answer = answers[question.id];
-      return answer === "yes" ? "y" : answer === "no" ? "n" :
-        answer === "not_applicable" ? "a" : "u";
+    const ids = questions.map(q => q.id);
+    const payload = ids.map(id => {
+      if (answers[id] === undefined) return "-";
+      const code = Object.keys(STATES).find(key => STATES[key] === answers[id]);
+      if (!code || (code === "b" && id !== "co_role")) throw new Error("invalid answer");
+      return code;
     }).join("");
-    return `3${payload}`;
+    return "4" + payload + "." + fingerprint(jurisdiction, ids, payload);
   }
 
   function decodeAnswers(jurisdiction, code, questions) {
-    let questionIds;
-    let raw;
-    let euLegacyVersion = null;
-    if (code.startsWith("3")) {
-      questionIds = questions.map(question => question.id);
-      raw = code.slice(1);
+    if (!Object.hasOwn(LEGACY_QUESTION_ORDER, jurisdiction) || !code) return null;
+    let ids = questions.map(q => q.id);
+    let raw = code;
+    let invert = false;
+    if (code.startsWith("4")) {
+      const match = /^4([ynuab-]+)\.([a-z0-9]+)$/.exec(code);
+      if (!match || fingerprint(jurisdiction, ids, match[1]) !== match[2]) return null;
+      raw = match[1];
     } else {
-      questionIds = LEGACY_QUESTION_ORDER[jurisdiction];
-      if (jurisdiction === "eu" && code.startsWith("2")) {
-        euLegacyVersion = 2;
+      if (code.startsWith("3")) {
         raw = code.slice(1);
       } else {
-        euLegacyVersion = jurisdiction === "eu" ? 1 : null;
-        raw = code;
+        ids = LEGACY_QUESTION_ORDER[jurisdiction];
+        if (jurisdiction === "eu" && code.startsWith("2")) raw = code.slice(1);
+        else invert = jurisdiction === "eu";
       }
+      if (!/^[ynua]+$/.test(raw)) return null;
     }
-    if (!questionIds || raw.length > questionIds.length || !/^[ynua]*$/.test(raw)) {
-      return null;
-    }
-    raw = raw.padEnd(questionIds.length, "u");
+    // Never pad a truncated vector. Older forms did not ask all current
+    // questions. Leave the extra keys absent, including in JSON exports.
+    if (raw.length !== ids.length) return null;
     const decoded = {};
-    questionIds.forEach((questionId, index) => {
-      let encoded = raw[index];
-      if (euLegacyVersion === 1 && questionId === "public_facing") {
-        encoded = encoded === "y" ? "n" : encoded === "n" ? "y" : encoded;
-      }
-      decoded[questionId] = encoded === "y" ? "yes" :
-        encoded === "n" ? "no" : encoded === "a" ? "not_applicable" : "unsure";
-    });
-    return decoded;
+    for (const [index, id] of ids.entries()) {
+      let key = raw[index];
+      if (key === "-") continue;
+      if (key === "b" && id !== "co_role") return null;
+      if (invert && id === "public_facing") key = key === "y" ? "n" : key === "n" ? "y" : key;
+      decoded[id] = STATES[key];
+    }
+    return Object.keys(decoded).length ? decoded : null;
   }
 
   return {

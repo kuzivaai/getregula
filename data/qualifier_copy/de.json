@@ -7,8 +7,8 @@
   "questions": [
     {
       "id": "q1",
-      "legend": "Verkaufen Sie in die EU oder haben Sie Nutzerinnen und Nutzer in der EU?",
-      "help": "Die Regeln können ein Unternehmen mit Sitz an jedem Ort erreichen. Entscheidend ist, ob Ihr Produkt, oder das, was Ihr Produkt hervorbringt, von Menschen in der EU genutzt wird.",
+      "legend": "Wird Ihr System in der EU angeboten oder eingesetzt oder sein Ergebnis dort genutzt?",
+      "help": "Denken Sie auch an Ergebnisse, die ein EU-Team nutzt, obwohl beide Unternehmen außerhalb der EU sitzen. Prüfen Sie Artikel 2 und seine Ausnahmen.",
       "options": [
         {
           "value": "yes",
@@ -26,8 +26,8 @@
     },
     {
       "id": "q2",
-      "legend": "Nutzt Ihr Produkt überhaupt KI?",
-      "help": "Dazu zählt auch KI, die Sie nicht selbst gebaut haben: ein Chatbot, ein Modell, das Sie über den Dienst eines Dritten aufrufen, oder eine Funktion, die ein No-Code-Werkzeug für Sie ergänzt hat.",
+      "legend": "Nutzt das fertige Produkt im Betrieb KI?",
+      "help": "Berücksichtigen Sie integrierte Funktionen und externe Modellaufrufe. Ein reiner Programmierassistent gehört zur Entwicklung.",
       "options": [
         {
           "value": "yes",
@@ -45,24 +45,32 @@
     },
     {
       "id": "q3",
-      "legend": "Haben Sie die KI selbst gebaut, oder nutzen Sie die eines Dritten?",
-      "help": "Die Regeln legen der Organisation, die ein KI-System in Verkehr bringt, andere Pflichten auf als der Organisation, die eines verwendet. Beides zugleich ist möglich.",
+      "legend": "Wie setzen Sie KI in diesem Produkt ein?",
+      "help": "Achten Sie auf das angebotene System und den Namen, unter dem es erscheint. Wer das Modell entwickelt hat, entscheidet allein keine Rechtsrolle.",
       "options": [
         {
           "value": "built",
-          "label": "Wir haben sie gebaut oder trainiert"
+          "label": "Wir entwickeln das System oder lassen es entwickeln"
         },
         {
           "value": "using",
-          "label": "Wir nutzen die eines Dritten"
+          "label": "Wir nutzen ein fremdes System"
         },
         {
           "value": "both",
-          "label": "Beides"
+          "label": "Wir entwickeln und nutzen es"
         },
         {
           "value": "unsure",
           "label": "Nicht sicher"
+        },
+        {
+          "value": "brand",
+          "label": "Eigene Marke, externes Modell"
+        },
+        {
+          "value": "none",
+          "label": "Keine KI im Produkt"
         }
       ]
     },
@@ -88,7 +96,7 @@
     {
       "id": "q5",
       "legend": "Hilft KI dabei, etwas über eine Person zu entscheiden?",
-      "help": "Einstellung, Kredit, Versicherung, ein Studienplatz, Zugang zu Gesundheitsversorgung oder eine Sozialleistung. Es zählt auch dann, wenn am Ende ein Mensch die Entscheidung freigibt.",
+      "help": "Zum Beispiel Bewerberauswahl oder Kreditprüfung. Denken Sie auch an Entscheidungen mit menschlicher Freigabe. Der konkrete Zweck zählt.",
       "options": [
         {
           "value": "yes",
@@ -117,10 +125,6 @@
     {
       "text": "Nachlesen, was kostenlos bleibt und wo Regulas Grenzen beginnen. (auf Englisch)",
       "href": "/pricing.html"
-    },
-    {
-      "text": "Uns schreiben und Ihre Lage in eigenen Worten schildern.",
-      "href": "mailto:support@getregula.com?subject=Where%20do%20I%20stand"
     }
   ],
   "months": [
@@ -149,16 +153,16 @@
   "clearedNotice": "Ihre Antworten wurden gelöscht. Die fünf Fragen stehen wieder bereit.",
   "resultHeading": "Ihre Prüfnotiz",
   "ledeIn": "Diese Hinweise beruhen auf Ihren Antworten. Prüfen Sie die offenen Punkte.",
-  "ledeNoEu": "Nichts von dem, was Sie angegeben haben, verbindet Sie mit dem EU-Markt. Die KI-Verordnung ist daher vielleicht nicht das Erste, worauf Sie schauen sollten. Das ist eine Frage des Anwendungsbereichs und keine Schlussfolgerung; nachfolgend steht, warum sie nicht geklärt ist.",
-  "ledeNoAi": "Sie haben angegeben, dass Ihr Produkt keine KI nutzt. Die Verordnung arbeitet mit einer eigenen Definition, die weiter reicht als die meisten erwarten. Das lohnt eine Prüfung statt einer Annahme.",
+  "ledeNoEu": "Sie melden keinen EU-Bezug. Prüfen Sie Artikel 2 und den Ort der Ergebnisnutzung.",
+  "ledeNoAi": "Sie melden keine KI im Betrieb. Prüfen Sie das tatsächliche Verhalten nach Artikel 3 Nummer 1 und die Entwicklungswerkzeuge separat.",
   "pointsHeading": "Lesenswert, ausgehend von Ihren Angaben",
   "unsettledHeading": "Was dies nicht klären kann",
   "routesHeading": "Was Sie als Nächstes tun können",
   "points": {
     "scope": {
       "title": "Die Regeln können Sie auch von außerhalb der EU erreichen",
-      "body": "Sie haben angegeben, dass Menschen in der EU Ihr Produkt nutzen. Artikel 2 legt fest, für wen die Verordnung gilt, und erfasst Anbieter und Betreiber mit Sitz in einem Drittland, wenn die vom KI-System hervorgebrachte Ausgabe in der Union verwendet wird. Der Ort Ihrer Eintragung ist nicht der Maßstab.",
-      "cite": "Verordnung (EU) 2024/1689, Artikel 2 Absatz 1 Buchstabe c",
+      "body": "Denken Sie auch an Ergebnisse, die ein EU-Team nutzt, obwohl beide Unternehmen außerhalb der EU sitzen. Prüfen Sie Artikel 2 und seine Ausnahmen.",
+      "cite": "Regulation (EU) 2024/1689, Art. 2(1)(a)–(c)",
       "href": "/blog/blog-does-ai-act-apply.html",
       "linkText": "Gilt die KI-Verordnung für Ihre Anwendung? (auf Englisch)"
     },
@@ -170,15 +174,15 @@
       "linkText": "Gilt die KI-Verordnung für Ihre Anwendung? (auf Englisch)"
     },
     "noEu": {
-      "title": "Nichts von Ihren Angaben verbindet Sie mit dem EU-Markt",
-      "body": "Sie haben angegeben, dass Ihr Produkt nicht in die EU verkauft und nicht von Menschen in der EU genutzt wird. Artikel 2 kann eine Organisation mit Sitz in einem Drittland dennoch erreichen, wenn die vom KI-System hervorgebrachte Ausgabe in der Union verwendet wird; es lohnt sich also zu wissen, wo Ihre Ausgabe landet. Auch andere Länder regulieren, und diese Website verfolgt mehrere davon.",
+      "title": "Wird Ihr System in der EU angeboten oder eingesetzt oder sein Ergebnis dort genutzt?",
+      "body": "Denken Sie auch an Ergebnisse, die ein EU-Team nutzt, obwohl beide Unternehmen außerhalb der EU sitzen. Prüfen Sie Artikel 2 und seine Ausnahmen.",
       "cite": "Verordnung (EU) 2024/1689, Artikel 2 Absatz 1 Buchstabe c",
       "href": "/regions/regulations.html",
       "linkText": "Regeln in anderen Ländern (auf Englisch)"
     },
     "noAi": {
-      "title": "Die Definition reicht weiter, als die meisten erwarten",
-      "body": "Sie haben angegeben, dass Ihr Produkt keine KI nutzt. Die Verordnung arbeitet mit ihrer eigenen Definition in Artikel 3 Nummer 1, die darauf abstellt, was ein System mit den erhaltenen Eingaben macht, und nicht darauf, mit welcher Technik es gebaut wurde. Wenn irgendetwas in Ihrem Produkt ableitet, vorhersagt, empfiehlt oder erzeugt, prüfen Sie es an der Definition, statt es anzunehmen.",
+      "title": "Nutzt das fertige Produkt im Betrieb KI?",
+      "body": "Berücksichtigen Sie integrierte Funktionen und externe Modellaufrufe. Ein reiner Programmierassistent gehört zur Entwicklung.",
       "cite": "Artikel 3 Nummer 1",
       "href": "/blog/blog-classify-ai-system.html",
       "linkText": "Wie die Definition funktioniert (auf Englisch)"
@@ -190,34 +194,6 @@
       "href": "/blog/blog-classify-ai-system.html",
       "linkText": "Wie die Definition funktioniert (auf Englisch)"
     },
-    "roleProvider": {
-      "title": "Sie würden die Anbieterpflichten lesen",
-      "body": "Sie haben angegeben, die KI selbst gebaut oder trainiert zu haben. Die Organisation, die ein KI-System entwickelt und unter eigenem Namen oder eigener Handelsmarke in Verkehr bringt oder in Betrieb nimmt, trägt die schwereren Pflichten. Ob Sie Anbieter eines bestimmten Systems sind, ist eine Rechtsfrage danach, wie es seine Nutzerinnen und Nutzer erreicht, keine Beschreibung Ihrer Entwicklungsarbeit.",
-      "cite": "Artikel 3 Nummer 3",
-      "href": "/guides/",
-      "linkText": "Leitfäden nach Artikel (auf Englisch)"
-    },
-    "roleDeployer": {
-      "title": "Sie würden die Betreiberpflichten lesen",
-      "body": "Sie haben angegeben, die KI eines Dritten zu nutzen. Eine Organisation, die ein KI-System in eigener Verantwortung verwendet, hat eigene Pflichten. Sie sind leichter als die eines Anbieters, aber sie sind nicht nichts. Das Modell eines Dritten in einem Produkt zu betreiben, das Sie anbieten, ist keine persönliche, nicht berufliche Tätigkeit.",
-      "cite": "Artikel 3 Nummer 4",
-      "href": "/guides/",
-      "linkText": "Leitfäden nach Artikel (auf Englisch)"
-    },
-    "roleBoth": {
-      "title": "Sie können beides sein, und die Grenze kann sich verschieben",
-      "body": "Sie haben beides angegeben, und beide Pflichtenkreise können dieselbe Organisation treffen. Artikel 25 legt zudem fest, wann ein Betreiber, Händler oder Einführer zum Anbieter eines Hochrisiko-Systems wird: wenn er seinen Namen oder seine Handelsmarke darauf anbringt, eine wesentliche Änderung daran vornimmt oder die Zweckbestimmung eines Systems so ändert, dass es zum Hochrisiko-System wird.",
-      "cite": "Artikel 3 Nummern 3 und 4 sowie Artikel 25 Absatz 1",
-      "href": "/guides/",
-      "linkText": "Leitfäden nach Artikel (auf Englisch)"
-    },
-    "roleUnsure": {
-      "title": "Ihre Rolle gehört zu den zuerst zu klärenden Tatsachen",
-      "body": "Sie sind sich nicht sicher. Die Verordnung unterscheidet die Organisation, die ein KI-System unter eigenem Namen in Verkehr bringt oder in Betrieb nimmt, von der Organisation, die eines in eigener Verantwortung verwendet, und legt beiden unterschiedliche Pflichten auf. Artikel 25 regelt außerdem, wann die Nutzung oder Änderung eines fremden Hochrisiko-Systems Sie zu dessen Anbieter macht.",
-      "cite": "Artikel 3 Nummern 3 und 4 sowie Artikel 25 Absatz 1",
-      "href": "/guides/",
-      "linkText": "Leitfäden nach Artikel (auf Englisch)"
-    },
     "transparency": {
       "title": "Den Menschen sagen, dass sie es mit KI zu tun haben",
       "body": "Prüfen Sie, ob Menschen mit KI interagieren oder KI-Inhalte sehen. Artikel 50 gilt grundsätzlich seit dem {article50}. Für Anbieter erfasster generativer Systeme, die vor diesem Datum auf dem Markt waren, endete die Übergangsfrist nach Artikel 50 Absatz 2 am {marking}. Prüfen Sie Bedingungen und Ausnahmen.",
@@ -226,18 +202,25 @@
       "linkText": "Artikel 50 Transparenz, im Detail (auf Englisch)"
     },
     "decisions": {
-      "title": "Entscheidungen über Menschen sind der strengste Teil",
-      "body": "Prüfen Sie, ob KI eine Entscheidung über eine Person unterstützt. Anhang III listet die als hochriskant behandelten Verwendungen auf, und Artikel 6 regelt, wie ein System in einem dieser Bereiche eingestuft wird; diese Pflichten gelten ab dem {annexIII}. Artikel 6 Absatz 3 nennt zudem Voraussetzungen, unter denen ein solches System nicht hochriskant ist, etwa eine eng gefasste verfahrenstechnische Aufgabe oder die Verbesserung des Ergebnisses einer zuvor abgeschlossenen menschlichen Tätigkeit, und bestimmt, dass ein System, das ein Profiling natürlicher Personen vornimmt, stets hochriskant ist. Was davon auf Sie zutrifft, kann diese Seite gerade nicht beantworten.",
+      "title": "Konkreten Anwendungsfall in Anhang III prüfen",
+      "body": "Ordnen Sie den Zweck Anhang III zu. Artikel 6 Absatz 3 ist eng begrenzt und schließt Systeme aus Anhang III mit Profiling natürlicher Personen nicht aus. Nach der Verordnung (EU) 2026/1744 gelten Kapitel III Abschnitte 1–3 hierfür grundsätzlich ab {annexIII}. Übergänge prüfen.",
       "cite": "Artikel 6 Absätze 2 und 3, Anhang III",
       "href": "/guides/article-9-risk-management.html",
       "linkText": "Was hochriskant tatsächlich verlangt (auf Englisch)"
     },
     "prohibited": {
       "title": "Einige Verwendungen sind vollständig verboten",
-      "body": "Manche Praktiken sind verboten statt reguliert, und die Verbote gelten seit dem {prohibited}. Diese Seite hat nicht danach gefragt; lesen Sie daher die Liste, statt anzunehmen, dass sie Sie nicht betrifft.",
+      "body": "Diese Fragen prüfen Artikel 5 nicht. Die meisten Verbote gelten ab {prohibited}, die Ergänzungen in Artikel 5 Absatz 1 Buchstaben ba und bb sowie Absätze 1a und 1b ab {marking} gemäß Verordnung (EU) 2026/1744.",
       "cite": "Artikel 5",
       "href": "/guides/article-5-prohibited-practices.html",
       "linkText": "Die verbotenen Praktiken, aufgelistet (auf Englisch)"
+    },
+    "role": {
+      "title": "Beide Rollen für dieses System prüfen",
+      "body": "Auch mit externem Modell können Sie Anbieter sein, wenn Sie ein System entwickeln oder entwickeln lassen und unter eigenem Namen in Verkehr bringen oder in Betrieb nehmen. Wer es eigenverantwortlich nutzt, kann Betreiber sein, außer bei rein persönlicher, nicht beruflicher Nutzung. Beides ist möglich. Bei Hochrisiko-KI auch Artikel 25 prüfen.",
+      "cite": "Art. 3(3), 3(4), 25(1)",
+      "href": "/guides/",
+      "linkText": "Leitfäden nach Artikel (auf Englisch)"
     }
   },
   "unsettled": [
@@ -251,7 +234,7 @@
     "free": {
       "title": "Eine Region genauer prüfen",
       "price": "Kostenlos, und bleibt kostenlos",
-      "body": "Wählen Sie die EU, Südkorea oder Colorado. Der ausführliche Fragebogen startet ohne vorherige Antworten und zeigt fehlende Angaben.",
+      "body": "Regionale Fragen haben andere Definitionen. Beginnen Sie neu oder setzen Sie einen eigenen Entwurf in diesem Tab fort. Keine Kurzantwort wird übertragen.",
       "cta": "Bewertung öffnen",
       "href": "/assess/de.html",
       "short": "Wählen Sie die EU, Südkorea oder Colorado."
@@ -274,12 +257,12 @@
       "short": "Menschliche Beurteilung für Kontext, den Regula nicht beobachten kann. Nicht von Regula angeboten."
     }
   },
-  "consultantWarranted": "Ihre Antworten benennen eine besonders streng behandelte Verwendung oder ein System, das Sie noch nicht einordnen können. Hier ist menschliche Prüfung wichtig, weil ein weiteres automatisiertes Signal den fehlenden Kontext nicht klären kann.",
+  "consultantWarranted": "Lassen Sie den Zweck bei Entscheidungen über Personen fachlich prüfen.",
   "limits": [
     "Regula zeigt an, wo Sie hinsehen sollten. Es entscheidet nicht über Ihre Risikoklasse, Ihre Pflichten oder Ihre Rechtskonformität. Über Konformität entscheiden Behörden und notifizierte Stellen, nicht ein Fragebogen, und „nicht markiert“ bedeutet niemals „rechtskonform“.",
     "Nichts hiervon ist Rechtsberatung. Alles, was von einer rechtlichen Schlussfolgerung abhängt, braucht eine entsprechend qualifizierte Fachperson."
   ],
-  "shareHint": "Wer diesen Link erhält, kann Ihre fünf Antworten lesen.",
+  "shareHint": "Links und Notizen enthalten alle fünf Antworten. Links sind unverschlüsselt und für jeden mit einer Kopie lesbar.",
   "shareLabel": "Link zu diesen Antworten kopieren",
   "shareDone": "Link kopiert",
   "devHeading": "Wenn Sie mit einem Terminal vertraut sind",
@@ -311,16 +294,18 @@
   "progress": "beantwortet",
   "download": "Notiz speichern (.txt)",
   "edit": "Antworten ändern",
-  "feedback": "Wäre eine einmalige technische Prüfung hilfreich?",
-  "pitch": "Wir prüfen, ob sich kostenpflichtige Hilfe bei einer Kundenfrage zu einer KI-Funktion lohnt. Was haben Sie versucht, was ist offen und was wäre Ihnen die Hilfe wert, wenn überhaupt?",
-  "email": "Feedback per E-Mail",
-  "privacy": "Nur zur Bedarfsermittlung. Keine Buchung oder Kosten. Der Entwurf enthält keine Antworten. Bitte keine Codeauszüge, personenbezogenen Daten oder Kundendaten senden.",
   "asks": {
     "scope": "Wo werden Produkt und Ergebnisse genutzt? Prüfen Sie die Einsatzorte oder fragen Sie Ihre Kunden.",
-    "ai": "Welche Funktion nutzt KI und wie verarbeitet sie Eingaben? Prüfen Sie die Anbieterunterlagen.",
+    "ai": "Prüfen Sie mit der Entwicklung eine Testanfrage. Leitet das Produkt Ergebnisse ab oder half KI nur beim Programmieren?",
     "decision": "Welche Entscheidung über eine Person kann die Funktion beeinflussen? Besprechen Sie einen fiktiven Fall mit der verantwortlichen Person.",
-    "role": "Unter wessen Namen wird das Produkt angeboten und wer bestimmt den Zweck? Prüfen Sie den Vertrag.",
-    "chat": "Was sehen Menschen beim ersten Kontakt mit der KI? Speichern Sie einen Screenshot aus einem Testkonto.",
-    "purpose": "Wozu dient die Funktion und wer nutzt ihre Ergebnisse? Beschreiben Sie einen Ablauf ohne Kundendaten."
-  }
+    "role": "Wer bietet das System unter eigenem Namen an und wer nutzt es? Prüfen Sie Produktansicht und Liefervertrag mit der Produktleitung.",
+    "chat": "Prüfen Sie mit der Produktleitung den Hinweis vor der ersten Nachricht. Sichern Sie ein Testbild. Prüfen Sie bei einer fiktiven Bestellung Zugriff und Aufbewahrung.",
+    "purpose": "Dokumentieren Sie mit der Produktleitung Zweck und Nutzer der Ergebnisse anhand eines fiktiven Falls ohne Kundendaten.",
+    "conflict": "Lassen Sie die Entwicklung eine Testanfrage verfolgen. Wird ein Modell im Betrieb aufgerufen oder nur beim Programmieren?"
+  },
+  "invalid": "Der Link ist unvollständig oder inkompatibel. Beginnen Sie erneut oder bitten Sie um einen neuen Link.",
+  "legacy": "Frühere Fragen waren anders formuliert. Prüfen Sie EU-Bezug, KI im Betrieb und Rollen. Alte Links mit Suchparametern erreichten bereits den Server.",
+  "sources": "KI-Verordnung und Änderung · ausgewählte Vorschriften geprüft",
+  "created": "Erstellt",
+  "conflict": "Ihre Angaben zur KI im fertigen Produkt widersprechen sich. Klären Sie die Funktion vor jeder Schlussfolgerung."
 }

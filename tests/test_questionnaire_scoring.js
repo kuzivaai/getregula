@@ -9,6 +9,8 @@ const model = require(path.join(root, "site", "assess", "decision-model.js"));
 globalThis.RegulaDecisionModel = model;
 globalThis.RegulaDecisionKernel = require(
   path.join(root, "site", "assess", "decision-kernel.js"));
+require(path.join(root, "site", "assets", "answer-link.js"));
+require(path.join(root, "site", "assess", "review-context.js"));
 const adapters = require(path.join(root, "site", "assess", "decision-adapters.js"));
 
 const NOW = "2026-08-12T12:00:00+00:00";
@@ -113,17 +115,82 @@ for (const jurisdiction of ["eu", "kr", "co"]) {
     ["yes", "no", "unsure", "not_applicable"][index % 4],
   ]));
   const encoded = adapters.encodeAnswers(jurisdiction, answers, questions);
-  check(encoded.startsWith("3"), `${jurisdiction} uses version 3 share encoding`);
+  check(encoded.startsWith("4"), `${jurisdiction} writes versioned links with missing state`);
+  const old = "3" + questions.map((q, i) => "ynua"[i % 4]).join("");
+  check(JSON.stringify(adapters.decodeAnswers(jurisdiction, old, questions)) ===
+    JSON.stringify(answers), `${jurisdiction} restores version 3 vectors exactly`);
+  for (const bad of ["", "3", "3y", old.slice(0, -1), old + "n", encoded + ".",
+    encoded.slice(0, -1), encoded.replace("y", "n"), "1??", "5nnn", "yn"]) {
+    equal(adapters.decodeAnswers(jurisdiction, bad, questions), null, "reject invalid or short vectors");
+  }
+  const first = { [questions[0].id]: "unsure" };
+  const partial = adapters.encodeAnswers(jurisdiction, first, questions);
+  equal(JSON.stringify(adapters.decodeAnswers(jurisdiction, partial, questions)),
+    JSON.stringify(first), "explicit uncertainty survives without padding skipped questions");
+  equal(adapters.decodeAnswers(jurisdiction, partial, questions.slice().reverse()), null,
+    "changed position mapping rejected");
   check(JSON.stringify(adapters.decodeAnswers(jurisdiction, encoded, questions)) ===
-    JSON.stringify(answers), `${jurisdiction} version 3 share link round-trips all states`);
+    JSON.stringify(answers), `${jurisdiction} version 4 share link round-trips all states`);
 }
 
-check(adapters.decodeAnswers("eu", "2yn", ALL_QUESTION_IDS.eu.map(id => ({ id }))).deployment_eu === "yes",
+check(adapters.decodeAnswers("eu", "2yn" + "n".repeat(13), ALL_QUESTION_IDS.eu.map(id => ({ id }))).deployment_eu === "yes",
   "legacy EU version 2 link decodes with legacy order");
-check(adapters.decodeAnswers("kr", "yn", ALL_QUESTION_IDS.kr.map(id => ({ id }))).kr_high_impact_domain === "no",
+check(adapters.decodeAnswers("kr", "yn" + "n".repeat(7), ALL_QUESTION_IDS.kr.map(id => ({ id }))).kr_high_impact_domain === "no",
   "legacy Korea link decodes with legacy order");
-check(adapters.decodeAnswers("co", "yn", ALL_QUESTION_IDS.co.map(id => ({ id }))).co_decisions === "no",
+check(adapters.decodeAnswers("co", "yn" + "n".repeat(6), ALL_QUESTION_IDS.co.map(id => ({ id }))).co_decisions === "no",
   "legacy Colorado link decodes with legacy order");
+
+const oldEU = adapters.decodeAnswers("eu", "y".repeat(15), ALL_QUESTION_IDS.eu.map(id => ({ id })));
+equal(oldEU.public_facing, "no", "original EU disclosure polarity is preserved");
+equal(oldEU.role_provider, undefined, "old EU links supply no legal role");
+const both = adapters.buildQuestionnaireRequest("co", { co_role: "both" }, NOW);
+for (const key of ["role_provider", "role_deployer"]) {
+  equal(both.facts[key].values[0].state, "yes", "Colorado preserves both roles");
+}
+const context = { deployment_eu: "yes", is_ai_system: "yes", role_provider: "yes",
+  role_deployer: "yes", public_facing: "yes", affected_domain: "no" };
+for (const [changes, expected] of [
+  [{}, "interaction"], [{ affected_domain: "yes" }, "domain"],
+  [{ role_provider: "unsure" }, "role"], [{ is_ai_system: "no" }, "conflict"],
+  [{ deployment_eu: "not_applicable" }, "scope"], [{ social_scoring: "yes" }, "practice"],
+]) {
+  const answers = { ...context, ...changes };
+  const result = adapters.evaluateQuestionnaireDecision("eu", answers, NOW);
+  const tasks = globalThis.RegulaReview.plan(result, answers);
+  equal(tasks[0], expected, "contextual action " + expected);
+  check(tasks.length <= 3, "limited next actions");
+  if (expected === "scope") equal(result.result_type, "insufficient_information", "N/A is not clearance");
+}
+for (const suffix of ["?r=", "?r=aaa&r=bbb", "#r=abc", "#r=abc&j=co&j=kr",
+  "?j=kr#r=test&j=co", "?r=y#r=n", "#r=test&j=unsupported", "#qual=v1"]) {
+  let cleaned = null;
+  const link = globalThis.RegulaLinks.take(new URL("https://example.org/assess/" + suffix),
+    { replaceState: (_, unused, value) => { cleaned = value; } }, "r");
+  check(!link.code && cleaned === "/assess/", "reject and clean ambiguous location");
+}
+
+const scanned = { innerHTML: "" };
+ui.renderQuestionnaireResult(adapters.evaluateQuestionnaireDecision("eu", {}, NOW),
+  { locale: "en", questions: [], tierElement: scanned });
+check(scanned.innerHTML.includes("No deployment facts"), "scanner distinguishes code from declared facts");
+
+const fullChat = Object.fromEntries(ALL_QUESTION_IDS.eu.map(id => [id, context[id] || "no"]));
+const chatDecision = adapters.evaluateQuestionnaireDecision("eu", fullChat, NOW);
+const questionRows = ALL_QUESTION_IDS.eu.map(id => ({ id, text: id }));
+const review = globalThis.RegulaReview.review(chatDecision, {
+  locale: "en", questions: questionRows, answers: fullChat,
+});
+equal(review.counts.answered, 18, "context answers count separately from the 13 mapped facts");
+equal(review.counts.unsure, 0, "unasked facts never count as unsure");
+equal(review.evidence.open.verify.length, 2, "verify both interaction conditions without assuming them");
+const openIds = Object.values(review.evidence.open).flat();
+equal(new Set(openIds).size, chatDecision.unresolved_predicates.length, "every open condition accessible");
+equal(openIds.length + Object.keys(review.evidence.other_absent).length,
+  chatDecision.evidence_completeness.absent_fact_count, "trace-only absences remain available");
+check(review.actions[0].includes("50(1)") && !review.actions.join(" ").includes("criminal"),
+  "a reported recognition gap leads with the actual transparency check");
+check(review.evidence.open.exception.includes("eu_50_4_criminal_law_exception"),
+  "specialist exceptions still available to a reviewer");
 
 const eu = adapters.evaluateQuestionnaireDecision("eu", {
   deployment_eu: "yes",

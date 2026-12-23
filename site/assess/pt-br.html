@@ -8,9 +8,9 @@
       html, body { background: #070711; color: #e2e2f0; margin: 0; font-family: 'DM Sans', system-ui, -apple-system, sans-serif; }
     </style>
     <meta name="theme-color" content="#070711">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; frame-src 'none'; base-uri 'self'; form-action 'none'">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
-    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="referrer" content="no-referrer">
     <title>Avaliação de Risco de IA: UE, Coreia do Sul, Colorado | Regula</title>
     <meta name="description" content="Avaliação gratuita de risco de regulamentação de IA. Verifique seu nível de risco sob a Lei de IA da UE, Coreia do Sul ou Colorado SB 26-189. Sem cadastro.">
     <meta name="author" content="Regula maintainers">
@@ -394,6 +394,7 @@
         .q-card.hidden { display: none; }
       }
     </style>
+    <link rel="stylesheet" href="review.css">
 </head>
 <body>
 
@@ -416,6 +417,13 @@
 </nav>
 
 <main class="shell" role="main" id="main">
+
+  <div id="linkStatus" role="alert" tabindex="-1"></div>
+  <noscript>
+    <style>#heroSection .region-choice, #heroSection button, #heroSection .hero-stats { display:none; }</style>
+    <p>Sem JavaScript, confira escopo, funções e finalidade nos guias. Use a CLI local para padrões de código.</p>
+    <a href="/guides/" hreflang="en">Guides (EN)</a> · <a href="/product-pt-br.html">CLI</a>
+  </noscript>
 
   <!-- HERO -->
   <div class="hero" id="heroSection">
@@ -453,7 +461,8 @@
       <button type="button" class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()" disabled>Voltar</button>
       <button type="button" class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" disabled title="Selecione uma resposta para continuar">Próxima</button>
     </div>
-    <div style="text-align:center;font-size:0.75rem;color:var(--text-muted);margin-top:8px;" aria-hidden="true">Teclado: <kbd style="background:var(--bg);border:1px solid var(--border);padding:1px 5px;border-radius:3px;font-size:0.7rem;">S</kbd> sim &middot; <kbd style="background:var(--bg);border:1px solid var(--border);padding:1px 5px;border-radius:3px;font-size:0.7rem;">N</kbd> não &middot; <kbd style="background:var(--bg);border:1px solid var(--border);padding:1px 5px;border-radius:3px;font-size:0.7rem;">I</kbd> incerto &middot; <kbd style="background:var(--bg);border:1px solid var(--border);padding:1px 5px;border-radius:3px;font-size:0.7rem;">A</kbd> não se aplica &middot; <kbd style="background:var(--bg);border:1px solid var(--border);padding:1px 5px;border-radius:3px;font-size:0.7rem;">&rarr;</kbd> próxima</div>
+
+    <button type="button" class="btn btn-secondary draft-reset" onclick="resetAssessment()">Recomeçar</button>
     <div id="earlyExit" style="display:none;"></div>
   </div>
 
@@ -479,13 +488,13 @@
       </div>
 
       <div style="margin-bottom:12px;">
-        <textarea aria-label="Código-fonte para análise" id="codeInput" placeholder="Cole seu código aqui..." style="width:100%;min-height:200px;padding:12px;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:var(--mono);font-size:0.85rem;line-height:1.5;resize:vertical;" aria-label="Entrada de código" spellcheck="false"></textarea>
+        <textarea aria-label="Código-fonte para análise" id="codeInput" autocomplete="off" placeholder="Cole seu código aqui..." style="width:100%;min-height:200px;padding:12px;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:var(--mono);font-size:0.85rem;line-height:1.5;resize:vertical;" spellcheck="false"></textarea>
       </div>
 
       <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-        <label class="btn btn-secondary" style="cursor:pointer;" tabindex="0" role="button" aria-label="Enviar arquivo de código-fonte" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.querySelector('input').click();}">
-          Enviar arquivo
-          <input type="file" id="fileUpload" accept=".py,.js,.ts,.jsx,.tsx,.java,.go,.rs,.c,.cpp,.h,.hpp,.rb,.r,.yml,.yaml,.sh,.kt,.kts,.scala,.mjs,.cjs" style="display:none;" aria-label="Enviar arquivo-fonte">
+        <label class="btn btn-secondary" style="cursor:pointer;" tabindex="0" role="button" aria-label="Escolher arquivo de código-fonte" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.querySelector('input').click();}">
+          Escolher arquivo
+          <input type="file" id="fileUpload" accept=".py,.js,.ts,.jsx,.tsx,.java,.go,.rs,.c,.cpp,.h,.hpp,.rb,.r,.yml,.yaml,.sh,.kt,.kts,.scala,.mjs,.cjs" style="display:none;" aria-label="Escolher arquivo-fonte">
         </label>
         <span id="fileName" style="font-size:0.8rem;color:var(--text-dim);"></span>
         <div style="flex:1;"></div>
@@ -501,7 +510,7 @@
       <strong>Não foi possível concluir a análise.</strong> Seu código não saiu deste navegador. Verifique se a página carregou por completo e tente novamente ou use a CLI. Nenhum resultado foi produzido.
     </div>
 
-    <div id="scanResults" style="display:none;"></div>
+    <div id="scanResults" tabindex="-1" style="display:none;"></div>
 
     <div style="margin-top:16px;display:flex;gap:10px;">
       <button type="button" class="btn btn-secondary" onclick="resetScanner()">Limpar</button>
@@ -510,25 +519,25 @@
   </div>
 
   <!-- RESULTS -->
-  <div class="results" id="resultsSection" aria-live="polite">
+  <div class="results" id="resultsSection">
     <div id="tierResult"></div>
+    <button type="button" class="btn btn-secondary" onclick="editAssessment()" style="margin-bottom:20px">Editar respostas</button>
     <div id="obligationsList"></div>
 
     <div class="export-section">
+      <p id="shareNotice">Links e arquivos revelam suas respostas, inclusive as opcionais. O link não tem criptografia. Quem o recebe pode ler tudo. Os resultados podem mudar com as regras.</p>
       <h3>Exportar seus resultados</h3>
       <div class="export-buttons">
         <button type="button" class="btn btn-secondary" onclick="window.print()">Imprimir / Salvar como PDF</button>
-        <button type="button" class="btn btn-secondary" onclick="copyShareLink()">Copiar link compartilhável</button>
+        <button type="button" class="btn btn-secondary" aria-describedby="shareNotice" onclick="copyShareLink()">Copiar link compartilhável</button>
         <button type="button" class="btn btn-secondary" onclick="exportJSON()">Baixar JSON</button>
       </div>
       <div class="share-section" id="shareSection" style="display:none;">
-        <input class="share-url" id="shareUrl" readonly onclick="this.select()" aria-label="URL de resultados compartilháveis">
-        <div style="font-size:0.75rem;color:var(--text-muted);margin-top:4px;">Qualquer pessoa com este link vê os mesmos resultados. Nenhum dado é armazenado.</div>
+        <input class="share-url" id="shareUrl" autocomplete="off" readonly onclick="this.select()" aria-label="URL de resultados compartilháveis">
+        <div id="shareStatus" role="status"></div>
       </div>
     </div>
 
-    <div class="next-steps" id="nextStepsSection"></div>
-    <p style="margin:22px 0;"><a href="/locales/pt-br.html#review-feedback">Uma análise técnica avulsa ajudaria?</a></p>
 
     <div style="margin-top:24px;text-align:center;">
       <button type="button" class="btn btn-secondary" onclick="resetAssessment()">Recomeçar</button>
@@ -541,7 +550,7 @@
         <div class="foot-left">
             <div class="foot-brand">Regula</div>
             <div class="foot-links">
-                <a href="/assess/">Assess</a>
+                <a href="/assess/pt-br.html">Avaliação</a>
                 <a href="/guides/">Guides</a>
                 <a href="https://github.com/kuzivaai/getregula">GitHub</a>
                 <a href="https://github.com/kuzivaai/getregula/blob/main/docs/installation.md">Install</a>
@@ -565,6 +574,8 @@
 <script src="decision-model.js"></script>
 <script src="decision-kernel.js"></script>
 <script src="decision-adapters.js"></script>
+<script src="/assets/answer-link.js"></script>
+<script src="review-context.js"></script>
 <script src="decision-ui.js"></script>
 <script src="assess-flow.js"></script>
 <script>
@@ -582,7 +593,7 @@
 
 const JURISDICTION_INFO = {
   eu: { name: "Lei de IA da UE", law: "Regulamento (UE) 2024/1689", status: "Em vigor (aplicação faseada)" },
-  kr: { name: "Lei Básica de IA da Coreia do Sul", law: "Lei Nº 20676", status: "Em vigor" },
+  kr: { name: "Lei Básica de IA da Coreia do Sul", law: "Lei Nº 21311", status: "Em vigor" },
   co: { name: "Colorado SB 26-189", law: "C.R.S. Título 6, Artigo 1, Parte 17", status: "Promulgada, vigência em 1º de janeiro de 2027" },
 };
 
@@ -592,8 +603,8 @@ const JURISDICTION_INFO = {
 const QUESTIONS_KR = [
   {
     id: "kr_scope",
-    text: "Este sistema afeta usuários na Coreia do Sul?",
-    help: "A Lei Básica de IA se aplica a sistemas de IA operados na Coreia do Sul ou que afetam pessoas na Coreia do Sul (Artigo 4).",
+    text: "O serviço afeta o mercado ou usuários na Coreia do Sul?",
+    help: "O artigo 4.º inclui condutas no exterior que afetam o mercado ou usuários na Coreia. Confira as exclusões.",
     article: "Artigo 4",
   },
   { id: "kr_is_ai_system", text: "O objeto atende à definição de sistema de IA da Lei Básica de IA?", help: "O Artigo 2 define um sistema de IA. Um padrão de código ou rótulo de produto, sozinho, não comprova esse fato.", article: "Artigo 2" },
@@ -602,8 +613,8 @@ const QUESTIONS_KR = [
   {
     id: "kr_high_impact_domain",
     text: "Este sistema opera em algum destes domínios: identificação biométrica, investigação criminal, avaliação educacional, emprego/contratação, avaliação de crédito, saúde, infraestrutura de energia/água/nuclear, serviços governamentais que afetam benefícios ou impostos, ou operações de transporte?",
-    help: "O Artigo 33 define IA de alto impacto como sistemas que operam em domínios que afetam a vida, segurança física ou direitos fundamentais. Esses domínios acionam obrigações adicionais sob o Artigo 34.",
-    article: "Artigo 33",
+    help: "Compare o uso com o artigo 2.º, item 4, e confira o impacto à parte. O artigo 33 trata da análise prévia.",
+    article: "Art. 2(4), 33–34",
   },
   {
     id: "kr_training_compute",
@@ -626,14 +637,14 @@ const QUESTIONS_KR = [
   { id: "kr_significant_impact", text: "É provável que o sistema tenha impacto significativo ou represente risco à vida, à segurança física ou aos direitos fundamentais?", help: "O Artigo 2(4) exige tanto uma área listada quanto impacto ou risco significativo.", article: "Artigo 2(4)" },
   {
     id: "kr_transparency",
-    text: "Os usuários são notificados de que estão interagindo com um sistema de IA?",
-    help: "O Artigo 31 exige que os operadores de IA notifiquem os usuários de que estão interagindo com IA. Isso se aplica a todos os sistemas de IA, não apenas aos de alto impacto.",
+    text: "Os usuários são avisados sobre a IA antes do uso?",
+    help: "O artigo 31, n.º 1, trata de produtos e serviços com IA de alto impacto ou generativa. Confira métodos e exceções no artigo 23 do Decreto.",
     article: "Artigo 31",
   },
   {
     id: "kr_generative",
     text: "Este sistema gera conteúdo (texto, imagens, áudio ou vídeo)?",
-    help: "O Artigo 31 exige que os outputs de IA generativa sejam rotulados como conteúdo gerado por IA.",
+    help: "Avalie a marcação de saídas separadamente do aviso prévio. Confira artigo 31, n.os 2–3, e artigo 23 do Decreto, incluindo exceções.",
     article: "Artigo 31",
   },
   { id: "kr_virtual_media", text: "O sistema fornece som, imagem ou vídeo virtual difícil de distinguir do real?", help: "O Artigo 31(3) contém dever específico de aviso claro ou rotulagem.", article: "Artigo 31(3)" },
@@ -693,16 +704,16 @@ const QUESTIONS_CO = [
   },
   {
     id: "co_material",
-    text: "O output da IA é um fator não trivial no resultado da decisão?",
-    help: "O sistema deve influenciar materialmente a decisão. Se o output da IA é incidental ou trivial para o resultado, pode não ser abrangido.",
+    text: "O resultado afeta de forma não trivial a decisão de impacto?",
+    help: "Confira se a classificação ou pontuação altera o resultado. Usos incidentais, triviais e burocráticos ficam excluídos.",
     article: "Seção 6-1-1701",
   },
   { id: "co_excluded", text: "A tecnologia está em uma exclusão legal de TATD abrangida?", help: "Confirme a exclusão exata antes de responder sim.", article: "Seção 6-1-1701" },
   { id: "co_other_law_exemption", text: "Aplica-se uma isenção específica porque uma obrigação jurídica alternativa identificada é cumprida?", help: "Regulação geral em outro campo, sozinha, não basta.", article: "Seção 6-1-1701" },
   {
     id: "co_role",
-    text: "Você é o desenvolvedor (construiu/treinou o sistema) ou implantador (usa o sistema para tomar decisões)?",
-    help: "O Colorado atribui diferentes obrigações a desenvolvedores e implantadores. Desenvolvedores devem fornecer documentação; implantadores devem fornecer avisos ao consumidor e lidar com resultados adversos.",
+    text: "Quais funções no Colorado podem se aplicar?",
+    help: "Desenvolvedores podem fornecer tecnologia ou componentes abrangidos ou alterar substancialmente o sistema. Implantadores utilizam a tecnologia. Confira o vínculo comercial, exclusões e regra 4.2.",
     article: "Seções 6-1-1702 a 6-1-1705",
   },
   {
@@ -733,17 +744,17 @@ const QUESTIONS = [
   // --- Original 12 (positions 0-11, stable for URL encoding) ---
   {
     id: "deployment_eu",
-    text: "Este sistema será implantado na UE ou afetará pessoas na UE?",
-    help: "A Lei de IA da UE se aplica a sistemas de IA colocados no mercado da UE ou cujo output é usado na UE, independentemente de onde o fornecedor está sediado (Artigo 2).",
+    text: "Há vínculo com a UE pelo mercado, implantação, uso dos resultados ou pessoas afetadas?",
+    help: "Inclua resultados usados na UE mesmo com sede fora dela. Confirme o escopo e as exclusões com um especialista.",
     article: "Artigo 2",
   },
   { id: "is_ai_system", text: "O objeto atende à definição de sistema de IA da Lei de IA da UE?", help: "O Artigo 3.º, ponto 1, define «Sistema de IA» como «um sistema baseado em máquinas concebido para funcionar com níveis de autonomia variáveis, e que pode apresentar capacidade de adaptação após a implantação e que, para objetivos explícitos ou implícitos, e com base nos dados de entrada que recebe, infere a forma de gerar resultados, tais como previsões, conteúdos, recomendações ou decisões que podem influenciar ambientes físicos ou virtuais» (texto oficial em português europeu). O que importa é o que o sistema faz com os dados de entrada, não a tecnologia usada. Um padrão de código, sozinho, não comprova a definição.", article: "Artigo 3(1)" },
-  { id: "role_provider", text: "A organização atua como fornecedora deste sistema?", help: "O Artigo 3.º, ponto 3, define «Prestador» como «uma pessoa singular ou coletiva, autoridade pública, agência ou outro organismo que desenvolva, ou mande desenvolver, um sistema de IA ou um modelo de IA de finalidade geral e o coloque no mercado, ou coloque o sistema de IA em serviço sob o seu próprio nome ou a sua própria marca, a título oneroso ou gratuito» (texto oficial em português europeu). Você pode ser ao mesmo tempo prestador e responsável pela implantação; esta pergunta e a seguinte são respondidas separadamente.", article: "Artigos 3 e 17" },
+  { id: "role_provider", text: "A organização atua como fornecedora deste sistema?", help: "Desenvolveu ou encomendou o sistema e o colocou no mercado ou em serviço em nome ou marca própria? Isso pode incluir um modelo externo. Você também pode ser responsável pela implantação.", article: "Artigos 3 e 17" },
   { id: "role_deployer", text: "A organização usa ou implanta o sistema sob sua autoridade?", help: "O Artigo 3.º, ponto 4, define «Responsável pela implantação» como «uma pessoa singular ou coletiva, autoridade pública, agência ou outro organismo que utilize um sistema de IA sob a sua própria autoridade, salvo se o sistema de IA for utilizado no âmbito de uma atividade pessoal de caráter não profissional» (texto oficial em português europeu). Usar o sistema dentro de um produto ou serviço que você opera não é atividade pessoal de caráter não profissional.", article: "Artigo 3" },
   {
     id: "affected_domain",
-    text: "Este sistema opera em algum destes domínios: identificação biométrica, infraestrutura crítica, educação, emprego/contratação, serviços essenciais (crédito, seguros, saúde, benefícios sociais), aplicação da lei, migração/controle de fronteiras, justiça/processos democráticos?",
-    help: "A Lei de IA da UE identifica setores específicos onde a IA apresenta riscos elevados aos direitos fundamentais. Estes estão listados no Anexo III do regulamento. Sistemas de IA nesses domínios podem ser classificados como alto risco, o que aciona requisitos adicionais.",
+    text: "A finalidade corresponde a um uso específico do anexo III?",
+    help: "Confira a finalidade na lista exata, incluindo recrutamento ou classificação de candidatos. O setor por si só não basta.",
     article: "Artigo 6(2), Anexo III",
   },
   {
@@ -755,7 +766,7 @@ const QUESTIONS = [
   {
     id: "significant_harm",
     text: "Erros ou falhas neste sistema poderiam causar danos significativos à saúde, segurança ou direitos fundamentais de alguém (ex.: direito à não discriminação, privacidade, julgamento justo, educação)?",
-    help: "Operar em um domínio regulado por si só não é suficiente para classificação como alto risco. O sistema também deve representar um risco significativo de dano. Esta pergunta ajuda a distinguir sistemas que simplesmente operam em um setor regulado daqueles que poderiam afetar materialmente a vida das pessoas.",
+    help: "O artigo 6.º, n.º 3, trata do anexo III. Confira risco significativo, influência e condições em conjunto. O perfilamento de pessoas impede essa exceção em sistemas do anexo III.",
     article: "Artigo 6(2)",
   },
   {
@@ -767,7 +778,7 @@ const QUESTIONS = [
   {
     id: "social_scoring",
     text: "Este sistema avalia ou pontua indivíduos com base em seu comportamento social, traços de personalidade ou características previstas?",
-    help: "A pontuação social por autoridades públicas é proibida pelo Artigo 5(1)(c). Pontuação social privada que leva a tratamento prejudicial também pode ser abrangida.",
+    help: "Confira duração, contexto e tratamento desfavorável sem relação, injustificado ou desproporcional. Usos públicos e privados podem importar.",
     article: "Artigo 5(1)(c)",
   },
   {
@@ -785,13 +796,13 @@ const QUESTIONS = [
   {
     id: "narrow_procedural",
     text: "Este sistema realiza APENAS tarefas procedimentais restritas (ex.: converter dados entre formatos, classificar documentos por metadados, comparar registros contra um modelo fixo)?",
-    help: "O Artigo 6(3)(a) isenta sistemas de IA que realizam tarefas procedimentais restritas da classificação de alto risco, mesmo que operem em um domínio do Anexo III. A tarefa deve ser puramente procedimental, sem tomada de decisão sobre indivíduos.",
+    help: "O artigo 6.º, n.º 3, trata do anexo III. Confira risco significativo, influência e condições em conjunto. O perfilamento de pessoas impede essa exceção em sistemas do anexo III.",
     article: "Artigo 6(3)(a)",
   },
   {
     id: "improves_human_activity",
     text: "Este sistema APENAS melhora o resultado de uma atividade humana previamente concluída (ex.: correção gramatical de texto escrito por humano, melhoria de foto tirada por humano, formatação automática de documento criado por humano)?",
-    help: "O Artigo 6(3)(b) isenta sistemas de IA que melhoram atividades humanas previamente concluídas. A atividade humana deve estar completa antes que a IA atue sobre ela :  a IA aprimora, não cria.",
+    help: "O artigo 6.º, n.º 3, trata do anexo III. Confira risco significativo, influência e condições em conjunto. O perfilamento de pessoas impede essa exceção em sistemas do anexo III.",
     article: "Artigo 6(3)(b)",
   },
   {
@@ -810,19 +821,19 @@ const QUESTIONS = [
   {
     id: "profiling",
     text: "Este sistema cria perfis de indivíduos com base em seus dados pessoais (ex.: rastreamento de desempenho, análise de comportamento, modelagem de preferências, pontuação de risco baseada em características pessoais)?",
-    help: "Se um sistema perfila pessoas naturais conforme definido no Artigo 4(4) do RGPD, as isenções do Artigo 6(3) NÃO podem se aplicar :  o sistema é automaticamente de alto risco, independentemente de quão restrita ou procedimental seja sua função. Perfilamento significa qualquer processamento automatizado de dados pessoais para avaliar aspectos pessoais.",
+    help: "O artigo 6.º, n.º 3, trata do anexo III. Confira risco significativo, influência e condições em conjunto. O perfilamento de pessoas impede essa exceção em sistemas do anexo III.",
     article: "Article 6(3), GDPR Article 4(4)",
   },
   {
     id: "pattern_detection",
     text: "Este sistema detecta padrões para revisão humana SEM substituir a avaliação própria do humano (ex.: sinalizando anomalias para um analista, destacando correspondências potenciais para um revisor)?",
-    help: "O Artigo 6(3)(c) isenta sistemas de IA que detectam padrões ou desvios de padrões anteriores sem substituir a avaliação humana. O humano deve fazer a determinação final, não a IA.",
+    help: "O artigo 6.º, n.º 3, trata do anexo III. Confira risco significativo, influência e condições em conjunto. O perfilamento de pessoas impede essa exceção em sistemas do anexo III.",
     article: "Artigo 6(3)(c)",
   },
   {
     id: "preparatory_task",
     text: "Este sistema realiza APENAS tarefas preparatórias para um avaliador humano (ex.: pré-classificar candidaturas, extrair pontos de dados centrais para revisão, gerar resumos para tomadores de decisão humanos)?",
-    help: "O Artigo 6(3)(d) isenta sistemas de IA que realizam tarefas preparatórias para avaliações que serão realizadas por uma pessoa natural. O avaliador humano ainda deve tomar a decisão substantiva.",
+    help: "O artigo 6.º, n.º 3, trata do anexo III. Confira risco significativo, influência e condições em conjunto. O perfilamento de pessoas impede essa exceção em sistemas do anexo III.",
     article: "Artigo 6(3)(d)",
   }
 ];
@@ -838,6 +849,12 @@ RegulaAssessFlow.install({
   jurisdictionInfo: JURISDICTION_INFO,
   scopeQuestionId: { eu: "deployment_eu", kr: "kr_scope", co: "co_scope" },
   copy: {
+    developer: "Desenvolvedor",
+    deployer: "Implantador",
+    both: "Ambos",
+    invalid: "Link incompleto ou incompatível. Nenhum resultado carregado. Escolha uma região para recomeçar.",
+    copied: "Link copiado.",
+    manual: "Copie o link selecionado.",
     jurisdictionMeta: (info, questions, minutes) =>
       `${info.law} : ${info.status} : ${questions} perguntas, cerca de ${minutes} minutos`,
     progress: (n, total) => `Pergunta ${n} de ${total}`,
@@ -853,18 +870,18 @@ RegulaAssessFlow.install({
       unsure: "Não tenho certeza",
       notApplicable: "Não se aplica",
     },
-    answerLegend: "Sim, Não e Não se aplica são registrados como respostas e podem resolver um teste jurídico. Não tenho certeza é registrado como desconhecido explícito e nunca é contado como não.",
+    answerLegend: "Não sei e não se aplica ficam em aberto. Perguntas ignoradas ficam sem resposta.",
     keys: { yes: "s", no: "n", unsure: "u", notApplicable: "a" },
     readiness: {
-      title: "O resultado regulatório já está determinado.",
-      body: "As perguntas restantes registram os seus controles atuais. Elas são úteis para as suas próprias anotações e para quem for revisar, mas não alteram o resultado acima. Você pode parar a qualquer momento.",
+      title: "Contexto opcional.",
+      body: "Essas respostas orientam o próximo passo. Não alteram o cálculo das regras nem resolvem dúvidas.",
     },
     earlyExit: {
       seeResult: "Ver resultados agora",
       note: "Você pode parar a qualquer momento. Perguntas não respondidas são relatadas como em aberto, nunca como não.",
-      finalBody: "Você respondeu não à pergunta de escopo, portanto esta regulamentação não parece ser acionada. As perguntas restantes não podem alterar esse resultado.",
+      finalBody: "Você não indicou vínculo local. Confira o escopo antes de concluir. Você pode revisar as demais perguntas.",
     },
-    storageNotice: "Isto não é aconselhamento jurídico. Suas respostas permanecem neste navegador: ficam no armazenamento de sessão para que você possa retomar, são apagadas ao recomeçar e nunca são enviadas a um servidor. Os resultados podem ser compartilhados via URL sem estado.",
+    storageNotice: "As respostas ficam nesta aba se o armazenamento de sessão estiver disponível. Recomeçar apaga o rascunho. Links e arquivos revelam respostas.",
     intros: {
       eu: "A Lei de IA da UE considera a finalidade pretendida e o contexto de implantação ao determinar obrigações legais. Este questionário apresenta indicadores para revisão humana; ele não determina sua classificação jurídica, conformidade ou obrigações aplicáveis.",
       kr: "A Lei Básica de IA da Coreia do Sul regula sistemas de IA especificados. Este questionário apresenta indicadores para revisão humana; ele não determina se o seu sistema é legalmente abrangido ou conforme.",
@@ -881,12 +898,17 @@ RegulaAssessFlow.install({
 let scanResult = null;
 let uploadedFileName = null;
 
-// Results CLI commands: click-to-copy with measurement (funnel: install intent)
-document.addEventListener("click", function (e) {
-  const codeEl = e.target.closest("#resultsSection code");
-  if (!codeEl) return;
-  navigator.clipboard.writeText(codeEl.textContent).catch(() => {});
-});
+let scanRevision = 0;
+function invalidateScan() {
+  scanRevision++;
+  scanResult = null;
+  document.getElementById("scanResults").textContent = "";
+  document.getElementById("scanResults").style.display = "none";
+  document.getElementById("scanError").style.display = "none";
+  document.getElementById("scanProgress").style.display = "none";
+  document.getElementById("scanBtn").disabled = !document.getElementById("codeInput").value.trim();
+}
+document.getElementById("scanLang").addEventListener("change", invalidateScan);
 
 function startScanner() {
   document.getElementById("heroSection").style.display = "none";
@@ -898,11 +920,18 @@ function startScanner() {
 }
 
 function backToHero() {
+  resetScanner();
+  if (location.hash === "#scanner") {
+    try { history.replaceState(null, "", location.pathname); } catch (_) { /* disabled */ }
+  }
   document.getElementById("scannerSection").style.display = "none";
   document.getElementById("heroSection").style.display = "block";
+  document.getElementById("jur-" + activeJurisdiction).focus();
 }
 
 function resetScanner() {
+  invalidateScan();
+  document.getElementById("fileUpload").value = "";
   document.getElementById("codeInput").value = "";
   document.getElementById("fileName").textContent = "";
   document.getElementById("scanResults").style.display = "none";
@@ -918,12 +947,17 @@ function resetScanner() {
 
 // Enable scan button when code is entered
 document.getElementById("codeInput").addEventListener("input", function() {
-  document.getElementById("scanBtn").disabled = this.value.trim().length === 0;
+  invalidateScan();
+  document.getElementById("fileUpload").value = "";
+  document.getElementById("fileName").textContent = "";
+  uploadedFileName = null;
 });
 
 // File upload handler
 document.getElementById("fileUpload").addEventListener("change", function(e) {
   const file = e.target.files[0];
+  resetScanner();
+  const revision = scanRevision;
   if (!file) return;
   if (file.size > 5 * 1024 * 1024) {
     alert("Arquivo muito grande (máximo 5 MB).");
@@ -933,13 +967,21 @@ document.getElementById("fileUpload").addEventListener("change", function(e) {
   document.getElementById("fileName").textContent = file.name;
   const reader = new FileReader();
   reader.onload = function(ev) {
+    if (revision !== scanRevision) return;
     document.getElementById("codeInput").value = ev.target.result;
     document.getElementById("scanBtn").disabled = false;
+  };
+  reader.onerror = function() {
+    if (revision !== scanRevision) return;
+    resetScanner();
+    document.getElementById("scanError").style.display = "block";
+    document.getElementById("scanError").focus();
   };
   reader.readAsText(file);
 });
 
 function runScan() {
+  const revision = ++scanRevision;
   const code = document.getElementById("codeInput").value.trim();
   if (!code) return;
 
@@ -954,6 +996,7 @@ function runScan() {
 
   // Run scan asynchronously to allow UI to update
   setTimeout(function() {
+    if (revision !== scanRevision) return;
     try {
       scanResult = scanCode(code, filename);
       scanResult.decision = RegulaDecisionAdapters.evaluateQuestionnaireDecision(
@@ -968,6 +1011,7 @@ function runScan() {
 
       renderScanResults(scanResult);
       document.getElementById("scanResults").style.display = "block";
+      document.getElementById("scanResults").focus();
 
     } catch (error) {
       scanResult = null;
@@ -1178,7 +1222,7 @@ function getScanNextSteps(tier) {
   }
   if (tier === "article_50_pattern") {
     return [
-      { title: "Adicione avisos de transpar\u00eancia", desc: "O Artigo 50 exige que os usu\u00e1rios saibam quando interagem com IA ou consomem conte\u00fado gerado por IA." },
+      { title: "Verifique a transparência", desc: "Confira a função, o conteúdo, a interação direta e as exceções para cada dever do artigo 50.º." },
       { title: "Responda o question\u00e1rio tamb\u00e9m", desc: "O question\u00e1rio avalia o contexto de implanta\u00e7\u00e3o que a an\u00e1lise de c\u00f3digo n\u00e3o consegue detectar." },
       { title: "Para an\u00e1lise de todo o projeto", desc: "Sua equipe de desenvolvimento pode verificar outros arquivos: <code>pipx install git+https://github.com/kuzivaai/getregula.git@main</code>, depois <code>regula check .</code>" },
     ];

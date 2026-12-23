@@ -7967,10 +7967,43 @@
       "reason": "deployed reader or machine-readable content"
     },
     {
+      "stable_id": "website:aaea7e197f3d14f8",
+      "channel": "website",
+      "source": "site/assess/review-context.js",
+      "destination": "/assess/review-context.js",
+      "discovery_basis": "GitHub Pages workflow uploads tracked site/ as artifact root",
+      "content_kind": "asset",
+      "claim_capable": false,
+      "classification": "non_claim_asset",
+      "reason": "deployed non-claim asset"
+    },
+    {
+      "stable_id": "website:a9feee7f7058ae82",
+      "channel": "website",
+      "source": "site/assess/review.css",
+      "destination": "/assess/review.css",
+      "discovery_basis": "GitHub Pages workflow uploads tracked site/ as artifact root",
+      "content_kind": "asset",
+      "claim_capable": false,
+      "classification": "non_claim_asset",
+      "reason": "deployed non-claim asset"
+    },
+    {
       "stable_id": "website:156287d299ee02ca",
       "channel": "website",
       "source": "site/assess/scanner.js",
       "destination": "/assess/scanner.js",
+      "discovery_basis": "GitHub Pages workflow uploads tracked site/ as artifact root",
+      "content_kind": "asset",
+      "claim_capable": false,
+      "classification": "non_claim_asset",
+      "reason": "deployed non-claim asset"
+    },
+    {
+      "stable_id": "website:74c1665417502b46",
+      "channel": "website",
+      "source": "site/assets/answer-link.js",
+      "destination": "/assets/answer-link.js",
       "discovery_basis": "GitHub Pages workflow uploads tracked site/ as artifact root",
       "content_kind": "asset",
       "claim_capable": false,
@@ -8920,12 +8953,12 @@
       "mcp": 3,
       "package": 2,
       "repository_docs": 46,
-      "website": 98
+      "website": 101
     },
     "classification": {
       "active_product": 784,
       "historical_record": 1,
-      "non_claim_asset": 25
+      "non_claim_asset": 28
     }
   },
   "exclusions": [

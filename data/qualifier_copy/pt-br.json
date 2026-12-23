@@ -7,8 +7,8 @@
   "questions": [
     {
       "id": "q1",
-      "legend": "Você vende para a UE ou tem usuários na UE?",
-      "help": "As regras podem alcançar um negócio sediado em qualquer lugar. O que importa é se o seu produto, ou aquilo que o seu produto gera, é usado por pessoas na UE.",
+      "legend": "O sistema é oferecido ou usado na UE, ou o resultado é usado lá?",
+      "help": "Inclua resultados usados por uma equipe na UE mesmo que as empresas estejam fora da UE. Confira o escopo e as exceções do artigo 2.º.",
       "options": [
         {
           "value": "yes",
@@ -26,8 +26,8 @@
     },
     {
       "id": "q2",
-      "legend": "O seu produto usa IA de alguma forma?",
-      "help": "Isso inclui IA que você não construiu: um chatbot, um modelo que você chama pelo serviço de terceiros, ou um recurso que uma ferramenta no-code acrescentou para você.",
+      "legend": "O produto entregue usa IA durante o funcionamento?",
+      "help": "Inclua funções integradas e chamadas a modelos externos. Um assistente usado só para programar é uma ferramenta separada.",
       "options": [
         {
           "value": "yes",
@@ -45,24 +45,32 @@
     },
     {
       "id": "q3",
-      "legend": "Você construiu a IA ou está usando a de outra pessoa?",
-      "help": "As regras impõem deveres diferentes à organização que coloca um sistema de IA no mercado e à organização que usa um. É possível ser as duas coisas.",
+      "legend": "Como você usa IA nesse produto?",
+      "help": "Considere o sistema entregue e a marca usada. A autoria do modelo por si só não define sua função jurídica.",
       "options": [
         {
           "value": "built",
-          "label": "Nós construímos ou treinamos"
+          "label": "Desenvolvemos ou encomendamos o sistema"
         },
         {
           "value": "using",
-          "label": "Usamos a de outra pessoa"
+          "label": "Usamos um sistema de terceiros"
         },
         {
           "value": "both",
-          "label": "As duas coisas"
+          "label": "Desenvolvemos e usamos o sistema"
         },
         {
           "value": "unsure",
           "label": "Não tenho certeza"
+        },
+        {
+          "value": "brand",
+          "label": "Marca própria, modelo externo"
+        },
+        {
+          "value": "none",
+          "label": "Sem IA no produto"
         }
       ]
     },
@@ -88,7 +96,7 @@
     {
       "id": "q5",
       "legend": "A IA ajuda a decidir algo sobre uma pessoa?",
-      "help": "Contratação, crédito, seguro, uma vaga em um curso, acesso a cuidados de saúde ou um benefício. Conta mesmo quando uma pessoa aprova a decisão no final.",
+      "help": "Por exemplo, triagem de candidatos ou análise de crédito. Inclua decisões finais de uma pessoa. O uso exato importa.",
       "options": [
         {
           "value": "yes",
@@ -117,10 +125,6 @@
     {
       "text": "Veja o que continua gratuito e onde começam os limites do Regula. (em inglês)",
       "href": "/pricing.html"
-    },
-    {
-      "text": "Escreva para nós e descreva a sua situação com as suas palavras.",
-      "href": "mailto:support@getregula.com?subject=Where%20do%20I%20stand"
     }
   ],
   "months": [
@@ -149,16 +153,16 @@
   "clearedNotice": "As suas respostas foram apagadas. As cinco perguntas estão prontas de novo.",
   "resultHeading": "Seu resumo",
   "ledeIn": "Estas orientações se baseiam nas suas respostas. Use-as para decidir o que verificar.",
-  "ledeNoEu": "Nada do que você informou conecta você ao mercado da UE, então a Lei de IA da UE talvez não seja a primeira coisa a examinar. Isso é uma questão de âmbito, não uma conclusão, e o que vem a seguir explica por que não está resolvida.",
-  "ledeNoAi": "Você disse que o seu produto não usa IA. A Lei trabalha com uma definição própria, mais ampla do que a maioria espera, então vale verificar em vez de presumir.",
+  "ledeNoEu": "Você não indicou vínculo com a UE. Confira o artigo 2.º e onde o resultado é usado.",
+  "ledeNoAi": "Você informou que o produto não usa IA em execução. Confira o comportamento pelo artigo 3.º, item 1, e avalie as ferramentas de desenvolvimento separadamente.",
   "pointsHeading": "Vale a leitura, a partir do que você respondeu",
   "unsettledHeading": "O que isto não consegue resolver",
   "routesHeading": "O que você pode fazer a seguir",
   "points": {
     "scope": {
       "title": "As regras podem alcançar você de fora da UE",
-      "body": "Você disse que pessoas na UE usam o seu produto. O Artigo 2 estabelece a quem a Lei se aplica e abrange fornecedores e implantadores estabelecidos em um país terceiro quando a saída produzida pelo sistema de IA é usada na União. O lugar do seu registro não é o critério.",
-      "cite": "Regulamento (UE) 2024/1689, Artigo 2(1)(c)",
+      "body": "Inclua resultados usados por uma equipe na UE mesmo que as empresas estejam fora da UE. Confira o escopo e as exceções do artigo 2.º.",
+      "cite": "Regulation (EU) 2024/1689, Art. 2(1)(a)–(c)",
       "href": "/blog/blog-does-ai-act-apply.html",
       "linkText": "A Lei de IA da UE se aplica ao seu aplicativo? (em inglês)"
     },
@@ -170,15 +174,15 @@
       "linkText": "A Lei de IA da UE se aplica ao seu aplicativo? (em inglês)"
     },
     "noEu": {
-      "title": "Nada do que você informou conecta você ao mercado da UE",
-      "body": "Você disse que o seu produto não é vendido para a UE nem usado por pessoas na UE. O Artigo 2 ainda pode alcançar uma organização estabelecida em país terceiro quando a saída produzida pelo sistema de IA é usada na União, então vale saber onde a sua saída vai parar. Outros países também estão legislando, e este site acompanha vários deles.",
+      "title": "O sistema é oferecido ou usado na UE, ou o resultado é usado lá?",
+      "body": "Inclua resultados usados por uma equipe na UE mesmo que as empresas estejam fora da UE. Confira o escopo e as exceções do artigo 2.º.",
       "cite": "Regulamento (UE) 2024/1689, Artigo 2(1)(c)",
       "href": "/regions/regulations.html",
       "linkText": "Regras em outros países (em inglês)"
     },
     "noAi": {
-      "title": "A definição é mais ampla do que a maioria espera",
-      "body": "Você disse que o seu produto não usa IA. A Lei trabalha com a definição própria do Artigo 3(1), que se baseia no que um sistema faz com a entrada que recebe, e não na tecnologia usada para construí-lo. Se algo no seu produto infere, prevê, recomenda ou gera, verifique contra a definição em vez de presumir.",
+      "title": "O produto entregue usa IA durante o funcionamento?",
+      "body": "Inclua funções integradas e chamadas a modelos externos. Um assistente usado só para programar é uma ferramenta separada.",
       "cite": "Artigo 3(1)",
       "href": "/blog/blog-classify-ai-system.html",
       "linkText": "Como a definição funciona (em inglês)"
@@ -190,34 +194,6 @@
       "href": "/blog/blog-classify-ai-system.html",
       "linkText": "Como a definição funciona (em inglês)"
     },
-    "roleProvider": {
-      "title": "Você leria os deveres do fornecedor",
-      "body": "Você disse que construiu ou treinou a IA. A organização que desenvolve um sistema de IA e o coloca no mercado, ou o coloca em serviço sob o próprio nome ou marca, carrega o conjunto mais pesado de deveres. Se você é o fornecedor de um determinado sistema é uma questão jurídica sobre como ele chega aos seus usuários, não uma descrição da sua engenharia.",
-      "cite": "Artigo 3(3)",
-      "href": "/guides/",
-      "linkText": "Guias por artigo (em inglês)"
-    },
-    "roleDeployer": {
-      "title": "Você leria os deveres do implantador",
-      "body": "Você disse que usa a IA de outra pessoa. Uma organização que usa um sistema de IA sob a sua própria autoridade tem deveres próprios, mais leves que os de um fornecedor, mas não inexistentes. Rodar o modelo de terceiros dentro de um produto que você oferece não é uso pessoal e não profissional.",
-      "cite": "Artigo 3(4)",
-      "href": "/guides/",
-      "linkText": "Guias por artigo (em inglês)"
-    },
-    "roleBoth": {
-      "title": "Você pode ser as duas coisas, e a linha pode se mover",
-      "body": "Você disse as duas coisas, e os dois conjuntos de deveres podem recair sobre a mesma organização. O Artigo 25 também estabelece quando um implantador, distribuidor ou importador passa a ser o fornecedor de um sistema de alto risco: ao apor o próprio nome ou marca, ao fazer uma modificação substancial, ou ao alterar a finalidade prevista de um sistema de modo que ele passe a ser de alto risco.",
-      "cite": "Artigos 3(3), 3(4) e 25(1)",
-      "href": "/guides/",
-      "linkText": "Guias por artigo (em inglês)"
-    },
-    "roleUnsure": {
-      "title": "O seu papel é um dos fatos a resolver primeiro",
-      "body": "Você não tem certeza. A Lei distingue a organização que coloca um sistema de IA no mercado ou em serviço sob o próprio nome daquela que usa um sob a sua própria autoridade, e impõe deveres diferentes a cada uma. O Artigo 25 também define quando usar ou modificar o sistema de alto risco de outra pessoa faz de você o seu fornecedor.",
-      "cite": "Artigos 3(3), 3(4) e 25(1)",
-      "href": "/guides/",
-      "linkText": "Guias por artigo (em inglês)"
-    },
     "transparency": {
       "title": "Dizer às pessoas que elas estão lidando com IA",
       "body": "Verifique se as pessoas interagem com IA ou veem conteúdo gerado por IA. O Artigo 50 se aplica em geral desde {article50}. Para fornecedores de sistemas generativos abrangidos já no mercado antes dessa data, a transição do Artigo 50(2) terminou em {marking}. Verifique condições e exceções.",
@@ -226,18 +202,25 @@
       "linkText": "Artigo 50, transparência em detalhe (em inglês)"
     },
     "decisions": {
-      "title": "Decisões sobre pessoas são a parte mais rigorosa",
-      "body": "Verifique se a IA ajuda a tomar uma decisão sobre alguém. O Anexo III lista os usos tratados como de alto risco e o Artigo 6 define como um sistema em uma dessas áreas é classificado; essas obrigações se aplicam a partir de {annexIII}. O Artigo 6(3) também traz condições em que tal sistema não é de alto risco, entre elas executar uma tarefa procedimental restrita ou melhorar o resultado de uma atividade humana já concluída, e determina que um sistema que faz definição de perfis de pessoas naturais é sempre de alto risco. Qual dessas descreve você é exatamente o que esta página não pode responder.",
+      "title": "Confira o uso específico no anexo III",
+      "body": "Compare o uso com o anexo III. O artigo 6.º, n.º 3, é limitado e não exclui sistemas do anexo III que definem perfis de pessoas. Pelo Regulamento (UE) 2026/1744, as seções 1–3 do capítulo III nessa via aplicam-se em geral a partir de {annexIII}. Confira as transições.",
       "cite": "Artigo 6(2) e 6(3), Anexo III",
       "href": "/guides/article-9-risk-management.html",
       "linkText": "O que alto risco realmente exige (em inglês)"
     },
     "prohibited": {
       "title": "Alguns usos são proibidos por completo",
-      "body": "Algumas práticas são proibidas, e não reguladas, e as proibições se aplicam desde {prohibited}. Esta página não perguntou sobre elas, então leia a lista em vez de presumir que não alcança você.",
+      "body": "As perguntas não testam o artigo 5.º. A maioria das proibições vale desde {prohibited}. Os acréscimos no artigo 5.º, n.º 1, alíneas ba e bb, e n.os 1-A e 1-B aplicam-se desde {marking} pelo Regulamento (UE) 2026/1744.",
       "cite": "Artigo 5",
       "href": "/guides/article-5-prohibited-practices.html",
       "linkText": "As práticas proibidas, listadas (em inglês)"
+    },
+    "role": {
+      "title": "Verifique as duas funções neste sistema",
+      "body": "Mesmo com modelo externo, quem desenvolve ou encomenda um sistema e o coloca no mercado ou em serviço em nome próprio pode ser fornecedor. Usá-lo sob sua autoridade pode torná-lo responsável pela implantação, salvo uso pessoal não profissional. As duas funções podem coexistir. Para alto risco, confira também o artigo 25.º.",
+      "cite": "Art. 3(3), 3(4), 25(1)",
+      "href": "/guides/",
+      "linkText": "Guias por artigo (em inglês)"
     }
   },
   "unsettled": [
@@ -251,7 +234,7 @@
     "free": {
       "title": "Verificar uma região em detalhe",
       "price": "Gratuito, e continua gratuito",
-      "body": "Escolha UE, Coreia do Sul ou Colorado. O questionário detalhado começa sem respostas anteriores e lista as informações que faltam.",
+      "body": "As perguntas regionais usam outras definições. Comece ou retome um rascunho separado nesta aba. Nenhuma resposta rápida é transferida.",
       "cta": "Abrir avaliação",
       "href": "/assess/pt-br.html",
       "short": "Escolha UE, Coreia do Sul ou Colorado."
@@ -274,12 +257,12 @@
       "short": "Julgamento humano para contexto que o Regula não observa. Não é prestado pelo Regula."
     }
   },
-  "consultantWarranted": "As suas respostas apontam um uso tratado com maior rigor ou um sistema que você ainda não consegue enquadrar. A revisão humana importa aqui porque outro sinal automatizado não resolve o contexto ausente.",
+  "consultantWarranted": "Peça revisão qualificada do uso em decisões sobre pessoas.",
   "limits": [
     "O Regula indica onde olhar. Ele não decide a sua classe de risco, as suas obrigações nem se você está em conformidade. A conformidade é determinada por autoridades reguladoras e organismos notificados, não por um questionário, e “não sinalizado” nunca significa “em conformidade”.",
     "Nada aqui é aconselhamento jurídico. Qualquer coisa que dependa de uma conclusão jurídica precisa de um profissional devidamente qualificado."
   ],
-  "shareHint": "Quem receber este link poderá ler suas cinco respostas.",
+  "shareHint": "Links e notas contêm as cinco respostas. Os links não têm criptografia. Quem tiver uma cópia pode lê-las.",
   "shareLabel": "Copiar um link para estas respostas",
   "shareDone": "Link copiado",
   "devHeading": "Se você tem familiaridade com um terminal",
@@ -311,16 +294,18 @@
   "progress": "respondidas",
   "download": "Salvar resumo (.txt)",
   "edit": "Editar respostas",
-  "feedback": "Uma análise técnica avulsa ajudaria?",
-  "pitch": "Estamos avaliando oferecer ajuda paga para uma dúvida de cliente sobre uma função de IA. O que você tentou, o que falta esclarecer e quanto pagaria, se fosse o caso?",
-  "email": "Enviar opinião por e-mail",
-  "privacy": "Apenas pesquisa. Sem reserva ou cobrança. O rascunho não inclui respostas. Não envie código, dados pessoais nem dados de clientes.",
   "asks": {
     "scope": "Onde o produto e seus resultados são usados? Verifique os registros de implantação ou pergunte ao cliente.",
-    "ai": "Qual função usa IA e como processa as entradas? Consulte a documentação do fornecedor.",
+    "ai": "Peça à engenharia que rastreie um teste. A função infere resultados ou a IA só ajudou a programar?",
     "decision": "Que decisão sobre uma pessoa essa função pode influenciar? Analise um caso fictício com a pessoa responsável.",
-    "role": "Em nome de quem o produto é oferecido e quem define a finalidade? Confira o contrato com o fornecedor.",
-    "chat": "O que as pessoas veem no primeiro contato com a IA? Guarde uma captura de tela de uma conta de teste.",
-    "purpose": "Para que serve a função e quem usa os resultados? Descreva um fluxo de trabalho sem dados de clientes."
-  }
+    "role": "Quem oferece o sistema em nome próprio e quem o opera? Confira a tela e o contrato do fornecedor com a equipe de produto.",
+    "chat": "Confira com a equipe de produto o aviso antes da primeira mensagem. Guarde uma captura de teste. Para pedidos, verifique acesso e retenção com um pedido fictício.",
+    "purpose": "Registre com a equipe de produto a finalidade e quem usa o resultado em um exemplo fictício sem dados de clientes.",
+    "conflict": "Peça à engenharia para rastrear uma solicitação fictícia. O modelo é usado em produção ou só ao programar?"
+  },
+  "invalid": "Link incompleto ou incompatível. Recomece ou peça um novo link.",
+  "legacy": "As perguntas antigas eram diferentes. Confira uso na UE, IA em execução e funções. Links antigos com parâmetros de consulta já chegaram ao servidor.",
+  "sources": "Regulamento da UE e alteração · trechos consultados",
+  "created": "Gerado em",
+  "conflict": "As respostas divergem sobre IA no produto entregue. Confira a função antes de tirar conclusões."
 }

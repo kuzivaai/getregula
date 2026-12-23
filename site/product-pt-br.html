@@ -308,12 +308,12 @@
         <div class="card-base art-card" style="text-align:center;">
             <div class="tag tag-blue">Passo 1</div>
             <h3>Instalar</h3>
-            <p><code>pipx install git+https://github.com/kuzivaai/getregula.git@main</code><br>Funciona em qualquer SO. <a href="https://github.com/kuzivaai/getregula/blob/main/docs/installation.md" style="color:#8888aa;">Outros metodos &#8599;</a></p>
+            <p><code>pipx install git+https://github.com/kuzivaai/getregula.git@main</code><br>Requer Python 3.10+ e pipx. A instalação baixa o código. Para repetir a versão, substitua main por um commit revisado. <a href="https://github.com/kuzivaai/getregula/blob/main/docs/installation.md" style="color:#8888aa;">Outros metodos &#8599;</a></p>
         </div>
         <div class="card-base art-card" style="text-align:center;">
             <div class="tag tag-blue">Passo 2</div>
             <h3>Verificar</h3>
-            <p><code>regula</code><br>Resumo de indicadores, achados e próximos passos sugeridos.</p>
+            <p><code>regula check .</code><br>Resumo de indicadores, achados e próximos passos sugeridos.</p>
         </div>
         <div class="card-base art-card" style="text-align:center;">
             <div class="tag tag-blue">Passo 3</div>
@@ -407,7 +407,7 @@
         <div class="card-base art-card">
             <div class="tag tag-blue">Multijurisdicional</div>
             <h3>3 jurisdicoes, uma varredura</h3>
-            <p>Alem da Lei de IA da UE: a mesma varredura mapeia achados para a Lei Basica de IA da Coreia do Sul (Lei n. 20676, em vigor desde 22 de janeiro de 2026) e para a Colorado SB 26-189 (focada em divulgacao, obrigacoes a partir de 1 de janeiro de 2027), cada uma com seu proprio mapeamento de dominios para obrigacoes e questionario.</p>
+            <p>O analisador do navegador verifica padrões da UE em um arquivo. Para Coreia do Sul ou Colorado, use o questionário regional. Ocorrências no código não comprovam o uso real nem obrigações legais.</p>
             <code style="font-size:11px;color:#9898b4;">regula check . --jurisdictions eu,korea,colorado</code>
         </div>
         <div class="card-base art-card">
@@ -589,7 +589,7 @@
 
     // ===== COPY PAGE URL (for business owner CTA) =====
     function copyPageUrl(el) {
-        navigator.clipboard.writeText('https://getregula.com/locales/pt-br.html').then(() => {
+        navigator.clipboard.writeText('https://getregula.com/product-pt-br.html').then(() => {
             const txt = el.querySelector('.fwd-txt');
             txt.textContent = '\u2713 Link copiado! Envie ao seu desenvolvedor';
             setTimeout(() => { txt.textContent = 'Copiar link para enviar ao seu desenvolvedor'; }, 3000);
