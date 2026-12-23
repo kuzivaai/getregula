@@ -1964,6 +1964,7 @@ footer p a:hover {
 .qual-route .qual-route-cta:focus-visible { outline: 3px solid var(--accent-hover); outline-offset: 2px; }
 @media (hover: hover) { .qual-route .qual-route-cta:hover { border-color: var(--accent); } }
 .qual-route code {
+  overflow-wrap: anywhere;
     display: block;
     font-family: var(--font-mono);
     font-size: var(--fs-sm);

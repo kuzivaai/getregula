@@ -15,25 +15,25 @@
     en: {
       eyebrow: "Assessment result",
       labels: {
-        indication: "Regulatory indication",
-        insufficient_information: "More facts required",
-        outside_scope_candidate: "Outside-scope candidate",
+        indication: "Rules to review",
+        insufficient_information: "More information needed",
+        outside_scope_candidate: "Possibly outside scope",
       },
       plain: {
-        indication: "Based on the answers you gave, at least one named rule in this regulation appears to apply to your system. The provisions to review are listed below.",
-        insufficient_information: "This cannot be settled yet. Your answers do not resolve the question either way. The facts still needed are listed below, and anything you marked “Not sure” was left open rather than counted as a no.",
-        outside_scope_candidate: "Based on the answers you gave, this regulation does not appear to be triggered. Check the evidence path below, and run this again if any of those answers change.",
+        indication: "Your answers point to one or more rules that may apply.",
+        insufficient_information: "We need more information to tell which rules may apply.",
+        outside_scope_candidate: "Your answers suggest the rules checked here may not apply to your situation.",
       },
       descriptions: {
-        indication: "One or more named legal predicates are satisfied by the supplied evidence. Review unresolved predicates before relying on the result.",
-        insufficient_information: "The supplied facts do not support a determination. Resolve the questions below; missing and unsure answers have not been treated as no.",
-        outside_scope_candidate: "A named scope predicate is resolved false, or all traced rules are resolved false. This result includes the evidence path used.",
+        indication: "Check the conditions listed below with a qualified reviewer.",
+        insufficient_information: "Skipped questions and “Not sure” answers stay open. They do not count as “No”.",
+        outside_scope_candidate: "This is not a legal exemption. Check your answers before relying on this result.",
       },
       evidence: "Evidence resolution",
       resolved: "resolved",
-      absent: "absent",
-      unknown: "explicitly unknown",
-      contradictory: "contradictory",
+      absent: "No answer provided",
+      unknown: "Not sure",
+      contradictory: "Conflicting answers",
       evidencePlain: function (c) {
         const parts = [
           c.resolved_fact_count + " settled by your answers",
@@ -46,9 +46,9 @@
         return "Facts considered: " + parts.join(", ") + ".";
       },
       indications: "Indications",
-      obligations: "Obligations supported by resolved predicate paths",
-      unresolved: "Facts that would resolve more of the decision",
-      unresolvedIntro: "Each one names the provision it would settle. None of these has been counted for or against you.",
+      obligations: "Duties to review",
+      unresolved: "Questions still open",
+      unresolvedIntro: "Each question links to a rule that depends on the answer.",
       showMore: function (n) {
         return "Show " + n + " more open " + (n === 1 ? "fact" : "facts");
       },
@@ -56,13 +56,13 @@
       provision: "Provision",
       condition: "Important condition",
       reason: "Current state",
-      resolves: "Would resolve",
-      noObligations: "No obligation was emitted from the supplied facts.",
+      resolves: "Relevant provision",
+      noObligations: "No duties are listed here. Other duties may still apply.",
       nextTitle: "What to do next",
       steps: {
-        resolve: "Resolve the open facts listed above. Answer each one from a source you can point to, then run this assessment again.",
+        resolve: "Check the open questions against your settings or ask your supplier. Then update your answers.",
         settled: "Your answers settled every fact this model considered. Run this again if your system, its purpose or where it is used changes.",
-        scan: "Scan your source code. The questionnaire records what you know; the scanner reads what the code actually does. Together they are stronger evidence than either alone.",
+        scan: "If you have source code, you can scan it for patterns to review. A scan cannot confirm how the system runs.",
         review: "Save or print this result and have a qualified reviewer confirm the legal interpretation. Regula indicates possible relevance; it does not determine compliance.",
       },
       scanCta: "Scan source code",
@@ -80,18 +80,18 @@
     },
     de: {
       eyebrow: "Bewertungsergebnis",
-      labels: { indication: "Regulatorischer Hinweis", insufficient_information: "Weitere Tatsachen erforderlich", outside_scope_candidate: "Möglicherweise außerhalb des Geltungsbereichs" },
+      labels: { indication: "Zu prüfende Vorschriften", insufficient_information: "Weitere Angaben nötig", outside_scope_candidate: "Möglicherweise außerhalb des Geltungsbereichs" },
       plain: {
-        indication: "Nach Ihren Angaben scheint mindestens eine benannte Regel dieser Verordnung für Ihr System zu gelten. Die zu prüfenden Vorschriften stehen unten.",
-        insufficient_information: "Das lässt sich noch nicht klären. Ihre Angaben beantworten die Frage in keine Richtung. Die noch fehlenden Tatsachen stehen unten; alles, was Sie mit „Unsicher“ beantwortet haben, bleibt offen und wurde nicht als Nein gewertet.",
-        outside_scope_candidate: "Nach Ihren Angaben scheint diese Verordnung nicht einschlägig zu sein. Prüfen Sie den Nachweispfad unten und führen Sie die Bewertung erneut durch, wenn sich eine dieser Antworten ändert.",
+        indication: "Nach Ihren Angaben könnten eine oder mehrere Vorschriften gelten.",
+        insufficient_information: "Wir brauchen weitere Angaben, um die möglichen Vorschriften einzugrenzen.",
+        outside_scope_candidate: "Nach Ihren Angaben könnten die geprüften Regeln für Ihren Fall nicht gelten.",
       },
       descriptions: {
-        indication: "Mindestens ein benanntes rechtliches Prädikat wird durch die vorgelegten Nachweise erfüllt. Prüfen Sie offene Prädikate vor einer Verwendung des Ergebnisses.",
-        insufficient_information: "Die vorgelegten Tatsachen tragen keine Feststellung. Klären Sie die folgenden Fragen; fehlende und unsichere Antworten wurden nicht als Nein behandelt.",
-        outside_scope_candidate: "Ein benanntes Geltungsbereichsprädikat ist als falsch geklärt oder alle geprüften Regeln sind als falsch geklärt. Der verwendete Nachweispfad ist enthalten.",
+        indication: "Prüfen Sie die folgenden Bedingungen mit einer Fachperson.",
+        insufficient_information: "Übersprungene Fragen und unsichere Antworten bleiben offen. Sie zählen nicht als „Nein“.",
+        outside_scope_candidate: "Das ist keine rechtliche Befreiung. Überprüfen Sie Ihre Angaben.",
       },
-      evidence: "Nachweisstand", resolved: "geklärt", absent: "fehlend", unknown: "ausdrücklich unbekannt", contradictory: "widersprüchlich",
+      evidence: "Nachweisstand", resolved: "geklärt", absent: "Keine Angabe", unknown: "Unsicher", contradictory: "Widersprüchliche Angaben",
       evidencePlain: function (c) {
         const parts = [
           c.resolved_fact_count + " durch Ihre Antworten geklärt",
@@ -103,16 +103,16 @@
         }
         return "Berücksichtigte Tatsachen: " + parts.join(", ") + ".";
       },
-      indications: "Hinweise", obligations: "Durch geklärte Prädikatpfade gestützte Pflichten", unresolved: "Tatsachen, die weitere Teile der Entscheidung klären",
-      unresolvedIntro: "Zu jeder ist die Vorschrift benannt, die sie klären würde. Keine davon wurde zu Ihren Gunsten oder Lasten gewertet.",
+      indications: "Hinweise", obligations: "Zu prüfende Pflichten", unresolved: "Offene Fragen",
+      unresolvedIntro: "Zu jeder Frage sehen Sie die relevante Vorschrift.",
       showMore: function (n) {
         return n + " weitere offene " + (n === 1 ? "Tatsache" : "Tatsachen") + " anzeigen";
       },
-      applies: "Anwendbar ab", provision: "Vorschrift", condition: "Wichtige Bedingung", reason: "Aktueller Stand", resolves: "Würde klären", noObligations: "Aus den vorgelegten Tatsachen wurde keine Pflicht ausgegeben.", nextTitle: "Nächste Schritte",
+      applies: "Anwendbar ab", provision: "Vorschrift", condition: "Wichtige Bedingung", reason: "Aktueller Stand", resolves: "Relevante Vorschrift", noObligations: "Hier sind keine Pflichten aufgeführt. Es können dennoch Pflichten gelten.", nextTitle: "Nächste Schritte",
       steps: {
-        resolve: "Klären Sie die oben aufgeführten offenen Tatsachen. Beantworten Sie jede aus einer benennbaren Quelle und führen Sie die Bewertung erneut durch.",
+        resolve: "Prüfen Sie die offenen Fragen anhand Ihrer Einstellungen oder fragen Sie Ihren Anbieter. Aktualisieren Sie dann Ihre Antworten.",
         settled: "Ihre Antworten haben jede von diesem Modell berücksichtigte Tatsache geklärt. Führen Sie die Bewertung erneut durch, wenn sich Ihr System, sein Zweck oder sein Einsatzort ändert.",
-        scan: "Prüfen Sie Ihren Quellcode. Der Fragebogen erfasst, was Sie wissen; der Scanner liest, was der Code tatsächlich tut. Zusammen sind sie ein stärkerer Nachweis als jedes für sich.",
+        scan: "Wenn Sie den Quellcode haben, können Sie ihn auf mögliche Hinweise prüfen. Ein Scan belegt nicht, wie das System im Betrieb funktioniert.",
         review: "Speichern oder drucken Sie dieses Ergebnis und lassen Sie die Rechtsauslegung qualifiziert prüfen. Regula weist auf mögliche Relevanz hin; es stellt keine Konformität fest.",
       },
       scanCta: "Quellcode prüfen",
@@ -121,18 +121,18 @@
     },
     "pt-br": {
       eyebrow: "Resultado da avaliação",
-      labels: { indication: "Indicação regulatória", insufficient_information: "Mais fatos necessários", outside_scope_candidate: "Candidato a fora do escopo" },
+      labels: { indication: "Regras a verificar", insufficient_information: "Precisamos de mais informações", outside_scope_candidate: "Possivelmente fora do escopo" },
       plain: {
-        indication: "Com base nas respostas que você deu, pelo menos uma regra nomeada desta regulamentação parece se aplicar ao seu sistema. Os dispositivos a revisar estão listados abaixo.",
-        insufficient_information: "Ainda não é possível resolver. Suas respostas não decidem a questão em nenhuma direção. Os fatos que ainda faltam estão listados abaixo, e tudo que você marcou como “Não sei” permaneceu em aberto, sem ser contado como não.",
-        outside_scope_candidate: "Com base nas respostas que você deu, esta regulamentação não parece ser acionada. Verifique o caminho de evidência abaixo e refaça a avaliação se alguma dessas respostas mudar.",
+        indication: "Suas respostas indicam que uma ou mais regras podem se aplicar.",
+        insufficient_information: "Ainda não é possível identificar quais regras podem se aplicar.",
+        outside_scope_candidate: "Pelas suas respostas, as regras verificadas aqui talvez não se apliquem ao seu caso.",
       },
       descriptions: {
-        indication: "Um ou mais predicados jurídicos nomeados são satisfeitos pelas evidências fornecidas. Revise os predicados não resolvidos antes de confiar no resultado.",
-        insufficient_information: "Os fatos fornecidos não sustentam uma determinação. Resolva as perguntas abaixo; respostas ausentes e incertas não foram tratadas como não.",
-        outside_scope_candidate: "Um predicado de escopo nomeado foi resolvido como falso ou todas as regras rastreadas foram resolvidas como falsas. O caminho de evidência usado está incluído.",
+        indication: "Confira as condições abaixo com um profissional qualificado.",
+        insufficient_information: "Perguntas sem resposta e respostas “Não sei” ficam em aberto. Elas não contam como “Não”.",
+        outside_scope_candidate: "Este resultado não concede uma isenção legal. Confira suas respostas.",
       },
-      evidence: "Resolução da evidência", resolved: "resolvidos", absent: "ausentes", unknown: "explicitamente desconhecidos", contradictory: "contraditórios",
+      evidence: "Resolução da evidência", resolved: "resolvidos", absent: "Sem resposta", unknown: "Não sei", contradictory: "Respostas conflitantes",
       evidencePlain: function (c) {
         const parts = [
           c.resolved_fact_count + " resolvidos pelas suas respostas",
@@ -144,16 +144,16 @@
         }
         return "Fatos considerados: " + parts.join(", ") + ".";
       },
-      indications: "Indicações", obligations: "Obrigações sustentadas por caminhos de predicados resolvidos", unresolved: "Fatos que resolveriam mais da decisão",
-      unresolvedIntro: "Cada um indica o dispositivo que resolveria. Nenhum deles foi contado a seu favor ou contra você.",
+      indications: "Indicações", obligations: "Obrigações a verificar", unresolved: "Perguntas em aberto",
+      unresolvedIntro: "Cada pergunta indica a regra que depende da resposta.",
       showMore: function (n) {
         return "Mostrar mais " + n + " " + (n === 1 ? "fato em aberto" : "fatos em aberto");
       },
-      applies: "Aplicável a partir de", provision: "Dispositivo", condition: "Condição importante", reason: "Estado atual", resolves: "Resolveria", noObligations: "Nenhuma obrigação foi emitida a partir dos fatos fornecidos.", nextTitle: "Próximos passos",
+      applies: "Aplicável a partir de", provision: "Dispositivo", condition: "Condição importante", reason: "Estado atual", resolves: "Dispositivo relacionado", noObligations: "Nenhuma obrigação foi listada aqui. Ainda pode haver obrigações aplicáveis.", nextTitle: "Próximos passos",
       steps: {
-        resolve: "Resolva os fatos em aberto listados acima. Responda cada um a partir de uma fonte identificável e execute a avaliação novamente.",
+        resolve: "Confira as questões em aberto nas configurações ou consulte seu fornecedor. Depois, atualize suas respostas.",
         settled: "Suas respostas resolveram todos os fatos considerados por este modelo. Execute novamente se o seu sistema, sua finalidade ou onde ele é usado mudar.",
-        scan: "Analise o seu código-fonte. O questionário registra o que você sabe; o analisador lê o que o código realmente faz. Juntos são uma evidência mais forte do que cada um isoladamente.",
+        scan: "Se tiver acesso ao código-fonte, você pode buscar padrões para revisar. A análise não confirma como o sistema funciona em uso.",
         review: "Salve ou imprima este resultado e obtenha revisão qualificada da interpretação jurídica. O Regula indica possível relevância; ele não determina conformidade.",
       },
       scanCta: "Analisar código-fonte",
@@ -184,10 +184,15 @@
   }
 
   function unresolvedCard(unresolved, labels, copy) {
+    const reason = {
+      absent: copy.absent,
+      explicit_unknown: copy.unknown,
+      contradictory: copy.contradictory,
+    }[unresolved.reason] || copy.unknown;
     const question = labels[unresolved.fact_id] || unresolved.question;
     const provisions = unresolved.would_resolve.map(item => item.provision).join("; ");
     return `<div class="obl-card"><div class="obl-title">${escapeHtml(question)}</div>` +
-      `<div class="obl-desc"><strong>${escapeHtml(copy.reason)}:</strong> ${escapeHtml(unresolved.reason)}` +
+      `<div class="obl-desc"><strong>${escapeHtml(copy.reason)}:</strong> ${escapeHtml(reason)}` +
       `<br><strong>${escapeHtml(copy.resolves)}:</strong> ${escapeHtml(provisions)}</div></div>`;
   }
 
@@ -240,7 +245,7 @@
         detail += `<div class="obl-card"><div class="obl-title">${escapeHtml(obligation.name)}</div><div class="obl-desc"><strong>${escapeHtml(copy.provision)}:</strong> ${escapeHtml(obligation.provision)}</div>${condition}${date ? `<div class="obl-deadline">${escapeHtml(copy.applies)}: ${escapeHtml(date)}</div>` : ""}</div>`;
       }
       detail += "</div>";
-    } else {
+    } else if (result.result_type !== "insufficient_information") {
       detail += `<p>${escapeHtml(copy.noObligations)}</p>`;
     }
     const unresolvedList = result.unresolved_predicates || [];

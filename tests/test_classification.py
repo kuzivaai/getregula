@@ -6492,9 +6492,9 @@ def test_web_assessment_locales_preserve_candidate_framing_and_current_status():
         "Prohibited-practice candidate",
         "Kandidat für eine verbotene Praktik",
         "Candidato a prática proibida",
-        "The supplied facts do not support a determination.",
-        "Die vorgelegten Tatsachen tragen keine Feststellung.",
-        "Os fatos fornecidos não sustentam uma determinação.",
+        "We need more information to tell which rules may apply.",
+        "Wir brauchen weitere Angaben, um die möglichen Vorschriften einzugrenzen.",
+        "Ainda não é possível identificar quais regras podem se aplicar.",
     ):
         assert phrase in shared_ui, f"shared locale copy missing {phrase!r}"
 

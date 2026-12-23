@@ -30,12 +30,13 @@
 
 Regula is an **open-source command-line tool** that combines code scanning
 with governance questionnaires to produce code-observable indicators and
-review evidence. It is licensed
-under the Apache License 2.0. The full source is on GitHub at
-[github.com/kuzivaai/getregula](https://github.com/kuzivaai/getregula).
-As verified on 27 August 2026, PyPI distribution and the public website are
-unavailable and there is no public GitHub Release for 2.0.0. The temporary
-installation path is documented in [`installation.md`](installation.md).
+review evidence. The [engine and CLI](../README.md#licence) are available under
+Apache 2.0 or EUPL 1.2. The [detection rules](LICENSE.Detection.Rules.md)
+have separate attribution requirements.
+
+Use the [browser assessment](https://getregula.com/assess/) without installing
+the CLI. To scan a local project, follow the [source installation instructions](installation.md)
+for [the public repository](https://github.com/kuzivaai/getregula).
 
 It is **not a SaaS or hosted service**. The CLI and optional local API server
 run on the developer's machine. Core scans do not transmit code or findings;
