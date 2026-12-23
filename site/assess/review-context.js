@@ -113,18 +113,27 @@
     const open = id => !["yes", "no", "both"].includes(answers[id]);
     const scope = { eu: "deployment_eu", kr: "kr_scope", co: "co_scope" }[j];
     const ai = j === "eu" ? "is_ai_system" : j + "_is_ai_system";
+    // Scope can shorten the trace. Match reports to the model's Article 5
+    // conditions for review only. The kernel still evaluates the entire rule.
+    const reported = new Set(j === "eu" ? Object.keys(answers).filter(yes)
+      .flatMap(id => root.RegulaDecisionAdapters.factIdsForQuestion(j, id)) : []);
+    const mentionsPractice = ruleId => reported.size > 0 &&
+      root.RegulaDecisionModel.jurisdictions.eu.rules.some(rule =>
+        rule.id === ruleId && rule.all.some(c => c.is === "yes" && reported.has(c.fact)));
+    const emotion = mentionsPractice("eu_prohibited_5_1_f");
+    const practice = emotion || mentionsPractice("eu_prohibited_5_1_c");
     const signals = {
-      eu: ["role_provider", "role_deployer", "public_facing", "emotion_recognition", "social_scoring"],
+      eu: ["role_provider", "role_deployer", "public_facing"],
       kr: ["kr_generative", "kr_virtual_media", "kr_high_impact_domain"],
       co: ["co_adverse_outcome"],
     };
     const conflict = result.evidence_completeness.contradictory_fact_count > 0 ||
-      (answers[ai] === "no" && signals[j].some(yes)) ||
-      (yes("emotion_recognition") && answers.biometric_data === "no") ||
+      (answers[ai] === "no" && (practice || signals[j].some(yes))) ||
+      (emotion && answers.biometric_data === "no") ||
       (yes("co_adverse_outcome") && (answers.co_decisions === "no" || answers.co_material === "no"));
     const tasks = [];
     if (conflict) tasks.push("conflict");
-    if (yes("social_scoring") || yes("emotion_recognition") ||
+    if (practice ||
         (result.indications || []).some(i => i.classification === "prohibited_practice_candidate")) {
       tasks.push("practice");
     }

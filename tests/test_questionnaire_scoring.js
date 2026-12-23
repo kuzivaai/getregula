@@ -161,6 +161,24 @@ for (const [changes, expected] of [
   check(tasks.length <= 3, "limited next actions");
   if (expected === "scope") equal(result.result_type, "insufficient_information", "N/A is not clearance");
 }
+// A report is still worth checking when a scope exit leaves no matching
+// indication. Preserve the separate conflict action and do not infer a yes.
+function euActions(answers) {
+  return globalThis.RegulaReview.plan(adapters.evaluateQuestionnaireDecision("eu", answers, NOW), answers);
+}
+for (const id of ["social_scoring", "emotion_recognition"]) {
+  equal(euActions({ deployment_eu: "no", [id]: "yes" })[0], "practice",
+    id + " remains visible after a scope exit");
+  const conflict = euActions({ is_ai_system: "no", [id]: "yes" });
+  equal(conflict[0], "conflict", id + " conflicts with a denial of AI use");
+  equal(conflict[1], "practice", id + " retains the practice check after a conflict");
+  for (const answer of ["no", "unsure", "not_applicable"]) {
+    check(!euActions({ ...context, [id]: answer }).includes("practice"),
+      id + " needs an affirmative report or a rule indication");
+  }
+}
+equal(euActions({ ...context, emotion_recognition: "yes", biometric_data: "no" })[0],
+  "conflict", "workplace emotion inference still requires clarification of biometric input");
 for (const suffix of ["?r=", "?r=aaa&r=bbb", "#r=abc", "#r=abc&j=co&j=kr",
   "?j=kr#r=test&j=co", "?r=y#r=n", "#r=test&j=unsupported", "#qual=v1"]) {
   let cleaned = null;
