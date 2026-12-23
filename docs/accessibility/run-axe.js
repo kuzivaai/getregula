@@ -4,6 +4,7 @@ const moduleRoot = process.env.A11Y_NODE_MODULES;
 const { chromium } = require(moduleRoot ? pathJoin(moduleRoot, 'playwright') : 'playwright');
 const { AxeBuilder } = require(moduleRoot ? pathJoin(moduleRoot, '@axe-core/playwright') : '@axe-core/playwright');
 const fs = require('fs');
+const controls = require('./controls');
 const path = require('path');
 
 function pathJoin(...parts) {
@@ -101,7 +102,11 @@ const VIEWPORTS = [
         });
         if (extra > 0) overflow.push({ width, extra });
       }
+      // Controls are checked last because these interactions change the page.
+      if (vp.name === 'mobile') await page.setViewportSize({ width: vp.width, height: vp.height });
+      const controlContrast = await controls(page);
       results.push({
+        controlContrast,
         page: p,
         viewport: vp.name,
         overflow,
@@ -132,7 +137,8 @@ const VIEWPORTS = [
   const report = JSON.stringify(results, null, 2);
   console.log(report);
   if (process.env.AXE_REPORT) fs.writeFileSync(process.env.AXE_REPORT, report + '\n');
-  const failures = results.filter(result => result.error || result.violations > 0 || result.overflow.length > 0);
+  const failures = results.filter(result => result.error || result.violations > 0 || result.overflow.length > 0
+    || result.controlContrast.some(check => !check.pass));
   const pageCount = new Set(results.map(r => r.page)).size;
   console.error(`Audited ${pageCount} canonical pages at ${VIEWPORTS.length} viewport(s) `
     + `(${results.length} runs); ${failures.length} failed.`);

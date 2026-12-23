@@ -1,27 +1,25 @@
 # Accessibility and human-centred quality
 
-**Target:** WCAG 2.2 Level AA<br>
-**Conformance status:** not claimed<br>
-**Last completed automated audit:** 27 August 2026, 54 canonical pages at
-desktop and mobile widths (108 runs), zero axe violations<br>
-**Incomplete automated checks:** 71 across 71 runs; these require manual review
-and are not counted as passes<br>
-**Audit tools:** Playwright 1.62.1 and axe-core 4.12.1
+Regula targets WCAG 2.2 Level AA. We have not established conformance.
+The runner checks every canonical page at 1400×900 and 390×844 and also
+checks for page overflow at 320px. See the dated evidence register below
+for the historical baseline. Use the report from the commit under review
+for the current list of affected elements.
 
-The audit covers 1400×900 and 390×844. Testing both sides of the site's 900px
-breakpoint matters: horizontally scrolling content and collapsed navigation
-can create keyboard failures that do not exist at desktop width. Code blocks
-that may scroll are keyboard focusable without adding unnecessary landmarks.
+After each axe snapshot, `controls.js` checks states the initial page can
+miss. It focuses the skip link, checks the mobile menu icon, selects an
+answer on the quick check and opens the scanner and assessment where
+available. It measures the foreground against the rendered CSS background
+and checks the outline or boundary against the adjacent surface. These
+checks require solid sRGB surfaces and use the unrounded contrast ratio.
+The report records each pair, threshold and outcome under `controlContrast`.
+A missing control, unsupported background or insufficient contrast fails
+the run.
 
-The current run returned **71 `incomplete` results across 71 runs**: all 54
-mobile runs and 17 desktop runs. Axe reports `incomplete` when it cannot decide
-and a person must review the criterion. Those results are not passes, and
-automated checks reach only part of WCAG. Zero violations means zero violations
-of the rules this tool can evaluate; it is not a conformance claim.
-
-Regula treats accessibility and usability as acceptance criteria. Automated
-results are evidence about the rules a tool can evaluate. They are not proof
-that the website conforms to WCAG or that people can complete their tasks.
+These checks supplement axe. They cannot resolve every `incomplete` item.
+Review gradients across their full range, inspect pseudo-elements and check
+whether text can be brought into view in its own scroll area. Test keyboard
+focus, zoom, reduced motion and system colours alongside assistive technology.
 
 ## Standards baseline
 
@@ -69,7 +67,7 @@ No claim that Regula passes Core Web Vitals is made here. Low-traffic pages may
 not have sufficient CrUX data. In that case, lab results will be labelled as
 approximations.
 
-## Automated accessibility audit
+## Automated accessibility audit history
 
 The audit completed on 27 August 2026 covered all 54 discovered canonical
 pages at 1400×900 and 390×844 (108 runs). It reported zero axe violations for
@@ -79,7 +77,7 @@ are not counted as passes.
 
 The audit runner now discovers every canonical HTML page under `site/` on each
 run. It excludes only redirect stubs and verbatim generated report examples.
-It exits unsuccessfully for page-load errors or detected violations, preventing
+It exits unsuccessfully for loading, contrast, reflow or axe failures, preventing
 a partial audit from appearing green. For every incomplete rule it preserves
 every target, the relevant HTML and axe's failure summary; an earlier report
 kept only the count, which made the required manual review unauditable.

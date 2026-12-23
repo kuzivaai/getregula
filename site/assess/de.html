@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <style>
-      @view-transition { navigation: auto; }
+      @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
       :root { color-scheme: dark }
       html, body { background: #070711; color: #e2e2f0; margin: 0; font-family: 'DM Sans', system-ui, -apple-system, sans-serif; }
     </style>
@@ -77,53 +77,6 @@
       }
       a { color: var(--accent); text-decoration: none; }
       a:hover { text-decoration: underline; }
-
-      /* Nav :  matching main site pattern */
-      .nav {
-          position: sticky; top: 0; z-index: 100;
-          height: 56px; padding: 0 24px;
-          display: flex; align-items: center; justify-content: space-between;
-          border-bottom: 1px solid transparent;
-          transition: background 0.2s, border-color 0.2s;
-      }
-      .nav.scrolled {
-          background: rgba(7,7,17,0.92);
-          backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-          border-color: var(--border);
-      }
-      .nav-brand { font-weight: 700; font-size: 1rem; color: var(--text); text-decoration: none; }
-      dialog.nav-right {
-          display: flex; gap: 16px; font-size: 0.85rem; align-items: center;
-          border: none; background: none; padding: 0; margin: 0;
-          position: static; inset: unset; max-width: none; max-height: none;
-          width: auto; height: auto; color: inherit;
-      }
-      .nav-right a { color: var(--text-dim); text-decoration: none; }
-      .nav-right a:hover { color: var(--text); text-decoration: none; }
-      .nav-right .active { color: var(--text); font-weight: 600; }
-      .nav-toggle {
-          display: none; background: none; border: none;
-          color: var(--text-dim); font-size: 1.25rem; cursor: pointer;
-          padding: 4px; line-height: 1;
-          min-width: 44px; min-height: 44px;
-          align-items: center; justify-content: center;
-      }
-      @media (max-width: 768px) {
-          .nav-toggle { display: flex; }
-          dialog.nav-right {
-              display: none; position: fixed;
-              top: 52px; right: 0; left: 0; bottom: 0;
-              flex-direction: column; gap: 0;
-              background: rgba(7,7,17,0.97);
-              backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-              border: none; border-top: 1px solid rgba(255,255,255,0.07);
-              padding: 12px 32px 16px;
-              max-width: 100%; max-height: 100%;
-          }
-          dialog.nav-right[open] { display: flex; }
-          dialog.nav-right::backdrop { background: transparent; }
-          .nav-right a, .nav-right .active { padding: 8px 0; font-size: 0.875rem; }
-      }
 
       /* Layout */
       .shell { max-width: 680px; margin: 0 auto; padding: 24px 20px 80px; }
@@ -359,35 +312,6 @@
 
       /* Print */
 
-      /* Match the quick check while keeping the questionnaire self-contained. */
-      @media screen {
-        html { scroll-padding-top: 76px; }
-        body { --bg: #0b191d; --bg-card: #13282e; --text: #f3f8f6; --text-dim: #c1d2d3;
-          --text-muted: #acc4c5; --border: #526e73; --border-active: #8debd0;
-          --accent: #8debd0; --accent-dim: #163d39; --red: #ffaba6; --green: #90e5bc; }
-        .nav, .nav.scrolled { background: #0b191d; border-color: #385055; }
-        .nav-brand { font-size: 1.16rem; }
-        .nav-brand::before { content: "◈" / ""; color: #8debd0; margin-right: 8px; }
-        .shell { max-width: 760px; overflow-wrap: anywhere; }
-        .hero { padding: clamp(18px,4vw,46px) 0; }
-        .hero h1 { font: 600 clamp(2rem,4.5vw,3rem)/1.1 Fraunces,Georgia,serif; letter-spacing:-.035em; text-wrap:balance; }
-        .hero p { max-width: 56ch; font-size: 1rem; }
-        .hero .region-choice { padding: 22px 14px; background: var(--bg-card); border: 1px solid #385055; border-radius: 12px; }
-        .jurisdiction-btn.selected { box-shadow: inset 0 0 0 1px var(--accent); }
-        .btn-primary, .btn-primary:hover { background: var(--accent); color: #0b2623; }
-        .btn-primary:hover { background: #c3f8e8; }
-        .q-help, .step-text span, .obl-desc { font-size: .98rem; }
-        .q-card { padding: clamp(16px,4vw,28px); }
-        .ans-btn, .btn { min-height: 46px; }
-        .ans-btn[aria-pressed=true] { box-shadow: inset 0 0 0 2px currentColor; }
-        .answers { flex-wrap: wrap; }
-        .ans-btn { flex-basis: 110px; }
-        .result-tier:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
-        .tier-desc, .result-tier > div { opacity: 1 !important; }
-        .hero .hero-stats { flex-wrap:wrap; gap:6px 20px; font-size: .9rem; }
-        .region-choice #jurisdictionInfo { line-height: 1.6; }
-        @media (max-width: 520px) { .ans-btn { flex: 1 1 auto; } }
-      }
       @media print {
         body { background: #fff; color: #111; }
         .nav, .progress-wrap, .nav-buttons, .export-section, .share-section, footer { display: none; }
@@ -399,13 +323,12 @@
 </head>
 <body>
 
-<a href="#main" class="skip-link" style="position:absolute;top:-40px;left:0;background:var(--accent);color:#fff;padding:8px 16px;z-index:100;font-size:0.9rem;transition:top 0.2s;">Zum Inhalt springen</a>
-<style>.skip-link:focus{top:0;}</style>
+<a href="#main" class="skip-link">Zum Inhalt springen</a>
 
 <nav class="nav" id="nav" aria-label="Hauptnavigation">
-    <a href="/" class="nav-brand">Regula</a>
-    <button type="button" class="nav-toggle" onclick="const d=document.getElementById('nav-menu');if(d.open){d.close();this.setAttribute('aria-expanded','false')}else{d.show();this.setAttribute('aria-expanded','true')}" aria-label="Menu" aria-expanded="false">&#9776;</button>
-    <dialog id="nav-menu" class="nav-right" aria-label="Site navigation" onclick="if(event.target===this)this.close()" onkeydown="if(event.key==='Escape'){event.preventDefault();this.close()}" onclose="const b=document.querySelector('#nav .nav-toggle');b.setAttribute('aria-expanded','false');b.focus()">
+    <a href="/locales/de.html" class="nav-brand">Regula</a>
+    <button type="button" class="nav-toggle" onclick="const d=document.getElementById('nav-menu');if(d.open){d.close();this.setAttribute('aria-expanded','false')}else{d.show();this.setAttribute('aria-expanded','true')}" aria-label="Menü" aria-expanded="false">&#9776;</button>
+    <dialog id="nav-menu" class="nav-right" aria-label="Seitennavigation" onclick="if(event.target===this)this.close()" onkeydown="if(event.key==='Escape'){event.preventDefault();this.close()}" onclose="const b=document.querySelector('#nav .nav-toggle');b.setAttribute('aria-expanded','false');b.focus()">
         <a href="/locales/de.html">EU-Kurzcheck</a>
         <span class="active" aria-current="page">Bewertung</span>
         <a href="/product-de.html">Code-Scanner</a>
@@ -427,23 +350,33 @@
 
   <!-- HERO -->
   <div class="hero" id="heroSection" hidden>
-    <h1>KI-Funktion nach Region prüfen</h1>
-    <p>Wählen Sie eine Einsatzregion. Sie erhalten relevante Vorschriften und offene Fragen. Ihre Antworten bleiben in diesem Browser, bis Sie sie teilen.</p>
-    <div class="hero-stats"><span>Kostenlos</span><span>Ohne Anmeldung</span><span>Als PDF oder JSON speichern</span></div>
-    <div class="region-choice" style="margin-top:24px;">
-      <h2 id="region-label" style="font-size:1rem;margin-bottom:12px;">Welche Region möchten Sie prüfen?</h2>
-      <div role="group" aria-labelledby="region-label" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
-        <button type="button" class="jurisdiction-btn selected" onclick="selectJurisdiction('eu')" id="jur-eu" aria-pressed="true" style="min-width:44px;min-height:44px;padding:10px 20px;border-radius:var(--radius);border:1px solid var(--border-active);background:var(--accent-dim);color:var(--accent);cursor:pointer;font-family:var(--font);font-size:0.9rem;font-weight:600;transition:all 0.15s;">EU AI Act</button>
-        <button type="button" class="jurisdiction-btn" onclick="selectJurisdiction('kr')" id="jur-kr" aria-pressed="false" style="min-width:44px;min-height:44px;padding:10px 20px;border-radius:var(--radius);border:1px solid var(--border);background:transparent;color:var(--text-dim);cursor:pointer;font-family:var(--font);font-size:0.9rem;font-weight:600;transition:all 0.15s;">Südkorea</button>
-        <button type="button" class="jurisdiction-btn" onclick="selectJurisdiction('co')" id="jur-co" aria-pressed="false" style="min-width:44px;min-height:44px;padding:10px 20px;border-radius:var(--radius);border:1px solid var(--border);background:transparent;color:var(--text-dim);cursor:pointer;font-family:var(--font);font-size:0.9rem;font-weight:600;transition:all 0.15s;">Colorado</button>
+    <div class="region-grid">
+      <div class="region-heading">
+        <div class="region-kicker">
+          <svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20M4 6.5q8 3 16 0m-16 11q8-3 16 0"/>
+          </svg>
+          Regionale Prüfung
+        </div>
+        <h1>KI-Funktion nach Region prüfen</h1>
+        <p>Wählen Sie eine Einsatzregion. Sie erhalten relevante Vorschriften und offene Fragen. Ihre Antworten bleiben in diesem Browser, bis Sie sie teilen.</p>
+        <div class="hero-stats"><span>Kostenlos</span><span>Ohne Anmeldung</span><span>Als PDF oder JSON speichern</span></div>
       </div>
-      <div id="jurisdictionInfo" role="status" style="margin-top:12px;font-size:0.8rem;color:var(--text-muted);"></div>
+      <div class="region-choice">
+        <h2 id="region-label">Welche Region möchten Sie prüfen?</h2>
+        <div role="group" aria-labelledby="region-label">
+          <button type="button" class="jurisdiction-btn selected" onclick="selectJurisdiction('eu')" id="jur-eu" aria-pressed="true">EU AI Act</button>
+          <button type="button" class="jurisdiction-btn" onclick="selectJurisdiction('kr')" id="jur-kr" aria-pressed="false">Südkorea</button>
+          <button type="button" class="jurisdiction-btn" onclick="selectJurisdiction('co')" id="jur-co" aria-pressed="false">Colorado</button>
+        </div>
+        <div id="jurisdictionInfo" role="status"></div>
+        <button type="button" class="btn btn-primary" onclick="startAssessment()">Bewertung starten <span aria-hidden="true">→</span></button>
+      </div>
     </div>
-    <div style="margin-top:24px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-      <button type="button" class="btn btn-primary" onclick="startAssessment()" style="padding:14px 36px;font-size:1rem;">Bewertung starten</button>
+    <div class="region-other">
+      <div>Entwicklungsteams können <button type="button" onclick="startScanner()">Quellcode auf 423 Erkennungsmuster prüfen</button>.</div>
+      <p><a href="/locales/de.html#quick-check">Zum EU-Kurzcheck mit fünf Fragen</a></p>
     </div>
-    <div style="margin-top:16px;font-size:0.85rem;color:var(--text-dim);">Entwicklungsteams können auch <button type="button" onclick="startScanner()" style="background:none;border:none;color:var(--accent);cursor:pointer;font-size:inherit;font-family:inherit;padding:0;text-decoration:underline;">Quellcode scannen</button> gegen 423 Erkennungsmuster.</div>
-    <p style="margin-top:18px;"><a href="/locales/de.html#quick-check">Zum EU-Kurzcheck mit fünf Fragen</a></p>
   </div>
 
   <!-- QUESTIONNAIRE -->
@@ -469,13 +402,13 @@
   <!-- CODE SCANNER -->
   <div id="scannerSection" style="display:none;">
     <div class="q-card">
-      <div class="q-number">CODE-SCANNER <span style="font-size:0.7rem;background:var(--accent-dim);color:var(--accent);padding:2px 8px;border-radius:4px;margin-left:8px;vertical-align:middle;">Für Entwicklungsteams</span></div>
-      <div class="q-text">Code einfügen oder Datei auswählen</div>
-      <div class="q-help">Regula scannt Quellcode nach EU-KI-Gesetz-Risikomustern : verbotene Praktiken, Hochrisiko-Indikatoren, Sicherheits-Antipatterns und Transparenzanforderungen. Alles läuft in Ihrem Browser. Nichts wird hochgeladen oder gespeichert. Kein Entwickler? Nutzen Sie stattdessen den <button type="button" onclick="backToHero()" style="background:none;border:none;color:var(--accent);cursor:pointer;font-size:inherit;font-family:inherit;padding:0;text-decoration:underline;">Fragebogen</button>.</div>
+      <div class="q-number">CODE-SCANNER</div>
+      <h1 class="q-text">Code einfügen oder lokale Datei auswählen</h1>
+      <div class="q-help">Prüfen Sie den Code auf Hinweise zum EU-KI-Gesetz und Sicherheitsrisiken. Der Code bleibt in diesem Tab. Löschen Sie ihn nach der Prüfung. <button type="button" onclick="backToHero()">Zum Fragebogen</button></div>
 
       <div style="margin-bottom:12px;">
-        <label for="scanLang" style="font-size:0.8rem;color:var(--text-dim);display:block;margin-bottom:4px;">Sprache (automatisch erkannt anhand der Dateiendung)</label>
-        <select id="scanLang" style="padding:8px 12px;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:var(--font);font-size:0.85rem;width:200px;" aria-label="Programmiersprache">
+        <label for="scanLang">Sprache (automatisch erkannt anhand der Dateiendung)</label>
+        <select id="scanLang">
           <option value="">Automatisch erkennen</option>
           <option value="python">Python</option>
           <option value="javascript">JavaScript</option>
@@ -488,13 +421,13 @@
       </div>
 
       <div style="margin-bottom:12px;">
-        <textarea aria-label="Zu prüfender Quellcode" id="codeInput" autocomplete="off" placeholder="Fügen Sie Ihren Code hier ein..." style="width:100%;min-height:200px;padding:12px;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:var(--mono);font-size:0.85rem;line-height:1.5;resize:vertical;" spellcheck="false"></textarea>
+        <textarea aria-label="Zu prüfender Quellcode" id="codeInput" autocomplete="off" placeholder="Fügen Sie Ihren Code hier ein..." spellcheck="false"></textarea>
       </div>
 
       <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-        <label class="btn btn-secondary" style="cursor:pointer;" tabindex="0" role="button" aria-label="Lokale Quellcodedatei auswählen" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.querySelector('input').click();}">
+        <label class="btn btn-secondary" style="cursor:pointer;" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.querySelector('input').click();}">
           Datei auswählen
-          <input type="file" id="fileUpload" accept=".py,.js,.ts,.jsx,.tsx,.java,.go,.rs,.c,.cpp,.h,.hpp,.rb,.r,.yml,.yaml,.sh,.kt,.kts,.scala,.mjs,.cjs" style="display:none;" aria-label="Quelldatei hochladen">
+          <input type="file" id="fileUpload" accept=".py,.js,.ts,.jsx,.tsx,.java,.go,.rs,.c,.cpp,.h,.hpp,.rb,.r,.yml,.yaml,.sh,.kt,.kts,.scala,.mjs,.cjs" style="display:none;">
         </label>
         <span id="fileName" style="font-size:0.8rem;color:var(--text-dim);"></span>
         <div style="flex:1;"></div>
@@ -855,11 +788,9 @@ RegulaAssessFlow.install({
     copied: "Link kopiert.",
     manual: "Kopieren Sie den markierten Link.",
     jurisdictionMeta: (info, questions, minutes) =>
-      `${info.law} : ${info.status} : ${questions} Fragen, etwa ${minutes} Minuten`,
+      `${info.law} · ${info.status} · ${questions} Fragen, etwa ${minutes} Minuten`,
     progress: (n, total) => `Frage ${n} von ${total}`,
     optionalProgress: (n, total) => `Optionale Frage ${n} von ${total}`,
-    questionEyebrow: (n, total) => `FRAGE ${n} VON ${total}`,
-    optionalEyebrow: (n, total) => `OPTIONALE FRAGE ${n} VON ${total}`,
     next: "Weiter",
     seeResults: "Ergebnisse anzeigen",
     answerGroupLabel: "Wählen Sie Ihre Antwort",
@@ -869,7 +800,7 @@ RegulaAssessFlow.install({
       unsure: "Unsicher",
       notApplicable: "Nicht anwendbar",
     },
-    answerLegend: "Unsicher und nicht anwendbar bleiben offen. Übersprungene Fragen bleiben unbeantwortet.",
+    answerLegend: "„Unsicher“ und „Nicht anwendbar“ bleiben offen. Übersprungene Fragen bleiben unbeantwortet.",
     keys: { yes: "j", no: "n", unsure: "u", notApplicable: "a" },
     readiness: {
       title: "Freiwilliger Kontext.",
@@ -1192,8 +1123,8 @@ function renderScanResults(result) {
     nextElement: document.getElementById("scanDecisionNext"),
   });
 
-  // Scroll to results
-  container.scrollIntoView({ behavior: "smooth", block: "start" });
+  container.focus({ preventScroll: true });
+  container.scrollIntoView({ block: "start" });
 }
 
 function escapeHtml(text) {

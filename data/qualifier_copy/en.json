@@ -2,8 +2,8 @@
   "lang": "en",
   "audience": "Free EU AI Act check",
   "h1": "Which AI rules should you check first?",
-  "sub": "Answer five questions about your product. Get a review note with relevant rules, what a person still has to settle and a question to take to your team.",
-  "meta": "Regula indicates where to look. It does not decide your risk tier, your obligations, or whether you comply. This is not legal advice.",
+  "sub": "Answer five questions about your product. Get a review note with relevant rules and a question for your team.",
+  "meta": "This check guides your review. It cannot determine risk, obligations or compliance and is not legal advice.",
   "questions": [
     {
       "id": "q1",
@@ -22,7 +22,8 @@
           "value": "unsure",
           "label": "Not sure"
         }
-      ]
+      ],
+      "topic": "EU scope"
     },
     {
       "id": "q2",
@@ -41,7 +42,8 @@
           "value": "unsure",
           "label": "Not sure"
         }
-      ]
+      ],
+      "topic": "AI in use"
     },
     {
       "id": "q3",
@@ -72,7 +74,8 @@
           "value": "none",
           "label": "No AI in the product"
         }
-      ]
+      ],
+      "topic": "Your role"
     },
     {
       "id": "q4",
@@ -91,7 +94,8 @@
           "value": "unsure",
           "label": "Not sure"
         }
-      ]
+      ],
+      "topic": "Interaction"
     },
     {
       "id": "q5",
@@ -110,7 +114,8 @@
           "value": "unsure",
           "label": "Not sure"
         }
-      ]
+      ],
+      "topic": "Decisions"
     }
   ],
   "submit": "Get my review note",
@@ -290,7 +295,7 @@
   "ask": "Ask your team",
   "exampleAsk": "What does a new customer see before they send their first message?",
   "intro": "Your product",
-  "hint": "No sign-up. Answers stay in your browser. Choose “Not sure” if you need to check.",
+  "hint": "Choose “Not sure” for anything you still need to check.",
   "progress": "answered",
   "download": "Save note (.txt)",
   "edit": "Edit answers",
@@ -307,5 +312,7 @@
   "legacy": "Earlier questions used different wording. Confirm EU use, runtime AI and roles before relying on these answers. Old query links already reached the host.",
   "sources": "EU AI Act and amendment · selected provisions checked",
   "created": "Created",
-  "conflict": "Your answers disagree about whether the delivered product uses AI. Check the feature before drawing conclusions."
+  "conflict": "Your answers disagree about whether the delivered product uses AI. Check the feature before drawing conclusions.",
+  "emphasis": "AI rules",
+  "privacy": "No sign-up. Answers stay in your browser."
 }

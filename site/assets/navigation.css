@@ -1,0 +1,149 @@
+/* Shared by the reference pages, quick check and assessment. */
+@media screen {
+    a.skip-link, a.skip-link:hover {
+        position: fixed;
+        transition: none;
+        inset: 8px auto auto -9999px;
+        padding: 12px 20px;
+        font-weight: 700;
+        background: #98f2d4;
+        color: #092722;
+        border-radius: 6px;
+        z-index: 1000;
+    }
+    a.skip-link:focus {
+        left: 8px;
+        outline: 3px solid #ffcf77;
+        outline-offset: 2px;
+        box-shadow: 0 0 0 7px #081c20;
+    }
+    nav.nav, nav.nav.scrolled {
+        container: menu / inline-size;
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 100;
+        height: 64px;
+        padding-inline: max(5%, (100% - 1160px) / 2);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: #0a2023;
+        border-bottom: 1px solid #324c4d;
+    }
+    .nav-brand {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        font: 750 1.32rem/1.2 'DM Sans', system-ui, sans-serif;
+        color: #f6fcf9;
+        letter-spacing: -.04em;
+        text-decoration: none;
+    }
+    .nav-brand::before {
+        content: "";
+        width: 17px;
+        height: 17px;
+        margin: 0 14px 4px 4px;
+        transform: rotate(45deg) skew(-8deg,-8deg);
+        background: #8debd0;
+        border-radius: 3px;
+        box-shadow: 3px 3px #0a2023, 5px 5px #8debd0;
+    }
+    .nav-brand:hover { color: #a1f3d8; text-decoration: none; }
+    dialog.nav-right {
+        display: flex;
+        align-items: center;
+        gap: clamp(12px, 1.55vw, 24px);
+        font: 500 .9rem/1.45 'DM Sans', system-ui, sans-serif;
+        padding: 0;
+        border: 0;
+        margin: 0;
+        background: none;
+        position: static;
+        inset: unset;
+        max-width: none;
+        max-height: none;
+        width: auto;
+        height: auto;
+        color: #f6fcf9;
+    }
+    .nav-right :is(a, .active) {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        min-width: 26px;
+        color: #ccdedc;
+        text-decoration: none;
+    }
+    .nav-right a:hover, .nav-right .active {
+        text-decoration: underline;
+        text-underline-offset: 6px;
+        text-decoration-thickness: 2px;
+        color: #98f2d4;
+    }
+    .nav-right .active { font-weight: 700; }
+    .nav-toggle {
+        display: none;
+        border: 1px solid #789896;
+        border-radius: 8px;
+        background: none;
+        color: #d9f6eb;
+        font-size: 1.25rem;
+        cursor: pointer;
+        line-height: 1;
+        min-width: 44px;
+        min-height: 44px;
+        align-items: center;
+        justify-content: center;
+    }
+    .nav-toggle[aria-expanded=true] { background: #244843; color: #fff; }
+    .nav :focus-visible { outline: 3px solid #ffcf77; outline-offset: 2px; }
+    /* Keep later focus targets visible when Tab leaves the open menu. */
+    nav.nav:has(dialog[open]) {
+        position: relative;
+        flex-wrap: wrap;
+        padding-block: 7px;
+        height: auto;
+    }
+}
+@media screen and (max-width: 1020px) {
+    nav.nav, nav.nav.scrolled { min-height: 58px; height: auto; padding-block: 6px; }
+}
+/* Match available space even when the page or the default font is enlarged. */
+@container menu (max-width: 58rem) {
+    .nav-toggle { display: flex; }
+    nav dialog.nav-right {
+        display: none;
+        position: static;
+        flex-basis: 100%;
+        align-items: stretch;
+        gap: 0;
+        flex-direction: column;
+        background: #0a2023;
+        border-bottom: 1px solid #789896;
+        padding: 6px 0;
+        max-height: calc(100vh - 58px);
+        max-height: calc(100dvh - 58px);
+        overflow: auto;
+        overscroll-behavior: contain;
+    }
+    nav dialog.nav-right[open] { display: flex; }
+    .nav-right :is(a, .active) {
+        flex-shrink: 0;
+        justify-content: flex-start;
+        min-height: 46px;
+        padding: 8px;
+        border-bottom: 1px solid #324c4d;
+        font-size: 1rem;
+    }
+    .nav-right a:hover { background: #193837; }
+}
+@supports not (container-type: inline-size) {
+    nav.nav { position: relative; height: auto; flex-wrap: wrap; }
+    nav dialog.nav-right { flex-wrap: wrap; }
+}
+@media (forced-colors: active) {
+    .nav-right .active { color: CanvasText; }
+    .nav-brand::before { border: 2px solid LinkText; }
+}

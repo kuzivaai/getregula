@@ -1,3 +1,5 @@
+@import url("/assets/navigation.css");
+
 :root {
   --text-muted: #adafc5;
   --text-dim: #c5c6d5;
@@ -10,7 +12,6 @@
 }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 :focus { scroll-margin-block: 96px 20px; }
-.skip-link:focus { top: 0 !important; }
 #linkStatus:not(:empty) { margin: 16px 0; color: var(--amber); }
 #shareStatus { margin-top: .6em; }
 #resultsSection { line-height: 1.55; }
@@ -41,6 +42,149 @@
   .result-tier, .export-section, .q-card { padding: 16px; }
   .answers { grid-template-columns: 1fr; }
   .progress-label { gap: .5rem; }
+}
+
+/* The regional picker uses the same paper, ink and controls as the quick check. */
+@media screen {
+  html { scroll-padding-top: 76px; }
+  body {
+    --bg: #0a2023; --bg-card: #132f32; --bg-hover: #1a4141;
+    --text: #f5fbf6; --text-dim: #d2e2df; --text-muted: #b8cbca;
+    --border: #89a6a5; --border-active: #8debd0;
+    --accent: #8debd0; --accent-dim: #163d39;
+    --red: #ffb4ae; --green: #90e5bc; --amber: #ffcc77; --purple: #c6bbff;
+  }
+  #scanResults:focus-visible { outline: 3px solid #ffce76; outline-offset: 3px; }
+  .shell { max-width: 1160px; width: 90%; overflow-wrap: anywhere; padding: 24px 0 60px; }
+  .shell > :not(.hero) { max-width: 800px; margin-inline: auto; }
+  .hero { text-align: left; padding: clamp(24px, 4vw, 64px) 0; }
+  .region-grid { display: grid; gap: clamp(32px, 6vw, 102px); grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; }
+  .region-kicker, .q-number {
+    display: flex; align-items: center; gap: 12px;
+    color: var(--accent); text-transform: uppercase; letter-spacing: .09em;
+    font: 600 .81rem/1.5 var(--mono);
+  }
+  .region-kicker svg { flex: none; }
+  .region-heading h1 {
+    margin: 22px 0;
+    font: 580 clamp(2.5rem, 4.3vw, 4rem)/1.06 Fraunces, Georgia, serif;
+    letter-spacing: -.04em; text-wrap: balance;
+  }
+  .region-heading p, .region-other p { margin: 0; }
+  .region-heading p { color: #d3e1df; font-size: 1.1rem; max-width: 48ch; }
+  .region-heading .hero-stats { flex-flow: row wrap; gap: 4px 16px; justify-content: flex-start; color: var(--accent); font-size: .95rem; font-weight: 600; }
+  .hero-stats span { display: inline-flex; align-items: baseline; gap: 6px; }
+  .hero-stats span::before { content: "✓" / ""; }
+  .region-choice {
+    color-scheme: light;
+    color: #102c2c;
+    background: #f4f7f4;
+    padding: clamp(22px, 3vw, 40px);
+    border-radius: 18px;
+  }
+  #region-label { font-size: 1.32rem; line-height: 1.35; margin-bottom: 18px; letter-spacing: -.025em; }
+  .region-choice [role=group] { display: grid; gap: 10px; }
+  .jurisdiction-btn {
+    display: flex; align-items: center; gap: 12px;
+    min-height: 50px; padding: 12px 16px;
+    font: 600 1rem/1.45 var(--font); text-align: left;
+    border: 1px solid #60817f; border-radius: 8px;
+    background: #fff; color: #274846; cursor: pointer;
+  }
+  .jurisdiction-btn:hover { border-color: #076358; background: #e2f1e9; }
+  .jurisdiction-btn[aria-pressed=true] {
+    color: #06443c; background: #d3f4e7;
+    border-color: #076358; box-shadow: inset 0 0 0 1px #076358;
+  }
+  .jurisdiction-btn::before, .ans-btn::before {
+    content: ""; flex: 0 0 16px; height: 16px;
+    border-radius: 50%; border: 2px solid #577471;
+  }
+  .jurisdiction-btn[aria-pressed=true]::before { border-color: #076358; background: #076358; box-shadow: inset 0 0 0 3px #fff; }
+  #jurisdictionInfo { margin-block: 16px; color: #355453; font-size: .95rem; line-height: 1.55; }
+  .btn-primary { background: var(--accent); color: #0b2623; }
+  .btn-primary:hover:enabled { background: #c3f8e8; color: #071915; }
+  .region-choice .btn-primary {
+    background: #076358; color: #fff;
+    display: flex; gap: 12px; align-items: center; justify-content: center;
+    width: 100%; min-height: 52px; font-size: 1rem; padding: 12px;
+  }
+  .region-choice .btn-primary:hover:enabled { color: #fff; background: #083e38; }
+  .region-choice button:focus-visible { outline: 3px solid #174eb0; outline-offset: 3px; }
+  .region-other {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px 26px; margin-top: 44px; padding-top: 24px;
+    font-size: 1rem; border-top: 1px solid #3e5d60; color: var(--text-dim);
+  }
+  .region-other :is(a, button), .q-help button {
+    display: inline-block; background: none; border: 0; padding: 0;
+    cursor: pointer; color: var(--accent); font: inherit;
+    font-weight: 600; text-decoration: underline; text-underline-offset: 4px;
+  }
+  .region-other a { padding: 10px 0; }
+  .region-other p { font-size: 1rem; }
+  .q-help, .step-text span, .obl-desc, .answer-legend { font-size: 1rem; }
+  .q-card { padding: clamp(18px, 3.6vw, 36px); border-radius: 16px; border-color: #426060; }
+  .q-text { font-size: clamp(1.25rem, 3vw, 1.6rem); letter-spacing: -.02em; line-height: 1.35; }
+  .q-help { margin: 12px 0 16px; }
+  .q-article { color: var(--accent); font-size: .9rem; }
+  .answer-legend { font-size: .93rem; }
+  .ans-btn, .btn { min-height: 48px; font-size: 1rem; }
+  .ans-btn { flex: 1 1 130px; padding: 12px; gap: 9px; }
+  .ans-btn::before { border-color: currentColor; }
+  .ans-btn[aria-pressed=true] { box-shadow: inset 0 0 0 1px currentColor; }
+  .ans-btn[aria-pressed=true]::before { background: currentColor; box-shadow: inset 0 0 0 3px var(--bg-card); }
+  .answers { flex-wrap: wrap; }
+  .nav-buttons { gap: 10px; }
+  .progress-label { color: var(--text); font-size: .95rem; }
+  .progress-track { height: 10px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; }
+  .result-tier:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+  .tier-desc, .result-tier > div { opacity: 1 !important; }
+  #scannerSection .q-text { font: 600 clamp(1.65rem,3.8vw,2.25rem)/1.16 Fraunces, Georgia, serif; letter-spacing: -.03em; }
+  label[for=scanLang] { font-size: .95rem; color: var(--text-dim); display: block; margin-bottom: 6px; }
+  #scanLang, #codeInput {
+    display: block; width: 100%; padding: 12px 14px;
+    font: 1rem/1.5 var(--font);
+    border-radius: 8px; background: var(--bg); color: var(--text);
+    border: 1px solid var(--border);
+  }
+  #scanLang { max-width: 22rem; }
+  #codeInput { min-height: 13rem; font-family: var(--mono); resize: vertical; tab-size: 4; }
+  #codeInput::placeholder { color: #b9d4d2; opacity: 1; }
+  #scannerSection .btn { display: inline-flex; align-items: center; justify-content: center; }
+  #scannerSection .btn, .nav-buttons .btn { padding: 10px 18px; }
+  #scannerSection .q-help button { display: block; min-height: 44px; text-align: left; }
+  #scannerSection .q-help { margin-bottom: 8px; }
+  #fileName:empty { display: none; }
+  footer, .foot { background: var(--bg); }
+  .shell :is(.btn, .ans-btn, textarea, select, .q-text):focus-visible {
+    outline: 3px solid #ffce76; outline-offset: 3px;
+  }
+  .shell .region-choice .btn:focus-visible { outline-color: #174eb0; }
+}
+@media screen and (max-width: 860px) {
+  .shell { padding-top: 20px; }
+  .hero { padding-top: 6px; }
+  .region-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .region-heading h1 { margin: 12px 0; font-size: clamp(2rem, 8vw, 3.3rem); }
+  .region-heading p { font-size: 1rem; }
+  .region-heading .hero-stats { margin-top: 14px; font-size: .9rem; }
+  .region-choice { padding: 20px; }
+  #region-label { font-size: 1.15rem; margin-bottom: 12px; }
+  .jurisdiction-btn { min-height: 46px; padding: 10px 14px; }
+  .region-other { margin-top: 28px; padding-top: 16px; }
+}
+@media screen and (max-width: 560px) {
+  .answers { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .ans-btn { justify-content: flex-start; }
+  .nav-buttons .btn { flex: 1 1 auto; }
+  #scannerSection .q-card > div:has(> #scanBtn) { display: grid !important; grid-template-columns: 1fr; }
+  #scannerSection .q-card > div:has(> #scanBtn) > div:empty { display: none; }
+}
+@media (forced-colors: active) {
+  :is(.jurisdiction-btn, .ans-btn)[aria-pressed=true]::before {
+    forced-color-adjust: none; background: Highlight; border-color: Highlight; box-shadow: inset 0 0 0 3px Canvas;
+  }
 }
 @media print {
   .shell { margin: 0; padding: 0; max-width: none; }
