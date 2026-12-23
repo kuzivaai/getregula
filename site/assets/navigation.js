@@ -4,8 +4,7 @@
   const nav = document.querySelector('nav#nav');
   const toggle = nav?.querySelector('.nav-toggle');
   const links = nav?.querySelector('#nav-menu');
-  const first = links?.querySelector('a');
-  if (!toggle || !first) return;
+  if (!toggle || !links?.querySelector('a')) return;
 
   const expanded = () => toggle.getAttribute('aria-expanded') === 'true';
   function close() {
@@ -13,11 +12,15 @@
   }
 
   toggle.addEventListener('click', () => {
+    // Keep focus on the disclosure so the expanded state is announced
+    // before Tab reaches the first link, including with Orca on Firefox.
+    toggle.focus();
     if (expanded()) {
       close();
     } else {
       toggle.setAttribute('aria-expanded', 'true');
-      first.focus();
+      // An open menu is in normal flow, even if the bar was sticky.
+      toggle.scrollIntoView({ block: 'nearest', behavior: 'instant' });
     }
   });
   nav.addEventListener('keydown', event => {
@@ -30,10 +33,14 @@
     if (expanded() && !nav.contains(event.target)) close();
   });
 
-  // Reset the disclosure when rotation or zoom restores the desktop links.
+  // Preserve a focused desktop link when zoom or rotation narrows the page.
   if (typeof ResizeObserver !== 'undefined') {
     new ResizeObserver(() => {
-      if (expanded() && !toggle.getClientRects().length) close();
+      if (!toggle.getClientRects().length) {
+        if (expanded()) close();
+      } else if (links.contains(document.activeElement)) {
+        toggle.setAttribute('aria-expanded', 'true');
+      }
     }).observe(toggle);
   }
   if (links.contains(document.activeElement)) toggle.setAttribute('aria-expanded', 'true');

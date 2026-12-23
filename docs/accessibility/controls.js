@@ -5,8 +5,23 @@ async function controls(page) {
   await page.keyboard.press('Tab');
   const toggle = page.locator('.nav-toggle');
   if (await toggle.isVisible()) {
+    // Finish with keyboard interaction so :focus-visible reflects the
+    // modality under test when we measure the radio outline below.
+    await toggle.click();
+    await page.locator('#nav-menu').waitFor({ state: 'visible', timeout: 3000 });
+    await toggle.click();
+    if (await page.locator('#nav-menu').isVisible() || await toggle.getAttribute('aria-expanded') !== 'false') {
+      throw Error('Pointer did not close navigation');
+    }
     await toggle.press('Enter');
+    if (!(await toggle.evaluate(b => b === document.activeElement && b.getAttribute('aria-expanded') === 'true'))) {
+      throw Error('Opening navigation should keep focus on the expanded button');
+    }
+    await page.keyboard.press('Tab');
     await page.locator('#nav-menu a:focus').waitFor({ timeout: 3000 });
+    if (!(await page.locator('#nav-menu a').first().evaluate(a => a === document.activeElement))) {
+      throw Error('Tab did not reach the first navigation link');
+    }
     if (await page.locator('#nav-menu').evaluate(e => !!e.closest('dialog, [role=dialog]'))) {
       throw Error('Navigation links must stay in their navigation landmark');
     }
@@ -14,12 +29,6 @@ async function controls(page) {
     if (await page.locator('#nav-menu').isVisible() || !(await toggle.evaluate(b =>
       b.getAttribute('aria-expanded') === 'false' && b === document.activeElement))) {
       throw Error('Navigation did not close and restore focus');
-    }
-    await toggle.click();
-    await page.locator('#nav-menu').waitFor({ state: 'visible', timeout: 3000 });
-    await toggle.click();
-    if (await page.locator('#nav-menu').isVisible() || await toggle.getAttribute('aria-expanded') !== 'false') {
-      throw Error('Pointer did not close navigation');
     }
   }
   const checks = await page.evaluate(() => {
