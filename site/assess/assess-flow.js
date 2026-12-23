@@ -17,6 +17,8 @@
   let answers = {};
   let assessmentStarted = false;
   let activeJurisdiction = "eu";
+  let interaction = 0;
+  let pointerActivation = false;
 
   function escapeHtml(value) {
     return String(value).replace(/[&<>'"]/g, character => ({
@@ -150,8 +152,16 @@
   // and Firefox, processing the removal sometimes took over 100 ms.
   // Never override a user who has already moved to another control.
   function focusNewView(target, focus = () => target.focus()) {
+    // A delayed scroll can move the next tap target between pointerup and
+    // click. Complete a pointer transition in the original gesture instead.
+    if (pointerActivation) {
+      focus();
+      return;
+    }
+    const started = interaction;
     const from = document.activeElement;
     requestAnimationFrame(() => setTimeout(() => {
+      if (interaction !== started) return;
       if (document.activeElement !== from && document.activeElement !== document.body) return;
       if (target.isConnected && target.getClientRects().length) focus();
     }, 200));
@@ -462,6 +472,16 @@
       configurable: true,
     });
 
+    // Cancel pending focus as soon as a new gesture starts, even before
+    // the next control receives focus. Keyboard and virtual clicks have
+    // a click count of zero.
+    function recordInteraction(event) {
+      interaction++;
+      pointerActivation = event.type === "click" && event.detail > 0;
+    }
+    for (const name of ["pointerdown", "keydown", "click"]) {
+      document.addEventListener(name, recordInteraction, true);
+    }
     document.addEventListener("keydown", handleKeydown);
 
     const readShared = () => {

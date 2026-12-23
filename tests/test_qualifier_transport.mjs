@@ -116,8 +116,10 @@ try {
       let link;
       const nodes = new Map();
       const timers = [];
+      const capture = {};
       const document = {
-        addEventListener() {}, querySelectorAll() { return []; },
+        addEventListener(type, listener, capturing) { if (capturing) capture[type] = listener; },
+        querySelectorAll() { return []; },
         getElementById(id) {
           if (!nodes.has(id)) {
             nodes.set(id, { style: {}, classList: { add() {}, remove() {} },
@@ -171,6 +173,13 @@ try {
       next.focus();
       timers.splice(0).forEach(callback => callback());
       assert.equal(document.activeElement, next, 'delayed focus respects a subsequent choice');
+      context.resetAssessment();
+      capture.pointerdown({ type: 'pointerdown' });
+      timers.splice(0).forEach(callback => callback());
+      assert.equal(document.activeElement, next, 'focus cannot scroll a tap target out from under a finger');
+      capture.click({ type: 'click', detail: 1 });
+      context.resetAssessment();
+      assert.equal(document.activeElement, nodes.get('jur-eu'), 'pointer navigation focuses immediately');
     }
     console.log('Regional ' + page + ': all 3 regions transmit paths only, restore omissions and reset.');
   }
