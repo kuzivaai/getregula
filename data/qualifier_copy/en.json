@@ -291,7 +291,7 @@
   "englishOnlyCue": "",
   "thousandsSep": ",",
   "proof": {
-    "tests": "{tests} tests, re-run on every change",
+    "tests": "{tests} tests collected by pytest",
     "security": "security findings disclosed by tool and scope",
     "deps": "zero dependencies in the core",
     "upload": "the local core does not upload scanned files",

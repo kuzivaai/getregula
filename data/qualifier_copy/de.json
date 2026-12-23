@@ -291,7 +291,7 @@
   "englishOnlyCue": "(auf Englisch)",
   "thousandsSep": ".",
   "proof": {
-    "tests": "{tests} Tests, bei jeder Änderung erneut ausgeführt",
+    "tests": "{tests} von pytest erfasste Tests",
     "security": "Sicherheitsbefunde nach Werkzeug und Umfang offengelegt",
     "deps": "null Abhängigkeiten im Kern",
     "upload": "der lokale Kern lädt gescannte Dateien nicht hoch",

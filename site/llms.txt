@@ -1,7 +1,7 @@
 # Regula
 
 > Open-source CLI reporting code-observable AI-governance indicators across 3 jurisdiction reference sets. It maps findings to 13 framework references for contextual human review; it does not determine legal classification or compliance. The core install has no required third-party runtime dependencies. Optional features may add dependencies or network access. Install: `pipx install git+https://github.com/kuzivaai/getregula.git@main`.
-> **Not affiliated with Regula Forensics** (regula.com, identity verification). This is the Regula AI-governance CLI. Its public source is on GitHub; the Pages site is currently unavailable.
+> **Not affiliated with Regula Forensics** (regula.com, identity verification). This is the Regula AI-governance CLI. The source is on GitHub. The browser assessment is available at https://getregula.com/assess/.
 
 Regula combines two approaches: (1) static code analysis for risk patterns, dependency security, credential exposure, and bias indicators, and (2) questionnaire-based assessment for organisational obligations code cannot verify (Articles 9, 17, 27, 72). Multi-jurisdiction: use `--jurisdictions eu,korea,colorado` to map findings to all three regulatory frameworks simultaneously. It explicitly documents what it cannot do -- see docs/what-regula-does-not-do.md.
 

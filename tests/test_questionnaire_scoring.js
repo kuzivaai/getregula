@@ -59,6 +59,31 @@ const ALL_QUESTION_IDS = {
     "co_adverse_outcome", "co_consumer_rights"],
 };
 
+const ui = require(path.join(root, "site", "assess", "decision-ui.js"));
+
+// The view translates machine states without changing the exported decision.
+for (const [locale, labels] of Object.entries({
+  en: ["No answer provided", "Not sure", "Conflicting answers"],
+  de: ["Keine Angabe", "Unsicher", "Widersprüchliche Angaben"],
+  "pt-br": ["Sem resposta", "Não sei", "Respostas conflitantes"],
+})) {
+  const result = adapters.evaluateQuestionnaireDecision("eu", {}, NOW);
+  const reasons = ["absent", "explicit_unknown", "contradictory"];
+  result.unresolved_predicates = reasons.map(reason => ({
+    ...result.unresolved_predicates[0], reason,
+  }));
+  const original = JSON.stringify(result);
+  const detailsElement = {};
+  ui.renderQuestionnaireResult(result, {
+    locale, detailsElement, nextElement: {}, tierElement: { querySelector: () => null },
+  });
+  for (const label of labels) {
+    check(detailsElement.innerHTML.includes(label), locale + " shows " + label);
+  }
+  check(!detailsElement.innerHTML.includes("explicit_unknown"), locale + " hides status codes");
+  equal(JSON.stringify(result), original, locale + " leaves the decision unchanged");
+}
+
 for (const jurisdiction of ["eu", "kr", "co"]) {
   const missing = adapters.evaluateQuestionnaireDecision(jurisdiction, {}, NOW);
   equal(missing.result_type, "insufficient_information",

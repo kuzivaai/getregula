@@ -74,7 +74,7 @@ In plain English: give Regula a source-code folder and answer questions about ho
 
 | If you want to… | Start here |
 |---|---|
-| Explore the questions without installing anything | The browser assessment source is in [`site/assess/`](site/assess/). The public Pages deployment is currently unavailable; when restored, it records declared context for review but does not inspect your repository or make a legal determination. |
+| Explore the questions without installing anything | Open the [browser assessment](https://getregula.com/assess/) to record deployment details for review. The questionnaire does not inspect your repository or make a legal determination. [View source](site/assess/). |
 | Check a local codebase | Follow the [Quick start](#quick-start), then run `regula check .`. |
 | Evaluate Regula before adopting it | Follow the [10-minute example journey](examples/cv-screening-app/) and read the [documented limitations and verification evidence](docs/TRUST.md). |
 | Add a repeatable team check | Use the [CI/CD example](#cicd) and review the exit-code policy before making it blocking. |
