@@ -62,8 +62,19 @@ async function controls(page) {
     }
     if (location.pathname.startsWith('/assess/')) {
       boundary('.jurisdiction-btn[aria-pressed=false]');
-      required('.region-other button').click();
+      // A retained scroll offset can leave the focused editor underneath
+      // the sticky menu when the scanner replaces the region picker.
+      const openScanner = required('.region-other button');
+      openScanner.scrollIntoView({ block: 'center', behavior: 'instant' });
+      openScanner.click();
       const input = required('#codeInput');
+      const bounds = input.getBoundingClientRect();
+      const header = required('nav').getBoundingClientRect();
+      const ring = parseFloat(style(input).outlineWidth) + parseFloat(style(input).outlineOffset);
+      if (document.activeElement !== input || bounds.top - ring < header.bottom ||
+          bounds.bottom + ring > innerHeight) {
+        throw Error('Scanner focus is missing or obscured');
+      }
       const placeholder = getComputedStyle(input, '::placeholder');
       if (placeholder.opacity !== '1') throw Error('Review placeholder opacity');
       compare('code placeholder', placeholder.color, surface(input), 4.5);
