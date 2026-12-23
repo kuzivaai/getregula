@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <style>
+      @view-transition { navigation: auto; }
       :root { color-scheme: dark }
       html, body { background: #070711; color: #e2e2f0; margin: 0; font-family: 'DM Sans', system-ui, -apple-system, sans-serif; }
     </style>
@@ -419,14 +420,13 @@
 <main class="shell" role="main" id="main">
 
   <div id="linkStatus" role="alert" tabindex="-1"></div>
-  <noscript>
-    <style>#heroSection .region-choice, #heroSection button, #heroSection .hero-stats { display:none; }</style>
-    <p>Sem JavaScript, confira escopo, funções e finalidade nos guias. Use a CLI local para padrões de código.</p>
+  <div id="assessFallback" role="status">
+    <p>Enquanto a avaliação carrega ou sem JavaScript, confira escopo, funções e finalidade nos guias. Use a CLI local para padrões de código.</p>
     <a href="/guides/" hreflang="en">Guides (EN)</a> · <a href="/product-pt-br.html">CLI</a>
-  </noscript>
+  </div>
 
   <!-- HERO -->
-  <div class="hero" id="heroSection">
+  <div class="hero" id="heroSection" hidden>
     <h1>Verifique uma função de IA por região</h1>
     <p>Escolha onde seu produto é usado. Veja as regras a verificar e as perguntas em aberto. Suas respostas ficam neste navegador até que você as compartilhe.</p>
     <div class="hero-stats"><span>Grátis</span><span>Sem cadastro</span><span>Salve em PDF ou JSON</span></div>

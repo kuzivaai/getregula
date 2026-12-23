@@ -423,6 +423,12 @@
   }
 
   function install(options) {
+    // Keep the static alternatives available until every required module
+    // is usable. A fast click during a cold load must not call an undefined
+    // inline handler or start a form that cannot display its result.
+    if (!window.RegulaLinks || !window.RegulaDecisionAdapters ||
+        !window.RegulaDecisionKernel || !window.RegulaDecisionModel ||
+        !window.RegulaDecisionUI || !window.RegulaReview) return;
     config = options;
 
     window.selectJurisdiction = selectJurisdiction;
@@ -491,6 +497,8 @@
       closed = [];
     });
     selectJurisdiction(activeJurisdiction);
+    byId("assessFallback").hidden = true;
+    byId("heroSection").hidden = false;
     if (readShared()) return;
     const params = new URLSearchParams(window.location.search);
     const jurisdictionFromUrl = params.get("j");

@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <style>
+      @view-transition { navigation: auto; }
       :root { color-scheme: dark }
       html, body { background: #070711; color: #e2e2f0; margin: 0; font-family: 'DM Sans', system-ui, -apple-system, sans-serif; }
     </style>
@@ -420,14 +421,13 @@
 <main class="shell" role="main" id="main">
 
   <div id="linkStatus" role="alert" tabindex="-1"></div>
-  <noscript>
-    <style>#heroSection .region-choice, #heroSection button, #heroSection .hero-stats { display:none; }</style>
-    <p>Without JavaScript, check scope, roles and intended use with the guides. Use the local CLI for code patterns.</p>
+  <div id="assessFallback" role="status">
+    <p>While the assessment loads or without JavaScript, check scope, roles and intended use with the guides. Use the local CLI for code patterns.</p>
     <a href="/guides/" hreflang="en">Guides (EN)</a> · <a href="/product.html">CLI</a>
-  </noscript>
+  </div>
 
   <!-- HERO -->
-  <div class="hero" id="heroSection">
+  <div class="hero" id="heroSection" hidden>
     <h1>Review an AI feature by region</h1>
     <p>Choose where you use your product. Get a list of rules to review and questions to resolve. Your answers stay in this browser unless you share them.</p>
     <div class="hero-stats"><span>Free</span><span>No sign-up</span><span>Save as PDF or JSON</span></div>

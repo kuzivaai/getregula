@@ -105,6 +105,9 @@ try {
   for (const page of ['index', 'de', 'pt-br']) {
     const html = readFileSync('site/assess/' + page + '.html', 'utf8');
     assert.match(html, /<meta name="referrer" content="no-referrer">/);
+    assert.ok(html.includes('id="heroSection" hidden'), 'delay controls until handlers are installed');
+    assert.ok(html.includes('id="assessFallback"'), 'keep static alternatives while loading');
+    assert.ok(html.includes('id="shareNotice"'));
     assert.ok(html.indexOf('id="shareNotice"') < html.indexOf('onclick="copyShareLink()"'));
     assert.ok(!html.includes('review-feedback'));
     for (const j of ['eu', 'kr', 'co']) {
@@ -129,7 +132,7 @@ try {
       };
       context.window = context;
       for (const file of ['assets/answer-link', 'assess/decision-model', 'assess/decision-kernel',
-        'assess/decision-adapters', 'assess/assess-flow']) {
+        'assess/decision-adapters', 'assess/review-context', 'assess/decision-ui', 'assess/assess-flow']) {
         runInNewContext(readFileSync('site/' + file + '.js', 'utf8'), context);
       }
       const config = html.slice(html.indexOf('const JURISDICTION_INFO'), html.indexOf('RegulaAssessFlow.install('));
