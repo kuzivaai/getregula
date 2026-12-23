@@ -187,11 +187,11 @@
     <a href="/" class="nav-brand">Regula</a>
     <button type="button" class="nav-toggle" onclick="const d=document.getElementById('nav-menu');if(d.open){d.close();this.setAttribute('aria-expanded','false')}else{d.show();this.setAttribute('aria-expanded','true')}" aria-label="Men&uuml;" aria-expanded="false">&#9776;</button>
     <dialog id="nav-menu" class="nav-right" aria-label="Site navigation" onclick="if(event.target===this)this.close()" onkeydown="if(event.key==='Escape'){event.preventDefault();this.close()}" onclose="const b=document.querySelector('#nav .nav-toggle');b.setAttribute('aria-expanded','false');b.focus()">
-        <a href="/assess/de.html" title="Einsatzkontext für die Prüfung erfassen">Geltungsbereich prüfen</a>
-        <span class="active">Code prüfen</span>
-        <a href="/coverage-de.html">Abdeckung</a>
-        <a href="/coverage-de.html#methods">Methoden &amp; Grenzen</a>
-        <a href="https://github.com/kuzivaai/getregula">GitHub</a>
+        <a href="/locales/de.html">EU-Kurzcheck</a>
+        <a href="/assess/de.html">Bewertung</a>
+        <span class="active" aria-current="page">Code-Scanner</span>
+        <a href="/coverage-de.html#methods">Methoden und Grenzen</a>
+        <a href="/pricing.html" hreflang="en">Kosten (EN)</a>
         <a href="/">EN</a>
         <span class="active">DE</span>
         <a href="/locales/pt-br.html" hreflang="pt-BR">BR</a>
@@ -200,10 +200,14 @@
 
 <!-- HERO -->
 <main id="main">
-<div class="sec" style="padding:80px 0 0;">
-    <h1 class="sec-head">Was Regula tut</h1>
-    <p class="sec-sub">Die Details hinter den f&uuml;nf Fragen auf der Startseite: wonach der Scanner sucht, was er meldet, wie er l&auml;uft und wo er neben anderen Werkzeugen steht. Nichts davon &auml;ndert, was das Werkzeug feststellen kann. Regula zeigt an, wo Sie hinsehen sollten; es entscheidet nicht &uuml;ber Ihre Risikoklasse, Ihre Pflichten oder Ihre Rechtskonformit&auml;t.</p>
-    <p class="sec-sub"><a href="/locales/de.html">&larr; Zur&uuml;ck zu den f&uuml;nf Fragen</a></p>
+<div class="sec tool-intro">
+    <h1 class="sec-head">Code auf KI-Risikohinweise prüfen</h1>
+    <p class="sec-sub">Prüfen Sie einen Ausschnitt im Browser oder ein Projekt lokal. Funde erfordern eine menschliche Prüfung und belegen keine Rechtskonformität.</p>
+    <div class="brief-actions">
+        <a class="brief-primary" href="/assess/de.html#scanner">Browser-Scanner öffnen <span aria-hidden="true">→</span></a>
+        <a class="brief-link" href="#how">So funktioniert die CLI</a>
+        <a class="brief-link" href="/locales/de.html#quick-check">EU-Kurzcheck</a>
+    </div>
 </div>
 
 <!-- F&Uuml;R WEN IST DAS -->

@@ -80,7 +80,7 @@ def _question(index: int, q: dict) -> str:
     options = "\n".join(
         f'            <span class="qual-opt">'
         f'<input type="radio" id="qual-{qid}-{esc(o["value"])}" '
-        f'name="{qid}" value="{esc(o["value"])}">'
+        f'name="{qid}" value="{esc(o["value"])}" aria-describedby="help-{qid}">'
         f'<label class="qual-face" for="qual-{qid}-{esc(o["value"])}">'
         f'{esc(o["label"])}</label></span>'
         for o in q["options"]
@@ -90,7 +90,7 @@ def _question(index: int, q: dict) -> str:
         f'        <fieldset>\n'
         f'          <legend><span class="qual-n" aria-hidden="true">'
         f'{index}/5</span>{esc(q["legend"])}</legend>\n'
-        f'          <p class="qual-help">{esc(q["help"])}</p>\n'
+        f'          <p class="qual-help" id="help-{qid}">{esc(q["help"])}</p>\n'
         f'          <div class="qual-opts">\n{options}\n          </div>\n'
         f'        </fieldset>\n'
         f'      </li>'
@@ -117,38 +117,59 @@ def render(key: str, copy: dict) -> str:
         f'{esc(item["text"])}</a></li>'
         for item in copy["nojsItems"]
     )
-    # Every target is English. On a localised page the link declares the change
-    # of language, machine-readably here and visibly in the copy table, which is
-    # what scripts/locale_link_audit.py enforces across the site.
-    hl = "" if copy["lang"] == "en" else ' hreflang="en"'
-    cue = esc(copy["englishOnlyCue"])
-    cue = f" {cue}" if cue else ""
-    shorts = "\n".join(
-        f'      <li><a href="{esc(copy["routes"][k]["href"])}"{hl}>'
-        f'{esc(copy["routes"][k]["title"])}{cue}</a>. '
-        f'{esc(copy["routes"][k]["short"])}</li>'
-        for k in ("free", "paid", "consultant")
-    )
+    routes = copy["routes"]
+    # Keep the plain links usable before the questionnaire loads.
     # `</` is escaped so the blob can never terminate its own <script>.
     blob = json.dumps(copy, ensure_ascii=False, sort_keys=True).replace("</", "<\\/")
 
     return f"""{BEGIN}
 {GENERATED_NOTE.format(key=key)}
 <section class="qual-wrap" aria-labelledby="qual-h1">
-  <div class="qual">
-    <p class="qual-audience">{esc(copy["audience"])}</p>
-    <h1 id="qual-h1">{esc(copy["h1"])}</h1>
-    <p class="qual-sub">{esc(copy["sub"])}</p>
-    <p class="qual-meta">{esc(copy["meta"])}</p>
-
+  <div class="brief-intro">
+    <div class="brief-copy">
+      <p class="qual-audience">{esc(copy["audience"])}</p>
+      <h1 id="qual-h1">{esc(copy["h1"])}</h1>
+      <p class="qual-sub">{esc(copy["sub"])}</p>
+      <div class="brief-actions">
+        <a class="brief-primary" href="#quick-check">{esc(copy["start"])} <span aria-hidden="true">↓</span></a>
+        <a class="brief-link" href="{esc(routes["free"]["href"])}">{esc(copy["full"])} <span aria-hidden="true">→</span></a>
+      </div>
+      <p class="qual-meta">{esc(copy["meta"])}</p>
+    </div>
+    <aside class="brief-paper" aria-labelledby="brief-example">
+      <div class="brief-rule"><span id="brief-example">{esc(copy["sample"])}</span>
+        <svg aria-hidden="true" viewBox="0 0 50 28" width="50" height="28" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M1 9 17 1l16 8-16 8zM1 14l16 8 16-8M1 19l16 8 16-8M37 5h12M37 10h8"/>
+        </svg>
+      </div>
+      <h2>{esc(copy["app"])}</h2>
+      <dl>
+        <dt>{esc(copy["signal"])}</dt><dd>{esc(copy["exampleSignal"])}</dd>
+        <dt>{esc(copy["check"])}</dt><dd>{esc(copy["exampleCheck"])}</dd>
+        <dt>{esc(copy["ask"])}</dt><dd>{esc(copy["exampleAsk"])}</dd>
+      </dl>
+    </aside>
+  </div>
+  <div class="qual" id="quick-check" tabindex="-1">
     <form id="qual-form" novalidate>
+      <div class="brief-guide">
+        <h2>{esc(copy["intro"])}</h2>
+        <p>{esc(copy["hint"])}</p>
+        <div class="brief-progress" hidden id="brief-progress">
+          <span id="brief-count" role="status"></span>
+          <progress id="brief-meter" aria-label="{esc(copy["progress"])}" max="5" value="0"></progress>
+        </div>
+        <a class="brief-link" href="{esc(routes["paid"]["href"])}">{esc(routes["paid"]["cta"])} <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="brief-fields">
       <ol class="qual-qs">
 {questions}
       </ol>
       <p class="qual-err" id="qual-error" role="alert" hidden></p>
-      <div class="qual-actions">
+      <div class="qual-actions" id="qual-actions" hidden>
         <button type="submit" class="qual-go">{esc(copy["submit"])}</button>
         <button type="button" class="qual-quiet" id="qual-reset">{esc(copy["reset"])}</button>
+      </div>
       </div>
     </form>
 
@@ -160,13 +181,17 @@ def render(key: str, copy: dict) -> str:
       </ul>
     </div>
 
-    <div class="qual-result" id="qual-result" hidden></div>
-
-    <h2 class="qual-after-h">{esc(copy["afterHeading"])}</h2>
-    <p class="qual-meta">{esc(copy["afterLead"])}</p>
-    <ul class="qual-unsettled">
-{shorts}
-    </ul>
+    <section class="qual-result" id="qual-result" hidden></section>
+    <aside class="brief-research" id="review-feedback" aria-labelledby="review-feedback-title">
+      <div>
+        <h2 id="review-feedback-title">{esc(copy["feedback"])}</h2>
+        <p>{esc(copy["pitch"])}</p>
+      </div>
+      <div>
+        <a class="brief-link" href="mailto:support@getregula.com?subject=Regula%20technical%20review%20feedback">{esc(copy["email"])} <span aria-hidden="true">↗</span></a>
+        <p>{esc(copy["privacy"])}</p>
+      </div>
+    </aside>
   </div>
 </section>
 <script type="application/json" id="qual-copy">{blob}</script>

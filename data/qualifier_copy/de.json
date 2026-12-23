@@ -1,8 +1,8 @@
 {
   "lang": "de",
-  "audience": "Für Gründerinnen, Gründer und Verantwortliche eines KI-Produkts",
-  "h1": "Erreicht die KI-Regulierung Ihr Unternehmen?",
-  "sub": "Fünf Fragen in einfacher Sprache. Sie brauchen weder ein Konto noch eine Installation. Ihr Browser berechnet das Ergebnis. Am Ende erhalten Sie eine Liste dessen, worauf Ihre Antworten hindeuten, und dessen, was ein Mensch noch klären muss.",
+  "audience": "Kostenloser EU-KI-Check",
+  "h1": "Welche KI-Regeln sollten Sie zuerst prüfen?",
+  "sub": "Beantworten Sie fünf Fragen zu Ihrem Produkt. Sie erhalten eine Notiz mit relevanten Vorschriften, offenen Punkten, die ein Mensch noch klären muss, und einer Frage an Ihr Team.",
   "meta": "Regula zeigt an, wo Sie hinsehen sollten. Es entscheidet nicht über Ihre Risikoklasse, Ihre Pflichten oder Ihre Rechtskonformität. Dies ist keine Rechtsberatung.",
   "questions": [
     {
@@ -105,7 +105,7 @@
       ]
     }
   ],
-  "submit": "Zeigen, worauf das hindeutet",
+  "submit": "Prüfnotiz erstellen",
   "reset": "Neu beginnen",
   "nojsTitle": "Diese fünf Fragen brauchen JavaScript, um auszuwerten, worauf sie hindeuten.",
   "nojsLead": "Die Fragen selbst stehen oben und lohnen das Lesen ohnehin. Ohne JavaScript kommen Sie so weiter:",
@@ -147,8 +147,8 @@
   "errorOne": "Eine Frage ist noch unbeantwortet. Sie ist unten hervorgehoben, und „Nicht sicher“ ist eine echte Antwort, wenn Sie es nicht wissen.",
   "errorMany": "{n} Fragen sind noch unbeantwortet. Sie sind unten hervorgehoben, und „Nicht sicher“ ist eine echte Antwort, wenn Sie es nicht wissen.",
   "clearedNotice": "Ihre Antworten wurden gelöscht. Die fünf Fragen stehen wieder bereit.",
-  "resultHeading": "Worauf Ihre Antworten hindeuten",
-  "ledeIn": "Nachfolgend steht, worauf Ihre eigenen Antworten hindeuten und was sie nicht klären können. Nichts davon ist eine Entscheidung über Ihre Risikoklasse oder Ihre Pflichten, denn diese hängen von Tatsachen ab, die fünf Fragen nicht erreichen.",
+  "resultHeading": "Ihre Prüfnotiz",
+  "ledeIn": "Diese Hinweise beruhen auf Ihren Antworten. Prüfen Sie die offenen Punkte.",
   "ledeNoEu": "Nichts von dem, was Sie angegeben haben, verbindet Sie mit dem EU-Markt. Die KI-Verordnung ist daher vielleicht nicht das Erste, worauf Sie schauen sollten. Das ist eine Frage des Anwendungsbereichs und keine Schlussfolgerung; nachfolgend steht, warum sie nicht geklärt ist.",
   "ledeNoAi": "Sie haben angegeben, dass Ihr Produkt keine KI nutzt. Die Verordnung arbeitet mit einer eigenen Definition, die weiter reicht als die meisten erwarten. Das lohnt eine Prüfung statt einer Annahme.",
   "pointsHeading": "Lesenswert, ausgehend von Ihren Angaben",
@@ -220,14 +220,14 @@
     },
     "transparency": {
       "title": "Den Menschen sagen, dass sie es mit KI zu tun haben",
-      "body": "Sie haben angegeben, dass Menschen von KI erzeugte Inhalte sehen oder direkt mit Ihrem System sprechen. Artikel 50 enthält mehrere Transparenzpflichten mit unterschiedlichen Adressaten, Voraussetzungen und Ausnahmen. Sie gelten seit dem {article50}, und für die Kennzeichnungsanforderungen läuft eine Übergangsfrist bis zum {marking}. Ein fehlender Hinweis ist etwas zu Prüfendes, kein Beleg dafür, dass jede Pflicht aus Artikel 50 für Sie gilt.",
+      "body": "Prüfen Sie, ob Menschen mit KI interagieren oder KI-Inhalte sehen. Artikel 50 gilt grundsätzlich seit dem {article50}. Für Anbieter erfasster generativer Systeme, die vor diesem Datum auf dem Markt waren, endete die Übergangsfrist nach Artikel 50 Absatz 2 am {marking}. Prüfen Sie Bedingungen und Ausnahmen.",
       "cite": "Artikel 50",
       "href": "/guides/article-50-transparency.html",
       "linkText": "Artikel 50 Transparenz, im Detail (auf Englisch)"
     },
     "decisions": {
       "title": "Entscheidungen über Menschen sind der strengste Teil",
-      "body": "Sie haben angegeben, dass KI dabei hilft, etwas über eine Person zu entscheiden. Anhang III listet die als hochriskant behandelten Verwendungen auf, und Artikel 6 regelt, wie ein System in einem dieser Bereiche eingestuft wird; diese Pflichten gelten ab dem {annexIII}. Artikel 6 Absatz 3 nennt zudem Voraussetzungen, unter denen ein solches System nicht hochriskant ist, etwa eine eng gefasste verfahrenstechnische Aufgabe oder die Verbesserung des Ergebnisses einer zuvor abgeschlossenen menschlichen Tätigkeit, und bestimmt, dass ein System, das ein Profiling natürlicher Personen vornimmt, stets hochriskant ist. Was davon auf Sie zutrifft, kann diese Seite gerade nicht beantworten.",
+      "body": "Prüfen Sie, ob KI eine Entscheidung über eine Person unterstützt. Anhang III listet die als hochriskant behandelten Verwendungen auf, und Artikel 6 regelt, wie ein System in einem dieser Bereiche eingestuft wird; diese Pflichten gelten ab dem {annexIII}. Artikel 6 Absatz 3 nennt zudem Voraussetzungen, unter denen ein solches System nicht hochriskant ist, etwa eine eng gefasste verfahrenstechnische Aufgabe oder die Verbesserung des Ergebnisses einer zuvor abgeschlossenen menschlichen Tätigkeit, und bestimmt, dass ein System, das ein Profiling natürlicher Personen vornimmt, stets hochriskant ist. Was davon auf Sie zutrifft, kann diese Seite gerade nicht beantworten.",
       "cite": "Artikel 6 Absätze 2 und 3, Anhang III",
       "href": "/guides/article-9-risk-management.html",
       "linkText": "Was hochriskant tatsächlich verlangt (auf Englisch)"
@@ -249,21 +249,21 @@
   ],
   "routes": {
     "free": {
-      "title": "Kostenlos weitermachen",
+      "title": "Eine Region genauer prüfen",
       "price": "Kostenlos, und bleibt kostenlos",
-      "body": "Arbeiten Sie die ausführlichere Bewertung im Browser durch. Sie deckt dasselbe Feld in den Begriffen des Rechtstextes ab und zeigt, woher jede Frage stammt. Kein Konto, und nichts, was Sie eingeben, wird hochgeladen. Ersetzen Sie im Terminalbefehl unten COMMIT_SHA durch den vollständigen öffentlichen Commit-Hash, den Sie geprüft haben. Der Scanner läuft auf Ihrem eigenen Rechner und lädt Ihren Code nicht hoch.",
-      "cmd": "pipx install git+https://github.com/kuzivaai/getregula.git@COMMIT_SHA && regula check .",
-      "cta": "Kostenlose Bewertung öffnen (auf Englisch)",
-      "href": "/assess/",
-      "short": "Kostenlos, im Browser oder im Terminal. Kein Konto, nichts wird hochgeladen."
+      "body": "Wählen Sie die EU, Südkorea oder Colorado. Der ausführliche Fragebogen startet ohne vorherige Antworten und zeigt fehlende Angaben.",
+      "cta": "Bewertung öffnen",
+      "href": "/assess/de.html",
+      "short": "Wählen Sie die EU, Südkorea oder Colorado."
     },
     "paid": {
       "title": "Lokale CLI verwenden",
       "price": "Kostenlos und quelloffen",
-      "body": "Führen Sie dieselben codebeobachtbaren Indikatoren auf Ihrem eigenen Rechner aus. Die CLI erzeugt Text und stabiles JSON, offene Tatsachen und Nachweisvorlagen, ohne gescannte Dateien hochzuladen. Die Ausgabe ist ein Eingang für die Prüfung, keine Konformitätsfeststellung, Zertifizierung oder Rechtsmeinung.",
-      "cta": "Lokale CLI ansehen (auf Englisch)",
-      "href": "/product.html",
-      "short": "Lokale Codebeobachtungen und Nachweisvorlagen. Kostenlos und quelloffen."
+      "body": "Prüfen Sie ein lokales Projekt auf Muster und bereiten Sie Nachweise vor. Ersetzen Sie COMMIT_SHA durch einen geprüften Commit-Hash.",
+      "cta": "Code-Scanner ansehen",
+      "href": "/product-de.html",
+      "short": "Lokale Codebeobachtungen und Nachweisvorlagen. Kostenlos und quelloffen.",
+      "cmd": "pipx install git+https://github.com/kuzivaai/getregula.git@COMMIT_SHA && regula check ."
     },
     "consultant": {
       "title": "Unabhängige Prüfung einholen",
@@ -282,8 +282,6 @@
   "shareHint": "Wer diesen Link erhält, kann Ihre fünf Antworten lesen.",
   "shareLabel": "Link zu diesen Antworten kopieren",
   "shareDone": "Link kopiert",
-  "afterHeading": "Was nach Ihren Antworten passiert",
-  "afterLead": "Drei nächste Schritte, jeweils mit ihren Grenzen beschrieben.",
   "devHeading": "Wenn Sie mit einem Terminal vertraut sind",
   "devBody": "Dieselben Indikatoren gibt es als lokalen Befehl. Er liest Dateien auf Ihrem Rechner und lädt sie nicht hoch. Unten steht echte Ausgabe aus der eingecheckten Testvorlage, bei jedem Build von den eigenen Prüfungen des Projekts reproduziert, keine Nachbildung. Beachten Sie, wie er mit einer ungeklärten Frage umgeht: Er benennt die benötigten Tatsachen, statt eine Klasse zu raten.",
   "errorNone": "Sie haben noch nichts beantwortet. Beginnen Sie mit der ersten Frage; „Nicht sicher“ ist eine echte Antwort, wenn Sie es nicht wissen.",
@@ -297,5 +295,32 @@
     "upload": "der lokale Kern lädt gescannte Dateien nicht hoch",
     "trustLabel": "Trust Pack",
     "trustHref": "https://github.com/kuzivaai/getregula/blob/main/docs/TRUST.md"
+  },
+  "start": "Kostenlos starten",
+  "full": "Ausführliche Prüfung nach Region",
+  "sample": "Beispiel einer Prüfnotiz",
+  "app": "KI im Kundenchat",
+  "signal": "Angegebene Nutzung",
+  "exampleSignal": "Kunden chatten direkt mit einem KI-Assistenten.",
+  "check": "Vorschrift prüfen",
+  "exampleCheck": "Artikel 50 der EU-KI-Verordnung. Prüfen Sie, ob ein Hinweis nötig ist und welche Ausnahmen gelten.",
+  "ask": "Frage an Ihr Team",
+  "exampleAsk": "Was sehen neue Kunden vor ihrer ersten Nachricht?",
+  "intro": "Ihr Produkt",
+  "hint": "Kein Konto nötig. Ihre Antworten bleiben im Browser. Bei offenen Fragen wählen Sie „Unsicher“.",
+  "progress": "beantwortet",
+  "download": "Notiz speichern (.txt)",
+  "edit": "Antworten ändern",
+  "feedback": "Wäre eine einmalige technische Prüfung hilfreich?",
+  "pitch": "Wir prüfen, ob sich kostenpflichtige Hilfe bei einer Kundenfrage zu einer KI-Funktion lohnt. Was haben Sie versucht, was ist offen und was wäre Ihnen die Hilfe wert, wenn überhaupt?",
+  "email": "Feedback per E-Mail",
+  "privacy": "Nur zur Bedarfsermittlung. Keine Buchung oder Kosten. Der Entwurf enthält keine Antworten. Bitte keine Codeauszüge, personenbezogenen Daten oder Kundendaten senden.",
+  "asks": {
+    "scope": "Wo werden Produkt und Ergebnisse genutzt? Prüfen Sie die Einsatzorte oder fragen Sie Ihre Kunden.",
+    "ai": "Welche Funktion nutzt KI und wie verarbeitet sie Eingaben? Prüfen Sie die Anbieterunterlagen.",
+    "decision": "Welche Entscheidung über eine Person kann die Funktion beeinflussen? Besprechen Sie einen fiktiven Fall mit der verantwortlichen Person.",
+    "role": "Unter wessen Namen wird das Produkt angeboten und wer bestimmt den Zweck? Prüfen Sie den Vertrag.",
+    "chat": "Was sehen Menschen beim ersten Kontakt mit der KI? Speichern Sie einen Screenshot aus einem Testkonto.",
+    "purpose": "Wozu dient die Funktion und wer nutzt ihre Ergebnisse? Beschreiben Sie einen Ablauf ohne Kundendaten."
   }
 }

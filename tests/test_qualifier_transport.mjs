@@ -54,6 +54,7 @@ function visit(html, url) {
   return {
     restored: () => [...controls.values()].filter(input => input.checked).map(input => input.value),
     hasResult: () => document.getElementById('qual-result').hidden === false,
+    edit() { document.getElementById("qual-form").change(); },
     share() {
       examples.forEach((value, i) => { controls.get('q' + (i + 1) + ':' + value).checked = true; });
       document.getElementById('qual-form').submit({ preventDefault() {} });
@@ -81,6 +82,8 @@ try {
       const reader = visit(html, validLink);
       assert(reader.hasResult());
       assert.deepEqual(reader.restored(), examples);
+      reader.edit();
+      assert(!reader.hasResult(), "Editing answers must hide the old result");
     }
     const empty = visit(html, endpoint); assert(!empty.hasResult()); assert.deepEqual(empty.restored(), []);
     console.log(page + ': new link stays out of HTTP; new and legacy links restore choices.');

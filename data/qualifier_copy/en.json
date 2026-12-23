@@ -1,8 +1,8 @@
 {
   "lang": "en",
-  "audience": "For founders and people responsible for an AI product",
-  "h1": "Does AI regulation reach your business?",
-  "sub": "Five questions, in plain words. No account or installation needed. Your browser works out the result. At the end you get a list of what your answers point at and what a person still has to settle.",
+  "audience": "Free EU AI Act check",
+  "h1": "Which AI rules should you check first?",
+  "sub": "Answer five questions about your product. Get a review note with relevant rules, what a person still has to settle and a question to take to your team.",
   "meta": "Regula indicates where to look. It does not decide your risk tier, your obligations, or whether you comply. This is not legal advice.",
   "questions": [
     {
@@ -105,7 +105,7 @@
       ]
     }
   ],
-  "submit": "Show me what this points at",
+  "submit": "Get my review note",
   "reset": "Start again",
   "nojsTitle": "These five questions need JavaScript to work out what they point at.",
   "nojsLead": "The questions themselves are above and they are worth reading either way. To get the rest without JavaScript:",
@@ -147,8 +147,8 @@
   "errorOne": "One question is still unanswered. It is highlighted below, and “Not sure” is a real answer if you do not know.",
   "errorMany": "{n} questions are still unanswered. They are highlighted below, and “Not sure” is a real answer if you do not know.",
   "clearedNotice": "Your answers have been cleared. The five questions are ready again.",
-  "resultHeading": "What your answers point at",
-  "ledeIn": "Below is what your own answers point at, and what they cannot settle. None of it is a decision about your risk tier or your obligations, because those depend on facts that five questions cannot reach.",
+  "resultHeading": "Your review note",
+  "ledeIn": "Use these pointers to decide what to verify. They come from your answers alone.",
   "ledeNoEu": "Nothing you have told us connects you to the EU market, so the EU AI Act may not be the first thing to look at. That is a scoping question rather than a conclusion, and what follows says why it is not settled.",
   "ledeNoAi": "You have said your product does not use AI. The Act works from its own definition, which is broader than most people expect, so this is worth checking rather than assuming.",
   "pointsHeading": "Worth reading, based on what you said",
@@ -220,14 +220,14 @@
     },
     "transparency": {
       "title": "Telling people they are dealing with AI",
-      "body": "You said people see AI-produced content or talk to your system directly. Article 50 sets out several transparency duties with different actors, conditions and exceptions. They have applied since {article50}, and the marking requirements carry a grace period to {marking}. A missing disclosure is something to review, not proof that every Article 50 duty applies to you.",
+      "body": "Check whether people interact with AI or see AI-generated content. Article 50 generally applies from {article50}. For providers of covered generative systems already on the market before that date, the Article 50(2) transition ended on {marking}. Check the conditions and exceptions for your use.",
       "cite": "Article 50",
       "href": "/guides/article-50-transparency.html",
       "linkText": "Article 50 transparency, in detail"
     },
     "decisions": {
       "title": "Decisions about people are the strictest part",
-      "body": "You said AI helps decide something about a person. Annex III lists the uses treated as high risk and Article 6 sets out how a system in one of those areas is classified; those obligations apply from {annexIII}. Article 6(3) also sets out conditions under which such a system is not high risk, including a narrow procedural task or improving the result of a previously completed human activity, and it states that a system performing profiling of natural persons is always high risk. Which of these describes you is exactly what this page cannot answer.",
+      "body": "Check whether AI helps make a decision about someone. Annex III lists the uses treated as high risk and Article 6 sets out how a system in one of those areas is classified; those obligations apply from {annexIII}. Article 6(3) also sets out conditions under which such a system is not high risk, including a narrow procedural task or improving the result of a previously completed human activity, and it states that a system performing profiling of natural persons is always high risk. Which of these describes you is exactly what this page cannot answer.",
       "cite": "Article 6(2) and 6(3), Annex III",
       "href": "/guides/article-9-risk-management.html",
       "linkText": "What high-risk actually requires"
@@ -249,21 +249,21 @@
   ],
   "routes": {
     "free": {
-      "title": "Keep going, free",
+      "title": "Check a region in detail",
       "price": "Free, and it stays free",
-      "body": "Work through the fuller assessment in your browser. It asks the same ground in the law's own terms and shows where each question comes from. No account, and nothing you enter is uploaded. If you use the terminal command below, replace COMMIT_SHA with the full public commit hash you reviewed. The scanner runs on your own machine and does not upload your code.",
-      "cmd": "pipx install git+https://github.com/kuzivaai/getregula.git@COMMIT_SHA && regula check .",
-      "cta": "Open the free assessment",
+      "body": "Choose the EU, South Korea or Colorado. The longer questionnaire starts fresh and lists the facts you still need.",
+      "cta": "Open the assessment",
       "href": "/assess/",
-      "short": "Free, in your browser or your terminal. No account, nothing uploaded."
+      "short": "Choose the EU, South Korea or Colorado."
     },
     "paid": {
       "title": "Use the local CLI",
       "price": "Free and open source",
-      "body": "Run the same code-observable indicators on your own machine. The CLI produces text and stable JSON output, unresolved facts, and evidence scaffolds without uploading scanned files. Its output is an input to review, not a compliance determination, certification or legal opinion.",
-      "cta": "See the local CLI",
+      "body": "Scan a local project for patterns and prepare evidence for a reviewer. Replace COMMIT_SHA with a reviewed commit hash.",
+      "cta": "Explore the code scanner",
       "href": "/product.html",
-      "short": "Local code observations and evidence scaffolds. Free and open source."
+      "short": "Local code observations and evidence scaffolds. Free and open source.",
+      "cmd": "pipx install git+https://github.com/kuzivaai/getregula.git@COMMIT_SHA && regula check ."
     },
     "consultant": {
       "title": "Get independent review",
@@ -282,8 +282,6 @@
   "shareHint": "Anyone you share this link with can read your five answers.",
   "shareLabel": "Copy a link to these answers",
   "shareDone": "Link copied",
-  "afterHeading": "What happens after you answer",
-  "afterLead": "Three next steps, each described with its limits.",
   "devHeading": "If you are comfortable with a terminal",
   "devBody": "The same indicators are available as a local command. It reads files on your machine and does not upload them. Below is real output from the committed test fixture, reproduced on every build by the project's own checks, not a mock-up. Note what it does with an unresolved question: it names the facts it needs rather than guessing a tier.",
   "errorNone": "You have not answered anything yet. Start with the first question, and “Not sure” is a real answer if you do not know.",
@@ -297,5 +295,32 @@
     "upload": "the local core does not upload scanned files",
     "trustLabel": "trust pack",
     "trustHref": "https://github.com/kuzivaai/getregula/blob/main/docs/TRUST.md"
+  },
+  "start": "Start the free check",
+  "full": "Full assessment by region",
+  "sample": "Example review note",
+  "app": "AI support chat",
+  "signal": "Reported use",
+  "exampleSignal": "Customers chat directly with an AI assistant.",
+  "check": "Rule to review",
+  "exampleCheck": "EU AI Act, Article 50. Check whether a disclosure is needed and which exceptions apply.",
+  "ask": "Ask your team",
+  "exampleAsk": "What does a new customer see before they send their first message?",
+  "intro": "Your product",
+  "hint": "No sign-up. Answers stay in your browser. Choose “Not sure” if you need to check.",
+  "progress": "answered",
+  "download": "Save note (.txt)",
+  "edit": "Edit answers",
+  "feedback": "Would a one-off technical review help?",
+  "pitch": "We’re exploring paid help with one customer question about an AI feature. What did you try, what is still unclear and what would you pay, if anything?",
+  "email": "Give feedback by email",
+  "privacy": "Research only. No booking or charge. The draft includes no answers. Leave out code, personal data and customer details.",
+  "asks": {
+    "scope": "Where is the product used, and where do people use its output? Check a deployment record or ask your customer.",
+    "ai": "Which feature uses AI, and what does it do with its input? Check the supplier’s documentation.",
+    "decision": "Which decision about a person can this feature influence? Walk through a fictional case with the person responsible.",
+    "role": "Whose name is on the product, and who decides how it will be used? Check your agreement with the supplier.",
+    "chat": "What do people see when they first encounter the AI? Save a screenshot from a test account.",
+    "purpose": "What is this feature meant to do, and who uses its output? Write down one real workflow without customer data."
   }
 }
