@@ -844,7 +844,12 @@ function startScanner() {
   document.getElementById("resultsSection").classList.remove("active");
   document.getElementById("scannerSection").style.display = "block";
   document.getElementById("scanError").style.display = "none";
-  document.getElementById("codeInput").focus();
+  // Discard the old view's scroll position. Keep the instructions in
+  // view when they fit and reveal the editor on shorter screens.
+  const editor = document.getElementById("codeInput");
+  editor.focus({ preventScroll: true });
+  window.scrollTo({ top: 0, behavior: "instant" });
+  editor.scrollIntoView({ block: "nearest", behavior: "instant" });
 }
 
 function backToHero() {
