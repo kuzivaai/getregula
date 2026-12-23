@@ -118,7 +118,45 @@ async function controls(page) {
   if (new URL(page.url()).pathname.startsWith('/assess/')) {
     await checkResultAnnouncements(page);
   }
+  if (await page.locator('#qual-form').count()) {
+    const viewport = page.viewportSize();
+    try {
+      await checkAnswerVisibility(page);
+    } finally {
+      await page.setViewportSize(viewport);
+      await page.emulateMedia({ reducedMotion: null });
+    }
+  }
   return checks;
+}
+
+// The browser scrolls the native radio into view. The adjacent label is what
+// a sighted keyboard user actually sees, including its focus outline.
+async function checkAnswerVisibility(page) {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const landscape = page.viewportSize().width > 1000;
+  await page.setViewportSize(landscape ? { width: 844, height: 390 } : { width: 360, height: 740 });
+  await page.locator('.brief-copy .brief-primary').press('Enter');
+  await page.keyboard.press('Tab');
+  for (const group of await page.locator('.qual-opts').all()) {
+    await page.keyboard.press('Tab');
+    const options = await group.locator('input[type=radio]').all();
+    for (const [index, input] of options.entries()) {
+      if (index) await page.keyboard.press('ArrowRight');
+      await input.evaluate(radio => {
+        const face = radio.nextElementSibling;
+        const bounds = face.getBoundingClientRect();
+        const header = document.querySelector('nav').getBoundingClientRect();
+        const style = getComputedStyle(face);
+        const ring = parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset);
+        if (radio !== document.activeElement || style.outlineStyle === 'none' || ring <= 0 ||
+            bounds.top - ring < header.bottom || bounds.bottom + ring > innerHeight) {
+          throw Error('Missing or obscured keyboard focus: ' + radio.id);
+        }
+      });
+    }
+    await page.keyboard.press('Space');
+  }
 }
 
 // Focus is the announcement for both reports. A second live region repeats
