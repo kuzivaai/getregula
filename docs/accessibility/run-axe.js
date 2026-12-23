@@ -89,9 +89,22 @@ const VIEWPORTS = [
       await page.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {});
       await page.waitForTimeout(1000);
       const axe = await new AxeBuilder({ page }).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
+      // A table or code sample can extend past the page edge even when axe
+      // reports no violations. Allow local scrolling inside the component.
+      const overflow = [];
+      for (const width of vp.name === 'mobile' ? [vp.width, 320] : [vp.width]) {
+        if (width !== vp.width) await page.setViewportSize({ width, height: vp.height });
+        const extra = await page.evaluate(async () => {
+          await document.fonts.ready;
+          const root = document.documentElement;
+          return root.scrollWidth - root.clientWidth;
+        });
+        if (extra > 0) overflow.push({ width, extra });
+      }
       results.push({
         page: p,
         viewport: vp.name,
+        overflow,
         violations: axe.violations.length,
         violationRules: axe.violations.map(v => ({ id: v.id, impact: v.impact, description: v.description, nodes: v.nodes.length, sampleTargets: v.nodes.slice(0,2).map(n=>n.target.join(' ')) })),
         passes: axe.passes.length,
@@ -119,7 +132,7 @@ const VIEWPORTS = [
   const report = JSON.stringify(results, null, 2);
   console.log(report);
   if (process.env.AXE_REPORT) fs.writeFileSync(process.env.AXE_REPORT, report + '\n');
-  const failures = results.filter(result => result.error || result.violations > 0);
+  const failures = results.filter(result => result.error || result.violations > 0 || result.overflow.length > 0);
   const pageCount = new Set(results.map(r => r.page)).size;
   console.error(`Audited ${pageCount} canonical pages at ${VIEWPORTS.length} viewport(s) `
     + `(${results.length} runs); ${failures.length} failed.`);

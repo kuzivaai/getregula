@@ -179,6 +179,7 @@
 
         <p>We scanned PyTorch, HuggingFace Transformers, LangChain, LlamaIndex, and CrewAI &mdash; five frameworks with a combined 492,717 GitHub stars and 19,426 source files. Together they power most of what ships as AI in production today, from model training and serving to agent orchestration and retrieval-augmented generation.</p>
 
+        <div class="table-scroll" role="region" aria-label="Frameworks and source files examined" tabindex="0">
         <table>
             <thead>
                 <tr>
@@ -234,6 +235,7 @@
                 </tr>
             </tbody>
         </table>
+        </div>
 
         <a href="/guides/">Guides</a>
         <p>Scanned with <a href="https://github.com/kuzivaai/getregula">Regula v1.7.0</a> (389 risk patterns across EU AI Act, OWASP LLM Top 10, and OWASP Agentic Security). Under 4 seconds per framework except PyTorch (7,010 files, ~30 minutes).</p>
@@ -244,6 +246,7 @@
 
         <p>562 findings across 19,426 source files. AI security accounted for 54.1%, followed by agent autonomy (18.5%), high risk (14.2%), limited risk (10.1%), and credential exposure (3.0%). No prohibited-practice patterns were found in this scan. <a href="https://github.com/kuzivaai/getregula/tree/main/benchmarks/results/framework_scan_2026_04">Checked-in scan results</a>.</p>
 
+        <div class="table-scroll" role="region" aria-label="Scan findings by framework" tabindex="0">
         <table>
             <thead>
                 <tr>
@@ -292,6 +295,7 @@
                 </tr>
             </tbody>
         </table>
+        </div>
         <p><a href="https://github.com/kuzivaai/getregula/tree/main/benchmarks/results/framework_scan_2026_04">Source data for this table</a>.</p>
 
         <p>Compare this to the <a href="/blog/blog-scanning-10-ai-apps.html">application-level scan</a>: when we scanned 10 AI apps, agent autonomy was the top category at 56.6%. In frameworks, AI security dominates at 54.1%. That makes sense. Frameworks handle the plumbing (model loading, data serialization, API wiring). Applications make the deployment decisions.</p>
