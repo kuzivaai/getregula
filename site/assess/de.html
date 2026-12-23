@@ -205,7 +205,7 @@
         margin-top: 32px; padding: 20px; background: var(--bg-card);
         border: 1px solid var(--border); border-radius: var(--radius);
       }
-      .export-section h3 { font-size: 0.95rem; margin-bottom: 12px; }
+      .export-section h2, .export-section h3 { font-size: 0.95rem; margin-bottom: 12px; }
       .export-buttons { display: flex; gap: 10px; flex-wrap: wrap; }
 
       /* Shareable link */
@@ -327,18 +327,19 @@
 
 <nav class="nav" id="nav" aria-label="Hauptnavigation">
     <a href="/locales/de.html" class="nav-brand">Regula</a>
-    <button type="button" class="nav-toggle" onclick="const d=document.getElementById('nav-menu');if(d.open){d.close();this.setAttribute('aria-expanded','false')}else{d.show();this.setAttribute('aria-expanded','true')}" aria-label="Menü" aria-expanded="false">&#9776;</button>
-    <dialog id="nav-menu" class="nav-right" aria-label="Seitennavigation" onclick="if(event.target===this)this.close()" onkeydown="if(event.key==='Escape'){event.preventDefault();this.close()}" onclose="const b=document.querySelector('#nav .nav-toggle');b.setAttribute('aria-expanded','false');b.focus()">
+    <button type="button" class="nav-toggle" hidden aria-controls="nav-menu" aria-label="Menü" aria-expanded="false">&#9776;</button>
+    <div id="nav-menu" class="nav-right">
         <a href="/locales/de.html">EU-Kurzcheck</a>
         <span class="active" aria-current="page">Bewertung</span>
         <a href="/product-de.html">Code-Scanner</a>
         <a href="/coverage-de.html#methods">Methoden und Grenzen</a>
         <a href="/pricing.html" hreflang="en">Kosten (EN)</a>
-        <a href="/assess/" hreflang="en">EN</a>
+        <a href="/assess/" hreflang="en" lang="en" aria-label="English (EN)">EN</a>
         <span class="active">DE</span>
-        <a href="/assess/pt-br.html" hreflang="pt-BR">BR</a>
-    </dialog>
+        <a href="/assess/pt-br.html" hreflang="pt-BR" lang="pt-BR" aria-label="Português do Brasil (BR)">BR</a>
+    </div>
 </nav>
+<script src="/assets/navigation.js" defer></script>
 
 <main class="shell" role="main" id="main">
 
@@ -433,7 +434,7 @@
       </div>
     </div>
 
-    <div id="scanProgress" style="display:none;text-align:center;padding:24px;color:var(--text-dim);" aria-live="polite">
+    <div id="scanProgress" style="display:none;text-align:center;padding:24px;color:var(--text-dim);">
       Muster werden gescannt...
     </div>
 
@@ -441,7 +442,8 @@
       <strong>Der Scan konnte nicht abgeschlossen werden.</strong> Ihr Code hat diesen Browser nicht verlassen. Prüfen Sie, ob die Seite vollständig geladen wurde, und versuchen Sie es erneut oder verwenden Sie die CLI. Es wurde kein Ergebnis erzeugt.
     </div>
 
-    <div id="scanResults" tabindex="-1" style="display:none;"></div>
+    <div id="scanResults" tabindex="-1" role="region" aria-labelledby="scanLabel scanTitle"
+         aria-describedby="scanDecisionSummary" style="display:none;"></div>
 
     <div style="margin-top:16px;display:flex;gap:10px;">
       <button type="button" class="btn btn-secondary" onclick="resetScanner()">Löschen</button>
@@ -834,11 +836,13 @@ function invalidateScan() {
   document.getElementById("scanResults").style.display = "none";
   document.getElementById("scanError").style.display = "none";
   document.getElementById("scanProgress").style.display = "none";
+  document.getElementById("scanBtn").removeAttribute("aria-busy");
   document.getElementById("scanBtn").disabled = !document.getElementById("codeInput").value.trim();
 }
 document.getElementById("scanLang").addEventListener("change", invalidateScan);
 
 function startScanner() {
+  const keyboardEntry = document.activeElement.matches(".region-other button:focus-visible");
   document.getElementById("heroSection").style.display = "none";
   document.getElementById("questionnaireSection").style.display = "none";
   document.getElementById("resultsSection").classList.remove("active");
@@ -847,9 +851,17 @@ function startScanner() {
   // Discard the old view's scroll position. Keep the instructions in
   // view when they fit and reveal the editor on shorter screens.
   const editor = document.getElementById("codeInput");
-  editor.focus({ preventScroll: true });
-  window.scrollTo({ top: 0, behavior: "instant" });
-  editor.scrollIntoView({ block: "nearest", behavior: "instant" });
+  function focusEditor() {
+    editor.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: "instant" });
+    editor.scrollIntoView({ block: "nearest", behavior: "instant" });
+  }
+  // Touch entry needs the original gesture to open the on-screen keyboard.
+  if (keyboardEntry && RegulaAssessFlow.focusNewView) {
+    RegulaAssessFlow.focusNewView(editor, focusEditor);
+  } else {
+    focusEditor();
+  }
 }
 
 function backToHero() {
@@ -922,6 +934,8 @@ function runScan() {
   const filename = uploadedFileName || undefined;
 
   // Show progress
+  // A queued live message can arrive after a short scan has finished.
+  document.getElementById("scanBtn").setAttribute("aria-busy", "true");
   document.getElementById("scanProgress").style.display = "block";
   document.getElementById("scanResults").style.display = "none";
   document.getElementById("scanError").style.display = "none";
@@ -943,8 +957,10 @@ function runScan() {
       }
 
       renderScanResults(scanResult);
-      document.getElementById("scanResults").style.display = "block";
-      document.getElementById("scanResults").focus();
+      const report = document.getElementById("scanResults");
+      report.style.display = "block";
+      report.focus({ preventScroll: true });
+      report.scrollIntoView({ block: "start" });
 
     } catch (error) {
       scanResult = null;
@@ -954,6 +970,7 @@ function runScan() {
       console.error("Regula browser scan failed", error);
     } finally {
       document.getElementById("scanProgress").style.display = "none";
+      document.getElementById("scanBtn").removeAttribute("aria-busy");
       document.getElementById("scanBtn").disabled = false;
     }
   }, 50);
@@ -990,9 +1007,9 @@ function renderScanResults(result) {
 
   html += `
     <div class="result-tier ${tierStyles[c.detector_class] || 'tier-minimal'}">
-      <div class="tier-label">CODE-SCAN-ERGEBNIS</div>
-      <div class="tier-name">${tierNames[c.detector_class] || c.detector_class}</div>
-      <div class="tier-desc">${c.message}</div>
+      <div class="tier-label" id="scanLabel">CODE-SCAN-ERGEBNIS</div>
+      <h2 class="tier-name" id="scanTitle">${tierNames[c.detector_class] || c.detector_class}</h2>
+      <div class="tier-desc" lang="en">${c.message}</div>
       ${(c.detector_class === 'article_5_pattern' || c.detector_class === 'annex_iii_pattern') ? '<div class="tier-caveat" style="margin-top:10px;font-size:0.82rem;line-height:1.45;">Dies ist ein <strong>Mustertreffer, keine Feststellung</strong>: Prüfen Sie, ob der markierte Code die beschriebene Praktik tatsächlich umsetzt. Fehlalarme sind möglich; dies ist keine Rechtsberatung.</div>' : ''}
       <div class="tier-caveat" style="margin-top:10px;font-size:0.82rem;line-height:1.45;"><strong>Warum die CLI abweichen kann:</strong> Der Browser prüft eine einzelne Datei ohne Projekt-Richtlinie, Import-Fingerprinting oder deklarierte <code>--domain</code>. Er zeigt rohe Kandidaten; die CLI kann optionale Domänenbefunde zurückstellen, bis Sie diesen Kontext angeben.</div>
       <div style="margin-top:12px;font-size:0.8rem;opacity:0.6;">
@@ -1012,24 +1029,24 @@ function renderScanResults(result) {
 
   // Risk indicators
   if (c.indicators_matched.length > 0 && c.detector_class !== 'no_ai_pattern') {
-    html += `<div class="scan-section-title">Details zu Code-Mustern</div>`;
+    html += `<h2 class="scan-section-title">Details zu Code-Mustern</h2>`;
     if (c.detector_class === 'article_5_pattern') {
       html += `<div class="finding-card severity-critical">
         <div class="finding-header">
-          <div class="finding-title">${c.description}</div>
+          <div class="finding-title" lang="en">${c.description}</div>
           <span class="finding-badge badge-critical">MUSTER NACH ARTIKEL 5</span>
         </div>
-        <div class="finding-desc">${c.message}</div>
-        ${c.exceptions ? `<div class="finding-remediation"><strong>Ausnahmen:</strong> ${c.exceptions}</div>` : ''}
+        <div class="finding-desc" lang="en">${c.message}</div>
+        ${c.exceptions ? `<div class="finding-remediation"><strong>Ausnahmen:</strong> <span lang="en">${c.exceptions}</span></div>` : ''}
         <div class="finding-meta">Zu prüfende Vorschriften: ${c.suggested_provisions.join(', ')} &middot; Zeilen: ${c.match_lines.join(', ')}</div>
       </div>`;
     } else {
       html += `<div class="finding-card severity-${c.detector_class === 'annex_iii_pattern' ? 'high' : 'medium'}">
         <div class="finding-header">
-          <div class="finding-title">${c.category || c.description}</div>
+          <div class="finding-title" lang="en">${c.category || c.description}</div>
           <span class="finding-badge badge-${c.detector_class === 'annex_iii_pattern' ? 'high' : 'medium'}">${c.detector_class === 'annex_iii_pattern' ? 'MUSTER NACH ANHANG III' : 'MUSTER NACH ARTIKEL 50'}</span>
         </div>
-        <div class="finding-desc">${c.description}</div>
+        <div class="finding-desc" lang="en">${c.description}</div>
         <div class="finding-meta">
           Zu prüfende Vorschriften: ${c.suggested_provisions.join(', ')}
           ${c.match_lines.length ? ' &middot; Zeilen: ' + c.match_lines.join(', ') : ''}
@@ -1040,43 +1057,43 @@ function renderScanResults(result) {
 
   // Security findings
   if (result.security.length > 0) {
-    html += `<div class="scan-section-title">Sicherheitsbefunde (Artikel 15)</div>`;
+    html += `<h2 class="scan-section-title">Sicherheitsbefunde (Artikel 15)</h2>`;
     for (const f of result.security) {
       html += `<div class="finding-card severity-${f.severity}">
         <div class="finding-header">
-          <div class="finding-title">${f.description}</div>
+          <div class="finding-title" lang="en">${f.description}</div>
           <span class="finding-badge badge-${f.severity}">${f.severity.toUpperCase()}</span>
         </div>
         <div class="finding-meta">${f.owasp} &middot; Zeile ${f.line}: <code>${escapeHtml(f.matched_line)}</code></div>
-        <div class="finding-remediation">${f.remediation}</div>
+        <div class="finding-remediation" lang="en">${f.remediation}</div>
       </div>`;
     }
   }
 
   // Governance observations
   if (result.observations.length > 0) {
-    html += `<div class="scan-section-title">Governance-Beobachtungen</div>`;
+    html += `<h2 class="scan-section-title">Governance-Beobachtungen</h2>`;
     for (const o of result.observations) {
       html += `<div class="finding-card severity-medium">
         <div class="finding-header">
           <div class="finding-title">Artikel ${o.article}</div>
           <span class="finding-badge badge-medium">PRÜFUNG</span>
         </div>
-        <div class="finding-desc">${o.observation}</div>
+        <div class="finding-desc" lang="en">${o.observation}</div>
       </div>`;
     }
   }
 
   // Bias findings
   if (result.bias.length > 0) {
-    html += `<div class="scan-section-title">Bias-Risikoindikatoren</div>`;
+    html += `<h2 class="scan-section-title">Bias-Risikoindikatoren</h2>`;
     for (const b of result.bias) {
       html += `<div class="finding-card severity-medium">
         <div class="finding-header">
           <div class="finding-title">Artikel ${b.article}</div>
           <span class="finding-badge badge-medium">BIAS-RISIKO</span>
         </div>
-        <div class="finding-desc">${b.observation}</div>
+        <div class="finding-desc" lang="en">${b.observation}</div>
       </div>`;
     }
   }
@@ -1097,7 +1114,7 @@ function renderScanResults(result) {
   // Export
   html += `
     <div class="export-section" style="margin-top:24px;">
-      <h3>Scan-Ergebnisse exportieren</h3>
+      <h2>Scan-Ergebnisse exportieren</h2>
       <div class="export-buttons">
         <button type="button" class="btn btn-secondary" onclick="window.print()">Drucken / Als PDF speichern</button>
         <button type="button" class="btn btn-secondary" onclick="exportScanJSON()">JSON herunterladen</button>
@@ -1125,9 +1142,6 @@ function renderScanResults(result) {
     detailsElement: document.getElementById("scanDecisionDetails"),
     nextElement: document.getElementById("scanDecisionNext"),
   });
-
-  container.focus({ preventScroll: true });
-  container.scrollIntoView({ block: "start" });
 }
 
 function escapeHtml(text) {

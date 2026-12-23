@@ -8154,6 +8154,17 @@
       "reason": "deployed non-claim asset"
     },
     {
+      "stable_id": "website:cb7d385639b4927a",
+      "channel": "website",
+      "source": "site/assets/navigation.js",
+      "destination": "/assets/navigation.js",
+      "discovery_basis": "GitHub Pages workflow uploads tracked site/ as artifact root",
+      "content_kind": "asset",
+      "claim_capable": false,
+      "classification": "non_claim_asset",
+      "reason": "deployed non-claim asset"
+    },
+    {
       "stable_id": "website:3a4e08c1e503e221",
       "channel": "website",
       "source": "site/assets/og-image.png",
@@ -8964,12 +8975,12 @@
       "mcp": 3,
       "package": 2,
       "repository_docs": 46,
-      "website": 102
+      "website": 103
     },
     "classification": {
       "active_product": 784,
       "historical_record": 1,
-      "non_claim_asset": 29
+      "non_claim_asset": 30
     }
   },
   "exclusions": [

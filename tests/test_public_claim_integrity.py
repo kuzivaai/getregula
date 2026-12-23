@@ -257,6 +257,12 @@ def test_the_em_dash_page_list_is_not_empty_and_reaches_the_real_pages():
 
 
 def test_mobile_navigation_supports_pointer_and_escape_close():
+    script = (REPO / "site/assets/navigation.js").read_text(encoding="utf-8")
+    assert "toggle.addEventListener('click'" in script
+    assert "document.addEventListener('click'" in script
+    assert "if (expanded() && !nav.contains(event.target)) close()" in script
+    assert "event.key !== 'Escape'" in script
+    assert "toggle.focus()" in script
     paths = (
         "site/index.html",
         "site/locales/de.html",
@@ -268,11 +274,10 @@ def test_mobile_navigation_supports_pointer_and_escape_close():
     )
     for rel in paths:
         text = (REPO / rel).read_text(encoding="utf-8", errors="replace")
-        assert ".showModal()" not in text, rel
-        assert ".show()" in text, rel
-        assert "event.key==='Escape'" in text, rel
-        assert "event.preventDefault();this.close()" in text, rel
-        assert "b.focus()" in text, rel
+        assert '<script src="/assets/navigation.js" defer>' in text, rel
+        assert 'aria-controls="nav-menu"' in text, rel
+        assert 'aria-expanded="false"' in text, rel
+        assert '<div id="nav-menu"' in text, rel
 
 
 def test_package_description_source_is_readme():

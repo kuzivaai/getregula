@@ -115,18 +115,21 @@ try {
       const location = new URL(endpoint + '?j=' + j);
       let link;
       const nodes = new Map();
+      const timers = [];
       const document = {
         addEventListener() {}, querySelectorAll() { return []; },
         getElementById(id) {
           if (!nodes.has(id)) {
             nodes.set(id, { style: {}, classList: { add() {}, remove() {} },
-              setAttribute() {}, removeAttribute() {}, focus() {}, select() {} });
+              isConnected: true, getClientRects() { return [{}]; },
+              setAttribute() {}, removeAttribute() {}, focus() { document.activeElement = this; }, select() {} });
           }
           return nodes.get(id);
         },
       };
       const context = {
         URLSearchParams, document, location, addEventListener() {},
+        setTimeout(callback) { timers.push(callback); },
         navigator: { clipboard: { async writeText(url) { link = url; } } },
         history: { replaceState(_, unused, url) { location.href = new URL(url, location).href; } },
       };
@@ -160,6 +163,13 @@ try {
       assert.deepEqual({ ...restored }, { [first]: 'unsure' });
       context.resetAssessment();
       assert.equal(nodes.get('shareUrl').value, '');
+      timers.splice(0).forEach(callback => callback());
+      assert.equal(document.activeElement, nodes.get('jur-eu'), 'reset restores region focus');
+      context.resetAssessment();
+      const next = document.getElementById('jur-kr');
+      next.focus();
+      timers.splice(0).forEach(callback => callback());
+      assert.equal(document.activeElement, next, 'delayed focus respects a subsequent choice');
     }
     console.log('Regional ' + page + ': all 3 regions transmit paths only, restore omissions and reset.');
   }

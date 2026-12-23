@@ -30,11 +30,12 @@
 <a href="#main" class="skip-link">Pular para o conteúdo</a>
 <nav class="nav scrolled" id="nav" aria-label="Navegação principal">
     <a href="/" class="nav-brand">Regula</a>
-    <button type="button" class="nav-toggle" onclick="const d=document.getElementById('nav-menu');if(d.open){d.close();this.setAttribute('aria-expanded','false')}else{d.show();this.setAttribute('aria-expanded','true')}" aria-label="Menu" aria-expanded="false">&#9776;</button>
-    <dialog id="nav-menu" class="nav-right" aria-label="Navegação do site" onclick="if(event.target===this)this.close()" onkeydown="if(event.key==='Escape'){event.preventDefault();this.close()}" onclose="const b=document.querySelector('#nav .nav-toggle');b.setAttribute('aria-expanded','false');b.focus()">
-        <a href="/assess/pt-br.html">Avaliar escopo</a><a href="/product-pt-br.html">Revisar código</a><span class="active">Cobertura</span><a href="#methods">Métodos e limites</a><a href="https://github.com/kuzivaai/getregula">GitHub</a><a href="/coverage.html" hreflang="en" lang="en">EN</a><a href="/coverage-de.html" hreflang="de" lang="de">DE</a><span class="active" lang="pt-BR">BR</span>
-    </dialog>
+    <button type="button" class="nav-toggle" hidden aria-controls="nav-menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+    <div id="nav-menu" class="nav-right">
+        <a href="/assess/pt-br.html">Avaliar escopo</a><a href="/product-pt-br.html">Revisar código</a><span class="active">Cobertura</span><a href="#methods">Métodos e limites</a><a href="https://github.com/kuzivaai/getregula">GitHub</a><a href="/coverage.html" hreflang="en" lang="en" aria-label="English (EN)">EN</a><a href="/coverage-de.html" hreflang="de" lang="de" aria-label="Deutsch (DE)">DE</a><span class="active" lang="pt-BR">BR</span>
+    </div>
 </nav>
+<script src="/assets/navigation.js" defer></script>
 <main id="main" class="coverage-main">
     <header class="coverage-hero"><div class="eyebrow">Capacidade, não marketing</div><h1>O que o Regula cobre — e o que não cobre</h1><p>“Cobertura” pode significar lógica de decisão executável, um mapeamento de referências ou um resumo regulatório com data. São capacidades diferentes. Esta página as separa para que você escolha o caminho certo e interprete o resultado com honestidade.</p><div class="updated">Revisado em 26 de agosto de 2026 · capacidades dependem da versão</div></header>
     <section class="coverage-section" aria-labelledby="levels-title"><h2 id="levels-title">Três níveis de cobertura</h2><p class="section-lead">Um nível mais alto não certifica conformidade. Significa que o Regula implementa uma parte maior do caminho de revisão.</p><div class="card-grid">

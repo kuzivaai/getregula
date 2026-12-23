@@ -143,6 +143,19 @@
       escapeHtml(config.copy.storageNotice) + "</p>";
   }
 
+  // Let the old view leave the accessibility tree before moving focus.
+  // Otherwise a screen reader can receive the removal and the new focus
+  // together and silently discard the new announcement. One animation frame
+  // is shorter than the accessibility event batch on some platforms.
+  // Never override a user who has already moved to another control.
+  function focusNewView(target, focus = () => target.focus()) {
+    const from = document.activeElement;
+    setTimeout(() => {
+      if (document.activeElement !== from && document.activeElement !== document.body) return;
+      if (target.isConnected && target.getClientRects().length) focus();
+    }, 100);
+  }
+
   function startAssessment() {
     clearResult();
     byId("linkStatus").textContent = "";
@@ -156,7 +169,7 @@
     byId("resultsSection").classList.remove("active");
     byId("assessIntro").style.display = "block";
     updateAssessIntro();
-    renderQuestion();
+    renderQuestion(true);
   }
 
   function answeredCount() { return Object.keys(answers).length; }
@@ -169,7 +182,7 @@
     return answers[scopeQuestionId()] === "no";
   }
 
-  function renderQuestion() {
+  function renderQuestion(entering = false) {
     const questions = activeQuestions();
     const order = activeDisplayOrder();
     const decisions = decisionCount(activeJurisdiction);
@@ -236,7 +249,8 @@
     const questionText = byId(qId + "-text");
     if (questionText) {
       questionText.setAttribute("tabindex", "-1");
-      questionText.focus();
+      if (entering) focusNewView(questionText);
+      else questionText.focus();
     }
   }
 
@@ -332,7 +346,7 @@
   function reviewOptions() {
     return {
       locale: document.documentElement.lang, questions: activeQuestions(),
-      answers, copy: config.copy, legacy: legacyAnswers,
+      answers, copy: config.copy, legacy: legacyAnswers, focusNewView,
       tierElement: byId("tierResult"), detailsElement: byId("obligationsList"),
     };
   }
@@ -390,7 +404,7 @@
     byId("questionnaireSection").style.display = "none";
     try { window.history.replaceState(null, "", window.location.pathname); } catch (_) { /* disabled */ }
     forgetProgress();
-    byId("jur-eu").focus();
+    focusNewView(byId("jur-eu"));
   }
 
   function handleKeydown(event) {
@@ -512,7 +526,7 @@
   }
 
   return {
-    install,
+    install, focusNewView,
     // Exposed for contract tests: these derive from the adapter at runtime,
     // so a test can assert the split without copying any question list.
     partitionFor,

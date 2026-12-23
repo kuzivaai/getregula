@@ -277,18 +277,19 @@
 <!-- NAV -->
 <nav class="nav" id="nav" aria-label="Hauptnavigation">
     <a href="/locales/de.html" class="nav-brand">Regula</a>
-    <button type="button" class="nav-toggle" onclick="const d=document.getElementById('nav-menu');if(d.open){d.close();this.setAttribute('aria-expanded','false')}else{d.show();this.setAttribute('aria-expanded','true')}" aria-label="Men&uuml;" aria-expanded="false">&#9776;</button>
-    <dialog id="nav-menu" class="nav-right" aria-label="Seitennavigation" onclick="if(event.target===this)this.close()" onkeydown="if(event.key==='Escape'){event.preventDefault();this.close()}" onclose="const b=document.querySelector('#nav .nav-toggle');b.setAttribute('aria-expanded','false');b.focus()">
+    <button type="button" class="nav-toggle" hidden aria-controls="nav-menu" aria-label="Men&uuml;" aria-expanded="false">&#9776;</button>
+    <div id="nav-menu" class="nav-right">
         <span class="active" aria-current="page">EU-Kurzcheck</span>
         <a href="/assess/de.html">Bewertung</a>
         <a href="/product-de.html">Code-Scanner</a>
         <a href="/coverage-de.html#methods">Methoden und Grenzen</a>
         <a href="/pricing.html" hreflang="en">Kosten (EN)</a>
-        <a href="/">EN</a>
+        <a href="/" lang="en" aria-label="English (EN)">EN</a>
         <span class="active">DE</span>
-        <a href="/locales/pt-br.html" hreflang="pt-BR">BR</a>
-    </dialog>
+        <a href="/locales/pt-br.html" hreflang="pt-BR" lang="pt-BR" aria-label="Português do Brasil (BR)">BR</a>
+    </div>
 </nav>
+<script src="/assets/navigation.js" defer></script>
 
 <!-- HERO -->
 <main id="main">

@@ -50,7 +50,7 @@
         box-shadow: 3px 3px #0a2023, 5px 5px #8debd0;
     }
     .nav-brand:hover { color: #a1f3d8; text-decoration: none; }
-    dialog.nav-right {
+    nav .nav-right {
         display: flex;
         align-items: center;
         gap: clamp(12px, 1.55vw, 24px);
@@ -100,7 +100,7 @@
     .nav-toggle[aria-expanded=true] { background: #244843; color: #fff; }
     .nav :focus-visible { outline: 3px solid #ffcf77; outline-offset: 2px; }
     /* Keep later focus targets visible when Tab leaves the open menu. */
-    nav.nav:has(dialog[open]) {
+    nav.nav:has(.nav-toggle:is([aria-expanded=true], [hidden])) {
         position: relative;
         flex-wrap: wrap;
         padding-block: 7px;
@@ -112,9 +112,11 @@
 }
 /* Match available space even when the page or the default font is enlarged. */
 @container menu (max-width: 58rem) {
-    .nav-toggle { display: flex; }
-    nav dialog.nav-right {
-        display: none;
+    .nav-toggle:not([hidden]) { display: flex; }
+    /* If the script is blocked, keep the links reachable without the toggle. */
+    .nav-toggle:not([hidden])[aria-expanded=false] + .nav-right { display: none; }
+    nav .nav-right {
+        display: flex;
         position: static;
         flex-basis: 100%;
         align-items: stretch;
@@ -128,7 +130,6 @@
         overflow: auto;
         overscroll-behavior: contain;
     }
-    nav dialog.nav-right[open] { display: flex; }
     .nav-right :is(a, .active) {
         flex-shrink: 0;
         justify-content: flex-start;
@@ -141,7 +142,7 @@
 }
 @supports not (container-type: inline-size) {
     nav.nav { position: relative; height: auto; flex-wrap: wrap; }
-    nav dialog.nav-right { flex-wrap: wrap; }
+    nav .nav-right { flex-wrap: wrap; }
 }
 @media (forced-colors: active) {
     .nav-right .active { color: CanvasText; }

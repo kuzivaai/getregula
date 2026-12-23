@@ -16,6 +16,15 @@ The report records each pair, threshold and outcome under `controlContrast`.
 A missing control, unsupported background or insufficient contrast fails
 the run.
 
+The same runner opens mobile navigation by keyboard and pointer, verifies
+Escape returns focus, and checks the assessment and code scan results.
+Each result needs a single focused region with a visible title and summary.
+These checks inspect the page and focus. To check speech, use a screen
+reader to open the menu, start an assessment, take the early exit, restart
+and scan an example. Listen for a single result summary and use heading
+navigation to reach the details. Repeat in English, German and Brazilian
+Portuguese.
+
 These checks supplement axe. They cannot resolve every `incomplete` item.
 Review gradients across their full range, inspect pseudo-elements and check
 whether text can be brought into view in its own scroll area. Test keyboard
@@ -171,7 +180,7 @@ still required.
 | Axe audit, 27 August 2026 | 54 canonical pages × 2 viewports, zero detected violations; 71 incomplete color-contrast checks on 71 runs; all 516 incomplete nodes retained | Current automated rules on the discovered canonical surface | Manual criteria or WCAG conformance |
 | Dynamic axe discovery | Implemented and exercised | Canonical-page selection and failing exit status | Manual criteria or user experience |
 | Limited keyboard browser review | Homepage menu/error/result and full assessment primary/unknown paths exercised at desktop and mobile widths | Operability, focus and visible state on those tested paths | Screen-reader experience, other paths or representative-user success |
-| Screen-reader review | Pending | Named assistive-technology behavior | All users and configurations |
+| Screen-reader review | Orca 48.1 on Linux with Chromium at 390 × 800, keyboard navigation and result speech logs in three languages | Announcements on the tested desktop paths | Physical phones, VoiceOver, TalkBack or human usability |
 | Moderated usability testing | Pending | Task success and observed failure modes for its sample | Population-wide certainty |
 | CrUX field data | Not established | Real-user Core Web Vitals when available | Low-traffic pages without sufficient data |
 
