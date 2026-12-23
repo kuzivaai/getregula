@@ -17,6 +17,8 @@
   let answers = {};
   let assessmentStarted = false;
   let activeJurisdiction = "eu";
+  let interaction = 0;
+  let pointerActivation = false;
 
   function escapeHtml(value) {
     return String(value).replace(/[&<>'"]/g, character => ({
@@ -143,6 +145,28 @@
       escapeHtml(config.copy.storageNotice) + "</p>";
   }
 
+  // Let the old view leave the accessibility tree before moving focus.
+  // Otherwise a screen reader can receive the removal and the new focus
+  // together and silently discard the new announcement. Start the wait at
+  // the next frame so rendering work doesn't consume the delay. With Orca
+  // and Firefox, processing the removal sometimes took over 100 ms.
+  // Never override a user who has already moved to another control.
+  function focusNewView(target, focus = () => target.focus()) {
+    // A delayed scroll can move the next tap target between pointerup and
+    // click. Complete a pointer transition in the original gesture instead.
+    if (pointerActivation) {
+      focus();
+      return;
+    }
+    const started = interaction;
+    const from = document.activeElement;
+    requestAnimationFrame(() => setTimeout(() => {
+      if (interaction !== started) return;
+      if (document.activeElement !== from && document.activeElement !== document.body) return;
+      if (target.isConnected && target.getClientRects().length) focus();
+    }, 200));
+  }
+
   function startAssessment() {
     clearResult();
     byId("linkStatus").textContent = "";
@@ -156,7 +180,7 @@
     byId("resultsSection").classList.remove("active");
     byId("assessIntro").style.display = "block";
     updateAssessIntro();
-    renderQuestion();
+    renderQuestion(true);
   }
 
   function answeredCount() { return Object.keys(answers).length; }
@@ -169,7 +193,7 @@
     return answers[scopeQuestionId()] === "no";
   }
 
-  function renderQuestion() {
+  function renderQuestion(entering = false) {
     const questions = activeQuestions();
     const order = activeDisplayOrder();
     const decisions = decisionCount(activeJurisdiction);
@@ -236,7 +260,8 @@
     const questionText = byId(qId + "-text");
     if (questionText) {
       questionText.setAttribute("tabindex", "-1");
-      questionText.focus();
+      if (entering) focusNewView(questionText);
+      else questionText.focus();
     }
   }
 
@@ -332,7 +357,7 @@
   function reviewOptions() {
     return {
       locale: document.documentElement.lang, questions: activeQuestions(),
-      answers, copy: config.copy, legacy: legacyAnswers,
+      answers, copy: config.copy, legacy: legacyAnswers, focusNewView,
       tierElement: byId("tierResult"), detailsElement: byId("obligationsList"),
     };
   }
@@ -390,7 +415,7 @@
     byId("questionnaireSection").style.display = "none";
     try { window.history.replaceState(null, "", window.location.pathname); } catch (_) { /* disabled */ }
     forgetProgress();
-    byId("jur-eu").focus();
+    focusNewView(byId("jur-eu"));
   }
 
   function handleKeydown(event) {
@@ -447,6 +472,16 @@
       configurable: true,
     });
 
+    // Cancel pending focus as soon as a new gesture starts, even before
+    // the next control receives focus. Keyboard and virtual clicks have
+    // a click count of zero.
+    function recordInteraction(event) {
+      interaction++;
+      pointerActivation = event.type === "click" && event.detail > 0;
+    }
+    for (const name of ["pointerdown", "keydown", "click"]) {
+      document.addEventListener(name, recordInteraction, true);
+    }
     document.addEventListener("keydown", handleKeydown);
 
     const readShared = () => {
@@ -512,7 +547,7 @@
   }
 
   return {
-    install,
+    install, focusNewView,
     // Exposed for contract tests: these derive from the adapter at runtime,
     // so a test can assert the split without copying any question list.
     partitionFor,

@@ -30,11 +30,12 @@
 <a href="#main" class="skip-link">Zum Inhalt springen</a>
 <nav class="nav scrolled" id="nav" aria-label="Hauptnavigation">
     <a href="/" class="nav-brand">Regula</a>
-    <button type="button" class="nav-toggle" onclick="const d=document.getElementById('nav-menu');if(d.open){d.close();this.setAttribute('aria-expanded','false')}else{d.show();this.setAttribute('aria-expanded','true')}" aria-label="Menü" aria-expanded="false">&#9776;</button>
-    <dialog id="nav-menu" class="nav-right" aria-label="Seitennavigation" onclick="if(event.target===this)this.close()" onkeydown="if(event.key==='Escape'){event.preventDefault();this.close()}" onclose="const b=document.querySelector('#nav .nav-toggle');b.setAttribute('aria-expanded','false');b.focus()">
-        <a href="/assess/de.html">Geltungsbereich prüfen</a><a href="/product-de.html">Code prüfen</a><span class="active">Abdeckung</span><a href="#methods">Methoden &amp; Grenzen</a><a href="https://github.com/kuzivaai/getregula">GitHub</a><a href="/coverage.html" hreflang="en" lang="en">EN</a><span class="active" lang="de">DE</span><a href="/coverage-pt-br.html" hreflang="pt-BR" lang="pt-BR">BR</a>
-    </dialog>
+    <button type="button" class="nav-toggle" hidden aria-controls="nav-menu" aria-label="Menü" aria-expanded="false">&#9776;</button>
+    <div id="nav-menu" class="nav-right">
+        <a href="/assess/de.html">Geltungsbereich prüfen</a><a href="/product-de.html">Code prüfen</a><span class="active">Abdeckung</span><a href="#methods">Methoden &amp; Grenzen</a><a href="https://github.com/kuzivaai/getregula">GitHub</a><a href="/coverage.html" hreflang="en" lang="en" aria-label="English (EN)">EN</a><span class="active" lang="de">DE</span><a href="/coverage-pt-br.html" hreflang="pt-BR" lang="pt-BR" aria-label="Português do Brasil (BR)">BR</a>
+    </div>
 </nav>
+<script src="/assets/navigation.js" defer></script>
 <main id="main" class="coverage-main">
     <header class="coverage-hero"><div class="eyebrow">Fähigkeit statt Marketing</div><h1>Was Regula abdeckt – und was nicht</h1><p>„Abdeckung“ kann ausführbare Entscheidungslogik, eine Referenzzuordnung oder eine datierte regulatorische Zusammenfassung bedeuten. Das sind unterschiedliche Fähigkeiten. Diese Seite trennt sie, damit Sie den passenden Weg wählen und das Ergebnis korrekt einordnen.</p><div class="updated">Geprüft am 26. August 2026 · Fähigkeiten sind versionsabhängig</div></header>
     <section class="coverage-section" aria-labelledby="levels-title"><h2 id="levels-title">Drei Abdeckungsstufen</h2><p class="section-lead">Eine höhere Stufe bescheinigt keine Rechtskonformität. Sie bedeutet, dass Regula mehr vom Prüfweg implementiert.</p><div class="card-grid">

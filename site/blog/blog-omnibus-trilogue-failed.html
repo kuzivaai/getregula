@@ -169,8 +169,8 @@
 
 <nav class="nav" id="nav" aria-label="Main navigation">
     <a href="/" class="nav-brand">Regula</a>
-    <button type="button" class="nav-toggle" onclick="const d=document.getElementById('nav-menu');if(d.open){d.close();this.setAttribute('aria-expanded','false')}else{d.showModal();this.setAttribute('aria-expanded','true')}" aria-label="Menu" aria-expanded="false">&#9776;</button>
-    <dialog id="nav-menu" class="nav-right" aria-label="Site navigation" onclick="if(event.target===this)this.close()" onclose="document.querySelector('#nav .nav-toggle').setAttribute('aria-expanded','false')">
+    <button type="button" class="nav-toggle" hidden aria-controls="nav-menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+    <div id="nav-menu" class="nav-right">
         <a href="/assess/" title="Free EU AI Act risk assessment">Assess</a>
         <a href="/product.html">What it does</a>
         <a href="/guides/">Guides</a>
@@ -180,11 +180,12 @@
         <a href="/regions/regulations.html" title="Global AI regulation tracker">Regulations</a>
         <a href="/blog/writing.html" title="Research notes on AI governance">Blog</a>
         <a href="/about.html">About</a>
-        <a href="/">EN</a>
-        <a href="/locales/de.html">DE</a>
-        <a href="/locales/pt-br.html">BR</a>
-    </dialog>
+        <a href="/" lang="en" aria-label="English (EN)">EN</a>
+        <a href="/locales/de.html" lang="de" aria-label="Deutsch (DE)">DE</a>
+        <a href="/locales/pt-br.html" lang="pt-BR" aria-label="Português do Brasil (BR)">BR</a>
+    </div>
 </nav>
+<script src="/assets/navigation.js" defer></script>
 
 <main id="main">
 

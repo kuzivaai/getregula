@@ -52,18 +52,19 @@
 <a href="#main" class="skip-link">Skip to content</a>
 <nav class="nav scrolled" id="nav" aria-label="Main navigation">
     <a href="/" class="nav-brand">Regula</a>
-    <button type="button" class="nav-toggle" onclick="const d=document.getElementById('nav-menu');if(d.open){d.close();this.setAttribute('aria-expanded','false')}else{d.show();this.setAttribute('aria-expanded','true')}" aria-label="Menu" aria-expanded="false">&#9776;</button>
-    <dialog id="nav-menu" class="nav-right" aria-label="Site navigation" onclick="if(event.target===this)this.close()" onkeydown="if(event.key==='Escape'){event.preventDefault();this.close()}" onclose="const b=document.querySelector('#nav .nav-toggle');b.setAttribute('aria-expanded','false');b.focus()">
+    <button type="button" class="nav-toggle" hidden aria-controls="nav-menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+    <div id="nav-menu" class="nav-right">
         <a href="/assess/">Assess scope</a>
         <a href="/product.html">Scan code</a>
         <span class="active">Coverage</span>
         <a href="#methods">Methods &amp; limits</a>
         <a href="https://github.com/kuzivaai/getregula">GitHub</a>
         <span class="active" lang="en">EN</span>
-        <a href="/coverage-de.html" hreflang="de" lang="de">DE</a>
-        <a href="/coverage-pt-br.html" hreflang="pt-BR" lang="pt-BR">BR</a>
-    </dialog>
+        <a href="/coverage-de.html" hreflang="de" lang="de" aria-label="Deutsch (DE)">DE</a>
+        <a href="/coverage-pt-br.html" hreflang="pt-BR" lang="pt-BR" aria-label="Português do Brasil (BR)">BR</a>
+    </div>
 </nav>
+<script src="/assets/navigation.js" defer></script>
 <main id="main" class="coverage-main">
     <header class="coverage-hero">
         <div class="eyebrow">Capability, not marketing</div>

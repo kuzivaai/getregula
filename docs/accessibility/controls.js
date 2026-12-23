@@ -3,7 +3,35 @@
 // palette starts using images, transparency or other unsupported backgrounds.
 async function controls(page) {
   await page.keyboard.press('Tab');
-  return page.evaluate(() => {
+  const toggle = page.locator('.nav-toggle');
+  if (await toggle.isVisible()) {
+    // Finish with keyboard interaction so :focus-visible reflects the
+    // modality under test when we measure the radio outline below.
+    await toggle.click();
+    await page.locator('#nav-menu').waitFor({ state: 'visible', timeout: 3000 });
+    await toggle.click();
+    if (await page.locator('#nav-menu').isVisible() || await toggle.getAttribute('aria-expanded') !== 'false') {
+      throw Error('Pointer did not close navigation');
+    }
+    await toggle.press('Enter');
+    if (!(await toggle.evaluate(b => b === document.activeElement && b.getAttribute('aria-expanded') === 'true'))) {
+      throw Error('Opening navigation should keep focus on the expanded button');
+    }
+    await page.keyboard.press('Tab');
+    await page.locator('#nav-menu a:focus').waitFor({ timeout: 3000 });
+    if (!(await page.locator('#nav-menu a').first().evaluate(a => a === document.activeElement))) {
+      throw Error('Tab did not reach the first navigation link');
+    }
+    if (await page.locator('#nav-menu').evaluate(e => !!e.closest('dialog, [role=dialog]'))) {
+      throw Error('Navigation links must stay in their navigation landmark');
+    }
+    await page.keyboard.press('Escape');
+    if (await page.locator('#nav-menu').isVisible() || !(await toggle.evaluate(b =>
+      b.getAttribute('aria-expanded') === 'false' && b === document.activeElement))) {
+      throw Error('Navigation did not close and restore focus');
+    }
+  }
+  const checks = await page.evaluate(() => {
     const checks = [];
     const style = element => getComputedStyle(element);
     const required = selector => {
@@ -87,6 +115,53 @@ async function controls(page) {
     }
     return checks;
   });
+  if (new URL(page.url()).pathname.startsWith('/assess/')) {
+    await checkResultAnnouncements(page);
+  }
+  return checks;
+}
+
+// Focus is the announcement for both reports. A second live region repeats
+// the result, and a generic container can be read as one very long utterance.
+async function checkResultAnnouncements(page) {
+  async function checkReport(selector, heading) {
+    const report = page.locator(selector);
+    await report.waitFor({ state: 'visible', timeout: 5000 });
+    await page.waitForFunction(sel => document.activeElement.matches(sel), selector, { timeout: 3000 });
+    await report.evaluate((element, heading) => {
+      if (document.activeElement !== element || element.getAttribute('role') !== 'region' ||
+          element.closest('[aria-live], [role=status]') || element.querySelector('[aria-live], [role=status]')) {
+        throw Error('Expected a single focused result region');
+      }
+      const references = attribute => (element.getAttribute(attribute) || '').split(/\s+/)
+        .map(id => document.getElementById(id));
+      const label = references('aria-labelledby');
+      const description = references('aria-describedby');
+      if (!label.includes(element.querySelector(heading)) ||
+          ![...label, ...description].every(node => node && element.contains(node) &&
+            node.textContent.trim() && node.getClientRects().length)) {
+        throw Error('Missing result heading or description');
+      }
+    }, heading);
+  }
+
+  await page.locator('#questionContainer h1:focus').waitFor({ timeout: 3000 });
+  await page.locator('.ans-btn').first().press('Space');
+  await page.locator('#earlyExit button').press('Enter');
+  await checkReport('#tierResult .result-tier', 'h1');
+  const counts = await page.locator('.answer-stats').evaluate(element =>
+    element.textContent === [...element.children].map(item => item.textContent).join(' '));
+  if (!counts) throw Error('Adjacent answer counts run together');
+  await page.locator('#resultsSection [onclick="resetAssessment()"]').press('Enter');
+  await page.locator('#jur-eu:focus').waitFor({ timeout: 3000 });
+  await page.locator('.region-other button').press('Enter');
+  await page.locator('#codeInput:focus').waitFor({ timeout: 3000 });
+  await page.locator('#codeInput').fill('print("example")');
+  await page.locator('#scanBtn').press('Space');
+  await checkReport('#scanResults', 'h2');
+  if (await page.locator('#scanBtn[aria-busy=true], #scanProgress[aria-live], #scanProgress:visible').count()) {
+    throw Error('Stale scan progress announcement');
+  }
 }
 
 module.exports = controls;

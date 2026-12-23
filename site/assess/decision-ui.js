@@ -160,7 +160,7 @@
     if (options.questions && !options.questions.length && !options.answers) {
       // A source scan has no deployment facts. Its separate machine trace
       // remains available in the scanner export.
-      options.tierElement.innerHTML = `<p role="status">${escapeHtml(t.scanner)}</p>`;
+      options.tierElement.innerHTML = `<p>${escapeHtml(t.scanner)}</p>`;
       return;
     }
     const review = globalThis.RegulaReview.review(result, options);
@@ -174,7 +174,7 @@
     const stats = [[t.chosen, counts.answered + " / " + review.answers.length],
       [copy.unknown, counts.unsure],
       [form.answers.notApplicable, counts.not_applicable], [t.skipped, counts.skipped]]
-      .map(([label, n]) => `<span>${escapeHtml(label)} ${n}</span>`).join("");
+      .map(([label, n]) => `<span>${escapeHtml(label)} ${n}</span>`).join(" ");
     const indications = (result.indications || []).map(item =>
       copy.classifications[item.classification] || item.classification);
     let summary = indications.join(" · ") || copy.plain[result.result_type];
@@ -187,11 +187,14 @@
         .map(row => row.question + " " + (row.label || row.answer)).join(" ") || copy.contradictory;
     }
     options.tierElement.innerHTML = `
-      <div class="result-tier ${styleClass}" role="status">
-        <div class="tier-label">${escapeHtml(copy.eyebrow)} · ${result.jurisdiction.toUpperCase()}</div>
-        <h1 class="tier-name">${escapeHtml(title)}</h1>
-        ${review.legacy ? `<p>${escapeHtml(t.old)}</p>` : ""}
-        <p>${escapeHtml(summary)}</p>
+      <div class="result-tier ${styleClass}" role="region"
+           aria-labelledby="resultLabel resultTitle" aria-describedby="resultSummary">
+        <div class="tier-label" id="resultLabel">${escapeHtml(copy.eyebrow)} · ${result.jurisdiction.toUpperCase()}</div>
+        <h1 class="tier-name" id="resultTitle">${escapeHtml(title)}</h1>
+        <div id="resultSummary">
+          ${review.legacy ? `<p>${escapeHtml(t.old)}</p>` : ""}
+          <p>${escapeHtml(summary)}</p>
+        </div>
         <p class="answer-stats">${stats}</p>
       </div>
       <section class="review-task">
@@ -199,13 +202,13 @@
         ${secondary ? `<h3>${escapeHtml(t.other)}</h3><ul>${secondary}</ul>` : ""}
         <small>${escapeHtml(copy.exportDisclaimer)}</small>
       </section>`;
-    // The question card previously held focus when it was hidden, leaving
-    // keyboard and screen-reader users at <body> after completion. Move focus
-    // to the newly rendered status without adding it to the normal tab order.
+    // Focus announces the named result once. A live region here would also
+    // read out the whole card, including the answer counts, a second time.
     const resultTier = options.tierElement.querySelector(".result-tier");
     if (resultTier) {
       resultTier.tabIndex = -1;
-      resultTier.focus();
+      if (options.focusNewView) options.focusNewView(resultTier);
+      else resultTier.focus();
     }
 
     let detail = "";
