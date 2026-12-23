@@ -513,9 +513,10 @@ a.card-base:hover { color: inherit; }
 }
 
 /* ===== ART GRID ===== */
+/* Reflow at text zoom even if the viewport still matches desktop rules. */
 .art-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
     gap: var(--s4);
 }
 
@@ -542,6 +543,8 @@ a.card-base:hover { color: inherit; }
 }
 
 .art-card {
+    min-width: 0;
+    overflow-wrap: anywhere;
     border-radius: var(--r-lg);
     padding: 22px 24px;
 }

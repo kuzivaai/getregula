@@ -425,11 +425,9 @@
       </div>
 
       <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-        <label class="btn btn-secondary" style="cursor:pointer;" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.querySelector('input').click();}">
-          Datei auswählen
-          <input type="file" id="fileUpload" accept=".py,.js,.ts,.jsx,.tsx,.java,.go,.rs,.c,.cpp,.h,.hpp,.rb,.r,.yml,.yaml,.sh,.kt,.kts,.scala,.mjs,.cjs" style="display:none;">
-        </label>
-        <span id="fileName" style="font-size:0.8rem;color:var(--text-dim);"></span>
+        <button type="button" class="btn btn-secondary" id="chooseFile" onclick="document.getElementById('fileUpload').click()">Datei auswählen</button>
+        <input type="file" id="fileUpload" accept=".py,.js,.ts,.jsx,.tsx,.java,.go,.rs,.c,.cpp,.h,.hpp,.rb,.r,.yml,.yaml,.sh,.kt,.kts,.scala,.mjs,.cjs" hidden>
+        <span id="fileName" role="status" style="font-size:0.8rem;color:var(--text-dim);"></span>
         <div style="flex:1;"></div>
         <button type="button" class="btn btn-primary" id="scanBtn" onclick="runScan()" disabled>Code scannen</button>
       </div>

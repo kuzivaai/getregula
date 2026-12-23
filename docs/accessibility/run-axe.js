@@ -102,6 +102,20 @@ const VIEWPORTS = [
         });
         if (extra > 0) overflow.push({ width, extra });
       }
+      // A wide viewport can still have a narrow content area at 200% zoom.
+      // Check expanded navigation and long translations as well as phone widths.
+      if (vp.name === 'desktop') {
+        await page.setViewportSize({ width: 1280, height: vp.height });
+        const extra = await page.evaluate(() => {
+          const root = document.documentElement;
+          root.style.zoom = '200%';
+          const delta = root.scrollWidth - root.clientWidth;
+          root.style.removeProperty('zoom');
+          return delta;
+        });
+        if (extra > 0) overflow.push({ width: 1280, zoom: '200%', extra });
+        await page.setViewportSize({ width: vp.width, height: vp.height });
+      }
       // Controls are checked last because these interactions change the page.
       if (vp.name === 'mobile') await page.setViewportSize({ width: vp.width, height: vp.height });
       const controlContrast = await controls(page);

@@ -69,7 +69,7 @@ async function controls(page) {
       compare('code placeholder', placeholder.color, surface(input), 4.5);
       boundary('#codeInput');
       boundary('#scanLang');
-      boundary('#scannerSection label.btn');
+      boundary('#chooseFile');
       required('#scannerSection .q-help button').click();
       required('.region-choice .btn-primary').click();
       boundary('.ans-btn');
