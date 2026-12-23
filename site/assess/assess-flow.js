@@ -145,15 +145,16 @@
 
   // Let the old view leave the accessibility tree before moving focus.
   // Otherwise a screen reader can receive the removal and the new focus
-  // together and silently discard the new announcement. One animation frame
-  // is shorter than the accessibility event batch on some platforms.
+  // together and silently discard the new announcement. Start the wait at
+  // the next frame so rendering work doesn't consume the delay. With Orca
+  // and Firefox, processing the removal sometimes took over 100 ms.
   // Never override a user who has already moved to another control.
   function focusNewView(target, focus = () => target.focus()) {
     const from = document.activeElement;
-    setTimeout(() => {
+    requestAnimationFrame(() => setTimeout(() => {
       if (document.activeElement !== from && document.activeElement !== document.body) return;
       if (target.isConnected && target.getClientRects().length) focus();
-    }, 100);
+    }, 200));
   }
 
   function startAssessment() {

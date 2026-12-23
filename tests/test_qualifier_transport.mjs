@@ -129,6 +129,7 @@ try {
       };
       const context = {
         URLSearchParams, document, location, addEventListener() {},
+        requestAnimationFrame(callback) { callback(); },
         setTimeout(callback) { timers.push(callback); },
         navigator: { clipboard: { async writeText(url) { link = url; } } },
         history: { replaceState(_, unused, url) { location.href = new URL(url, location).href; } },
