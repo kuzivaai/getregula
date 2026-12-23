@@ -324,10 +324,8 @@
       if (block) { block.classList.toggle('is-missing', !untouched && gaps.indexOf(q) !== -1); }
     });
 
-    /* The radio itself is clipped to a single pixel, so focusing it does not
-     * reliably bring its question into view for a sighted keyboard user. Scroll
-     * the question block first, then focus the real control so the role, the
-     * name and the checked state still come from the native radio. */
+    /* Show the question with the missing answer, then focus its native
+     * radio without scrolling a second time. */
     var block = byId('qual-' + gaps[0]);
     if (block && block.scrollIntoView) {
       var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -410,6 +408,22 @@
     if (nojs) { nojs.hidden = true; }
 
     form.addEventListener('submit', submit);
+    // WebKit can move to another radio with an arrow key without matching
+    // :focus-visible. Keep the native selection and restore the visual cue.
+    form.addEventListener('keydown', function (event) {
+      if (event.key.startsWith('Arrow')) { form.classList.add('arrow-navigation'); }
+    });
+    form.addEventListener('pointerdown', function () {
+      form.classList.remove('arrow-navigation');
+    });
+    // Some browsers leave a partly visible radio in place, clipping a wrapped
+    // answer. Reveal only the nearest edge on keyboard focus. Taps stay put.
+    form.addEventListener('focusin', function (event) {
+      if (event.target.type === 'radio' &&
+          (form.classList.contains('arrow-navigation') || event.target.matches(':focus-visible'))) {
+        event.target.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+      }
+    });
     if (resetBtn) {
       resetBtn.disabled = true;
       resetBtn.addEventListener('click', reset);

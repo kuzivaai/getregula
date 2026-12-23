@@ -1670,7 +1670,11 @@ footer p a:hover {
 .qual-opt { position: relative; }
 .qual-opt input {
     position: absolute;
-    width: 1px; height: 1px;
+    /* Keyboard scrolling uses the radio's box. Match the visible label,
+       including space around it for the focus outline. */
+    inset: 0;
+    width: 100%; height: 100%;
+    scroll-margin-block: 12px;
     margin: 0; padding: 0; border: 0;
     clip-path: inset(50%);
     overflow: hidden;
@@ -2085,7 +2089,8 @@ footer p a:hover {
 .qual-opt input:checked + .qual-face::before {
     border-color: var(--accent); background: var(--accent); box-shadow: inset 0 0 0 3px white;
 }
-.worksheet :is(a,button,summary):focus-visible, .qual-opt input:focus-visible + .qual-face {
+.worksheet :is(a,button,summary):focus-visible, .qual-opt input:focus-visible + .qual-face,
+.arrow-navigation .qual-opt input:focus + .qual-face {
     outline: 3px solid var(--focus); outline-offset: 3px;
 }
 .qual-meta { font-size: .94rem; margin: 0; max-width: none; }
