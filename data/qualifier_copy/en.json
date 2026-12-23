@@ -7,8 +7,8 @@
   "questions": [
     {
       "id": "q1",
-      "legend": "Do you sell to, or have users in, the EU?",
-      "help": "The rules can reach a business based anywhere. What matters is whether your product, or what your product produces, is used by people in the EU.",
+      "legend": "Is your system offered or used in the EU, or is its output used there?",
+      "help": "Include output used by an EU team even if your company and your customer are based elsewhere. Check the full scope and exclusions in Article 2.",
       "options": [
         {
           "value": "yes",
@@ -26,8 +26,8 @@
     },
     {
       "id": "q2",
-      "legend": "Does your product use AI at all?",
-      "help": "This includes AI you did not build: a chatbot, a model you call through someone else's service, or a feature a no-code tool added for you.",
+      "legend": "Does the delivered product use AI when it runs?",
+      "help": "Count embedded features and external model calls. An AI coding assistant used only during development is separate.",
       "options": [
         {
           "value": "yes",
@@ -45,24 +45,32 @@
     },
     {
       "id": "q3",
-      "legend": "Did you build the AI, or are you using someone else's?",
-      "help": "The rules place different duties on the organisation that puts an AI system on the market and on the organisation that uses one. You can be both.",
+      "legend": "How do you use AI in this product?",
+      "help": "Consider the system you deliver and whose name it carries. Model authorship alone cannot determine your legal role.",
       "options": [
         {
           "value": "built",
-          "label": "We built or trained it"
+          "label": "We develop or commission the system"
         },
         {
           "value": "using",
-          "label": "We use someone else's"
+          "label": "We use a third-party system"
         },
         {
           "value": "both",
-          "label": "Both"
+          "label": "We develop and use it"
         },
         {
           "value": "unsure",
           "label": "Not sure"
+        },
+        {
+          "value": "brand",
+          "label": "Our own brand, external model"
+        },
+        {
+          "value": "none",
+          "label": "No AI in the product"
         }
       ]
     },
@@ -88,7 +96,7 @@
     {
       "id": "q5",
       "legend": "Does AI help decide something about a person?",
-      "help": "Hiring, credit, insurance, a place on a course, access to healthcare, or a benefit. It counts even when a person signs the decision off at the end.",
+      "help": "Examples include screening applicants and assessing credit. Include cases where a person makes the final decision. The exact use still matters.",
       "options": [
         {
           "value": "yes",
@@ -117,10 +125,6 @@
     {
       "text": "Read what stays free and where Regula's limits begin.",
       "href": "/pricing.html"
-    },
-    {
-      "text": "Email us and describe your situation in your own words.",
-      "href": "mailto:support@getregula.com?subject=Where%20do%20I%20stand"
     }
   ],
   "months": [
@@ -149,16 +153,16 @@
   "clearedNotice": "Your answers have been cleared. The five questions are ready again.",
   "resultHeading": "Your review note",
   "ledeIn": "Use these pointers to decide what to verify. They come from your answers alone.",
-  "ledeNoEu": "Nothing you have told us connects you to the EU market, so the EU AI Act may not be the first thing to look at. That is a scoping question rather than a conclusion, and what follows says why it is not settled.",
-  "ledeNoAi": "You have said your product does not use AI. The Act works from its own definition, which is broader than most people expect, so this is worth checking rather than assuming.",
+  "ledeNoEu": "You reported no EU connection. Confirm Article 2, including where output is used, before setting the Act aside.",
+  "ledeNoAi": "You reported no AI in the running product. Check Article 3(1) against its actual behaviour. Review any development tool separately.",
   "pointsHeading": "Worth reading, based on what you said",
   "unsettledHeading": "What this cannot settle",
   "routesHeading": "What you can do next",
   "points": {
     "scope": {
       "title": "The rules can reach you from outside the EU",
-      "body": "You said people in the EU use your product. Article 2 sets out who the Act applies to, and it covers providers and deployers established in a third country where the output produced by the AI system is used in the Union. Where you are registered is not the test.",
-      "cite": "Regulation (EU) 2024/1689, Article 2(1)(c)",
+      "body": "Include output used by an EU team even if your company and your customer are based elsewhere. Check the full scope and exclusions in Article 2.",
+      "cite": "Regulation (EU) 2024/1689, Art. 2(1)(a)–(c)",
       "href": "/blog/blog-does-ai-act-apply.html",
       "linkText": "Does the EU AI Act apply to your app?"
     },
@@ -170,15 +174,15 @@
       "linkText": "Does the EU AI Act apply to your app?"
     },
     "noEu": {
-      "title": "Nothing you told us connects you to the EU market",
-      "body": "You said your product is not sold to, and not used by, people in the EU. Article 2 can still reach an organisation established in a third country where the output produced by the AI system is used in the Union, so it is worth knowing where your output ends up. Other countries are legislating too, and this site tracks several of them.",
+      "title": "Is your system offered or used in the EU, or is its output used there?",
+      "body": "Include output used by an EU team even if your company and your customer are based elsewhere. Check the full scope and exclusions in Article 2.",
       "cite": "Regulation (EU) 2024/1689, Article 2(1)(c)",
       "href": "/regions/regulations.html",
       "linkText": "Rules in other countries"
     },
     "noAi": {
-      "title": "The definition is broader than most people expect",
-      "body": "You said your product does not use AI. The Act works from its own definition in Article 3(1), which turns on what a system does with the input it receives rather than on which technology built it. If anything in your product infers, predicts, recommends or generates, check it against the definition rather than assume.",
+      "title": "Does the delivered product use AI when it runs?",
+      "body": "Count embedded features and external model calls. An AI coding assistant used only during development is separate.",
       "cite": "Article 3(1)",
       "href": "/blog/blog-classify-ai-system.html",
       "linkText": "How the definition works"
@@ -190,34 +194,6 @@
       "href": "/blog/blog-classify-ai-system.html",
       "linkText": "How the definition works"
     },
-    "roleProvider": {
-      "title": "You would be reading the provider duties",
-      "body": "You said you built or trained it. The organisation that develops an AI system and places it on the market, or puts it into service under its own name or trademark, carries the heavier set of duties. Whether you are the provider of a given system is a legal question about how it reaches its users, not a description of your engineering.",
-      "cite": "Article 3(3)",
-      "href": "/guides/",
-      "linkText": "Guides by article"
-    },
-    "roleDeployer": {
-      "title": "You would be reading the deployer duties",
-      "body": "You said you use someone else's. An organisation using an AI system under its own authority has its own duties, lighter than a provider's but not nothing. Running someone else's model inside a product you offer is not personal, non-professional use.",
-      "cite": "Article 3(4)",
-      "href": "/guides/",
-      "linkText": "Guides by article"
-    },
-    "roleBoth": {
-      "title": "You may be both, and the line can move",
-      "body": "You said both, and both sets of duties can apply to the same organisation. Article 25 also sets out when a deployer, distributor or importer becomes the provider of a high-risk system: putting your own name or trademark on it, making a substantial modification to it, or modifying the intended purpose of a system so that it becomes high-risk.",
-      "cite": "Articles 3(3), 3(4) and 25(1)",
-      "href": "/guides/",
-      "linkText": "Guides by article"
-    },
-    "roleUnsure": {
-      "title": "Your role is one of the facts to settle first",
-      "body": "You are not sure. The Act distinguishes the organisation that places an AI system on the market or puts it into service under its own name from the organisation that uses one under its own authority, and it puts different duties on each. Article 25 also sets out when using or modifying someone else's high-risk system makes you its provider.",
-      "cite": "Articles 3(3), 3(4) and 25(1)",
-      "href": "/guides/",
-      "linkText": "Guides by article"
-    },
     "transparency": {
       "title": "Telling people they are dealing with AI",
       "body": "Check whether people interact with AI or see AI-generated content. Article 50 generally applies from {article50}. For providers of covered generative systems already on the market before that date, the Article 50(2) transition ended on {marking}. Check the conditions and exceptions for your use.",
@@ -226,18 +202,25 @@
       "linkText": "Article 50 transparency, in detail"
     },
     "decisions": {
-      "title": "Decisions about people are the strictest part",
-      "body": "Check whether AI helps make a decision about someone. Annex III lists the uses treated as high risk and Article 6 sets out how a system in one of those areas is classified; those obligations apply from {annexIII}. Article 6(3) also sets out conditions under which such a system is not high risk, including a narrow procedural task or improving the result of a previously completed human activity, and it states that a system performing profiling of natural persons is always high risk. Which of these describes you is exactly what this page cannot answer.",
+      "title": "Check the specific Annex III use",
+      "body": "Match the intended use to Annex III. Article 6(3) has limited conditions and cannot exclude an Annex III system profiling people. Under Regulation (EU) 2026/1744, Chapter III sections 1–3 for this route generally apply from {annexIII}. Check transitional provisions.",
       "cite": "Article 6(2) and 6(3), Annex III",
       "href": "/guides/article-9-risk-management.html",
       "linkText": "What high-risk actually requires"
     },
     "prohibited": {
       "title": "A few uses are banned outright",
-      "body": "Some practices are prohibited rather than regulated, and the prohibitions have applied since {prohibited}. This page did not ask about them, so read the list rather than assume it does not touch you.",
+      "body": "These questions do not test Article 5. Most prohibitions apply from {prohibited}. The additions in 5(1)(ba), (bb), (1a) and (1b) apply from {marking} under Regulation (EU) 2026/1744.",
       "cite": "Article 5",
       "href": "/guides/article-5-prohibited-practices.html",
       "linkText": "The prohibited practices, listed"
+    },
+    "role": {
+      "title": "Check both roles for this system",
+      "body": "Even with an external model, developing or commissioning a system and placing it on the market or putting it into service under your name can make you a provider. Using a system under your authority can make you a deployer, except for purely personal, non-professional use. Both can apply. Check Article 25 separately for high-risk systems.",
+      "cite": "Art. 3(3), 3(4), 25(1)",
+      "href": "/guides/",
+      "linkText": "Guides by article"
     }
   },
   "unsettled": [
@@ -251,7 +234,7 @@
     "free": {
       "title": "Check a region in detail",
       "price": "Free, and it stays free",
-      "body": "Choose the EU, South Korea or Colorado. The longer questionnaire starts fresh and lists the facts you still need.",
+      "body": "Regional questions use different definitions. Start fresh or resume a separate draft in this tab. No quick answers are transferred.",
       "cta": "Open the assessment",
       "href": "/assess/",
       "short": "Choose the EU, South Korea or Colorado."
@@ -274,12 +257,12 @@
       "short": "Human judgment for context Regula cannot observe. Not provided by Regula."
     }
   },
-  "consultantWarranted": "Your answers name a use the Act treats most strictly, or a system you build and cannot yet place. Human review matters here because another automated signal cannot settle the missing context.",
+  "consultantWarranted": "A decision about someone deserves a qualified review of its intended use.",
   "limits": [
     "Regula indicates where to look. It does not decide your risk tier, your obligations, or whether you comply. Conformity is determined by regulators and notified bodies, not by a questionnaire, and “not flagged” never means “compliant”.",
     "Nothing here is legal advice. Anything that turns on a legal conclusion needs an appropriately qualified professional."
   ],
-  "shareHint": "Anyone you share this link with can read your five answers.",
+  "shareHint": "Links and saved notes reveal all five answers. Links are unencrypted. Anyone who gets a copy can read them.",
   "shareLabel": "Copy a link to these answers",
   "shareDone": "Link copied",
   "devHeading": "If you are comfortable with a terminal",
@@ -311,16 +294,18 @@
   "progress": "answered",
   "download": "Save note (.txt)",
   "edit": "Edit answers",
-  "feedback": "Would a one-off technical review help?",
-  "pitch": "We’re exploring paid help with one customer question about an AI feature. What did you try, what is still unclear and what would you pay, if anything?",
-  "email": "Give feedback by email",
-  "privacy": "Research only. No booking or charge. The draft includes no answers. Leave out code, personal data and customer details.",
   "asks": {
     "scope": "Where is the product used, and where do people use its output? Check a deployment record or ask your customer.",
-    "ai": "Which feature uses AI, and what does it do with its input? Check the supplier’s documentation.",
+    "ai": "Ask engineering to trace a test request. Does the delivered feature infer an output, or was AI only used to write code?",
     "decision": "Which decision about a person can this feature influence? Walk through a fictional case with the person responsible.",
-    "role": "Whose name is on the product, and who decides how it will be used? Check your agreement with the supplier.",
-    "chat": "What do people see when they first encounter the AI? Save a screenshot from a test account.",
-    "purpose": "What is this feature meant to do, and who uses its output? Write down one real workflow without customer data."
-  }
+    "role": "Who offers this system under their name and who operates it? Compare the product screen and supplier agreement with the product lead.",
+    "chat": "Ask the product owner what users see before the first message. Keep a test screenshot. If orders are involved, trace a fictional order and check access and retention.",
+    "purpose": "Ask the product lead to describe the intended use and who relies on the output. Record a fictional example without customer data.",
+    "conflict": "Ask engineering to trace a fictional request from input to output. Is a model called in production or only while writing code?"
+  },
+  "invalid": "This link is incomplete or incompatible. Start again below or ask for a new link.",
+  "legacy": "Earlier questions used different wording. Confirm EU use, runtime AI and roles before relying on these answers. Old query links already reached the host.",
+  "sources": "EU AI Act and amendment · selected provisions checked",
+  "created": "Created",
+  "conflict": "Your answers disagree about whether the delivered product uses AI. Check the feature before drawing conclusions."
 }

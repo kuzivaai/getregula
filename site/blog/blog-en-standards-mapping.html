@@ -133,6 +133,7 @@
 
 <h2>What Regula can evidence</h2>
 <p>Regula provides code-level indicators relevant to EN 18228 clauses on hazard identification, testing, risk controls, and monitoring (clauses 6, 8, 9, 12), and contributes artefacts towards the Risk Management File (clauses 4.5, 4.6). For EN 18282, 16 of 17 AI_SECURITY detection categories map to at least one outcome in the Prevent, Detect, or Control categories.</p>
+<div class="table-scroll" role="region" aria-label="Standards and available evidence" tabindex="0">
 <table style="width:100%;border-collapse:collapse;margin:16px 0;">
 <thead><tr style="border-bottom:1px solid rgba(255,255,255,0.1);"><th style="text-align:left;padding:8px;">Standard</th><th style="text-align:left;padding:8px;">Clauses with coverage</th><th style="text-align:left;padding:8px;">Relationship</th></tr></thead>
 <tbody>
@@ -140,9 +141,11 @@
 <tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:8px;">EN 18228</td><td style="padding:8px;">Clause 4.5 (planning), 4.6 (Risk Management File)</td><td style="padding:8px;">Evidence &mdash; <code>regula plan</code> and <code>regula conform</code> contribute artefacts</td></tr>
 <tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:8px;">EN 18282</td><td style="padding:8px;">Prevent (8 categories), Detect (4), Control (5)</td><td style="padding:8px;">Indicator &mdash; 16 of 17 AI_SECURITY categories map to at least one outcome</td></tr>
 </tbody></table>
+</div>
 
 <h2>What Regula cannot address</h2>
 <p>Regula cannot address organisational process clauses (EN 18228 clauses 4.1–4.4 on governance, competence, and risk criteria), lifecycle integration (clause 5), residual risk acceptance (clauses 10–11), or EN 18282 Respond and Resolve outcomes. These require documented procedures, domain-expert judgement, and operational runbooks that are not code properties.</p>
+<div class="table-scroll" role="region" aria-label="Standards outside the scope of code scanning" tabindex="0">
 <table style="width:100%;border-collapse:collapse;margin:16px 0;">
 <thead><tr style="border-bottom:1px solid rgba(255,255,255,0.1);"><th style="text-align:left;padding:8px;">Gap</th><th style="text-align:left;padding:8px;">Why</th></tr></thead>
 <tbody>
@@ -151,6 +154,7 @@
 <tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:8px;">EN 18228 Clauses 10&ndash;11 (residual risk, review)</td><td style="padding:8px;">Human determination &mdash; risk acceptance is a domain-expert judgement</td></tr>
 <tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:8px;">EN 18282 Respond and Resolve outcomes</td><td style="padding:8px;">Runtime/organisational &mdash; incident response and recovery require operational runbooks</td></tr>
 </tbody></table>
+</div>
 
 <h2>Three relationship types</h2>
 <p>The Regula standards mapping uses three distinct relationship types: Indicator (Regula detects a relevant code-level signal, but detection does not mean the clause is satisfied), Evidence (Regula output contributes an artefact towards the clause, but is not sufficient alone), and Cannot (the clause requires organisational, runtime, or human-judgement input that code scanning cannot address).</p>

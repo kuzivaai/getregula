@@ -303,12 +303,12 @@
         <div class="card-base art-card" style="text-align:center;">
             <div class="tag tag-blue">Step 1</div>
             <h3>Install</h3>
-            <p><code>pipx install git+https://github.com/kuzivaai/getregula.git@main</code><br>Requires Python 3.10 or later; see the tested installation paths. <a href="https://github.com/kuzivaai/getregula/blob/main/docs/installation.md" style="color:#8888aa;">Installation guide &#8599;</a></p>
+            <p><code>pipx install git+https://github.com/kuzivaai/getregula.git@main</code><br>Python 3.10+ and pipx required. Installation downloads source. For a repeatable build replace main with a reviewed commit hash. <a href="https://github.com/kuzivaai/getregula/blob/main/docs/installation.md" style="color:#8888aa;">Installation guide &#8599;</a></p>
         </div>
         <div class="card-base art-card" style="text-align:center;">
             <div class="tag tag-blue">Step 2</div>
             <h3>Scan</h3>
-            <p><code>regula</code><br>Indicator summary, findings, and suggested next steps.</p>
+            <p><code>regula check .</code><br>Indicator summary, findings, and suggested next steps.</p>
         </div>
         <div class="card-base art-card" style="text-align:center;">
             <div class="tag tag-blue">Step 3</div>
@@ -396,7 +396,7 @@
         <div class="card-base art-card">
             <div class="tag tag-blue">Multi-jurisdiction</div>
             <h3>3 jurisdictions, one scan</h3>
-            <p>Beyond the EU AI Act: the same scan maps findings to South Korea's AI Basic Act (Act No. 20676, in force 22 January 2026) and Colorado SB 26-189 (disclosure-focused, duties from 1 January 2027), each with its own domain-to-obligation mapping and questionnaire.</p>
+            <p>The browser scanner checks EU code patterns in one file. For South Korea or Colorado, use the separate regional questionnaire. A code match cannot establish the deployment facts or legal duties.</p>
             <code style="font-size:11px;color:#9898b4;">regula check . --jurisdictions eu,korea,colorado</code>
         </div>
         <div class="card-base art-card">
@@ -579,7 +579,7 @@
 
     // ===== COPY PAGE URL (for business owner CTA) =====
     function copyPageUrl(el) {
-        navigator.clipboard.writeText('https://getregula.com').then(() => {
+        navigator.clipboard.writeText('https://getregula.com/product.html').then(() => {
             const txt = el.querySelector('.fwd-txt');
             txt.textContent = '✓ Link copied! Send it to your developer';
             setTimeout(() => { txt.textContent = 'Copy link to send to your developer'; }, 3000);

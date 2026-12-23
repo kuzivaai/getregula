@@ -4,13 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <style>
+      @view-transition { navigation: auto; }
       :root { color-scheme: dark }
       html, body { background: #070711; color: #e2e2f0; margin: 0; font-family: 'DM Sans', system-ui, -apple-system, sans-serif; }
     </style>
     <meta name="theme-color" content="#070711">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; frame-src 'none'; base-uri 'self'; form-action 'none'">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
-    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="referrer" content="no-referrer">
     <title>AI Risk Assessment: EU AI Act, South Korea, Colorado | Regula</title>
     <meta name="description" content="Record deployment context and review candidate AI-governance indicators under the EU AI Act, South Korea AI Basic Act, or Colorado SB 26-189. No signup.">
     <meta name="author" content="Regula maintainers">
@@ -395,6 +396,7 @@
         .q-card.hidden { display: none; }
       }
     </style>
+    <link rel="stylesheet" href="review.css">
 </head>
 <body>
 
@@ -418,8 +420,14 @@
 
 <main class="shell" role="main" id="main">
 
+  <div id="linkStatus" role="alert" tabindex="-1"></div>
+  <div id="assessFallback" role="status">
+    <p>While the assessment loads or without JavaScript, check scope, roles and intended use with the guides. Use the local CLI for code patterns.</p>
+    <a href="/guides/" hreflang="en">Guides (EN)</a> · <a href="/product.html">CLI</a>
+  </div>
+
   <!-- HERO -->
-  <div class="hero" id="heroSection">
+  <div class="hero" id="heroSection" hidden>
     <h1>Review an AI feature by region</h1>
     <p>Choose where you use your product. Get a list of rules to review and questions to resolve. Your answers stay in this browser unless you share them.</p>
     <div class="hero-stats"><span>Free</span><span>No sign-up</span><span>Save as PDF or JSON</span></div>
@@ -454,16 +462,17 @@
       <button type="button" class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()" disabled>Back</button>
       <button type="button" class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" disabled title="Select an answer to continue">Next</button>
     </div>
+    <button type="button" class="btn btn-secondary draft-reset" onclick="resetAssessment()">Start over</button>
     <div id="earlyExit" style="display:none;"></div>
-    <div style="text-align:center;font-size:0.75rem;color:var(--text-muted);margin-top:8px;" aria-hidden="true">Keyboard: <kbd style="background:var(--bg);border:1px solid var(--border);padding:1px 5px;border-radius:3px;font-size:0.7rem;">Y</kbd> yes &middot; <kbd style="background:var(--bg);border:1px solid var(--border);padding:1px 5px;border-radius:3px;font-size:0.7rem;">N</kbd> no &middot; <kbd style="background:var(--bg);border:1px solid var(--border);padding:1px 5px;border-radius:3px;font-size:0.7rem;">U</kbd> not sure &middot; <kbd style="background:var(--bg);border:1px solid var(--border);padding:1px 5px;border-radius:3px;font-size:0.7rem;">A</kbd> not applicable &middot; <kbd style="background:var(--bg);border:1px solid var(--border);padding:1px 5px;border-radius:3px;font-size:0.7rem;">&rarr;</kbd> next</div>
+
   </div>
 
   <!-- CODE SCANNER -->
   <div id="scannerSection" style="display:none;">
     <div class="q-card">
       <div class="q-number">CODE SCANNER <span style="font-size:0.7rem;background:var(--accent-dim);color:var(--accent);padding:2px 8px;border-radius:4px;margin-left:8px;vertical-align:middle;">For development teams</span></div>
-      <div class="q-text">Paste your code or upload a file</div>
-      <div class="q-help">Regula scans source code for EU AI Act risk patterns : prohibited practices, high-risk indicators, security antipatterns, and transparency requirements. Everything runs in your browser. Nothing is uploaded or stored. Not a developer? Use the <button type="button" onclick="backToHero()" style="background:none;border:none;color:var(--accent);cursor:pointer;font-size:inherit;font-family:inherit;padding:0;text-decoration:underline;">questionnaire</button> instead.</div>
+      <div class="q-text">Paste code or choose a local file</div>
+      <div class="q-help">Regula scans source code for EU AI Act risk patterns : prohibited practices, high-risk indicators, security antipatterns, and transparency requirements. The snippet stays in this tab. Clear it when finished. Not a developer? Use the <button type="button" onclick="backToHero()" style="background:none;border:none;color:var(--accent);cursor:pointer;font-size:inherit;font-family:inherit;padding:0;text-decoration:underline;">questionnaire</button> instead.</div>
 
       <div style="margin-bottom:12px;">
         <label for="scanLang" style="font-size:0.8rem;color:var(--text-dim);display:block;margin-bottom:4px;">Language (auto-detected from file extension)</label>
@@ -480,12 +489,12 @@
       </div>
 
       <div style="margin-bottom:12px;">
-        <textarea aria-label="Source code to scan" id="codeInput" placeholder="Paste your code here..." style="width:100%;min-height:200px;padding:12px;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:var(--mono);font-size:0.85rem;line-height:1.5;resize:vertical;" aria-label="Code input" spellcheck="false"></textarea>
+        <textarea aria-label="Source code to scan" id="codeInput" autocomplete="off" placeholder="Paste your code here..." style="width:100%;min-height:200px;padding:12px;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:var(--mono);font-size:0.85rem;line-height:1.5;resize:vertical;" spellcheck="false"></textarea>
       </div>
 
       <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-        <label class="btn btn-secondary" style="cursor:pointer;" tabindex="0" role="button" aria-label="Upload source code file" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.querySelector('input').click();}">
-          Upload file
+        <label class="btn btn-secondary" style="cursor:pointer;" tabindex="0" role="button" aria-label="Choose a local source file" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.querySelector('input').click();}">
+          Choose file
           <input type="file" id="fileUpload" accept=".py,.js,.ts,.jsx,.tsx,.java,.go,.rs,.c,.cpp,.h,.hpp,.rb,.r,.yml,.yaml,.sh,.kt,.kts,.scala,.mjs,.cjs" style="display:none;" aria-label="Upload source file">
         </label>
         <span id="fileName" style="font-size:0.8rem;color:var(--text-dim);"></span>
@@ -502,7 +511,7 @@
       <strong>Scan could not complete.</strong> Your code has not left this browser. Check that the page loaded fully, then try again or use the CLI. No result was produced.
     </div>
 
-    <div id="scanResults" style="display:none;"></div>
+    <div id="scanResults" tabindex="-1" style="display:none;"></div>
 
     <div style="margin-top:16px;display:flex;gap:10px;">
       <button type="button" class="btn btn-secondary" onclick="resetScanner()">Clear</button>
@@ -511,25 +520,25 @@
   </div>
 
   <!-- RESULTS -->
-  <div class="results" id="resultsSection" aria-live="polite">
+  <div class="results" id="resultsSection">
     <div id="tierResult"></div>
+    <button type="button" class="btn btn-secondary" onclick="editAssessment()" style="margin-bottom:20px">Edit answers</button>
     <div id="obligationsList"></div>
 
     <div class="export-section">
+      <p id="shareNotice">Links and exports reveal your answers, including optional details. The link is unencrypted. Anyone with a copy can read it. Results may change as rules change.</p>
       <h3>Export your results</h3>
       <div class="export-buttons">
         <button type="button" class="btn btn-secondary" onclick="window.print()">Print / Save as PDF</button>
-        <button type="button" class="btn btn-secondary" onclick="copyShareLink()">Copy shareable link</button>
+        <button type="button" class="btn btn-secondary" aria-describedby="shareNotice" onclick="copyShareLink()">Copy shareable link</button>
         <button type="button" class="btn btn-secondary" onclick="exportJSON()">Download JSON</button>
       </div>
       <div class="share-section" id="shareSection" style="display:none;">
-        <input class="share-url" id="shareUrl" readonly onclick="this.select()" aria-label="Shareable results URL">
-        <div style="font-size:0.75rem;color:var(--text-muted);margin-top:4px;">Anyone with this link sees the same results. No data is stored.</div>
+        <input class="share-url" id="shareUrl" autocomplete="off" readonly onclick="this.select()" aria-label="Shareable results URL">
+        <div id="shareStatus" role="status"></div>
       </div>
     </div>
 
-    <div class="next-steps" id="nextStepsSection"></div>
-    <p style="margin:22px 0;"><a href="/#review-feedback">Would a one-off technical review help?</a></p>
 
     <div style="margin-top:24px;text-align:center;">
       <button type="button" class="btn btn-secondary" onclick="resetAssessment()">Start over</button>
@@ -542,7 +551,7 @@
         <div class="foot-left">
             <div class="foot-brand">Regula</div>
             <div class="foot-links">
-                <a href="/assess/">Assess</a>
+                <a href="/assess/">Assessment</a>
                 <a href="/guides/">Guides</a>
                 <a href="https://github.com/kuzivaai/getregula">GitHub</a>
                 <a href="https://github.com/kuzivaai/getregula/blob/main/docs/installation.md">Install</a>
@@ -566,6 +575,8 @@
 <script src="decision-model.js"></script>
 <script src="decision-kernel.js"></script>
 <script src="decision-adapters.js"></script>
+<script src="/assets/answer-link.js"></script>
+<script src="review-context.js"></script>
 <script src="decision-ui.js"></script>
 <script src="assess-flow.js"></script>
 <script>
@@ -582,7 +593,7 @@
 
 const JURISDICTION_INFO = {
   eu: { name: "EU AI Act", law: "Regulation (EU) 2024/1689", status: "In force (phased enforcement)" },
-  kr: { name: "South Korea AI Basic Act", law: "Act No. 20676", status: "In force" },
+  kr: { name: "South Korea AI Basic Act", law: "AI Basic Act · 21311", status: "In force" },
   co: { name: "Colorado SB 26-189", law: "C.R.S. Title 6, Article 1, Part 17", status: "Enacted, effective 1 January 2027" },
 };
 
@@ -592,8 +603,8 @@ const JURISDICTION_INFO = {
 const QUESTIONS_KR = [
   {
     id: "kr_scope",
-    text: "Does this system affect users in South Korea?",
-    help: "The AI Basic Act applies to AI systems operated in South Korea or affecting persons in South Korea (Article 4).",
+    text: "Does this service affect the South Korean market or users?",
+    help: "Article 4 includes conduct abroad affecting the Korean market or users. Check exclusions separately.",
     article: "Article 4",
   },
   {
@@ -617,8 +628,8 @@ const QUESTIONS_KR = [
   {
     id: "kr_high_impact_domain",
     text: "Does this system operate in any of these domains: biometric identification, criminal investigation, education assessment, employment/hiring, credit evaluation, healthcare, energy/water/nuclear infrastructure, government services affecting welfare or taxes, or transport operations?",
-    help: "Article 33 defines high-impact AI as systems operating in domains that affect life, physical safety, or fundamental rights. These domains trigger additional obligations under Article 34.",
-    article: "Article 33",
+    help: "Match the specific use to Article 2(4) and check the separate impact criterion. Article 33 covers advance review.",
+    article: "Art. 2(4), 33–34",
   },
   {
     id: "kr_training_compute",
@@ -646,14 +657,14 @@ const QUESTIONS_KR = [
   },
   {
     id: "kr_transparency",
-    text: "Are users notified they are interacting with an AI system?",
-    help: "Article 31 requires AI operators to notify users that they are interacting with AI. This applies to all AI systems, not just high-impact ones.",
+    text: "Are users told about AI before use?",
+    help: "Article 31(1) concerns products and services using high-impact or generative AI. Check methods and exceptions in Decree Article 23.",
     article: "Article 31",
   },
   {
     id: "kr_generative",
     text: "Does this system generate content (text, images, audio, or video)?",
-    help: "Article 31 requires generative AI outputs to be labelled as AI-generated content.",
+    help: "Review output marking separately from advance notice. Check Article 31(2)–(3) and Decree Article 23, including exceptions.",
     article: "Article 31",
   },
   {
@@ -758,8 +769,8 @@ const QUESTIONS_CO = [
   },
   {
     id: "co_material",
-    text: "Is the AI output a non-trivial factor in the decision outcome?",
-    help: "The system must materially influence the decision. If the AI output is incidental or trivial to the outcome, it may not be covered.",
+    text: "Is the output a non-trivial factor that affects the consequential decision outcome?",
+    help: "Check whether the output changes the outcome by ranking, scoring or otherwise affecting the decision. Incidental, trivial and clerical uses are excluded.",
     article: "Section 6-1-1701",
   },
   {
@@ -776,8 +787,8 @@ const QUESTIONS_CO = [
   },
   {
     id: "co_role",
-    text: "Are you the developer (built or trained the system) rather than the deployer (using it to make decisions)?",
-    help: "Colorado assigns different obligations to developers and deployers. Developers must provide documentation; deployers must provide consumer notices and handle adverse outcomes. Answer 'Yes' if you are the developer, 'No' if you are the deployer, 'Not sure' if both.",
+    text: "Which Colorado roles may apply to your organisation?",
+    help: "A developer may supply covered technology or a qualifying component or substantially modify a system. A deployer uses covered technology. Check the business nexus, statutory exclusions and rule 4.2.",
     article: "Sections 6-1-1702 to 6-1-1705",
   },
   {
@@ -813,8 +824,8 @@ const QUESTIONS = [
   // --- Original 12 (positions 0-11, stable for URL encoding) ---
   {
     id: "deployment_eu",
-    text: "Will this system be deployed in the EU or affect people in the EU?",
-    help: "The EU AI Act applies to AI systems placed on the EU market or whose output is used in the EU, regardless of where the provider is based (Article 2).",
+    text: "Is there an EU connection through the market, deployment, use of output or people affected?",
+    help: "Include outputs used in the EU even if the business is elsewhere. Confirm scope and exclusions with a reviewer.",
     article: "Article 2",
   },
   {
@@ -826,7 +837,7 @@ const QUESTIONS = [
   {
     id: "role_provider",
     text: "Is the organisation acting as the provider of this system?",
-    help: "Article 3(3) defines a provider as “a natural or legal person, public authority, agency or other body that develops an AI system or a general-purpose AI model or that has an AI system or a general-purpose AI model developed and places it on the market or puts the AI system into service under its own name or trademark, whether for payment or free of charge”. You can be both provider and deployer; this question and the next are answered separately.",
+    help: "Did you develop or commission this system and put it on the market or into service under your own name or trademark? This can include an own-brand product using an external model. You may also be a deployer.",
     article: "Articles 3 and 17"
   },
   {
@@ -837,8 +848,8 @@ const QUESTIONS = [
   },
   {
     id: "affected_domain",
-    text: "Does this system operate in any of these domains: biometric identification, critical infrastructure, education, employment/hiring, essential services (credit, insurance, healthcare, social benefits), law enforcement, migration/border control, justice/democratic processes?",
-    help: "The EU AI Act identifies specific sectors where AI poses elevated risks to fundamental rights. These are listed in Annex III of the regulation. AI systems in these domains may be classified as high-risk, which triggers additional requirements.",
+    text: "Does the intended use match a specific use listed in Annex III?",
+    help: "Compare the intended purpose with the exact list, including recruitment or candidate ranking. A sector alone is insufficient.",
     article: "Article 6(2), Annex III",
   },
   {
@@ -850,7 +861,7 @@ const QUESTIONS = [
   {
     id: "significant_harm",
     text: "Could errors or failures in this system cause significant harm to someone's health, safety, or fundamental rights (e.g. right to non-discrimination, privacy, fair trial, education)?",
-    help: "Operating in a regulated domain alone is not enough for high-risk classification. The system must also pose a significant risk of harm. This question helps distinguish systems that merely operate in a regulated sector from those that could materially affect people's lives.",
+    help: "Article 6(3) concerns Annex III uses. Check significant risk, material influence and the exact conditions together. Profiling people rules out that exception for an Annex III system.",
     article: "Article 6(2)",
   },
   {
@@ -862,7 +873,7 @@ const QUESTIONS = [
   {
     id: "social_scoring",
     text: "Does this system evaluate or score individuals based on their social behaviour, personality traits, or predicted characteristics?",
-    help: "Social scoring by public authorities is prohibited under Article 5(1)(c). Private social scoring that leads to detrimental treatment may also be caught.",
+    help: "Review evaluation over time, the context and any unrelated, unjustified or disproportionate adverse treatment. Public and private uses can be relevant.",
     article: "Article 5(1)(c)",
   },
   {
@@ -880,13 +891,13 @@ const QUESTIONS = [
   {
     id: "narrow_procedural",
     text: "Does this system perform ONLY narrow procedural tasks (e.g. converting data between formats, sorting documents by metadata, matching records against a fixed template)?",
-    help: "Article 6(3)(a) exempts AI systems that perform narrow procedural tasks from high-risk classification, even if they operate in an Annex III domain. The task must be purely procedural with no decision-making about individuals.",
+    help: "Article 6(3) concerns Annex III uses. Check significant risk, material influence and the exact conditions together. Profiling people rules out that exception for an Annex III system.",
     article: "Article 6(3)(a)",
   },
   {
     id: "improves_human_activity",
     text: "Does this system ONLY improve the result of a previously completed human activity (e.g. grammar-checking human-written text, enhancing a human-taken photo, auto-formatting a human-created document)?",
-    help: "Article 6(3)(b) exempts AI that improves previously completed human activities. The human activity must be complete before the AI acts on it :  the AI polishes, it does not create.",
+    help: "Article 6(3) concerns Annex III uses. Check significant risk, material influence and the exact conditions together. Profiling people rules out that exception for an Annex III system.",
     article: "Article 6(3)(b)",
   },
   {
@@ -905,19 +916,19 @@ const QUESTIONS = [
   {
     id: "profiling",
     text: "Does this system build profiles of individuals based on their personal data (e.g. performance tracking, behaviour analysis, preference modelling, risk scoring based on personal characteristics)?",
-    help: "If a system profiles natural persons as defined in GDPR Article 4(4), Article 6(3) exemptions CANNOT apply :  the system is automatically high-risk regardless of how narrow or procedural it is. Profiling means any automated processing of personal data to evaluate personal aspects.",
+    help: "Article 6(3) concerns Annex III uses. Check significant risk, material influence and the exact conditions together. Profiling people rules out that exception for an Annex III system.",
     article: "Article 6(3), GDPR Article 4(4)",
   },
   {
     id: "pattern_detection",
     text: "Does this system detect patterns for human review WITHOUT replacing or substituting the human's own assessment (e.g. flagging anomalies for an analyst, highlighting potential matches for a reviewer)?",
-    help: "Article 6(3)(c) exempts AI that detects patterns or deviations from prior patterns without replacing human assessment. The human must make the final determination, not the AI.",
+    help: "Article 6(3) concerns Annex III uses. Check significant risk, material influence and the exact conditions together. Profiling people rules out that exception for an Annex III system.",
     article: "Article 6(3)(c)",
   },
   {
     id: "preparatory_task",
     text: "Does this system ONLY perform preparatory tasks for a human assessor (e.g. pre-sorting applications, extracting key data points for review, generating summaries for human decision-makers)?",
-    help: "Article 6(3)(d) exempts AI performing preparatory tasks for assessments that will be carried out by a natural person. The human assessor must still make the substantive decision.",
+    help: "Article 6(3) concerns Annex III uses. Check significant risk, material influence and the exact conditions together. Profiling people rules out that exception for an Annex III system.",
     article: "Article 6(3)(d)",
   }
 ];
@@ -933,6 +944,12 @@ RegulaAssessFlow.install({
   jurisdictionInfo: JURISDICTION_INFO,
   scopeQuestionId: { eu: "deployment_eu", kr: "kr_scope", co: "co_scope" },
   copy: {
+    developer: "Developer",
+    deployer: "Deployer",
+    both: "Both",
+    invalid: "Incomplete or incompatible link. No result was loaded. Choose a region to start again.",
+    copied: "Link copied.",
+    manual: "Copy the selected link manually.",
     jurisdictionMeta: (info, questions, minutes) =>
       `${info.law} : ${info.status} : ${questions} questions, about ${minutes} minutes`,
     progress: (n, total) => `Question ${n} of ${total}`,
@@ -948,18 +965,18 @@ RegulaAssessFlow.install({
       unsure: "Not sure",
       notApplicable: "Not applicable",
     },
-    answerLegend: "Yes, No and Not applicable are all recorded as answers and can resolve a legal test. Not sure is recorded as an explicit unknown and is never counted as No.",
+    answerLegend: "Unsure and not applicable stay open for review. A skipped question remains unanswered.",
     keys: { yes: "y", no: "n", unsure: "u", notApplicable: "a" },
     readiness: {
-      title: "The regulatory result is now determined.",
-      body: "The remaining questions record your current controls. They are useful for your own notes and for a reviewer, but they do not change the result above. You can stop here at any point.",
+      title: "Optional context.",
+      body: "These details can guide your next step. They do not change the rule calculation or settle open questions.",
     },
     earlyExit: {
       seeResult: "See results now",
       note: "You can stop at any point. Unanswered questions are reported as unresolved, never as no.",
-      finalBody: "You answered no to the scope question, so this regulation does not appear to be triggered. The remaining questions cannot change that result.",
+      finalBody: "You reported no local connection. Check the scope before relying on this. You can still review all the questions.",
     },
-    storageNotice: "This is not legal advice. Your answers stay in this browser: they are kept in session storage so you can resume, are cleared when you start over, and are never sent to a server. Results can be shared via a stateless URL.",
+    storageNotice: "Answers are saved in this tab when session storage is available. Start over clears the draft. Sharing and exports reveal answers.",
     intros: {
       eu: "The EU AI Act uses intended purpose and deployment context in determining legal obligations. This questionnaire reports indicators for human review; it does not determine your legal classification, compliance, or applicable obligations.",
       kr: "South Korea's AI Basic Act regulates specified AI systems. This questionnaire reports indicators for human review; it does not determine whether your system is legally covered or compliant.",
@@ -976,12 +993,17 @@ RegulaAssessFlow.install({
 let scanResult = null;
 let uploadedFileName = null;
 
-// Results CLI commands: click-to-copy with measurement (funnel: install intent)
-document.addEventListener("click", function (e) {
-  const codeEl = e.target.closest("#resultsSection code");
-  if (!codeEl) return;
-  navigator.clipboard.writeText(codeEl.textContent).catch(() => {});
-});
+let scanRevision = 0;
+function invalidateScan() {
+  scanRevision++;
+  scanResult = null;
+  document.getElementById("scanResults").textContent = "";
+  document.getElementById("scanResults").style.display = "none";
+  document.getElementById("scanError").style.display = "none";
+  document.getElementById("scanProgress").style.display = "none";
+  document.getElementById("scanBtn").disabled = !document.getElementById("codeInput").value.trim();
+}
+document.getElementById("scanLang").addEventListener("change", invalidateScan);
 
 function startScanner() {
   document.getElementById("heroSection").style.display = "none";
@@ -993,11 +1015,18 @@ function startScanner() {
 }
 
 function backToHero() {
+  resetScanner();
+  if (location.hash === "#scanner") {
+    try { history.replaceState(null, "", location.pathname); } catch (_) { /* disabled */ }
+  }
   document.getElementById("scannerSection").style.display = "none";
   document.getElementById("heroSection").style.display = "block";
+  document.getElementById("jur-" + activeJurisdiction).focus();
 }
 
 function resetScanner() {
+  invalidateScan();
+  document.getElementById("fileUpload").value = "";
   document.getElementById("codeInput").value = "";
   document.getElementById("fileName").textContent = "";
   document.getElementById("scanResults").style.display = "none";
@@ -1013,12 +1042,17 @@ function resetScanner() {
 
 // Enable scan button when code is entered
 document.getElementById("codeInput").addEventListener("input", function() {
-  document.getElementById("scanBtn").disabled = this.value.trim().length === 0;
+  invalidateScan();
+  document.getElementById("fileUpload").value = "";
+  document.getElementById("fileName").textContent = "";
+  uploadedFileName = null;
 });
 
 // File upload handler
 document.getElementById("fileUpload").addEventListener("change", function(e) {
   const file = e.target.files[0];
+  resetScanner();
+  const revision = scanRevision;
   if (!file) return;
   if (file.size > 5 * 1024 * 1024) {
     alert("File too large (max 5 MB).");
@@ -1028,13 +1062,21 @@ document.getElementById("fileUpload").addEventListener("change", function(e) {
   document.getElementById("fileName").textContent = file.name;
   const reader = new FileReader();
   reader.onload = function(ev) {
+    if (revision !== scanRevision) return;
     document.getElementById("codeInput").value = ev.target.result;
     document.getElementById("scanBtn").disabled = false;
+  };
+  reader.onerror = function() {
+    if (revision !== scanRevision) return;
+    resetScanner();
+    document.getElementById("scanError").style.display = "block";
+    document.getElementById("scanError").focus();
   };
   reader.readAsText(file);
 });
 
 function runScan() {
+  const revision = ++scanRevision;
   const code = document.getElementById("codeInput").value.trim();
   if (!code) return;
 
@@ -1049,6 +1091,7 @@ function runScan() {
 
   // Run scan asynchronously to allow UI to update
   setTimeout(function() {
+    if (revision !== scanRevision) return;
     try {
       scanResult = scanCode(code, filename);
       scanResult.decision = RegulaDecisionAdapters.evaluateQuestionnaireDecision(
@@ -1063,6 +1106,7 @@ function runScan() {
 
       renderScanResults(scanResult);
       document.getElementById("scanResults").style.display = "block";
+      document.getElementById("scanResults").focus();
 
     } catch (error) {
       scanResult = null;
@@ -1273,7 +1317,7 @@ function getScanNextSteps(tier) {
   }
   if (tier === "article_50_pattern") {
     return [
-      { title: "Add transparency notices", desc: "Article 50 requires users to know when they interact with AI or consume AI-generated content." },
+      { title: "Review transparency", desc: "Check the actor, content, direct interaction and exceptions for each Article 50 duty." },
       { title: "Answer the questionnaire too", desc: "The questionnaire assesses deployment context that code scanning cannot detect." },
       { title: "For project-wide scanning", desc: "Your development team can check other files for risk patterns: <code>pipx install git+https://github.com/kuzivaai/getregula.git@main</code>, then <code>regula check .</code>" },
     ];

@@ -299,12 +299,12 @@
         <div class="card-base art-card" style="text-align:center;">
             <div class="tag tag-blue">Schritt 1</div>
             <h3>Installieren</h3>
-            <p><code>pipx install git+https://github.com/kuzivaai/getregula.git@main</code><br>Funktioniert auf jedem Betriebssystem. <a href="https://github.com/kuzivaai/getregula/blob/main/docs/installation.md" style="color:#8888aa;">Andere Methoden &#8599;</a></p>
+            <p><code>pipx install git+https://github.com/kuzivaai/getregula.git@main</code><br>Python 3.10+ und pipx erforderlich. Die Installation lädt Quellcode. Für reproduzierbare Builds main durch einen geprüften Commit ersetzen. <a href="https://github.com/kuzivaai/getregula/blob/main/docs/installation.md" style="color:#8888aa;">Andere Methoden &#8599;</a></p>
         </div>
         <div class="card-base art-card" style="text-align:center;">
             <div class="tag tag-blue">Schritt 2</div>
             <h3>Scannen</h3>
-            <p><code>regula</code><br>Indikatorübersicht, Befunde und vorgeschlagene nächste Schritte.</p>
+            <p><code>regula check .</code><br>Indikatorübersicht, Befunde und vorgeschlagene nächste Schritte.</p>
         </div>
         <div class="card-base art-card" style="text-align:center;">
             <div class="tag tag-blue">Schritt 3</div>
@@ -398,7 +398,7 @@
         <div class="card-base art-card">
             <div class="tag tag-blue">Multi-Jurisdiktion</div>
             <h3>3 Rechtsr&auml;ume, ein Scan</h3>
-            <p>&Uuml;ber das EU-KI-Gesetz hinaus: Derselbe Scan ordnet Befunde dem s&uuml;dkoreanischen KI-Basisgesetz (Gesetz Nr. 20676, in Kraft seit 22. Januar 2026) und Colorado SB 26-189 (offenlegungsorientiert, Pflichten ab 1. Januar 2027) zu &ndash; jeweils mit eigener Zuordnung von Dom&auml;nen zu Pflichten und eigenem Fragebogen.</p>
+            <p>Der Browser-Scanner prüft EU-Codemuster in einer Datei. Für Südkorea oder Colorado gibt es den regionalen Fragebogen. Codefunde belegen weder Einsatzkontext noch Rechtspflichten.</p>
             <code style="font-size:11px;color:#9898b4;">regula check . --jurisdictions eu,korea,colorado</code>
         </div>
         <div class="card-base art-card">
@@ -580,7 +580,7 @@
 
     // ===== COPY PAGE URL (for business owner CTA) =====
     function copyPageUrl(el) {
-        navigator.clipboard.writeText('https://getregula.com/locales/de.html').then(() => {
+        navigator.clipboard.writeText('https://getregula.com/product-de.html').then(() => {
             const txt = el.querySelector('.fwd-txt');
             txt.textContent = '\u2713 Link kopiert! An Ihren Entwickler senden';
             setTimeout(() => { txt.textContent = 'Link kopieren und an Ihren Entwickler senden'; }, 3000);

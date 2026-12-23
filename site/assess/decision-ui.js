@@ -6,10 +6,47 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function (adapters) {
   "use strict";
 
-  // How many unresolved-fact cards are shown before the rest are collapsed.
-  // The full list stays in the DOM inside a <details>, so nothing is hidden
-  // from export, print or assistive technology; it is only folded away.
-  const UNRESOLVED_VISIBLE = 5;
+  const LABELS = {
+    en: {
+      answers: "Your answers", skipped: "Skipped", chosen: "Answered", optional: "Context only",
+      conflict: "Check inconsistent answers", primary: "Check first", other: "Also check",
+      detail: "Evidence and open questions", limits: "Sources and limits", model: "Model snapshot",
+      checked: "Selected sources checked", related: "Questions on this form",
+      verify: "Interaction conditions to verify", unasked: "Other facts outside this form", exception: "Conditional exceptions",
+      about: "Your answers and the rules use different counts. One answer can inform several rules. Some conditions depend on a specific use or exception. A qualified reviewer must interpret the rules and verify actual use.",
+      scanner: "Code patterns only. No deployment facts were supplied. Use the regional questions separately to check scope.",
+      interaction: "You reported that people may interact without recognising the AI. Whether notice is required remains open.",
+      otherFacts: "Missing information that does not currently block a rule",
+      summary: "The form leaves some legal conditions open. Use the next check to decide what evidence to collect.",
+      old: "Earlier links used different questions and may combine skipped and uncertain answers. Recheck the answers and region. Old query links already reached the host.",
+    },
+    de: {
+      answers: "Ihre Antworten", skipped: "Übersprungen", chosen: "Beantwortet", optional: "Nur Kontext",
+      conflict: "Widersprüche prüfen", primary: "Zuerst prüfen", other: "Auch prüfen",
+      detail: "Belege und offene Fragen", limits: "Quellen und Grenzen", model: "Modellstand",
+      checked: "Ausgewählte Quellen geprüft", related: "Fragen im Formular",
+      verify: "Voraussetzungen der Interaktion prüfen", unasked: "Weitere Angaben außerhalb des Formulars", exception: "Bedingte Ausnahmen",
+      about: "Diese Modellangaben sind keine Liste von Versäumnissen. Manche betreffen nur bestimmte Anwendungen oder Ausnahmen. Lassen Sie die Relevanz rechtlich prüfen. Das Modell bestätigt weder tatsächliches Verhalten noch Konformität. Technische Details auf Englisch.",
+      scanner: "Nur Codemuster. Angaben zum Einsatz fehlen. Prüfen Sie den Geltungsbereich separat im regionalen Fragebogen.",
+      interaction: "Nach Ihrer Angabe könnten Menschen die KI bei der Interaktion übersehen. Ob ein Hinweis nötig ist, bleibt offen.",
+      otherFacts: "Fehlende Angaben, die derzeit keine Regel blockieren",
+      summary: "Einige rechtliche Voraussetzungen bleiben offen. Der nächste Schritt hilft bei der Auswahl der Belege.",
+      old: "Ältere Fragen waren anders formuliert. Alte Links können fehlende und unsichere Antworten zusammenfassen. Region und Angaben prüfen. Alte Links mit Suchparametern erreichten bereits den Server.",
+    },
+    "pt-br": {
+      answers: "Suas respostas", skipped: "Ignoradas", chosen: "Respondidas", optional: "Só contexto",
+      conflict: "Confira respostas conflitantes", primary: "Confira primeiro", other: "Confira também",
+      detail: "Evidências e questões em aberto", limits: "Fontes e limites", model: "Versão do modelo",
+      checked: "Fontes selecionadas consultadas", related: "Perguntas do formulário",
+      verify: "Condições da interação a verificar", unasked: "Outros dados fora do formulário", exception: "Exceções condicionais",
+      about: "São dados do modelo, não uma lista de omissões. Alguns só importam para usos ou exceções específicos. Peça revisão especializada. O modelo não verifica o comportamento real nem a conformidade legal. Detalhes técnicos em inglês.",
+      scanner: "Somente padrões de código. Nenhum dado de uso fornecido. Confira o escopo à parte nas perguntas regionais.",
+      interaction: "Você indicou que pessoas podem interagir sem perceber a IA. A necessidade de aviso segue em aberto.",
+      otherFacts: "Informações ausentes que não bloqueiam uma regra no momento",
+      summary: "Algumas condições legais continuam em aberto. A próxima verificação ajuda a escolher as evidências.",
+      old: "As perguntas antigas eram diferentes. Links antigos podem agrupar respostas ignoradas e incertas. Confira a região e as respostas. Links antigos com parâmetros de consulta já chegaram ao servidor.",
+    },
+  };
 
   const COPY = {
     en: {
@@ -24,34 +61,14 @@
         insufficient_information: "We need more information to tell which rules may apply.",
         outside_scope_candidate: "Your answers suggest the rules checked here may not apply to your situation.",
       },
-      descriptions: {
-        indication: "Check the conditions listed below with a qualified reviewer.",
-        insufficient_information: "Skipped questions and “Not sure” answers stay open. They do not count as “No”.",
-        outside_scope_candidate: "This is not a legal exemption. Check your answers before relying on this result.",
-      },
       evidence: "Evidence resolution",
       resolved: "resolved",
       absent: "No answer provided",
       unknown: "Not sure",
       contradictory: "Conflicting answers",
-      evidencePlain: function (c) {
-        const parts = [
-          c.resolved_fact_count + " settled by your answers",
-          c.absent_fact_count + " not supplied",
-          c.explicit_unknown_fact_count + " marked not sure",
-        ];
-        if (c.contradictory_fact_count) {
-          parts.push(c.contradictory_fact_count + " contradictory");
-        }
-        return "Facts considered: " + parts.join(", ") + ".";
-      },
       indications: "Indications",
       obligations: "Duties to review",
       unresolved: "Questions still open",
-      unresolvedIntro: "Each question links to a rule that depends on the answer.",
-      showMore: function (n) {
-        return "Show " + n + " more open " + (n === 1 ? "fact" : "facts");
-      },
       applies: "Applicable from",
       provision: "Provision",
       condition: "Important condition",
@@ -59,14 +76,7 @@
       resolves: "Relevant provision",
       noObligations: "No duties are listed here. Other duties may still apply.",
       nextTitle: "What to do next",
-      steps: {
-        resolve: "Check the open questions against your settings or ask your supplier. Then update your answers.",
-        settled: "Your answers settled every fact this model considered. Run this again if your system, its purpose or where it is used changes.",
-        scan: "If you have source code, you can scan it for patterns to review. A scan cannot confirm how the system runs.",
-        review: "Save or print this result and have a qualified reviewer confirm the legal interpretation. Regula indicates possible relevance; it does not determine compliance.",
-      },
-      scanCta: "Scan source code",
-      exportDisclaimer: "Tagged decision result based on self-reported facts. Not legal advice.",
+      exportDisclaimer: "Based on your answers. Regula cannot verify actual use or compliance. This is not legal advice.",
       classifications: {
         high_risk_candidate: "High-risk candidate",
         prohibited_practice_candidate: "Prohibited-practice candidate",
@@ -86,37 +96,10 @@
         insufficient_information: "Wir brauchen weitere Angaben, um die möglichen Vorschriften einzugrenzen.",
         outside_scope_candidate: "Nach Ihren Angaben könnten die geprüften Regeln für Ihren Fall nicht gelten.",
       },
-      descriptions: {
-        indication: "Prüfen Sie die folgenden Bedingungen mit einer Fachperson.",
-        insufficient_information: "Übersprungene Fragen und unsichere Antworten bleiben offen. Sie zählen nicht als „Nein“.",
-        outside_scope_candidate: "Das ist keine rechtliche Befreiung. Überprüfen Sie Ihre Angaben.",
-      },
       evidence: "Nachweisstand", resolved: "geklärt", absent: "Keine Angabe", unknown: "Unsicher", contradictory: "Widersprüchliche Angaben",
-      evidencePlain: function (c) {
-        const parts = [
-          c.resolved_fact_count + " durch Ihre Antworten geklärt",
-          c.absent_fact_count + " nicht angegeben",
-          c.explicit_unknown_fact_count + " als unsicher markiert",
-        ];
-        if (c.contradictory_fact_count) {
-          parts.push(c.contradictory_fact_count + " widersprüchlich");
-        }
-        return "Berücksichtigte Tatsachen: " + parts.join(", ") + ".";
-      },
       indications: "Hinweise", obligations: "Zu prüfende Pflichten", unresolved: "Offene Fragen",
-      unresolvedIntro: "Zu jeder Frage sehen Sie die relevante Vorschrift.",
-      showMore: function (n) {
-        return n + " weitere offene " + (n === 1 ? "Tatsache" : "Tatsachen") + " anzeigen";
-      },
       applies: "Anwendbar ab", provision: "Vorschrift", condition: "Wichtige Bedingung", reason: "Aktueller Stand", resolves: "Relevante Vorschrift", noObligations: "Hier sind keine Pflichten aufgeführt. Es können dennoch Pflichten gelten.", nextTitle: "Nächste Schritte",
-      steps: {
-        resolve: "Prüfen Sie die offenen Fragen anhand Ihrer Einstellungen oder fragen Sie Ihren Anbieter. Aktualisieren Sie dann Ihre Antworten.",
-        settled: "Ihre Antworten haben jede von diesem Modell berücksichtigte Tatsache geklärt. Führen Sie die Bewertung erneut durch, wenn sich Ihr System, sein Zweck oder sein Einsatzort ändert.",
-        scan: "Wenn Sie den Quellcode haben, können Sie ihn auf mögliche Hinweise prüfen. Ein Scan belegt nicht, wie das System im Betrieb funktioniert.",
-        review: "Speichern oder drucken Sie dieses Ergebnis und lassen Sie die Rechtsauslegung qualifiziert prüfen. Regula weist auf mögliche Relevanz hin; es stellt keine Konformität fest.",
-      },
-      scanCta: "Quellcode prüfen",
-      exportDisclaimer: "Markiertes Entscheidungsergebnis auf Grundlage selbst angegebener Tatsachen. Keine Rechtsberatung.",
+      exportDisclaimer: "Auf Basis Ihrer Angaben. Regula bestätigt weder den tatsächlichen Einsatz noch die Konformität. Keine Rechtsberatung.",
       classifications: { high_risk_candidate: "Hochrisiko-Kandidat", prohibited_practice_candidate: "Kandidat für eine verbotene Praktik", transparency_duty_candidate: "Kandidat für eine Transparenzpflicht", high_impact_candidate: "Kandidat für KI mit hoher Auswirkung", advance_review_duty_candidate: "Kandidat für die Vorabprüfung", article_32_safety_duty_candidate: "Kandidat für die Sicherheitspflicht nach Artikel 32", domestic_agent_duty_candidate: "Kandidat für die Pflicht zu einem inländischen Vertreter", covered_admt_candidate: "Kandidat für abgedeckte ADMT" },
     },
     "pt-br": {
@@ -127,37 +110,10 @@
         insufficient_information: "Ainda não é possível identificar quais regras podem se aplicar.",
         outside_scope_candidate: "Pelas suas respostas, as regras verificadas aqui talvez não se apliquem ao seu caso.",
       },
-      descriptions: {
-        indication: "Confira as condições abaixo com um profissional qualificado.",
-        insufficient_information: "Perguntas sem resposta e respostas “Não sei” ficam em aberto. Elas não contam como “Não”.",
-        outside_scope_candidate: "Este resultado não concede uma isenção legal. Confira suas respostas.",
-      },
       evidence: "Resolução da evidência", resolved: "resolvidos", absent: "Sem resposta", unknown: "Não sei", contradictory: "Respostas conflitantes",
-      evidencePlain: function (c) {
-        const parts = [
-          c.resolved_fact_count + " resolvidos pelas suas respostas",
-          c.absent_fact_count + " não informados",
-          c.explicit_unknown_fact_count + " marcados como não sei",
-        ];
-        if (c.contradictory_fact_count) {
-          parts.push(c.contradictory_fact_count + " contraditórios");
-        }
-        return "Fatos considerados: " + parts.join(", ") + ".";
-      },
       indications: "Indicações", obligations: "Obrigações a verificar", unresolved: "Perguntas em aberto",
-      unresolvedIntro: "Cada pergunta indica a regra que depende da resposta.",
-      showMore: function (n) {
-        return "Mostrar mais " + n + " " + (n === 1 ? "fato em aberto" : "fatos em aberto");
-      },
       applies: "Aplicável a partir de", provision: "Dispositivo", condition: "Condição importante", reason: "Estado atual", resolves: "Dispositivo relacionado", noObligations: "Nenhuma obrigação foi listada aqui. Ainda pode haver obrigações aplicáveis.", nextTitle: "Próximos passos",
-      steps: {
-        resolve: "Confira as questões em aberto nas configurações ou consulte seu fornecedor. Depois, atualize suas respostas.",
-        settled: "Suas respostas resolveram todos os fatos considerados por este modelo. Execute novamente se o seu sistema, sua finalidade ou onde ele é usado mudar.",
-        scan: "Se tiver acesso ao código-fonte, você pode buscar padrões para revisar. A análise não confirma como o sistema funciona em uso.",
-        review: "Salve ou imprima este resultado e obtenha revisão qualificada da interpretação jurídica. O Regula indica possível relevância; ele não determina conformidade.",
-      },
-      scanCta: "Analisar código-fonte",
-      exportDisclaimer: "Resultado de decisão marcado com base em fatos autodeclarados. Não é aconselhamento jurídico.",
+      exportDisclaimer: "Com base nas suas respostas. O Regula não confirma o uso real ou a conformidade. Não é aconselhamento jurídico.",
       classifications: { high_risk_candidate: "Candidato a alto risco", prohibited_practice_candidate: "Candidato a prática proibida", transparency_duty_candidate: "Candidato a dever de transparência", high_impact_candidate: "Candidato a alto impacto", advance_review_duty_candidate: "Candidato a revisão prévia", article_32_safety_duty_candidate: "Candidato a dever de segurança do Artigo 32", domestic_agent_duty_candidate: "Candidato a dever de representante doméstico", covered_admt_candidate: "Candidato a TATD abrangida" },
     },
   };
@@ -183,37 +139,66 @@
     return labels;
   }
 
-  function unresolvedCard(unresolved, labels, copy) {
+  function unresolvedCard(unresolved, labels, copy, answers) {
+    const response = answers.find(q => q.facts.includes(unresolved.fact_id));
     const reason = {
       absent: copy.absent,
-      explicit_unknown: copy.unknown,
+      explicit_unknown: (response && response.label) || copy.unknown,
       contradictory: copy.contradictory,
     }[unresolved.reason] || copy.unknown;
     const question = labels[unresolved.fact_id] || unresolved.question;
-    const provisions = unresolved.would_resolve.map(item => item.provision).join("; ");
-    return `<div class="obl-card"><div class="obl-title">${escapeHtml(question)}</div>` +
+    const lang = labels[unresolved.fact_id] ? "" : ' lang="en"';
+    const provisions = [...new Set(unresolved.would_resolve.map(item => item.provision))].join(" · ");
+    return `<div class="obl-card"><div class="obl-title"${lang}>${escapeHtml(question)}</div>` +
       `<div class="obl-desc"><strong>${escapeHtml(copy.reason)}:</strong> ${escapeHtml(reason)}` +
       `<br><strong>${escapeHtml(copy.resolves)}:</strong> ${escapeHtml(provisions)}</div></div>`;
   }
 
   function renderQuestionnaireResult(result, options) {
     const copy = copyFor(options.locale);
-    const completeness = result.evidence_completeness;
+    const t = LABELS[String(options.locale).toLowerCase()] || LABELS.en;
+    if (options.questions && !options.questions.length && !options.answers) {
+      // A source scan has no deployment facts. Its separate machine trace
+      // remains available in the scanner export.
+      options.tierElement.innerHTML = `<p role="status">${escapeHtml(t.scanner)}</p>`;
+      return;
+    }
+    const review = globalThis.RegulaReview.review(result, options);
     const labels = factLabels(result.jurisdiction, options.questions);
-    const styleClass = result.result_type === "indication" ? "tier-high" :
-      result.result_type === "outside_scope_candidate" ? "tier-minimal" : "tier-limited";
-    // The eyebrow is a generic section label. Repeating the specific result
-    // name in both slots read as a rendering fault, so the name appears once.
+    const form = options.copy || { answers: {} };
+    const counts = review.counts;
+    const styleClass = review.conflict || result.result_type === "indication" ? "tier-high" : "tier-limited";
+    const title = review.conflict ? t.conflict : copy.labels[result.result_type];
+    const primary = review.actions[0];
+    const secondary = review.actions.slice(1).map(text => `<li>${escapeHtml(text)}</li>`).join("");
+    const stats = [[t.chosen, counts.answered + " / " + review.answers.length],
+      [copy.unknown, counts.unsure],
+      [form.answers.notApplicable, counts.not_applicable], [t.skipped, counts.skipped]]
+      .map(([label, n]) => `<span>${escapeHtml(label)} ${n}</span>`).join("");
+    const indications = (result.indications || []).map(item =>
+      copy.classifications[item.classification] || item.classification);
+    let summary = indications.join(" · ") || copy.plain[result.result_type];
+    if (result.result_type === "insufficient_information") {
+      summary = review.interaction_reported ? t.interaction : t.summary;
+    }
+    if (review.conflict) {
+      summary = review.answers.filter(row => row.answer === "no" &&
+        ["is_ai_system", "kr_is_ai_system", "co_is_ai_system", "biometric_data", "co_decisions", "co_material"].includes(row.id))
+        .map(row => row.question + " " + (row.label || row.answer)).join(" ") || copy.contradictory;
+    }
     options.tierElement.innerHTML = `
-      <div class="result-tier ${styleClass}" role="status" aria-live="polite">
-        <div class="tier-label">${escapeHtml(copy.eyebrow)}</div>
-        <div class="tier-name">${escapeHtml(copy.labels[result.result_type])}</div>
-        <div class="tier-desc">${escapeHtml(copy.plain[result.result_type])}</div>
-        <div class="tier-desc" style="margin-top:10px;font-size:0.85rem;opacity:0.75;">${escapeHtml(copy.descriptions[result.result_type])}</div>
-        <div style="margin-top:12px;font-size:0.8rem;opacity:0.75;">
-          ${escapeHtml(copy.evidencePlain(completeness))}
-        </div>
-      </div>`;
+      <div class="result-tier ${styleClass}" role="status">
+        <div class="tier-label">${escapeHtml(copy.eyebrow)} · ${result.jurisdiction.toUpperCase()}</div>
+        <h1 class="tier-name">${escapeHtml(title)}</h1>
+        ${review.legacy ? `<p>${escapeHtml(t.old)}</p>` : ""}
+        <p>${escapeHtml(summary)}</p>
+        <p class="answer-stats">${stats}</p>
+      </div>
+      <section class="review-task">
+        <h2>${escapeHtml(t.primary)}</h2><p>${escapeHtml(primary)}</p>
+        ${secondary ? `<h3>${escapeHtml(t.other)}</h3><ul>${secondary}</ul>` : ""}
+        <small>${escapeHtml(copy.exportDisclaimer)}</small>
+      </section>`;
     // The question card previously held focus when it was hidden, leaving
     // keyboard and screen-reader users at <body> after completion. Move focus
     // to the newly rendered status without adding it to the normal tab order.
@@ -248,43 +233,34 @@
     } else if (result.result_type !== "insufficient_information") {
       detail += `<p>${escapeHtml(copy.noObligations)}</p>`;
     }
-    const unresolvedList = result.unresolved_predicates || [];
-    if (unresolvedList.length) {
-      // A long unresolved list buried the obligations above it. The first few
-      // stay visible; the remainder are folded but still present in the DOM.
-      const visible = unresolvedList.slice(0, UNRESOLVED_VISIBLE);
-      const hidden = unresolvedList.slice(UNRESOLVED_VISIBLE);
-      detail += `<h2 style="margin-top:20px;">${escapeHtml(copy.unresolved)}</h2>`;
-      detail += `<p style="font-size:0.85rem;color:var(--text-dim);margin:0 0 12px 0;">${escapeHtml(copy.unresolvedIntro)}</p>`;
-      detail += `<div class="obligations">`;
-      for (const unresolved of visible) {
-        detail += unresolvedCard(unresolved, labels, copy);
-      }
-      detail += "</div>";
-      if (hidden.length) {
-        detail += `<details style="margin-top:4px;"><summary style="cursor:pointer;padding:10px 4px;min-height:44px;box-sizing:border-box;color:var(--accent);font-size:0.9rem;">${escapeHtml(copy.showMore(hidden.length))}</summary><div class="obligations">`;
-        for (const unresolved of hidden) {
-          detail += unresolvedCard(unresolved, labels, copy);
-        }
-        detail += "</div></details>";
-      }
-    }
-    options.detailsElement.innerHTML = detail;
-
-    // Next steps are adaptive: telling someone to resolve open facts when
-    // none are open is a dead end, so that step is swapped for a re-run cue.
-    const steps = [
-      unresolvedList.length ? copy.steps.resolve : copy.steps.settled,
-      copy.steps.scan,
-      copy.steps.review,
-    ];
-    let next = `<h2>${escapeHtml(copy.nextTitle)}</h2>`;
-    steps.forEach((text, index) => {
-      next += `<div class="step-item"><div class="step-num">${index + 1}</div>` +
-        `<div class="step-text"><span>${escapeHtml(text)}</span></div></div>`;
+    // A predicate can be absent from the active unresolved list (short
+    // circuit) even when it occurs in the trace. Keep both views distinct.
+    const groups = review.evidence.open;
+    const remaining = Object.values(review.evidence.other_absent);
+    const otherFacts = remaining.length ? `<details><summary>${escapeHtml(t.otherFacts)} (${remaining.length})</summary>` +
+      `<ul lang="en">${remaining.map(text => `<li>${escapeHtml(text)}</li>`).join("")}</ul></details>` : "";
+    const answerRows = review.answers.map(row => {
+      return `<li>${escapeHtml(row.question)} <strong>${escapeHtml(row.label || t.skipped)}</strong>` +
+        (row.facts.length ? "" : " · " + escapeHtml(t.optional)) + "</li>";
     });
-    next += `<div style="margin-top:16px;"><button type="button" class="btn btn-secondary" style="min-height:44px;" onclick="if(window.startScanner)window.startScanner()">${escapeHtml(copy.scanCta)}</button></div>`;
-    options.nextElement.innerHTML = next;
+    const answers = `<details><summary>${escapeHtml(t.answers)}</summary><ol>${answerRows.join("")}</ol></details>`;
+    const details = Object.entries(groups).map(([key, ids]) => {
+      const rows = (result.unresolved_predicates || []).filter(row => ids.includes(row.fact_id));
+      if (!rows.length) return "";
+      return `<details><summary>${escapeHtml(t[key])} (${rows.length})</summary>` +
+        rows.map(row => unresolvedCard(row, labels, copy, review.answers)).join("") + "</details>";
+    }).join("");
+    const sources = review.sources.map(([label, href]) =>
+      `<li><a href="${escapeHtml(href)}">${escapeHtml(label)}</a></li>`).join("");
+    // Keep the first action, answers and legal limitations ahead of long
+    // lists. Never truncate obligations or the ranked underlying evidence.
+    options.detailsElement.innerHTML =
+      `<h2>${escapeHtml(t.detail)}</h2><p>${escapeHtml(t.about)}</p>` +
+      answers + details + otherFacts +
+      `<section class="legal-sources"><h3>${escapeHtml(t.limits)}</h3>
+        <p>${escapeHtml(t.model)} ${escapeHtml(result.model_version)} · ${escapeHtml(t.checked)} ${review.selected_sources_checked}</p>
+        <p>${escapeHtml(review.limitations)}</p><ul>${sources}</ul></section>` + detail;
+
   }
 
   function exportResult(result, options) {
@@ -295,6 +271,7 @@
       date: new Date().toISOString(),
       disclaimer: copy.exportDisclaimer,
       answers: options.answers,
+      review: globalThis.RegulaReview.review(result, options),
       decision: result,
     };
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });

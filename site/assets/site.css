@@ -157,6 +157,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
     position: sticky;
     top: 0;
     z-index: 100;
+    background: var(--bg);
     height: 56px;
     padding: 0 var(--s7);
     display: flex;
@@ -2205,3 +2206,19 @@ footer p a:hover {
 
 #quick-check { scroll-margin-top: 80px; }
 .art-grid .art-card code { overflow-wrap: anywhere; white-space: normal; }
+
+/* Keep long references and install commands readable without widening the page.
+   Preserve code indentation and table columns inside their own scroll areas. */
+main :is(a, code, .provenance-note) { overflow-wrap: anywhere; }
+.install-box { max-width: 100%; }
+.install-box .cmd, .install-block .cmd {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+@media screen {
+    main pre, .table-scroll { max-width: 100%; overflow-x: auto; }
+    .table-scroll table { min-width: 32rem; }
+    .table-scroll a { overflow-wrap: normal; }
+    .table-scroll :is(td, th) { padding: 0.5rem; text-align: left; vertical-align: top; }
+}

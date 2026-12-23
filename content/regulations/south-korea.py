@@ -12,13 +12,11 @@ grace-period, KRW 30M fine ceiling, and 99-task action plan added
   of Trust" (commonly the AI Basic Act) took effect on 22 January 2026.
 - The Enforcement Decree took effect the same day. MSIT also released
   transparency and other implementation guidelines on 22 January 2026.
-- MSIT has clarified that AI systems trained with a cumulative compute of
-  at least 10^26 FLOPs are designated "high-performance AI" with associated
-  safety obligations. Note this is a different threshold from the EU AI Act's
-  10^25 FLOP systemic-risk threshold under Article 51.
+- Article 32 safety obligations require the three cumulative conditions of
+  Enforcement Decree Article 24. Compute alone is insufficient.
 - The Act introduces "high-impact AI" (contextual, use-based) and
-  "high-performance AI" (compute-based) as two overlapping risk categories.
-- Generative AI providers have transparency and watermarking obligations.
+  "high-performance AI" (three cumulative criteria) as two overlapping risk categories.
+- Check transparency and output marking under Article 31 and Decree Article 23.
 """
 
 KOREA_DECREE_URL = (
@@ -68,7 +66,7 @@ REGION = {
 
     "last_updated": "26 August 2026",
     "published_time": "2026-04-08T00:00:00+00:00",
-    "modified_time": "2026-08-26T00:00:00+00:00",
+    "modified_time": "2026-12-23T00:00:00+00:00",
 
     "lede": (
         "South Korea is the second major jurisdiction after the European Union "
@@ -104,7 +102,7 @@ REGION = {
         },
         {
             "label": "High-performance AI threshold",
-            "value": "\u2265 10\u00b2\u2076 cumulative training FLOPs (MSIT clarification)",
+            "value": "\u2265 10\u00b2\u2076 cumulative training FLOPs plus two other criteria (Decree Article 24)",
             "state": "verified",
         },
         {
@@ -144,8 +142,8 @@ REGION = {
 <ul>
     <li><strong>AI system</strong> \u2014 a broad, EU-aligned definition covering machine-learning and logic-based systems that infer from inputs to generate outputs such as predictions, recommendations, or decisions.</li>
     <li><strong>High-impact AI</strong> \u2014 a contextual, use-based category under Article 2(4), not an automatic label for every system used in a listed sector. Article 34 requires specified safety and reliability measures when the category applies. Article 35 separately says an operator should endeavour to assess effects on fundamental rights in advance; it is not drafted as an unconditional mandatory impact assessment.</li>
-    <li><strong>High-performance AI</strong> \u2014 a compute-based category. MSIT has clarified that systems trained with a cumulative compute of at least <strong>10\u00b2\u2076 FLOPs</strong> are designated high-performance AI with associated safety obligations. This threshold is notably different from the EU AI Act's Article 51 systemic-risk threshold of 10\u00b2\u2075 FLOPs \u2014 a model can be a systemic-risk GPAI under the EU regime without being high-performance AI under the Korean regime, or vice versa, depending on the training run.</li>
-    <li><strong>Generative AI</strong> \u2014 providers must clearly disclose to users that they are interacting with AI, and must apply watermarking or labelling to AI-generated content. The specific watermarking standard is delegated to MSIT subordinate regulation.</li>
+    <li><strong>Safety measures under Article 32.</strong> Check all three conditions under <a href="https://www.law.go.kr/lsLinkCommonInfo.do?lspttninfSeq=198077">Enforcement Decree Article 24(1)</a>. These concern cumulative training compute of at least 10²⁶ FLOPs, use of the most advanced current AI technology, and risk of widespread and significant impact on life, bodily safety and fundamental rights.</li>
+    <li><strong>Generative AI.</strong> Check advance notice, output marking and specific requirements for realistic media under Article 31 and Decree Article 23.</li>
     <li><strong>Extraterritoriality</strong> \u2014 the Act explicitly applies to foreign providers whose AI systems affect users in the Republic of Korea, similar in architecture to the EU AI Act's Article 2.</li>
 </ul>
 <p>Enforcement is administered by MSIT. MSIT's 22 January 2026 release states that it will provide a grace period of at least one year, generally deferring fact-finding investigations and penalties during that period except for highly exceptional cases involving death, human-rights violations, or other serious social harm. The same release records that the Act, Enforcement Decree, and implementation guidelines took effect or were released on 22 January 2026. This page does not infer from the grace period that the statutory obligations are suspended.</p>
@@ -170,27 +168,21 @@ REGION = {
     <li>Under Article 35, endeavour to assess effects on fundamental rights in advance, reflecting characteristics of AI-vulnerable groups. State and public bodies must give preferential consideration to products or services that have undergone an impact assessment. This soft-duty wording is distinct from Article 34's required measures.</li>
     <li>Provide users and affected parties with clear information about the system's purpose, capabilities, and limitations.</li>
 </ul>
-<h3>High-performance AI providers (\u2265 10\u00b2\u2076 FLOPs)</h3>
-<ul>
-    <li>Additional safety and security obligations, to be specified by MSIT subordinate regulation.</li>
-    <li>Documentation of the training process, data sources, and evaluation results.</li>
-    <li>Incident reporting to MSIT for identified safety failures.</li>
-</ul>
-<h3>Generative AI providers</h3>
-<ul>
-    <li>Disclose clearly to users that they are interacting with an AI system.</li>
-    <li>Apply watermarking or labelling to AI-generated content such that downstream users and platforms can identify it as AI-generated. The technical watermarking standard is delegated to MSIT subordinate regulation.</li>
-</ul>
+<h3>Article 32 safety duties</h3>
+<p>Document all three Decree Article 24 criteria before assessing these duties. Ask a Korean adviser to review the evidence and the current technical standards.</p>
+<h3>Article 31 transparency</h3>
+<p>Check advance notice when offering products or services using high-impact or generative AI. Separately check output markings, realistic media, permitted methods and the exceptions in Decree Article 23(4).</p>
 """,
         },
         {
             "id": "what-to-do-today",
             "heading": "What Korean operators and foreign providers should do today",
             "body": f"""
+<p>For transparency, check the Korean text of <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1031810723">Act 21311, Article 31</a> (version effective 21 July 2026) and <a href="https://www.law.go.kr/lsLinkCommonInfo.do?lspttninfSeq=198075">Decree 36580, Article 23</a> (version effective 20 August 2026). Check advance notice, output marking and exceptions separately. These selected provisions were checked on 23 December 2026.</p>
 <p>The statute and Enforcement Decree are in force, and MSIT released initial guidelines on 22 January 2026. The practical sequence:</p>
 <ol>
     <li><strong>Determine whether you are a high-impact AI provider</strong> by reviewing your deployment domains against the statute's list: healthcare, energy, public-sector use, identification, hiring, creditworthiness assessment, and related sensitive sectors. Extraterritorial reach means foreign providers serving Korean users are in scope.</li>
-    <li><strong>Estimate your training compute</strong> against the 10\u00b2\u2076 FLOP threshold. Most production models today sit well below this. If you are building a frontier or near-frontier model, Regula's <code>regula inventory</code> command can annotate detected model references with their tier; add your own internal training-run metadata to confirm.</li>
+    <li><strong>Check all three safety criteria.</strong> Request dated records for training compute, technology and widespread impact risk.</li>
     <li><strong>If you ship generative AI, audit your transparency path.</strong> MSIT's official transparency guidance distinguishes prior notice for high-impact or generative AI from labelling AI-generated content and permits specified visible or invisible methods depending on the content. Check the Act, decree, and current guideline rather than assuming one universal watermark format.</li>
     <li><strong>Document your risk management and human oversight.</strong> Regula's <code>regula gap</code> and <code>regula oversight</code> commands map cleanly onto the high-impact AI obligations. The outputs are not Korean-statute-specific, but the evidence is the same.</li>
     <li><strong>Test the domestic-representative thresholds rather than assuming the duty.</strong> Article 36 applies to an operator without a Korean domicile or place of business only when at least one <a href="{KOREA_DECREE_HREF}" target="_blank" rel="noopener">Enforcement Decree Article 29</a> threshold is met: KRW 1 trillion total revenue, KRW 10 billion AI-service revenue, the specified one-million-domestic-users measure, or the stated administrative-fine trigger.</li>
@@ -205,7 +197,7 @@ REGION = {
 <p>A useful orientation for teams already working on EU AI Act compliance. The two regimes are structurally similar but differ in important details:</p>
 <ul>
     <li><strong>Risk taxonomy.</strong> The EU AI Act uses a four-tier taxonomy plus a separate GPAI regime. Korea uses two overlapping categories (high-impact AI + high-performance AI) plus a generative AI transparency layer. A system can be high-impact under both regimes, or high-impact under one but not the other.</li>
-    <li><strong>Compute threshold.</strong> EU Article 51 uses 10\u00b2\u2075 FLOPs as the systemic-risk GPAI threshold. Korea uses 10\u00b2\u2076 FLOPs as the high-performance AI threshold. A model trained between 10\u00b2\u2075 and 10\u00b2\u2076 FLOPs is a systemic-risk GPAI in the EU but <em>not</em> high-performance AI under the Korean regime.</li>
+    <li><strong>Compute thresholds.</strong> EU Article 51 and Korean Decree Article 24 use different tests. A compute figure alone cannot establish the Korean Article 32 duty.</li>
     <li><strong>Hard prohibitions.</strong> The EU AI Act has a hard prohibition list under Article 5. The Korean AI Basic Act does not have an equivalent hard prohibition list \u2014 sensitive use cases are channelled into the high-impact AI obligations instead.</li>
     <li><strong>Conformity assessment.</strong> The EU AI Act requires third-party conformity assessment for some Annex I high-risk systems and self-assessment for Annex III. The Korean Act currently relies on provider documentation and MSIT oversight rather than third-party assessment bodies.</li>
     <li><strong>Content marking.</strong> EU AI Act Article 50 obligations generally have applied since 2 August 2026, with a 2 December 2026 transition for providers of Article 50(2) systems already on the market before then. Korea's separate disclosure and content-marking rules must be checked against the Korean Act, Enforcement Decree, and current MSIT notices; this page does not treat a secondary summary as the legal text.</li>
@@ -260,10 +252,9 @@ regula sbom --ai-bom .         # AI Bill of Materials (CycloneDX 1.7)
         {
             "q": "What is 'high-performance AI' under the Korean regime?",
             "a": (
-                "AI systems trained with a cumulative compute of at least 10\u00b2\u2076 "
-                "FLOPs, as clarified by MSIT. This threshold is distinct from the "
-                "EU AI Act's Article 51 systemic-risk GPAI threshold of 10\u00b2\u2075 FLOPs \u2014 "
-                "a model can cross one threshold without crossing the other."
+                "Decree Article 24 requires cumulative training compute of at least 10²⁶ FLOPs, "
+                "the most advanced current AI technology and a risk of widespread, significant "
+                "impact on life, physical safety and fundamental rights. Check all three."
             ),
         },
         {

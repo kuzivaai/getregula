@@ -75,13 +75,13 @@
         <a href="/">Regula</a> / Privacy
     </div>
     <h1>Privacy</h1>
-    <p class="standfirst">What this site does and does not collect, stated plainly. Last updated 24 August 2026. This page describes current practice and will be updated if practice changes.</p>
+    <p class="standfirst">What this site does and does not collect, stated plainly. Last updated 23 December 2026. This page describes current practice and will be updated if practice changes.</p>
 </div>
 
 <div class="blog-body">
 
 <h2>The short version</h2>
-<p>This site has no accounts, no sign-up forms, no newsletter, and sets no cookies. The five questions on the front page and the fuller browser assessment both run on your device and do not send your answers to us. The one thing to know before using the share feature: a share link contains your encoded answers, so share it only with people you want to see them.</p>
+<p>No accounts, sign-ups, newsletters or site cookies. Both checks calculate locally. Links and files contain readable answers. Older links can send answers to the host.</p>
 
 <h2>Who operates this site</h2>
 <p>Regula is an open-source project maintained by the Regula maintainers (see the <a href="/about.html">About page</a>). For any question or request about this page, write to <a href="mailto:support@getregula.com">support@getregula.com</a>.</p>
@@ -93,7 +93,9 @@
 <p>We do not run visitor analytics or advertising trackers on this site.</p>
 
 <h2>The browser assessment</h2>
-<p>The <a href="/assess/">assessment</a> runs entirely in your browser. Your answers are processed on your device and are not sent to us. Exporting a JSON result is a local download. If you use the share feature, your answers are encoded into the link itself: anyone who has the link can decode them, and any service that handles the link, including the server that hosts this site when the link is opened, can see the encoded string. When a shared link is opened, the page removes the encoded answers from the address bar as an additional privacy safeguard.</p>
+<p>The quick check uses the current page. The <a href="/assess/">regional assessment</a> keeps one draft in this tab’s session storage when available, including after a reload. Editing a shared result replaces that draft. Start over clears it. The scanner reads code in the browser. Clear the input after use.</p>
+<p>New links put answers after #. Browsers omit that part from HTTP requests. The answers are unencrypted. Anyone or any service with the full link can read them. Older links with ?r= or ?qual= send answers to the host in the first request. The page tries to clean the address when JavaScript runs. That cannot undo the request or remove saved copies.</p>
+<p>History, synced clipboards, apps, downloaded notes, JSON and printouts may retain answers after reset. Share only with trusted people. Support links do not attach answers. Keep code, personal details and customer data out of email.</p>
 
 <h2>Hosting</h2>
 <p>This site is served by GitHub Pages. GitHub may collect visitor IP addresses in its logs when serving any GitHub Pages site, as described in <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" rel="noopener">GitHub's Pages documentation</a> and the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub General Privacy Statement</a>. We do not receive those logs.</p>

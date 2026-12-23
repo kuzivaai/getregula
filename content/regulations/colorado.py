@@ -110,7 +110,7 @@ REGION = {
 
     "last_updated": "14 August 2026",
     "published_time": "2026-04-08T00:00:00+00:00",
-    "modified_time": "2026-08-14T00:00:00+00:00",
+    "modified_time": "2026-12-23T00:00:00+00:00",
 
     "lede": (
         "Colorado was the first US state to pass a comprehensive, horizontal "
@@ -174,8 +174,8 @@ REGION = {
         },
         {
             "label": "AG implementing rules",
-            "value": "Mandatory rules due on or before 1 January 2027 (post-adverse-outcome disclosures and section 6-1-1705 consumer-rights procedures); broader rulemaking discretionary (section 6-1-1706(5))",
-            "state": "pending",
+            "value": "Final rules filed on 9 December 2026. The official docket lists 14 January 2027 for their entry into effect.",
+            "state": "verified",
         },
         {
             "label": "Litigation",
@@ -225,7 +225,7 @@ REGION = {
     <li><strong>Produce developer documentation.</strong> Section 6-1-1702's categories — intended uses, training-data categories, limitations, risks — overlap heavily with EU AI Act Annex IV technical documentation. Regula's <code>regula docs</code> and <code>regula conform</code> commands generate scaffolds covering most of them.</li>
     <li><strong>Trace your human-review path.</strong> Section 6-1-1705's meaningful human review and reconsideration right requires a working override path. Regula's <code>regula oversight</code> command traces AI model outputs through call chains cross-file and flags where a human review gate is absent.</li>
     <li><strong>Stand up record retention.</strong> Both developers and deployers face three-year retention duties. Decide now what "records reasonably necessary to demonstrate compliance" means for your stack.</li>
-    <li><strong>Watch the AG rulemaking.</strong> Mandatory implementing rules for post-adverse-outcome disclosures and consumer-rights procedures are due on or before 1 January 2027, and will define the notice formats that count.</li>
+    <li><strong>Check final rule 4.2.</strong> If a developer integrates covered ADMT into another covered product offered downstream, check how the developer passes on or incorporates upstream documentation and supplies its own. The August assessment model predates these rules.</li>
 </ol>
 """,
         },
@@ -262,7 +262,7 @@ regula sbom --ai-bom .         # AI Bill of Materials (CycloneDX 1.7)
             "body": """
 <p>This page will be updated as the Colorado landscape moves. Specifically we are watching for:</p>
 <ol>
-    <li><strong>Colorado Attorney General implementing rules</strong> — mandatory rules for post-adverse-outcome disclosures and section 6-1-1705 consumer-rights procedures are due on or before 1 January 2027; broader clarifying rules are discretionary under section 6-1-1706(5). No rules published as of 2026-07-16.</li>
+    <li><strong>Colorado Attorney General implementing rules</strong> were filed on 9 December 2026. Check <a href="https://coag.gov/app/uploads/2026/12/AdoptedRules02026-00360.pdf">4 CCR 904-6</a> and the <a href="https://www.sos.state.co.us/CCR/eDocketDetails.do?trackingNum=2026-00360">Secretary of State docket</a>. It records adoption on 19 November 2026, scheduled publication on 25 December 2026 and effect on 14 January 2027. Check the separate statutory start of operator duties on 1 January 2027 with Colorado counsel.</li>
     <li><strong><em>xAI LLC v. Weiser</em></strong> — whether the April 2026 enforcement stay is treated as reaching SB 26-189, and any ruling that affects the 1 January 2027 date.</li>
     <li><strong>Federal preemption pressure</strong> — the DOJ AI Litigation Task Force's posture toward state AI laws generally.</li>
     <li><strong>Enforcement signals</strong> — the first AG action under the reenacted Part 17.</li>
@@ -381,8 +381,8 @@ regula sbom --ai-bom .         # AI Bill of Materials (CycloneDX 1.7)
         },
         {
             "title": "Colorado Attorney General — Office of the Attorney General",
-            "note": "Enforcement authority under Part 17. Implementing rules due on or before 1 January 2027.",
-            "url": "https://coag.gov/",
+            "note": "Enforcement authority under Part 17. Final filing checked 23 December 2026.",
+            "url": "https://coag.gov/ai/",
         },
     ],
 }

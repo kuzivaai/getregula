@@ -28,7 +28,8 @@
   /* The stateless encoding is versioned. If the meaning of any position or any
    * value changes, bump this and add a decoder for the old version; do not
    * reinterpret an old link under new rules. */
-  var ENCODING_VERSION = 'v1';
+  var ENCODING_VERSION = 'v2';
+  var legacy = false;
 
   var form, resultBox, errorBox, copy, resetBtn;
 
@@ -86,17 +87,14 @@
     else if (a.q1 === 'unsure') { keys.push('scopeUnsure'); }
     else { keys.push('scope'); }
 
-    if (!usesAi) {
+    if (!usesAi && !conflict(a)) {
       keys.push('noAi');
       return keys;
     }
 
     keys.push('definition');
 
-    if (a.q3 === 'built') { keys.push('roleProvider'); }
-    else if (a.q3 === 'using') { keys.push('roleDeployer'); }
-    else if (a.q3 === 'both') { keys.push('roleBoth'); }
-    else { keys.push('roleUnsure'); }
+    keys.push('role');
 
     if (a.q4 === 'yes' || a.q4 === 'unsure') { keys.push('transparency'); }
     if (a.q5 === 'yes' || a.q5 === 'unsure') { keys.push('decisions'); }
@@ -104,7 +102,14 @@
     return keys;
   }
 
+  function conflict(a) {
+    return (a.q2 === 'no' && (a.q4 === 'yes' || a.q5 === 'yes' ||
+        (!legacy && ['using', 'both', 'brand'].includes(a.q3)))) ||
+      (a.q3 === 'none' && [a.q2, a.q4, a.q5].includes('yes'));
+  }
+
   function ledeKey(a) {
+    if (conflict(a)) { return 'conflict'; }
     if (a.q1 === 'no') { return 'ledeNoEu'; }
     if (a.q2 === 'no') { return 'ledeNoAi'; }
     return 'ledeIn';
@@ -154,15 +159,17 @@
   }
 
   function nextQuestion(a) {
+    if (conflict(a)) { return copy.asks.conflict; }
     if (a.q1 !== 'yes') { return copy.asks.scope; }
     if (a.q2 !== 'yes') { return copy.asks.ai; }
     if (a.q5 !== 'no') { return copy.asks.decision; }
-    if (a.q3 === 'unsure') { return copy.asks.role; }
+    if (['unsure', 'brand', 'using'].includes(a.q3) && a.q4 !== 'yes') { return copy.asks.role; }
     return a.q4 === 'no' ? copy.asks.purpose : copy.asks.chat;
   }
 
   function saveNote(a) {
-    var lines = [copy.resultHeading, copy.meta, '', copy.ask, nextQuestion(a), '', copy.intro];
+    var lines = ['Regula · ' + copy.audience, copy.created + ' ' + new Date().toISOString(),
+      copy.resultHeading, copy.meta, copy[ledeKey(a)], legacy ? copy.legacy : '', '', copy.ask, nextQuestion(a), '', copy.intro];
     copy.questions.forEach(function (q) {
       var answer = q.options.find(function (o) { return o.value === a[q.id]; });
       lines.push(q.legend + ' ' + answer.label);
@@ -171,10 +178,13 @@
     pointerKeys(a).forEach(function (key) {
       var point = copy.points[key];
       lines.push('', point.title, fill(point.body), point.cite || '');
-      if (point.href) { lines.push(new URL(point.href, window.location.origin).href); }
+      if (point.href) { lines.push(new URL(point.href, 'https://getregula.com/').href); }
     });
     lines.push('', copy.unsettledHeading);
     copy.unsettled.forEach(function (text) { lines.push(fill(text)); });
+    lines.push('', copy.sources + ' 2026-12-23',
+      'https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng',
+      'https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng', copy.shareHint);
     var link = el('a');
     var file = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
     link.href = URL.createObjectURL(file);
@@ -190,12 +200,13 @@
     byId('brief-meter').value = count;
   }
 
-  function render(a, recordCompletion) {
+  function render(a) {
     resultBox.textContent = '';
 
     var h2 = el('h2', null, copy.resultHeading);
     h2.id = 'qual-result-h';
     resultBox.appendChild(h2);
+    if (legacy) { resultBox.appendChild(el('p', 'qual-nojs', copy.legacy)); }
     resultBox.setAttribute('aria-labelledby', 'qual-result-h');
     resultBox.appendChild(el('p', 'qual-lede', copy[ledeKey(a)]));
 
@@ -207,12 +218,14 @@
     download.type = 'button';
     download.addEventListener('click', function () { saveNote(a); });
     actions.appendChild(download);
-    var edit = el('a', 'brief-link', copy.edit);
-    edit.href = '#quick-check';
+    var edit = el('button', 'qual-quiet', copy.edit);
+    edit.type = 'button';
+    edit.addEventListener('click', function () {
+      resultBox.hidden = true;
+      resultBox.textContent = '';
+      form.querySelector('input[name="q1"]:checked').focus();
+    });
     actions.appendChild(edit);
-    var help = el('a', 'brief-link', copy.feedback);
-    help.href = '#review-feedback';
-    actions.appendChild(help);
     task.appendChild(actions);
     resultBox.appendChild(task);
     resultBox.appendChild(el('h3', null, copy.pointsHeading));
@@ -229,7 +242,7 @@
     var warranted = consultantWarranted(a);
     /* If neither the EU nor AI scope answer is positive, show only the free
      * route and make the uncertainty explicit. */
-    var outsideScopeCandidate = (a.q1 === 'no' && a.q2 === 'no');
+    var outsideScopeCandidate = !conflict(a) && (a.q1 === 'no' && a.q2 === 'no');
     if (warranted) { resultBox.appendChild(el('p', 'qual-lede', copy.consultantWarranted)); }
     if (outsideScopeCandidate) { resultBox.appendChild(el('p', 'qual-lede', copy.outsideScopeNote)); }
     var routes = el('div', 'qual-routes');
@@ -250,7 +263,8 @@
     shareBtn.type = 'button';
     shareBtn.addEventListener('click', function () { copyLink(a, shareBtn); });
     share.appendChild(el('p', 'qual-share-hint', copy.shareHint));
-    share.appendChild(shareBtn);
+    share.setAttribute('role', 'status');
+    if (!legacy) { share.appendChild(shareBtn); }
     resultBox.appendChild(share);
 
     resultBox.hidden = false;
@@ -259,14 +273,18 @@
   }
 
   function encode(a) {
-    return ENCODING_VERSION + '.' + QIDS.map(function (q) { return a[q]; }).join('-');
+    var payload = QIDS.map(function (q) { return a[q]; }).join('-');
+    return ENCODING_VERSION + '.' + payload + '.' + RegulaLinks.check(payload);
   }
 
   function decode(raw) {
     if (!raw) { return null; }
     var bits = String(raw).split('.');
-    if (bits[0] !== ENCODING_VERSION) { return null; }
-    var values = bits[1] ? bits[1].split('-') : [];
+    if (bits[0] !== ENCODING_VERSION && bits[0] !== 'v1') { return null; }
+    if (bits[0] === 'v1') {
+      if (bits.length !== 2 || !/^(yes|no|unsure)-(yes|no|unsure)-(using|built|both|unsure)-(yes|no|unsure)-(yes|no|unsure)$/.test(bits[1])) { return null; }
+    } else if (bits.length !== 3 || bits[2] !== RegulaLinks.check(bits[1])) { return null; }
+    var values = bits[1].split('-');
     if (values.length !== QIDS.length) { return null; }
     var out = {};
     for (var i = 0; i < QIDS.length; i += 1) {
@@ -338,7 +356,7 @@
       return;
     }
     clearError();
-    render(a, true);
+    render(a);
     if (resetBtn) { resetBtn.disabled = false; }
   }
 
@@ -359,6 +377,7 @@
   function reset() {
     clearSharedAnswers();
     form.reset();
+    legacy = false;
     updateProgress();
     clearError();
     resultBox.hidden = true;
@@ -405,20 +424,33 @@
       if (resetBtn) { resetBtn.disabled = false; }
     });
 
-    // New shares carry answers in a fragment, not the HTTP request target.
-    // Links already shared with the v1 query encoding must keep opening.
-    var fragment = new URLSearchParams(window.location.hash.slice(1));
-    var shared = decode(fragment.has('qual') ? fragment.get('qual') :
-      new URLSearchParams(window.location.search).get('qual'));
-    if (shared) {
+    function restore() {
+      var link = RegulaLinks.take(window.location, window.history, 'qual');
+      if (!link) { return; }
+      resultBox.hidden = true;
+      resultBox.textContent = '';
+      clearError();
+      if (form.reset) { form.reset(); }
+      var shared = decode(link.code);
+      legacy = Boolean(shared && link.code.startsWith('v1.'));
+      if (!shared) {
+        updateProgress();
+        errorBox.hidden = false;
+        errorBox.textContent = copy.invalid;
+        errorBox.setAttribute('tabindex', '-1');
+        errorBox.focus();
+        return;
+      }
       QIDS.forEach(function (q) {
         var input = form.querySelector('input[name="' + q + '"][value="' + CSS.escape(shared[q]) + '"]');
         if (input) { input.checked = true; }
       });
       updateProgress();
-      render(shared, false);
+      render(shared);
       if (resetBtn) { resetBtn.disabled = false; }
     }
+    window.addEventListener('hashchange', restore);
+    restore();
   }
 
   if (document.readyState === 'loading') {

@@ -4,13 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <style>
+      @view-transition { navigation: auto; }
       :root { color-scheme: dark }
       html, body { background: #070711; color: #e2e2f0; margin: 0; font-family: 'DM Sans', system-ui, -apple-system, sans-serif; }
     </style>
     <meta name="theme-color" content="#070711">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; frame-src 'none'; base-uri 'self'; form-action 'none'">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
-    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="referrer" content="no-referrer">
     <title>KI-Regulierung-Bewertung: EU AI Act, Südkorea, Colorado | Regula</title>
     <meta name="description" content="Kostenlose KI-Regulierung-Risikobewertung. Prüfen Sie Ihre Risikostufe unter dem EU AI Act, dem KI-Grundgesetz oder Colorado SB 26-189. Keine Anmeldung.">
     <meta name="author" content="Regula maintainers">
@@ -394,6 +395,7 @@
         .q-card.hidden { display: none; }
       }
     </style>
+    <link rel="stylesheet" href="review.css">
 </head>
 <body>
 
@@ -417,8 +419,14 @@
 
 <main class="shell" role="main" id="main">
 
+  <div id="linkStatus" role="alert" tabindex="-1"></div>
+  <div id="assessFallback" role="status">
+    <p>Während des Ladens oder ohne JavaScript prüfen Sie Geltungsbereich, Rollen und Zweck mit den Leitfäden. Für Codemuster gibt es die lokale CLI.</p>
+    <a href="/guides/" hreflang="en">Guides (EN)</a> · <a href="/product-de.html">CLI</a>
+  </div>
+
   <!-- HERO -->
-  <div class="hero" id="heroSection">
+  <div class="hero" id="heroSection" hidden>
     <h1>KI-Funktion nach Region prüfen</h1>
     <p>Wählen Sie eine Einsatzregion. Sie erhalten relevante Vorschriften und offene Fragen. Ihre Antworten bleiben in diesem Browser, bis Sie sie teilen.</p>
     <div class="hero-stats"><span>Kostenlos</span><span>Ohne Anmeldung</span><span>Als PDF oder JSON speichern</span></div>
@@ -453,7 +461,8 @@
       <button type="button" class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()" disabled>Zurück</button>
       <button type="button" class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" disabled title="Bitte eine Antwort auswählen, um fortzufahren">Weiter</button>
     </div>
-    <div style="text-align:center;font-size:0.75rem;color:var(--text-muted);margin-top:8px;" aria-hidden="true">Tastatur: <kbd style="background:var(--bg);border:1px solid var(--border);padding:1px 5px;border-radius:3px;font-size:0.7rem;">Y</kbd> Ja &middot; <kbd style="background:var(--bg);border:1px solid var(--border);padding:1px 5px;border-radius:3px;font-size:0.7rem;">N</kbd> Nein &middot; <kbd style="background:var(--bg);border:1px solid var(--border);padding:1px 5px;border-radius:3px;font-size:0.7rem;">U</kbd> Unsicher &middot; <kbd style="background:var(--bg);border:1px solid var(--border);padding:1px 5px;border-radius:3px;font-size:0.7rem;">A</kbd> nicht anwendbar &middot; <kbd style="background:var(--bg);border:1px solid var(--border);padding:1px 5px;border-radius:3px;font-size:0.7rem;">&rarr;</kbd> Weiter</div>
+
+    <button type="button" class="btn btn-secondary draft-reset" onclick="resetAssessment()">Neu starten</button>
     <div id="earlyExit" style="display:none;"></div>
   </div>
 
@@ -461,7 +470,7 @@
   <div id="scannerSection" style="display:none;">
     <div class="q-card">
       <div class="q-number">CODE-SCANNER <span style="font-size:0.7rem;background:var(--accent-dim);color:var(--accent);padding:2px 8px;border-radius:4px;margin-left:8px;vertical-align:middle;">Für Entwicklungsteams</span></div>
-      <div class="q-text">Code einfügen oder Datei hochladen</div>
+      <div class="q-text">Code einfügen oder Datei auswählen</div>
       <div class="q-help">Regula scannt Quellcode nach EU-KI-Gesetz-Risikomustern : verbotene Praktiken, Hochrisiko-Indikatoren, Sicherheits-Antipatterns und Transparenzanforderungen. Alles läuft in Ihrem Browser. Nichts wird hochgeladen oder gespeichert. Kein Entwickler? Nutzen Sie stattdessen den <button type="button" onclick="backToHero()" style="background:none;border:none;color:var(--accent);cursor:pointer;font-size:inherit;font-family:inherit;padding:0;text-decoration:underline;">Fragebogen</button>.</div>
 
       <div style="margin-bottom:12px;">
@@ -479,12 +488,12 @@
       </div>
 
       <div style="margin-bottom:12px;">
-        <textarea aria-label="Zu prüfender Quellcode" id="codeInput" placeholder="Fügen Sie Ihren Code hier ein..." style="width:100%;min-height:200px;padding:12px;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:var(--mono);font-size:0.85rem;line-height:1.5;resize:vertical;" aria-label="Code-Eingabe" spellcheck="false"></textarea>
+        <textarea aria-label="Zu prüfender Quellcode" id="codeInput" autocomplete="off" placeholder="Fügen Sie Ihren Code hier ein..." style="width:100%;min-height:200px;padding:12px;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:var(--mono);font-size:0.85rem;line-height:1.5;resize:vertical;" spellcheck="false"></textarea>
       </div>
 
       <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-        <label class="btn btn-secondary" style="cursor:pointer;" tabindex="0" role="button" aria-label="Quellcodedatei hochladen" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.querySelector('input').click();}">
-          Datei hochladen
+        <label class="btn btn-secondary" style="cursor:pointer;" tabindex="0" role="button" aria-label="Lokale Quellcodedatei auswählen" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.querySelector('input').click();}">
+          Datei auswählen
           <input type="file" id="fileUpload" accept=".py,.js,.ts,.jsx,.tsx,.java,.go,.rs,.c,.cpp,.h,.hpp,.rb,.r,.yml,.yaml,.sh,.kt,.kts,.scala,.mjs,.cjs" style="display:none;" aria-label="Quelldatei hochladen">
         </label>
         <span id="fileName" style="font-size:0.8rem;color:var(--text-dim);"></span>
@@ -501,7 +510,7 @@
       <strong>Der Scan konnte nicht abgeschlossen werden.</strong> Ihr Code hat diesen Browser nicht verlassen. Prüfen Sie, ob die Seite vollständig geladen wurde, und versuchen Sie es erneut oder verwenden Sie die CLI. Es wurde kein Ergebnis erzeugt.
     </div>
 
-    <div id="scanResults" style="display:none;"></div>
+    <div id="scanResults" tabindex="-1" style="display:none;"></div>
 
     <div style="margin-top:16px;display:flex;gap:10px;">
       <button type="button" class="btn btn-secondary" onclick="resetScanner()">Löschen</button>
@@ -510,25 +519,25 @@
   </div>
 
   <!-- RESULTS -->
-  <div class="results" id="resultsSection" aria-live="polite">
+  <div class="results" id="resultsSection">
     <div id="tierResult"></div>
+    <button type="button" class="btn btn-secondary" onclick="editAssessment()" style="margin-bottom:20px">Antworten ändern</button>
     <div id="obligationsList"></div>
 
     <div class="export-section">
+      <p id="shareNotice">Links und Exporte enthalten auch freiwillige Antworten. Jeder mit dem unverschlüsselten Link kann sie lesen. Ergebnisse können sich bei Regeländerungen ändern.</p>
       <h3>Ergebnisse exportieren</h3>
       <div class="export-buttons">
         <button type="button" class="btn btn-secondary" onclick="window.print()">Drucken / Als PDF speichern</button>
-        <button type="button" class="btn btn-secondary" onclick="copyShareLink()">Teilbaren Link kopieren</button>
+        <button type="button" class="btn btn-secondary" aria-describedby="shareNotice" onclick="copyShareLink()">Teilbaren Link kopieren</button>
         <button type="button" class="btn btn-secondary" onclick="exportJSON()">JSON herunterladen</button>
       </div>
       <div class="share-section" id="shareSection" style="display:none;">
-        <input class="share-url" id="shareUrl" readonly onclick="this.select()" aria-label="Teilbarer Ergebnis-Link">
-        <div style="font-size:0.75rem;color:var(--text-muted);margin-top:4px;">Jeder mit diesem Link sieht dieselben Ergebnisse. Es werden keine Daten gespeichert.</div>
+        <input class="share-url" id="shareUrl" autocomplete="off" readonly onclick="this.select()" aria-label="Teilbarer Ergebnis-Link">
+        <div id="shareStatus" role="status"></div>
       </div>
     </div>
 
-    <div class="next-steps" id="nextStepsSection"></div>
-    <p style="margin:22px 0;"><a href="/locales/de.html#review-feedback">Wäre eine einmalige technische Prüfung hilfreich?</a></p>
 
     <div style="margin-top:24px;text-align:center;">
       <button type="button" class="btn btn-secondary" onclick="resetAssessment()">Neu starten</button>
@@ -541,7 +550,7 @@
         <div class="foot-left">
             <div class="foot-brand">Regula</div>
             <div class="foot-links">
-                <a href="/assess/">Assess</a>
+                <a href="/assess/de.html">Bewertung</a>
                 <a href="/guides/">Guides</a>
                 <a href="https://github.com/kuzivaai/getregula">GitHub</a>
                 <a href="https://github.com/kuzivaai/getregula/blob/main/docs/installation.md">Install</a>
@@ -565,6 +574,8 @@
 <script src="decision-model.js"></script>
 <script src="decision-kernel.js"></script>
 <script src="decision-adapters.js"></script>
+<script src="/assets/answer-link.js"></script>
+<script src="review-context.js"></script>
 <script src="decision-ui.js"></script>
 <script src="assess-flow.js"></script>
 <script>
@@ -581,7 +592,7 @@
 
 const JURISDICTION_INFO = {
   eu: { name: "EU AI Act", law: "Verordnung (EU) 2024/1689", status: "In Kraft (stufenweise Anwendung)" },
-  kr: { name: "Südkorea KI-Grundgesetz", law: "Gesetz Nr. 20676", status: "In Kraft" },
+  kr: { name: "Südkorea KI-Grundgesetz", law: "Gesetz Nr. 21311", status: "In Kraft" },
   co: { name: "Colorado SB 26-189", law: "C.R.S. Title 6, Article 1, Part 17", status: "Verabschiedet, wirksam ab 1. Januar 2027" },
 };
 
@@ -591,8 +602,8 @@ const JURISDICTION_INFO = {
 const QUESTIONS_KR = [
   {
     id: "kr_scope",
-    text: "Betrifft dieses System Nutzer in Südkorea?",
-    help: "Das KI-Grundgesetz gilt für KI-Systeme, die in Südkorea betrieben werden oder Personen in Südkorea betreffen (Artikel 4).",
+    text: "Betrifft dieser Dienst den südkoreanischen Markt oder Nutzer?",
+    help: "Artikel 4 erfasst auch Handlungen im Ausland mit Auswirkungen auf den koreanischen Markt oder Nutzer. Ausnahmen gesondert prüfen.",
     article: "Artikel 4",
   },
   { id: "kr_is_ai_system", text: "Erfüllt der Gegenstand die Definition eines KI-Systems nach dem AI Basic Act?", help: "Artikel 2 definiert ein KI-System. Ein Code-Muster oder eine Produktbezeichnung allein belegt diese Tatsache nicht.", article: "Artikel 2" },
@@ -601,8 +612,8 @@ const QUESTIONS_KR = [
   {
     id: "kr_high_impact_domain",
     text: "Ist dieses System in einem der folgenden Bereiche tätig: biometrische Identifizierung, strafrechtliche Ermittlungen, Bildungsbewertung, Beschäftigung/Einstellung, Kreditbewertung, Gesundheitswesen, Energie-/Wasser-/Nuklearinfrastruktur, staatliche Dienste mit Auswirkungen auf Sozialleistungen oder Steuern, oder Transportbetrieb?",
-    help: "Artikel 33 definiert KI mit hoher Auswirkung als Systeme, die in Bereichen tätig sind, die Leben, körperliche Sicherheit oder Grundrechte betreffen. Diese Bereiche lösen zusätzliche Pflichten nach Artikel 34 aus.",
-    article: "Artikel 33",
+    help: "Konkrete Nutzung nach Artikel 2 Nummer 4 und Auswirkungen getrennt prüfen. Artikel 33 betrifft die Vorabprüfung.",
+    article: "Art. 2(4), 33–34",
   },
   {
     id: "kr_training_compute",
@@ -625,14 +636,14 @@ const QUESTIONS_KR = [
   { id: "kr_significant_impact", text: "Hat das System voraussichtlich erhebliche Auswirkungen auf Leben, körperliche Sicherheit oder Grundrechte oder birgt es dafür ein Risiko?", help: "Artikel 2(4) verlangt sowohl einen gelisteten Bereich als auch erhebliche Auswirkungen oder Risiken.", article: "Artikel 2(4)" },
   {
     id: "kr_transparency",
-    text: "Werden Nutzer darüber informiert, dass sie mit einem KI-System interagieren?",
-    help: "Artikel 31 verlangt von KI-Betreibern, Nutzer darüber zu informieren, dass sie mit KI interagieren. Dies gilt für alle KI-Systeme, nicht nur für solche mit hoher Auswirkung.",
+    text: "Werden Nutzer vorab über KI informiert?",
+    help: "Artikel 31 Absatz 1 betrifft Produkte und Dienste mit KI mit hoher Auswirkung oder generativer KI. Verfahren und Ausnahmen in Artikel 23 der Verordnung prüfen.",
     article: "Artikel 31",
   },
   {
     id: "kr_generative",
     text: "Erzeugt dieses System Inhalte (Text, Bilder, Audio oder Video)?",
-    help: "Artikel 31 verlangt, dass generative KI-Ausgaben als KI-generierte Inhalte gekennzeichnet werden.",
+    help: "Kennzeichnung getrennt vom Vorabhinweis prüfen. Artikel 31 Absätze 2–3 und Artikel 23 der Verordnung einschließlich Ausnahmen beachten.",
     article: "Artikel 31",
   },
   { id: "kr_virtual_media", text: "Erzeugt das System virtuelle Ton-, Bild- oder Videoausgaben, die schwer von realen Ausgaben zu unterscheiden sind?", help: "Artikel 31(3) enthält hierfür eine besondere klare Hinweis- oder Kennzeichnungspflicht.", article: "Artikel 31(3)" },
@@ -692,16 +703,16 @@ const QUESTIONS_CO = [
   },
   {
     id: "co_material",
-    text: "Ist die KI-Ausgabe ein nicht-trivialer Faktor im Entscheidungsergebnis?",
-    help: "Das System muss die Entscheidung wesentlich beeinflussen. Wenn die KI-Ausgabe nebensächlich oder trivial für das Ergebnis ist, ist sie möglicherweise nicht erfasst.",
+    text: "Beeinflusst das Ergebnis die folgenreiche Entscheidung über eine geringfügige Rolle hinaus?",
+    help: "Prüfen Sie, ob etwa Rangfolge oder Bewertung das Ergebnis verändert. Beiläufige, unerhebliche und rein administrative Nutzung ist ausgenommen.",
     article: "Section 6-1-1701",
   },
   { id: "co_excluded", text: "Fällt die Technologie unter einen gesetzlichen Ausschluss von abgedeckter ADMT?", help: "Bestätigen Sie den genauen Ausschluss, bevor Sie mit Ja antworten.", article: "Section 6-1-1701" },
   { id: "co_other_law_exemption", text: "Gilt eine bestimmte Ausnahme, weil eine benannte alternative Rechtspflicht erfüllt wird?", help: "Eine allgemeine Regulierung in einem anderen Bereich genügt allein nicht.", article: "Section 6-1-1701" },
   {
     id: "co_role",
-    text: "Sind Sie der Entwickler (System gebaut/trainiert) oder Betreiber (System zur Entscheidungsfindung verwendet)?",
-    help: "Colorado weist Entwicklern und Betreibern unterschiedliche Pflichten zu. Entwickler müssen Dokumentation bereitstellen; Betreiber müssen Verbraucherhinweise geben und nachteilige Ergebnisse behandeln.",
+    text: "Welche Rollen in Colorado kommen in Betracht?",
+    help: "Entwickler können erfasste Technik oder Komponenten anbieten oder Systeme wesentlich ändern. Betreiber setzen sie ein. Geschäftstätigkeit, Ausnahmen und Regel 4.2 prüfen.",
     article: "Sections 6-1-1702 bis 6-1-1705",
   },
   {
@@ -732,17 +743,17 @@ const QUESTIONS = [
   // --- Original 12 (positions 0-11, stable for URL encoding) ---
   {
     id: "deployment_eu",
-    text: "Wird dieses System in der EU eingesetzt oder betrifft es Personen in der EU?",
-    help: "Die KI-Verordnung gilt für KI-Systeme, die auf dem EU-Markt bereitgestellt werden oder deren Ergebnisse in der EU verwendet werden, unabhängig davon, wo der Anbieter ansässig ist (Artikel 2).",
+    text: "Gibt es einen EU-Bezug durch Markt, Einsatz, Ergebnisnutzung oder Betroffene?",
+    help: "Auch Ergebnisse berücksichtigen, die in der EU genutzt werden, selbst bei Sitz im Ausland. Geltungsbereich und Ausnahmen prüfen lassen.",
     article: "Artikel 2",
   },
   { id: "is_ai_system", text: "Erfüllt der Gegenstand die Definition eines KI-Systems nach dem EU AI Act?", help: "Artikel 3 Nummer 1 bezeichnet als „KI-System“ „ein maschinengestütztes System, das für einen in unterschiedlichem Grade autonomen Betrieb ausgelegt ist und das nach seiner Betriebsaufnahme anpassungsfähig sein kann und das aus den erhaltenen Eingaben für explizite oder implizite Ziele ableitet, wie Ausgaben wie etwa Vorhersagen, Inhalte, Empfehlungen oder Entscheidungen erstellt werden, die physische oder virtuelle Umgebungen beeinflussen können“. Maßgeblich ist, was das System mit seinen Eingaben tut, nicht die verwendete Technik. Ein Code-Muster allein belegt die Definition nicht.", article: "Artikel 3(1)" },
-  { id: "role_provider", text: "Handelt die Organisation als Anbieter dieses Systems?", help: "Artikel 3 Nummer 3 bezeichnet als „Anbieter“ „eine natürliche oder juristische Person, Behörde, Einrichtung oder sonstige Stelle, die ein KI-System oder ein KI-Modell mit allgemeinem Verwendungszweck entwickelt oder entwickeln lässt und es unter ihrem eigenen Namen oder ihrer Handelsmarke in Verkehr bringt oder das KI-System unter ihrem eigenen Namen oder ihrer Handelsmarke in Betrieb nimmt, sei es entgeltlich oder unentgeltlich“. Sie können zugleich Anbieter und Betreiber sein; diese und die nächste Frage werden getrennt beantwortet.", article: "Artikel 3 und 17" },
+  { id: "role_provider", text: "Handelt die Organisation als Anbieter dieses Systems?", help: "Haben Sie das System entwickelt oder entwickeln lassen und unter eigenem Namen oder eigener Marke in Verkehr gebracht oder in Betrieb genommen? Das kann auch bei einem externen Modell gelten. Sie können zugleich Betreiber sein.", article: "Artikel 3 und 17" },
   { id: "role_deployer", text: "Verwendet oder betreibt die Organisation das System in eigener Verantwortung?", help: "Artikel 3 Nummer 4 bezeichnet als „Betreiber“ „eine natürliche oder juristische Person, Behörde, Einrichtung oder sonstige Stelle, die ein KI-System in eigener Verantwortung verwendet, es sei denn, das KI-System wird im Rahmen einer persönlichen und nicht beruflichen Tätigkeit verwendet“. Der Einsatz in einem von Ihnen betriebenen Produkt oder Dienst ist keine persönliche und nicht berufliche Tätigkeit.", article: "Artikel 3" },
   {
     id: "affected_domain",
-    text: "Ist dieses System in einem der folgenden Bereiche tätig: biometrische Identifizierung, kritische Infrastruktur, Bildung, Beschäftigung/Einstellung, wesentliche Dienste (Kredit, Versicherung, Gesundheitswesen, Sozialleistungen), Strafverfolgung, Migration/Grenzkontrolle, Justiz/demokratische Prozesse?",
-    help: "Die EU-KI-Verordnung benennt bestimmte Sektoren, in denen KI erhöhte Risiken für Grundrechte birgt. Diese sind in Anhang III der Verordnung aufgeführt. KI-Systeme in diesen Bereichen können als hochriskant eingestuft werden, was zusätzliche Anforderungen auslöst.",
+    text: "Entspricht der Zweck einem konkreten Einsatz in Anhang III?",
+    help: "Vergleichen Sie den Zweck mit der genauen Liste, etwa Bewerberauswahl. Die Branche allein genügt nicht.",
     article: "Artikel 6(2), Anhang III",
   },
   {
@@ -754,7 +765,7 @@ const QUESTIONS = [
   {
     id: "significant_harm",
     text: "Könnten Fehler oder Ausfälle dieses Systems erheblichen Schaden für Gesundheit, Sicherheit oder Grundrechte einer Person verursachen (z. B. Recht auf Nichtdiskriminierung, Privatsphäre, faires Verfahren, Bildung)?",
-    help: "Der bloße Betrieb in einem regulierten Bereich reicht für die Hochrisiko-Einstufung nicht aus. Das System muss auch ein erhebliches Schadensrisiko darstellen. Diese Frage hilft, Systeme zu unterscheiden, die lediglich in einem regulierten Sektor tätig sind, von solchen, die das Leben von Menschen wesentlich beeinflussen könnten.",
+    help: "Artikel 6 Absatz 3 betrifft Anhang III. Erhebliches Risiko, Einfluss und genaue Voraussetzungen zusammen prüfen. Profiling natürlicher Personen schließt diese Ausnahme bei Systemen aus Anhang III aus.",
     article: "Artikel 6(2)",
   },
   {
@@ -766,7 +777,7 @@ const QUESTIONS = [
   {
     id: "social_scoring",
     text: "Bewertet oder benotet dieses System Einzelpersonen anhand ihres Sozialverhaltens, ihrer Persönlichkeitsmerkmale oder vorhergesagter Eigenschaften?",
-    help: "Social Scoring durch öffentliche Stellen ist nach Artikel 5(1)(c) verboten. Auch privates Social Scoring, das zu nachteiliger Behandlung führt, kann erfasst sein.",
+    help: "Zeitraum, Kontext und sachfremde, ungerechtfertigte oder unverhältnismäßige Benachteiligung prüfen. Dies betrifft öffentliche und private Nutzung.",
     article: "Artikel 5(1)(c)",
   },
   {
@@ -784,13 +795,13 @@ const QUESTIONS = [
   {
     id: "narrow_procedural",
     text: "Führt dieses System NUR eng begrenzte Verfahrensaufgaben aus (z. B. Daten zwischen Formaten konvertieren, Dokumente nach Metadaten sortieren, Datensätze gegen eine feste Vorlage abgleichen)?",
-    help: "Artikel 6(3)(a) nimmt KI-Systeme, die eng begrenzte Verfahrensaufgaben ausführen, von der Hochrisiko-Einstufung aus, auch wenn sie in einem Anhang-III-Bereich tätig sind. Die Aufgabe muss rein verfahrenstechnisch sein, ohne Entscheidungsfindung über Einzelpersonen.",
+    help: "Artikel 6 Absatz 3 betrifft Anhang III. Erhebliches Risiko, Einfluss und genaue Voraussetzungen zusammen prüfen. Profiling natürlicher Personen schließt diese Ausnahme bei Systemen aus Anhang III aus.",
     article: "Artikel 6(3)(a)",
   },
   {
     id: "improves_human_activity",
     text: "Verbessert dieses System NUR das Ergebnis einer bereits abgeschlossenen menschlichen Tätigkeit (z. B. Grammatikprüfung von menschlich verfasstem Text, Verbesserung eines menschlich aufgenommenen Fotos, automatische Formatierung eines menschlich erstellten Dokuments)?",
-    help: "Artikel 6(3)(b) nimmt KI-Systeme aus, die bereits abgeschlossene menschliche Tätigkeiten verbessern. Die menschliche Tätigkeit muss abgeschlossen sein, bevor die KI eingreift :  die KI verfeinert, sie erstellt nicht.",
+    help: "Artikel 6 Absatz 3 betrifft Anhang III. Erhebliches Risiko, Einfluss und genaue Voraussetzungen zusammen prüfen. Profiling natürlicher Personen schließt diese Ausnahme bei Systemen aus Anhang III aus.",
     article: "Artikel 6(3)(b)",
   },
   {
@@ -809,19 +820,19 @@ const QUESTIONS = [
   {
     id: "profiling",
     text: "Erstellt dieses System Profile von Einzelpersonen auf Basis ihrer personenbezogenen Daten (z. B. Leistungsverfolgung, Verhaltensanalyse, Präferenzmodellierung, Risikobewertung auf Grundlage persönlicher Merkmale)?",
-    help: "Wenn ein System natürliche Personen im Sinne von Artikel 4 Absatz 4 DSGVO profiliert, können Ausnahmen nach Artikel 6 Absatz 3 NICHT greifen :  das System gilt automatisch als hochriskant, unabhängig davon, wie eng begrenzt oder verfahrenstechnisch es ist. Profiling bedeutet jede automatisierte Verarbeitung personenbezogener Daten zur Bewertung persönlicher Aspekte.",
+    help: "Artikel 6 Absatz 3 betrifft Anhang III. Erhebliches Risiko, Einfluss und genaue Voraussetzungen zusammen prüfen. Profiling natürlicher Personen schließt diese Ausnahme bei Systemen aus Anhang III aus.",
     article: "Article 6(3), GDPR Article 4(4)",
   },
   {
     id: "pattern_detection",
     text: "Erkennt dieses System Muster zur menschlichen Überprüfung, OHNE die eigene Beurteilung des Menschen zu ersetzen oder zu substituieren (z. B. Anomalien für einen Analysten kennzeichnen, potenzielle Übereinstimmungen für einen Prüfer hervorheben)?",
-    help: "Artikel 6(3)(c) nimmt KI-Systeme aus, die Muster oder Abweichungen von früheren Mustern erkennen, ohne die menschliche Beurteilung zu ersetzen. Der Mensch muss die endgültige Entscheidung treffen, nicht die KI.",
+    help: "Artikel 6 Absatz 3 betrifft Anhang III. Erhebliches Risiko, Einfluss und genaue Voraussetzungen zusammen prüfen. Profiling natürlicher Personen schließt diese Ausnahme bei Systemen aus Anhang III aus.",
     article: "Artikel 6(3)(c)",
   },
   {
     id: "preparatory_task",
     text: "Führt dieses System NUR vorbereitende Aufgaben für einen menschlichen Beurteiler aus (z. B. Anträge vorsortieren, zentrale Datenpunkte zur Überprüfung extrahieren, Zusammenfassungen für menschliche Entscheidungsträger erstellen)?",
-    help: "Artikel 6(3)(d) nimmt KI-Systeme aus, die vorbereitende Aufgaben für Beurteilungen ausführen, die von einer natürlichen Person durchgeführt werden. Der menschliche Beurteiler muss weiterhin die inhaltliche Entscheidung treffen.",
+    help: "Artikel 6 Absatz 3 betrifft Anhang III. Erhebliches Risiko, Einfluss und genaue Voraussetzungen zusammen prüfen. Profiling natürlicher Personen schließt diese Ausnahme bei Systemen aus Anhang III aus.",
     article: "Artikel 6(3)(d)",
   }
 ];
@@ -837,6 +848,12 @@ RegulaAssessFlow.install({
   jurisdictionInfo: JURISDICTION_INFO,
   scopeQuestionId: { eu: "deployment_eu", kr: "kr_scope", co: "co_scope" },
   copy: {
+    developer: "Entwickler",
+    deployer: "Betreiber",
+    both: "Beides",
+    invalid: "Unvollständiger oder inkompatibler Link. Kein Ergebnis geladen. Wählen Sie eine Region für den Neustart.",
+    copied: "Link kopiert.",
+    manual: "Kopieren Sie den markierten Link.",
     jurisdictionMeta: (info, questions, minutes) =>
       `${info.law} : ${info.status} : ${questions} Fragen, etwa ${minutes} Minuten`,
     progress: (n, total) => `Frage ${n} von ${total}`,
@@ -852,18 +869,18 @@ RegulaAssessFlow.install({
       unsure: "Unsicher",
       notApplicable: "Nicht anwendbar",
     },
-    answerLegend: "Ja, Nein und Nicht anwendbar werden als Antworten erfasst und können eine rechtliche Prüfung klären. Unsicher wird als ausdrücklich unbekannt erfasst und niemals als Nein gewertet.",
+    answerLegend: "Unsicher und nicht anwendbar bleiben offen. Übersprungene Fragen bleiben unbeantwortet.",
     keys: { yes: "j", no: "n", unsure: "u", notApplicable: "a" },
     readiness: {
-      title: "Das regulatorische Ergebnis steht nun fest.",
-      body: "Die restlichen Fragen erfassen Ihre derzeitigen Maßnahmen. Sie sind für Ihre eigenen Notizen und für eine prüfende Person nützlich, ändern das Ergebnis oben aber nicht. Sie können jederzeit aufhören.",
+      title: "Freiwilliger Kontext.",
+      body: "Diese Angaben helfen beim nächsten Schritt. Sie ändern weder die Regelauswertung noch klären sie offene Fragen.",
     },
     earlyExit: {
       seeResult: "Ergebnisse jetzt anzeigen",
       note: "Sie können jederzeit aufhören. Unbeantwortete Fragen werden als offen ausgewiesen, nie als Nein.",
-      finalBody: "Sie haben die Frage zum Geltungsbereich mit Nein beantwortet, daher scheint diese Verordnung nicht einschlägig zu sein. Die restlichen Fragen können an diesem Ergebnis nichts ändern.",
+      finalBody: "Sie melden keinen örtlichen Bezug. Prüfen Sie den Geltungsbereich. Sie können alle Fragen durchgehen.",
     },
-    storageNotice: "Dies ist keine Rechtsberatung. Ihre Antworten bleiben in diesem Browser: Sie werden im Sitzungsspeicher abgelegt, damit Sie fortfahren können, beim Neustart gelöscht und niemals an einen Server gesendet. Ergebnisse können über einen zustandslosen Link geteilt werden.",
+    storageNotice: "Antworten werden, wenn möglich, in diesem Tab gespeichert. Neu starten löscht den Entwurf. Links und Exporte enthalten Antworten.",
     intros: {
       eu: "Die EU-KI-Verordnung stellt bei den rechtlichen Pflichten auf Zweckbestimmung und Einsatzkontext ab. Dieser Fragebogen nennt Anhaltspunkte für eine menschliche Prüfung; er stellt weder Ihre rechtliche Einstufung noch die Konformität oder die anwendbaren Pflichten fest.",
       kr: "Das südkoreanische KI-Grundgesetz regelt bestimmte KI-Systeme. Dieser Fragebogen nennt Anhaltspunkte für eine menschliche Prüfung; er stellt nicht fest, ob Ihr System rechtlich erfasst oder konform ist.",
@@ -880,12 +897,17 @@ RegulaAssessFlow.install({
 let scanResult = null;
 let uploadedFileName = null;
 
-// Results CLI commands: click-to-copy with measurement (funnel: install intent)
-document.addEventListener("click", function (e) {
-  const codeEl = e.target.closest("#resultsSection code");
-  if (!codeEl) return;
-  navigator.clipboard.writeText(codeEl.textContent).catch(() => {});
-});
+let scanRevision = 0;
+function invalidateScan() {
+  scanRevision++;
+  scanResult = null;
+  document.getElementById("scanResults").textContent = "";
+  document.getElementById("scanResults").style.display = "none";
+  document.getElementById("scanError").style.display = "none";
+  document.getElementById("scanProgress").style.display = "none";
+  document.getElementById("scanBtn").disabled = !document.getElementById("codeInput").value.trim();
+}
+document.getElementById("scanLang").addEventListener("change", invalidateScan);
 
 function startScanner() {
   document.getElementById("heroSection").style.display = "none";
@@ -897,11 +919,18 @@ function startScanner() {
 }
 
 function backToHero() {
+  resetScanner();
+  if (location.hash === "#scanner") {
+    try { history.replaceState(null, "", location.pathname); } catch (_) { /* disabled */ }
+  }
   document.getElementById("scannerSection").style.display = "none";
   document.getElementById("heroSection").style.display = "block";
+  document.getElementById("jur-" + activeJurisdiction).focus();
 }
 
 function resetScanner() {
+  invalidateScan();
+  document.getElementById("fileUpload").value = "";
   document.getElementById("codeInput").value = "";
   document.getElementById("fileName").textContent = "";
   document.getElementById("scanResults").style.display = "none";
@@ -917,12 +946,17 @@ function resetScanner() {
 
 // Enable scan button when code is entered
 document.getElementById("codeInput").addEventListener("input", function() {
-  document.getElementById("scanBtn").disabled = this.value.trim().length === 0;
+  invalidateScan();
+  document.getElementById("fileUpload").value = "";
+  document.getElementById("fileName").textContent = "";
+  uploadedFileName = null;
 });
 
 // File upload handler
 document.getElementById("fileUpload").addEventListener("change", function(e) {
   const file = e.target.files[0];
+  resetScanner();
+  const revision = scanRevision;
   if (!file) return;
   if (file.size > 5 * 1024 * 1024) {
     alert("Datei zu groß (max. 5 MB).");
@@ -932,13 +966,21 @@ document.getElementById("fileUpload").addEventListener("change", function(e) {
   document.getElementById("fileName").textContent = file.name;
   const reader = new FileReader();
   reader.onload = function(ev) {
+    if (revision !== scanRevision) return;
     document.getElementById("codeInput").value = ev.target.result;
     document.getElementById("scanBtn").disabled = false;
+  };
+  reader.onerror = function() {
+    if (revision !== scanRevision) return;
+    resetScanner();
+    document.getElementById("scanError").style.display = "block";
+    document.getElementById("scanError").focus();
   };
   reader.readAsText(file);
 });
 
 function runScan() {
+  const revision = ++scanRevision;
   const code = document.getElementById("codeInput").value.trim();
   if (!code) return;
 
@@ -953,6 +995,7 @@ function runScan() {
 
   // Run scan asynchronously to allow UI to update
   setTimeout(function() {
+    if (revision !== scanRevision) return;
     try {
       scanResult = scanCode(code, filename);
       scanResult.decision = RegulaDecisionAdapters.evaluateQuestionnaireDecision(
@@ -967,6 +1010,7 @@ function runScan() {
 
       renderScanResults(scanResult);
       document.getElementById("scanResults").style.display = "block";
+      document.getElementById("scanResults").focus();
 
     } catch (error) {
       scanResult = null;
@@ -1177,7 +1221,7 @@ function getScanNextSteps(tier) {
   }
   if (tier === "article_50_pattern") {
     return [
-      { title: "Transparenzhinweise hinzuf\u00fcgen", desc: "Artikel 50 verlangt, dass Nutzer wissen, wenn sie mit KI interagieren oder KI-generierte Inhalte konsumieren." },
+      { title: "Transparenz prüfen", desc: "Prüfen Sie Rolle, Inhalte, direkte Interaktion und Ausnahmen für jede Pflicht nach Artikel 50." },
       { title: "Auch den Fragebogen beantworten", desc: "Der Fragebogen bewertet den Einsatzkontext, den Code-Scanning nicht erkennen kann." },
       { title: "F\u00fcr projektweites Scanning", desc: "Ihr Entwicklungsteam kann andere Dateien auf Risikomuster pr\u00fcfen: <code>pipx install git+https://github.com/kuzivaai/getregula.git@main</code>, dann <code>regula check .</code>" },
     ];

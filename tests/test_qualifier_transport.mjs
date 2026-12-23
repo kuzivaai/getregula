@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { runInNewContext } from 'node:vm';
 
-const engine = readFileSync('site/assets/qualifier.js', 'utf8');
+const engine = readFileSync('site/assets/answer-link.js', 'utf8') + '\n' + readFileSync('site/assets/qualifier.js', 'utf8');
 const examples = ['yes', 'yes', 'built', 'yes', 'unsure'];
 
 // Only the DOM primitives the qualifier uses for rendering and dispatch.
@@ -48,7 +48,7 @@ function visit(html, url) {
     },
   };
   runInNewContext(engine, {
-    document, window: { location: new URL(url) }, URLSearchParams, CSS: { escape: value => value },
+    document, window: { location: new URL(url), addEventListener() {} }, URLSearchParams, CSS: { escape: value => value },
     navigator: { clipboard: { async writeText(value) { clipboard = value; } } },
   });
   return {
@@ -85,8 +85,83 @@ try {
       reader.edit();
       assert(!reader.hasResult(), "Editing answers must hide the old result");
     }
+    const old = 'v1.' + examples.join('-');
+    for (const sep of ['?', '#']) {
+      const reader = visit(html, endpoint + sep + 'qual=' + old);
+      assert(reader.hasResult());
+      assert.deepEqual(reader.restored(), examples);
+    }
+    for (const bad of [link + '.extra', link.replace('-built-', '-using-'),
+      link + '&qual=' + old, endpoint + '?qual=' + old + '#qual=' + old,
+      endpoint + '#qual=v1.yes-yes-brand-yes-no', endpoint + '#qual=v1.yes-no']) {
+      assert(!visit(html, bad).hasResult(), 'reject ambiguous or incompatible link');
+    }
     const empty = visit(html, endpoint); assert(!empty.hasResult()); assert.deepEqual(empty.restored(), []);
     console.log(page + ': new link stays out of HTTP; new and legacy links restore choices.');
+  }
+
+  // Exercise copyShareLink itself, including the deployed positional order,
+  // rather than testing a reimplementation of the URL builder.
+  for (const page of ['index', 'de', 'pt-br']) {
+    const html = readFileSync('site/assess/' + page + '.html', 'utf8');
+    assert.match(html, /<meta name="referrer" content="no-referrer">/);
+    assert.ok(html.includes('id="heroSection" hidden'), 'delay controls until handlers are installed');
+    assert.ok(html.includes('id="assessFallback"'), 'keep static alternatives while loading');
+    assert.ok(html.includes('id="shareNotice"'));
+    assert.ok(html.indexOf('id="shareNotice"') < html.indexOf('onclick="copyShareLink()"'));
+    assert.ok(!html.includes('review-feedback'));
+    for (const j of ['eu', 'kr', 'co']) {
+      const endpoint = 'http://127.0.0.1:' + server.address().port + '/assess/' + page + '.html';
+      const location = new URL(endpoint + '?j=' + j);
+      let link;
+      const nodes = new Map();
+      const document = {
+        addEventListener() {}, querySelectorAll() { return []; },
+        getElementById(id) {
+          if (!nodes.has(id)) {
+            nodes.set(id, { style: {}, classList: { add() {}, remove() {} },
+              setAttribute() {}, removeAttribute() {}, focus() {}, select() {} });
+          }
+          return nodes.get(id);
+        },
+      };
+      const context = {
+        URLSearchParams, document, location, addEventListener() {},
+        navigator: { clipboard: { async writeText(url) { link = url; } } },
+        history: { replaceState(_, unused, url) { location.href = new URL(url, location).href; } },
+      };
+      context.window = context;
+      for (const file of ['assets/answer-link', 'assess/decision-model', 'assess/decision-kernel',
+        'assess/decision-adapters', 'assess/review-context', 'assess/decision-ui', 'assess/assess-flow']) {
+        runInNewContext(readFileSync('site/' + file + '.js', 'utf8'), context);
+      }
+      const config = html.slice(html.indexOf('const JURISDICTION_INFO'), html.indexOf('RegulaAssessFlow.install('));
+      const questions = runInNewContext(config + '\n({eu: QUESTIONS, kr: QUESTIONS_KR, co: QUESTIONS_CO})', context);
+      const first = questions[j][0].id;
+      const options = {
+        questions, jurisdictionInfo: { eu: {}, kr: {}, co: {} },
+        scopeQuestionId: { [j]: first },
+        copy: { jurisdictionMeta: () => '', earlyExit: {}, copied: 'OK' },
+      };
+      context.RegulaAssessFlow.install(options);
+      context.answer('unsure', { parentElement: { querySelectorAll: () => [] }, setAttribute() {} });
+      await context.copyShareLink();
+      const target = new URL(link);
+      assert.equal(target.search, '');
+      assert.equal(target.origin + target.pathname, endpoint);
+      assert.equal(nodes.get('shareUrl').value, link);
+      requests.length = 0;
+      await (await fetch(link)).text();
+      assert.deepEqual(requests, [target.pathname]);
+      const parsed = context.RegulaLinks.take(target, context.history, 'r');
+      assert.equal(parsed.region, j);
+      assert.equal(location.href, endpoint);
+      const restored = context.RegulaDecisionAdapters.decodeAnswers(j, parsed.code, questions[j]);
+      assert.deepEqual({ ...restored }, { [first]: 'unsure' });
+      context.resetAssessment();
+      assert.equal(nodes.get('shareUrl').value, '');
+    }
+    console.log('Regional ' + page + ': all 3 regions transmit paths only, restore omissions and reset.');
   }
 } finally {
   server.close();
