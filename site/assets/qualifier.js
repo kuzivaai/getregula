@@ -117,11 +117,7 @@
     return a.q5 === 'yes' || (a.q3 === 'built' && a.q5 === 'unsure');
   }
 
-  /* Every page the qualifier links to is English. A reader on the German or
-   * Brazilian page following one lands on a page they may not be able to read,
-   * so the link declares the change of language. The visible cue is in the
-   * copy table beside the link text; this adds the machine-readable half.
-   * scripts/locale_link_audit.py enforces it across the whole site. */
+  /* Only the guides and independent review still link to English pages. */
   function markLanguage(anchor) {
     if (copy.lang !== 'en' && anchor.getAttribute('href').charAt(0) === '/') {
       anchor.setAttribute('hreflang', 'en');
@@ -152,9 +148,46 @@
     if (r.cmd) { card.appendChild(el('code', null, r.cmd)); }
     var cta = el('a', 'qual-route-cta', r.cta);
     cta.href = r.href;
-    markLanguage(cta);
+    if (key === 'consultant') { markLanguage(cta); }
     card.appendChild(cta);
     return card;
+  }
+
+  function nextQuestion(a) {
+    if (a.q1 !== 'yes') { return copy.asks.scope; }
+    if (a.q2 !== 'yes') { return copy.asks.ai; }
+    if (a.q5 !== 'no') { return copy.asks.decision; }
+    if (a.q3 === 'unsure') { return copy.asks.role; }
+    return a.q4 === 'no' ? copy.asks.purpose : copy.asks.chat;
+  }
+
+  function saveNote(a) {
+    var lines = [copy.resultHeading, copy.meta, '', copy.ask, nextQuestion(a), '', copy.intro];
+    copy.questions.forEach(function (q) {
+      var answer = q.options.find(function (o) { return o.value === a[q.id]; });
+      lines.push(q.legend + ' ' + answer.label);
+    });
+    lines.push('', copy.pointsHeading);
+    pointerKeys(a).forEach(function (key) {
+      var point = copy.points[key];
+      lines.push('', point.title, fill(point.body), point.cite || '');
+      if (point.href) { lines.push(new URL(point.href, window.location.origin).href); }
+    });
+    lines.push('', copy.unsettledHeading);
+    copy.unsettled.forEach(function (text) { lines.push(fill(text)); });
+    var link = el('a');
+    var file = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+    link.href = URL.createObjectURL(file);
+    link.download = 'regula-' + copy.lang + '.txt';
+    link.click();
+    setTimeout(function () { URL.revokeObjectURL(link.href); }, 1000);
+  }
+
+  function updateProgress() {
+    var count = QIDS.length - missing(answers()).length;
+    byId('brief-progress').hidden = false;
+    byId('brief-count').textContent = count + ' / ' + QIDS.length + ' ' + copy.progress;
+    byId('brief-meter').value = count;
   }
 
   function render(a, recordCompletion) {
@@ -166,6 +199,22 @@
     resultBox.setAttribute('aria-labelledby', 'qual-result-h');
     resultBox.appendChild(el('p', 'qual-lede', copy[ledeKey(a)]));
 
+    var task = el('div', 'brief-task');
+    task.appendChild(el('h3', null, copy.ask));
+    task.appendChild(el('p', null, nextQuestion(a)));
+    var actions = el('div', 'brief-actions');
+    var download = el('button', 'brief-primary', copy.download);
+    download.type = 'button';
+    download.addEventListener('click', function () { saveNote(a); });
+    actions.appendChild(download);
+    var edit = el('a', 'brief-link', copy.edit);
+    edit.href = '#quick-check';
+    actions.appendChild(edit);
+    var help = el('a', 'brief-link', copy.feedback);
+    help.href = '#review-feedback';
+    actions.appendChild(help);
+    task.appendChild(actions);
+    resultBox.appendChild(task);
     resultBox.appendChild(el('h3', null, copy.pointsHeading));
     var list = el('ul', 'qual-points');
     pointerKeys(a).forEach(function (key) { list.appendChild(buildPoint(key)); });
@@ -293,8 +342,24 @@
     if (resetBtn) { resetBtn.disabled = false; }
   }
 
+  function clearSharedAnswers() {
+    // Do not restore a previous visitor's answers on reload after an edit.
+    if (!window.history) { return; }
+    var url = new URL(window.location.href);
+    var fragment = new URLSearchParams(url.hash.slice(1));
+    if (!url.searchParams.has('qual') && !fragment.has('qual')) { return; }
+    url.searchParams.delete('qual');
+    if (fragment.has('qual')) {
+      fragment.delete('qual');
+      url.hash = fragment.toString();
+    }
+    try { window.history.replaceState(null, '', url); } catch (err) { /* History may be disabled. */ }
+  }
+
   function reset() {
+    clearSharedAnswers();
     form.reset();
+    updateProgress();
     clearError();
     resultBox.hidden = true;
     resultBox.textContent = '';
@@ -320,6 +385,8 @@
     /* The questions are server-rendered and readable without this file. Only
      * the computation is progressive enhancement, so the no-JavaScript notice
      * is removed here rather than being absent and added by script. */
+    byId('qual-actions').hidden = false;
+    updateProgress();
     var nojs = byId('qual-nojs');
     if (nojs) { nojs.hidden = true; }
 
@@ -329,6 +396,10 @@
       resetBtn.addEventListener('click', reset);
     }
     form.addEventListener('change', function () {
+      clearSharedAnswers();
+      resultBox.hidden = true;
+      resultBox.textContent = '';
+      updateProgress();
       clearError();
       errorBox.className = 'qual-err';
       if (resetBtn) { resetBtn.disabled = false; }
@@ -344,6 +415,7 @@
         var input = form.querySelector('input[name="' + q + '"][value="' + CSS.escape(shared[q]) + '"]');
         if (input) { input.checked = true; }
       });
+      updateProgress();
       render(shared, false);
       if (resetBtn) { resetBtn.disabled = false; }
     }

@@ -188,11 +188,11 @@
     <a href="/" class="nav-brand">Regula</a>
     <button type="button" class="nav-toggle" onclick="const d=document.getElementById('nav-menu');if(d.open){d.close();this.setAttribute('aria-expanded','false')}else{d.show();this.setAttribute('aria-expanded','true')}" aria-label="Menu" aria-expanded="false">&#9776;</button>
     <dialog id="nav-menu" class="nav-right" aria-label="Site navigation" onclick="if(event.target===this)this.close()" onkeydown="if(event.key==='Escape'){event.preventDefault();this.close()}" onclose="const b=document.querySelector('#nav .nav-toggle');b.setAttribute('aria-expanded','false');b.focus()">
-        <a href="/assess/pt-br.html" title="Registrar o contexto de uso para revisão">Avaliar escopo</a>
-        <span class="active">Revisar código</span>
-        <a href="/coverage-pt-br.html">Cobertura</a>
+        <a href="/locales/pt-br.html">Verificação rápida</a>
+        <a href="/assess/pt-br.html">Avaliação</a>
+        <span class="active" aria-current="page">Analisar código</span>
         <a href="/coverage-pt-br.html#methods">Métodos e limites</a>
-        <a href="https://github.com/kuzivaai/getregula">GitHub</a>
+        <a href="/pricing.html" hreflang="en">Preços (EN)</a>
         <a href="/">EN</a>
         <a href="/locales/de.html" hreflang="de">DE</a>
         <span class="active">BR</span>
@@ -201,10 +201,14 @@
 
 <!-- HERO -->
 <main id="main">
-<div class="sec" style="padding:80px 0 0;">
-    <h1 class="sec-head">O que o Regula faz</h1>
-    <p class="sec-sub">O detalhe por tr&aacute;s das cinco perguntas da p&aacute;gina inicial: o que o scanner procura, o que ele relata, como ele roda e onde fica em rela&ccedil;&atilde;o a outras ferramentas. Nada disso muda o que a ferramenta consegue estabelecer. O Regula indica onde olhar; ele n&atilde;o decide a sua classe de risco, as suas obriga&ccedil;&otilde;es nem se voc&ecirc; est&aacute; em conformidade.</p>
-    <p class="sec-sub"><a href="/locales/pt-br.html">&larr; Voltar &agrave;s cinco perguntas</a></p>
+<div class="sec tool-intro">
+    <h1 class="sec-head">Busque indícios de riscos de IA no código</h1>
+    <p class="sec-sub">Teste um trecho no navegador ou analise um projeto na sua máquina. Os resultados exigem revisão humana e não comprovam conformidade legal.</p>
+    <div class="brief-actions">
+        <a class="brief-primary" href="/assess/pt-br.html#scanner">Abrir analisador no navegador <span aria-hidden="true">→</span></a>
+        <a class="brief-link" href="#how">Como funciona a CLI</a>
+        <a class="brief-link" href="/locales/pt-br.html#quick-check">Verificação rápida</a>
+    </div>
 </div>
 
 <!-- PARA QUEM E ISTO -->

@@ -438,6 +438,11 @@
         return;
       }
     }
+    // A deliberate scanner entry should not open a saved questionnaire.
+    if (window.location.hash === "#scanner" && typeof window.startScanner === "function") {
+      window.startScanner();
+      return;
+    }
     loadProgress(jurisdictionFromUrl);
   }
 

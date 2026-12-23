@@ -65,6 +65,9 @@
     </noscript>
     <style>
         /* Pricing page styles */
+        .pricing-faq a { color: #8debd0; text-decoration: underline; }
+        .pricing-faq p { line-height: 1.6; }
+        .pricing-card code { overflow-wrap: anywhere; }
         .pricing-hero {
             max-width: 720px;
             margin: var(--s12) auto var(--s10);
@@ -104,30 +107,6 @@
             display: flex;
             flex-direction: column;
         }
-        .pricing-card.featured {
-            border-color: var(--accent);
-            background: var(--bg-elev-2);
-            position: relative;
-        }
-        .pricing-card.featured::before {
-            content: "Most useful";
-            position: absolute;
-            top: calc(-1 * var(--s3));
-            left: 50%;
-            transform: translateX(-50%);
-            /* White on --accent is 3.68:1. The smaller badge text requires
-               4.5:1; --action provides 5.17:1. */
-            background: var(--action);
-            color: #fff;
-            font-family: var(--font-mono);
-            font-size: 11px;
-            font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            padding: var(--s1) var(--s4);
-            border-radius: var(--r-pill);
-        }
-
         .pricing-card h3 {
             font-family: var(--font-serif);
             font-size: 22px;
@@ -323,12 +302,11 @@
     <a href="/" class="nav-brand">Regula</a>
     <button type="button" class="nav-toggle" onclick="const d=document.getElementById('nav-menu');if(d.open){d.close();this.setAttribute('aria-expanded','false')}else{d.show();this.setAttribute('aria-expanded','true')}" aria-label="Menu" aria-expanded="false">&#9776;</button>
     <dialog id="nav-menu" class="nav-right" aria-label="Site navigation" onclick="if(event.target===this)this.close()" onkeydown="if(event.key==='Escape'){event.preventDefault();this.close()}" onclose="const b=document.querySelector('#nav .nav-toggle');b.setAttribute('aria-expanded','false');b.focus()">
-        <a href="/assess/" title="Record deployment context for review">Assess scope</a>
-        <a href="/product.html">Scan code</a>
-        <a href="/coverage.html">Coverage</a>
+        <a href="/">Quick check</a>
+        <a href="/assess/">Assessment</a>
+        <a href="/product.html">Code scanner</a>
         <a href="/coverage.html#methods">Methods &amp; limits</a>
-        <span class="active">Pricing</span>
-        <a href="https://github.com/kuzivaai/getregula">GitHub</a>
+        <span class="active" aria-current="page">Pricing</span>
         <a href="/">EN</a>
         <a href="/locales/de.html">DE</a>
         <a href="/locales/pt-br.html">BR</a>
@@ -338,13 +316,13 @@
 <main id="main">
 
 <div class="pricing-hero">
-    <h1>Free tools, honest boundaries.</h1>
-    <p class="subtitle">The assessment and scanner are free and open source. Regula does not operate a paid assessment, booking flow or consulting service. When a question needs legal or domain judgment, take the evidence to an appropriately qualified professional you choose.</p>
+    <h1>What does Regula cost?</h1>
+    <p class="subtitle">The quick check, full assessment and code scanner are free. Choose a starting point or take your findings to an independent reviewer.</p>
 </div>
 
 <div class="pricing-cards">
 
-    <div class="pricing-card featured">
+    <div class="pricing-card">
         <h3>Browser assessment</h3>
         <div class="price">Free</div>
         <div class="price-note">Runs in your browser. No account, server-side form or visitor analytics.</div>
@@ -375,7 +353,7 @@
 
     <div class="pricing-card">
         <h3>Independent review</h3>
-        <div class="price">Outside Regula</div>
+        <div class="price">External</div>
         <div class="price-note">Regula does not provide legal advice, certification or a paid review service.</div>
         <ul>
             <li>Use a qualified professional for legal conclusions</li>
@@ -394,6 +372,10 @@
     <p><strong>What Regula is, stated plainly.</strong> Regula indicates code observations and facts to investigate. It does not determine your risk tier, obligations or compliance. Anything that turns on a legal conclusion needs an appropriately qualified professional.</p>
 </div>
 
+<div class="pricing-faq">
+    <h2>Need help with a customer question?</h2>
+    <p>Start with a <a href="/#quick-check">free review note</a>. It records your answers and suggests what to verify. If you still need help, <a href="/#review-feedback">tell us what a one-off technical review would be worth to you</a>. This is optional research. There is no paid service or waiting list.</p>
+</div>
 <div class="pricing-faq">
     <h2>Questions</h2>
 

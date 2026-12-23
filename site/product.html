@@ -191,11 +191,11 @@
     <a href="/" class="nav-brand">Regula</a>
     <button type="button" class="nav-toggle" onclick="const d=document.getElementById('nav-menu');if(d.open){d.close();this.setAttribute('aria-expanded','false')}else{d.show();this.setAttribute('aria-expanded','true')}" aria-label="Menu" aria-expanded="false">&#9776;</button>
     <dialog id="nav-menu" class="nav-right" aria-label="Site navigation" onclick="if(event.target===this)this.close()" onkeydown="if(event.key==='Escape'){event.preventDefault();this.close()}" onclose="const b=document.querySelector('#nav .nav-toggle');b.setAttribute('aria-expanded','false');b.focus()">
-        <a href="/assess/" title="Record deployment context for review">Assess scope</a>
-        <span class="active">Scan code</span>
-        <a href="/coverage.html">Coverage</a>
+        <a href="/">Quick check</a>
+        <a href="/assess/">Assessment</a>
+        <span class="active" aria-current="page">Code scanner</span>
         <a href="/coverage.html#methods">Methods &amp; limits</a>
-        <a href="https://github.com/kuzivaai/getregula">GitHub</a>
+        <a href="/pricing.html">Pricing</a>
         <span class="active">EN</span>
         <a href="/locales/de.html">DE</a>
         <a href="/locales/pt-br.html">BR</a>
@@ -204,10 +204,14 @@
 
 <!-- HERO -->
 <main id="main">
-<div class="sec" style="padding:80px 0 0;">
-    <h1 class="sec-head">What Regula does</h1>
-    <p class="sec-sub">The detail behind the five questions on the front page: what the scanner looks for, what it reports, how it runs, and where it sits next to other tools. None of it changes what the tool can establish. Regula indicates where to look; it does not decide your risk tier, your obligations, or whether you comply.</p>
-    <p class="sec-sub"><a href="/">&larr; Back to the five questions</a></p>
+<div class="sec tool-intro">
+    <h1 class="sec-head">Check code for AI risk indicators</h1>
+    <p class="sec-sub">Try a snippet in your browser or scan a repository on your own machine. Findings need human review. They cannot establish legal compliance.</p>
+    <div class="brief-actions">
+        <a class="brief-primary" href="/assess/#scanner">Open browser scanner <span aria-hidden="true">→</span></a>
+        <a class="brief-link" href="#how">How the CLI works</a>
+        <a class="brief-link" href="/#quick-check">Quick check</a>
+    </div>
 </div>
 
 <!-- WHO IS THIS FOR -->
@@ -490,7 +494,7 @@
                     <a href="https://github.com/kuzivaai/getregula">GitHub</a>
                     <a href="https://github.com/kuzivaai/getregula/blob/main/docs/installation.md">Install</a>
                     <a href="https://github.com/kuzivaai/getregula/blob/main/docs/TRUST.md">Trust pack</a>
-                    <a href="/pricing.html">Evidence packs</a>
+                    <a href="/pricing.html">Pricing</a>
                     <a href="https://github.com/kuzivaai/getregula/blob/main/GOVERNANCE.md">Governance</a>
                     <a href="https://github.com/kuzivaai/getregula/blob/main/docs/benchmarks/PRECISION_RECALL_2026_04.md">Benchmarks</a>
                     <a href="https://github.com/kuzivaai/getregula/blob/main/SECURITY.md">Security</a>

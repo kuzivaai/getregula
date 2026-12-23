@@ -358,6 +358,36 @@
       }
 
       /* Print */
+
+      /* Match the quick check while keeping the questionnaire self-contained. */
+      @media screen {
+        html { scroll-padding-top: 76px; }
+        body { --bg: #0b191d; --bg-card: #13282e; --text: #f3f8f6; --text-dim: #c1d2d3;
+          --text-muted: #acc4c5; --border: #526e73; --border-active: #8debd0;
+          --accent: #8debd0; --accent-dim: #163d39; --red: #ffaba6; --green: #90e5bc; }
+        .nav, .nav.scrolled { background: #0b191d; border-color: #385055; }
+        .nav-brand { font-size: 1.16rem; }
+        .nav-brand::before { content: "◈" / ""; color: #8debd0; margin-right: 8px; }
+        .shell { max-width: 760px; overflow-wrap: anywhere; }
+        .hero { padding: clamp(18px,4vw,46px) 0; }
+        .hero h1 { font: 600 clamp(2rem,4.5vw,3rem)/1.1 Fraunces,Georgia,serif; letter-spacing:-.035em; text-wrap:balance; }
+        .hero p { max-width: 56ch; font-size: 1rem; }
+        .hero .region-choice { padding: 22px 14px; background: var(--bg-card); border: 1px solid #385055; border-radius: 12px; }
+        .jurisdiction-btn.selected { box-shadow: inset 0 0 0 1px var(--accent); }
+        .btn-primary, .btn-primary:hover { background: var(--accent); color: #0b2623; }
+        .btn-primary:hover { background: #c3f8e8; }
+        .q-help, .step-text span, .obl-desc { font-size: .98rem; }
+        .q-card { padding: clamp(16px,4vw,28px); }
+        .ans-btn, .btn { min-height: 46px; }
+        .ans-btn[aria-pressed=true] { box-shadow: inset 0 0 0 2px currentColor; }
+        .answers { flex-wrap: wrap; }
+        .ans-btn { flex-basis: 110px; }
+        .result-tier:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+        .tier-desc, .result-tier > div { opacity: 1 !important; }
+        .hero .hero-stats { flex-wrap:wrap; gap:6px 20px; font-size: .9rem; }
+        .region-choice #jurisdictionInfo { line-height: 1.6; }
+        @media (max-width: 520px) { .ans-btn { flex: 1 1 auto; } }
+      }
       @media print {
         body { background: #fff; color: #111; }
         .nav, .progress-wrap, .nav-buttons, .export-section, .share-section, footer { display: none; }
@@ -375,11 +405,11 @@
     <a href="/" class="nav-brand">Regula</a>
     <button type="button" class="nav-toggle" onclick="const d=document.getElementById('nav-menu');if(d.open){d.close();this.setAttribute('aria-expanded','false')}else{d.show();this.setAttribute('aria-expanded','true')}" aria-label="Menu" aria-expanded="false">&#9776;</button>
     <dialog id="nav-menu" class="nav-right" aria-label="Site navigation" onclick="if(event.target===this)this.close()" onkeydown="if(event.key==='Escape'){event.preventDefault();this.close()}" onclose="const b=document.querySelector('#nav .nav-toggle');b.setAttribute('aria-expanded','false');b.focus()">
-        <span class="active">Assess scope</span>
-        <a href="/product.html">Scan code</a>
-        <a href="/coverage.html">Coverage</a>
+        <a href="/">Quick check</a>
+        <span class="active" aria-current="page">Assessment</span>
+        <a href="/product.html">Code scanner</a>
         <a href="/coverage.html#methods">Methods &amp; limits</a>
-        <a href="https://github.com/kuzivaai/getregula">GitHub</a>
+        <a href="/pricing.html">Pricing</a>
         <span class="active">EN</span>
         <a href="/assess/de.html">DE</a>
         <a href="/assess/pt-br.html">BR</a>
@@ -390,26 +420,23 @@
 
   <!-- HERO -->
   <div class="hero" id="heroSection">
-    <h1>Does AI regulation <span>apply to you?</span></h1>
-    <p>Choose a jurisdiction and record deployment context. The questionnaire reports candidate indicators, provisions to review, and next questions; it does not determine legal classification, compliance, or applicable obligations.</p>
-    <div class="hero-stats">
-      <span>Complete in your browser</span>
-      <span>Immediate review indicators</span>
-      <span>Questionnaire processing stays in this browser</span>
-    </div>
-    <div style="margin-top:24px;">
-      <label style="font-size:0.85rem;color:var(--text-dim);display:block;margin-bottom:8px;">Which regulation applies to you?</label>
-      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+    <h1>Review an AI feature by region</h1>
+    <p>Choose where you use your product. Get a list of rules to review and questions to resolve. Your answers stay in this browser unless you share them.</p>
+    <div class="hero-stats"><span>Free</span><span>No sign-up</span><span>Save as PDF or JSON</span></div>
+    <div class="region-choice" style="margin-top:24px;">
+      <h2 id="region-label" style="font-size:1rem;margin-bottom:12px;">Which region should we check?</h2>
+      <div role="group" aria-labelledby="region-label" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
         <button type="button" class="jurisdiction-btn selected" onclick="selectJurisdiction('eu')" id="jur-eu" aria-pressed="true" style="min-width:44px;min-height:44px;padding:10px 20px;border-radius:var(--radius);border:1px solid var(--border-active);background:var(--accent-dim);color:var(--accent);cursor:pointer;font-family:var(--font);font-size:0.9rem;font-weight:600;transition:all 0.15s;">EU AI Act</button>
         <button type="button" class="jurisdiction-btn" onclick="selectJurisdiction('kr')" id="jur-kr" aria-pressed="false" style="min-width:44px;min-height:44px;padding:10px 20px;border-radius:var(--radius);border:1px solid var(--border);background:transparent;color:var(--text-dim);cursor:pointer;font-family:var(--font);font-size:0.9rem;font-weight:600;transition:all 0.15s;">South Korea</button>
         <button type="button" class="jurisdiction-btn" onclick="selectJurisdiction('co')" id="jur-co" aria-pressed="false" style="min-width:44px;min-height:44px;padding:10px 20px;border-radius:var(--radius);border:1px solid var(--border);background:transparent;color:var(--text-dim);cursor:pointer;font-family:var(--font);font-size:0.9rem;font-weight:600;transition:all 0.15s;">Colorado</button>
       </div>
-      <div id="jurisdictionInfo" style="margin-top:12px;font-size:0.8rem;color:var(--text-muted);"></div>
+      <div id="jurisdictionInfo" role="status" style="margin-top:12px;font-size:0.8rem;color:var(--text-muted);"></div>
     </div>
     <div style="margin-top:24px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
       <button type="button" class="btn btn-primary" onclick="startAssessment()" style="padding:14px 36px;font-size:1rem;">Start assessment</button>
     </div>
     <div style="margin-top:16px;font-size:0.85rem;color:var(--text-dim);">Development teams can also <button type="button" onclick="startScanner()" style="background:none;border:none;color:var(--accent);cursor:pointer;font-size:inherit;font-family:inherit;padding:0;text-decoration:underline;">scan source code</button> against 423 detection patterns.</div>
+    <p style="margin-top:18px;"><a href="/#quick-check">Prefer the five-question EU check?</a></p>
   </div>
 
   <!-- QUESTIONNAIRE -->
@@ -453,7 +480,7 @@
       </div>
 
       <div style="margin-bottom:12px;">
-        <textarea id="codeInput" placeholder="Paste your code here..." style="width:100%;min-height:200px;padding:12px;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:var(--mono);font-size:0.85rem;line-height:1.5;resize:vertical;" aria-label="Code input" spellcheck="false"></textarea>
+        <textarea aria-label="Source code to scan" id="codeInput" placeholder="Paste your code here..." style="width:100%;min-height:200px;padding:12px;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:var(--mono);font-size:0.85rem;line-height:1.5;resize:vertical;" aria-label="Code input" spellcheck="false"></textarea>
       </div>
 
       <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
@@ -502,6 +529,7 @@
     </div>
 
     <div class="next-steps" id="nextStepsSection"></div>
+    <p style="margin:22px 0;"><a href="/#review-feedback">Would a one-off technical review help?</a></p>
 
     <div style="margin-top:24px;text-align:center;">
       <button type="button" class="btn btn-secondary" onclick="resetAssessment()">Start over</button>
