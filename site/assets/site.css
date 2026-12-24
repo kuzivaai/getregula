@@ -1287,10 +1287,15 @@ button.audience-fwd {
 /* ===== FAQ ACCORDION ===== */
 .faq details { background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--r-md); padding: 16px 22px; margin-bottom: 10px; transition: border-color 0.2s; }
 .faq details[open] { border-color: rgba(59,130,246,0.3); }
-.faq summary { cursor: pointer; font-weight: 600; color: var(--text); font-size: var(--fs-base); list-style: none; position: relative; padding-right: 24px; }
+.faq summary {
+    cursor: pointer; font-weight: 600; color: var(--text); font-size: var(--fs-base);
+    list-style: none; position: relative; min-height: 48px;
+    margin: -16px -22px; padding: 16px 50px 16px 22px; border-radius: var(--r-md);
+}
+.faq summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: '+'; position: absolute; right: 0; top: 0; color: var(--text-faint); font-size: 1.25rem; font-weight: 400; transition: transform 0.2s; }
-.faq details[open] summary::after { content: '\2212'; }
+.faq summary::after { content: '+' / ""; position: absolute; right: 22px; top: 16px; color: var(--text-faint); font-size: 1.25rem; font-weight: 400; }
+.faq details[open] summary::after { content: '\2212' / ""; }
 .faq details p { margin: 14px 0 0; font-size: 0.875rem; color: var(--text-2); line-height: 1.7; }
 
 /* ===== COLLAPSIBLE DEPTH SECTION (progressive disclosure) =====
@@ -1957,6 +1962,46 @@ footer p a:hover {
 }
 .qual-proof a { color: var(--text-dim); }
 
+/* Keep the landing page in the same colour system as the regional review. */
+@media screen {
+    body:has(.qual-wrap) {
+        --bg: var(--navy); --bg-elev: var(--ocean); --bg-elev-2: #163b50;
+        --mint: var(--aqua); --accent: var(--aqua);
+        --border: #425f72; --border-strong: #7fa0b2;
+    }
+    .qual-wrap { background: var(--navy); }
+    .review-art { filter: drop-shadow(0 16px 22px #03152266); }
+    .brief-copy .brief-link { text-decoration: none; color: #f4fafc; }
+    .brief-copy .brief-link:hover { text-decoration: underline; }
+    .brief-copy .brief-link span { color: var(--aqua); font-size: 1.2em; }
+    .brief-fields { background: white; border: 1px solid var(--rule); border-radius: 16px;
+        padding: clamp(24px, 3.3vw, 42px); box-shadow: 0 6px 18px #0c233708; }
+    .brief-guide { padding-top: 12px; }
+    .qual-q { scroll-margin-top: 13px; }
+    .brief-fields .qual-q:focus-within .qual-n { color: var(--ring); }
+    .brief-guide .brief-progress { margin-block: 24px; }
+    .brief-guide .brief-paper { margin-top: 24px; }
+    .qual-wrap .brief-task { background: var(--ocean); border-radius: 0 12px 12px 0; }
+    #qual-result-h { scroll-margin-top: 22px; }
+    #qual-result-h:focus-visible { outline: 3px solid #ffce76; outline-offset: 5px; }
+    .brief-answers { border-block: 1px solid #527084; margin-block: 24px; }
+    .brief-answers summary, .brief-answers button { color: var(--aqua); cursor: pointer;
+        padding-block: 14px; min-height: 48px; font: 600 1rem/1.5 var(--font-body); }
+    .brief-answers button { display: flex; justify-content: space-between; align-items: center;
+        text-align: start; width: 100%; gap: 8px; background: none; border: 0; border-top: 1px solid #3c5c71; }
+    .brief-answers button:hover, .brief-answers summary:hover { text-decoration: underline; }
+    .brief-answers ol { margin: 0; padding: 0; list-style: none; }
+    .brief-answers button span:first-child { color: var(--text-2); font-weight: 450; }
+    .brief-answers strong { color: var(--text); display: block; }
+    .brief-answers button span:last-child { text-decoration: underline; text-underline-offset: 3px; }
+}
+@media screen and (max-width: 860px) {
+    .brief-guide { padding: 0; }
+    .brief-guide .brief-progress { margin: 0; }
+    .brief-guide .brief-paper { margin-top: 2px; }
+    .brief-fields { background: transparent; border: none; padding: 0; box-shadow: none; }
+}
+
 /* Overview and worksheet. The artwork and progress meter are optional. */
 .brief-intro, .qual, .brief-research {
     width: min(1160px, 90%);
@@ -2013,25 +2058,26 @@ footer p a:hover {
 #quick-check:focus-visible { outline: solid 3px #145c54; outline-offset: -3px; }
 .worksheet {
     color-scheme: light;
-    --text: #102c2c;
-    --text-2: #345456;
+    --text: var(--ink);
+    --text-2: var(--slate);
     --text-dim: #455f61;
     --text-faint: #526968;
-    --accent: #076358;
+    --accent: var(--sea);
     --accent-hover: #083e38;
     --danger: #a12623;
-    --bg: #f4f7f4;
+    --bg: var(--canvas);
     --bg-elev: white;
     --border: #bfcecb;
-    --border-strong: #60817f;
-    --focus: #174eb0;
+    --border-strong: var(--control);
+    --focus: var(--ring);
     color: var(--text);
     background: var(--bg);
 }
 #qual-form {
     grid-template-columns: minmax(0, .68fr) minmax(0, 1.32fr);
     align-items: start;
-    gap: clamp(40px, 8vw, 134px);
+    gap: clamp(38px, 6vw, 84px);
+    padding-block: clamp(32px, 3vw, 44px);
 }
 .brief-guide h2, .brief-research h2 { color: var(--text); font-size: clamp(1.8rem,3vw,2.45rem); }
 .brief-guide p, .brief-research p { margin: 12px 0; color: var(--text-2); line-height: 1.6; }

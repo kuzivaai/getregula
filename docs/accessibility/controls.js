@@ -117,6 +117,24 @@ async function controls(page) {
   });
   if (new URL(page.url()).pathname.startsWith('/assess/')) {
     await checkResultAnnouncements(page);
+    const direct = await page.context().browser().newPage();
+    try {
+      // A deep link must keep editor focus after native fragment navigation.
+      await direct.setViewportSize(page.viewportSize().width > 1000 ?
+        { width: 844, height: 390 } : { width: 320, height: 568 });
+      await direct.goto(new URL('#scanner', page.url()).href);
+      await direct.evaluate(() => document.fonts.ready);
+      await direct.locator('#codeInput:focus').waitFor({ timeout: 3000 });
+      await direct.locator('#codeInput').evaluate(editor => {
+        const rect = editor.getBoundingClientRect();
+        const header = document.querySelector('nav').getBoundingClientRect();
+        if (rect.top - 6 < header.bottom || rect.bottom + 6 > innerHeight) {
+          throw Error('Scanner link obscures the editor');
+        }
+      });
+    } finally {
+      await direct.close();
+    }
   }
   if (await page.locator('#qual-form').count()) {
     const viewport = page.viewportSize();
@@ -133,6 +151,10 @@ async function controls(page) {
 // The browser scrolls the native radio into view. The adjacent label is what
 // a sighted keyboard user actually sees, including its focus outline.
 async function checkAnswerVisibility(page) {
+  if (await page.locator('.faq summary').evaluateAll(rows =>
+    rows.some(row => row.getBoundingClientRect().height < 44))) {
+    throw Error('FAQ tap target shorter than 44px');
+  }
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const landscape = page.viewportSize().width > 1000;
   await page.setViewportSize(landscape ? { width: 844, height: 390 } : { width: 360, height: 740 });
@@ -184,9 +206,29 @@ async function checkResultAnnouncements(page) {
   }
 
   await page.locator('#questionContainer h1:focus').waitFor({ timeout: 3000 });
+  const completed = () => page.locator('#progressWrap').getAttribute('aria-valuenow');
+  if (await completed() !== '0') throw Error('Progress must start at zero');
   await page.locator('.ans-btn').first().press('Space');
+  if (await completed() !== '8') throw Error('Expected one of thirteen EU answers');
   await page.locator('#earlyExit button').press('Enter');
   await checkReport('#tierResult .result-tier', 'h1');
+  const suggestion = page.locator('.review-next [data-review-answer="is_ai_system"]');
+  await suggestion.press('Enter');
+  await page.locator('#q-is_ai_system-text:focus').waitFor({ timeout: 3000 });
+  await page.locator('.ans-btn').last().press('Space');
+  await page.locator('#prevBtn').press('Enter');
+  await checkReport('#tierResult .result-tier', 'h1');
+  // Cancelling restores the same suggestion. Confirming an unknown answer
+  // must leave the scope open without repeatedly asking that question.
+  await suggestion.press('Enter');
+  await page.locator('#q-is_ai_system-text:focus').waitFor({ timeout: 3000 });
+  if (await page.locator('.ans-btn[aria-pressed=true]').count()) throw Error('Cancelled answer leaked');
+  await page.locator('.ans-btn').last().press('Space');
+  await page.locator('#nextBtn').press('Enter');
+  await checkReport('#tierResult .result-tier', 'h1');
+  if (await suggestion.count() || await page.evaluate(() => calculateResults().result_type !== 'insufficient_information')) {
+    throw Error('An uncertain scope answer was treated as decisive or asked again');
+  }
   const counts = await page.locator('.answer-stats').evaluate(element =>
     element.textContent === [...element.children].map(item => item.textContent).join(' '));
   if (!counts) throw Error('Adjacent answer counts run together');

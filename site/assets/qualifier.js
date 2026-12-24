@@ -104,7 +104,7 @@
 
   function conflict(a) {
     return (a.q2 === 'no' && (a.q4 === 'yes' || a.q5 === 'yes' ||
-        (!legacy && ['using', 'both', 'brand'].includes(a.q3)))) ||
+        (!legacy && ['built', 'using', 'both', 'brand'].includes(a.q3)))) ||
       (a.q3 === 'none' && [a.q2, a.q4, a.q5].includes('yes'));
   }
 
@@ -200,6 +200,35 @@
     byId('brief-meter').value = count;
   }
 
+  function editAnswer(id) {
+    resultBox.hidden = true;
+    resultBox.textContent = '';
+    var question = byId('qual-' + id);
+    question.scrollIntoView({ block: 'start', behavior: 'instant' });
+    form.querySelector('input[name="' + id + '"]:checked').focus({ preventScroll: true });
+  }
+
+  function answerList(a) {
+    var details = el('details', 'brief-answers');
+    details.appendChild(el('summary', null, copy.checkAnswers));
+    var list = el('ol');
+    copy.questions.forEach(function (q) {
+      var item = el('li');
+      var option = q.options.find(function (o) { return o.value === a[q.id]; });
+      var jump = el('button', null);
+      jump.type = 'button';
+      var label = el('span', null, q.topic);
+      label.appendChild(el('strong', null, option.label));
+      jump.appendChild(label);
+      jump.appendChild(el('span', null, copy.change));
+      jump.addEventListener('click', function () { editAnswer(q.id); });
+      item.appendChild(jump);
+      list.appendChild(item);
+    });
+    details.appendChild(list);
+    return details;
+  }
+
   function render(a) {
     resultBox.textContent = '';
 
@@ -221,13 +250,12 @@
     var edit = el('button', 'qual-quiet', copy.edit);
     edit.type = 'button';
     edit.addEventListener('click', function () {
-      resultBox.hidden = true;
-      resultBox.textContent = '';
-      form.querySelector('input[name="q1"]:checked').focus();
+      editAnswer('q1');
     });
     actions.appendChild(edit);
     task.appendChild(actions);
     resultBox.appendChild(task);
+    resultBox.appendChild(answerList(a));
     resultBox.appendChild(el('h3', null, copy.pointsHeading));
     var list = el('ul', 'qual-points');
     pointerKeys(a).forEach(function (key) { list.appendChild(buildPoint(key)); });
@@ -269,7 +297,8 @@
 
     resultBox.hidden = false;
     h2.setAttribute('tabindex', '-1');
-    h2.focus();
+    h2.focus({ preventScroll: true });
+    if (h2.scrollIntoView) { h2.scrollIntoView({ block: 'start', behavior: 'instant' }); }
   }
 
   function encode(a) {

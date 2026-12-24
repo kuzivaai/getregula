@@ -1,5 +1,19 @@
 /* Shared by the reference pages, quick check and assessment. */
 @media screen {
+    :root {
+        --ink: #102b40;
+        --slate: #3d5666;
+        --canvas: #f2f6f7;
+        --rule: #ccd9de;
+        --control: #617d89;
+        --navy: #0c2337;
+        --ocean: #103147;
+        --sea: #00675d;
+        --foam: #daf6ee;
+        --aqua: #80edd3;
+        --ring: #174eb0;
+    }
+
     a.skip-link, a.skip-link:hover {
         position: fixed;
         transition: none;
@@ -27,8 +41,8 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        background: #0a2023;
-        border-bottom: 1px solid #324c4d;
+        background: var(--navy);
+        border-bottom: 1px solid #324c60;
     }
     .nav-brand {
         display: inline-flex;
@@ -45,9 +59,9 @@
         height: 17px;
         margin: 0 14px 4px 4px;
         transform: rotate(45deg) skew(-8deg,-8deg);
-        background: #8debd0;
+        background: var(--aqua);
         border-radius: 3px;
-        box-shadow: 3px 3px #0a2023, 5px 5px #8debd0;
+        box-shadow: 3px 3px var(--navy), 5px 5px var(--aqua);
     }
     .nav-brand:hover { color: #a1f3d8; text-decoration: none; }
     nav .nav-right {
@@ -83,6 +97,23 @@
         color: #98f2d4;
     }
     .nav-right .active { font-weight: 700; }
+    .nav-right [aria-current="page"] {
+        text-decoration: none;
+        color: var(--aqua);
+        box-shadow: inset 0 -2px currentColor;
+    }
+    .nav-right :is(a[lang], .active:not([aria-current])) {
+        font-size: .85rem;
+        font-weight: 650;
+    }
+    .nav-right .active:not([aria-current]) { text-decoration: none; }
+    @container menu (min-width: 58.01rem) {
+        .nav-right :not([lang], .active:not([aria-current])) + :is(a[lang], .active:not([aria-current])) {
+            margin-inline-start: 4px;
+            padding-inline-start: 18px;
+            border-inline-start: 1px solid #486173;
+        }
+    }
     .nav-toggle {
         display: none;
         border: 1px solid #789896;
@@ -113,6 +144,11 @@
 /* Match available space even when the page or the default font is enlarged. */
 @container menu (max-width: 58rem) {
     .nav-toggle:not([hidden]) { display: flex; }
+    .nav-right [aria-current="page"] {
+        padding-inline-start: 12px;
+        box-shadow: inset 3px 0 currentColor;
+        background: #17384c;
+    }
     /* If the script is blocked, keep the links reachable without the toggle. */
     /* A link focused during zoom stays visible until ResizeObserver runs. */
     .nav-toggle:not([hidden])[aria-expanded=false] + .nav-right:not(:focus-within) { display: none; }
@@ -123,7 +159,7 @@
         align-items: stretch;
         gap: 0;
         flex-direction: column;
-        background: #0a2023;
+        background: var(--navy);
         border-bottom: 1px solid #789896;
         padding: 6px 0;
         max-height: calc(100vh - 58px);
@@ -136,7 +172,7 @@
         justify-content: flex-start;
         min-height: 46px;
         padding: 8px;
-        border-bottom: 1px solid #324c4d;
+        border-bottom: 1px solid #324c60;
         font-size: 1rem;
     }
     .nav-right a:hover { background: #193837; }
