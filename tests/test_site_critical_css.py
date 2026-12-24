@@ -57,33 +57,25 @@ def _fouc_fixed_pages():
         yield path, rel
 
 
-def test_async_pages_do_not_start_automatic_cross_document_transitions():
-    """The receiving page may paint before media="print" swaps to "all".
-
-    Opting in on the outgoing page then makes Chromium abort the fade
-    when the receiving page has not opted in at first paint. Keep normal
-    page navigation independent of stylesheet and font loading order.
-    """
-    import re
-
-    automatic = re.compile(r"@view-transition\s*\{[^}]*navigation\s*:\s*auto\b", re.I)
-    files = [path for path, _ in _fouc_fixed_pages()]
-    files.extend((SITE / "assets").glob("*.css"))
-    offenders = [path.relative_to(SITE).as_posix() for path in files
-                 if automatic.search(path.read_text(encoding="utf-8"))]
-    assert not offenders, f"automatic cross-document transitions on async pages: {offenders}"
-
-
 def test_fouc_fix_applied_to_every_non_stub_page():
     """Every non-stub page under site/ carries the critical-CSS pattern."""
+    import re
+
+    # The next page can paint before its media="print" stylesheet swaps to
+    # "all". Opting into a cross-document fade on the outgoing page would
+    # then abort the transition. Check both inline and shared styles.
+    automatic = re.compile(r"@view-transition\s*\{[^}]*navigation\s*:\s*auto\b", re.I)
     pages = list(_fouc_fixed_pages())
     assert pages, "no pages found — glob regression?"
     missing = []
     for path, rel in pages:
         src = path.read_text()
+        assert not automatic.search(src), f"{rel}: automatic page fade with async CSS"
         for marker in REQUIRED_MARKERS:
             if marker not in src:
                 missing.append(f"{rel}: missing {marker!r}")
+    for css in (SITE / "assets").glob("*.css"):
+        assert not automatic.search(css.read_text(encoding="utf-8")), f"{css.name}: automatic page fade with async CSS"
     assert not missing, (
         "FOUC fix drift detected. Each page listed below is missing a critical-CSS\n"
         "marker it must carry. Re-run /tmp/apply_fouc_fix.py (or the equivalent)\n"
