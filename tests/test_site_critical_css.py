@@ -57,6 +57,23 @@ def _fouc_fixed_pages():
         yield path, rel
 
 
+def test_async_pages_do_not_start_automatic_cross_document_transitions():
+    """The receiving page may paint before media="print" swaps to "all".
+
+    Opting in on the outgoing page then makes Chromium abort the fade
+    when the receiving page has not opted in at first paint. Keep normal
+    page navigation independent of stylesheet and font loading order.
+    """
+    import re
+
+    automatic = re.compile(r"@view-transition\s*\{[^}]*navigation\s*:\s*auto\b", re.I)
+    files = [path for path, _ in _fouc_fixed_pages()]
+    files.extend((SITE / "assets").glob("*.css"))
+    offenders = [path.relative_to(SITE).as_posix() for path in files
+                 if automatic.search(path.read_text(encoding="utf-8"))]
+    assert not offenders, f"automatic cross-document transitions on async pages: {offenders}"
+
+
 def test_fouc_fix_applied_to_every_non_stub_page():
     """Every non-stub page under site/ carries the critical-CSS pattern."""
     pages = list(_fouc_fixed_pages())
