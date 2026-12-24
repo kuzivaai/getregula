@@ -1287,10 +1287,15 @@ button.audience-fwd {
 /* ===== FAQ ACCORDION ===== */
 .faq details { background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--r-md); padding: 16px 22px; margin-bottom: 10px; transition: border-color 0.2s; }
 .faq details[open] { border-color: rgba(59,130,246,0.3); }
-.faq summary { cursor: pointer; font-weight: 600; color: var(--text); font-size: var(--fs-base); list-style: none; position: relative; padding-right: 24px; }
+.faq summary {
+    cursor: pointer; font-weight: 600; color: var(--text); font-size: var(--fs-base);
+    list-style: none; position: relative; min-height: 48px;
+    margin: -16px -22px; padding: 16px 50px 16px 22px; border-radius: var(--r-md);
+}
+.faq summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: '+'; position: absolute; right: 0; top: 0; color: var(--text-faint); font-size: 1.25rem; font-weight: 400; transition: transform 0.2s; }
-.faq details[open] summary::after { content: '\2212'; }
+.faq summary::after { content: '+' / ""; position: absolute; right: 22px; top: 16px; color: var(--text-faint); font-size: 1.25rem; font-weight: 400; }
+.faq details[open] summary::after { content: '\2212' / ""; }
 .faq details p { margin: 14px 0 0; font-size: 0.875rem; color: var(--text-2); line-height: 1.7; }
 
 /* ===== COLLAPSIBLE DEPTH SECTION (progressive disclosure) =====

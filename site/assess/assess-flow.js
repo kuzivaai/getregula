@@ -594,6 +594,9 @@
     document.addEventListener("keydown", handleKeydown);
     const nav = byId("nav");
     if (nav?.querySelector) {
+      // #scanner is a view, not a document anchor. Native fragment scrolling
+      // after load would take focus from the editor on short screens.
+      byId("scannerLink").setAttribute("href", "#scanner");
       nav.addEventListener("click", event => {
         if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || event.button !== 0) return;
         const link = event.target.closest("a");

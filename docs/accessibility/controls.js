@@ -117,6 +117,24 @@ async function controls(page) {
   });
   if (new URL(page.url()).pathname.startsWith('/assess/')) {
     await checkResultAnnouncements(page);
+    const direct = await page.context().browser().newPage();
+    try {
+      // A deep link must keep editor focus after native fragment navigation.
+      await direct.setViewportSize(page.viewportSize().width > 1000 ?
+        { width: 844, height: 390 } : { width: 320, height: 568 });
+      await direct.goto(new URL('#scanner', page.url()).href);
+      await direct.evaluate(() => document.fonts.ready);
+      await direct.locator('#codeInput:focus').waitFor({ timeout: 3000 });
+      await direct.locator('#codeInput').evaluate(editor => {
+        const rect = editor.getBoundingClientRect();
+        const header = document.querySelector('nav').getBoundingClientRect();
+        if (rect.top - 6 < header.bottom || rect.bottom + 6 > innerHeight) {
+          throw Error('Scanner link obscures the editor');
+        }
+      });
+    } finally {
+      await direct.close();
+    }
   }
   if (await page.locator('#qual-form').count()) {
     const viewport = page.viewportSize();
@@ -133,6 +151,10 @@ async function controls(page) {
 // The browser scrolls the native radio into view. The adjacent label is what
 // a sighted keyboard user actually sees, including its focus outline.
 async function checkAnswerVisibility(page) {
+  if (await page.locator('.faq summary').evaluateAll(rows =>
+    rows.some(row => row.getBoundingClientRect().height < 44))) {
+    throw Error('FAQ tap target shorter than 44px');
+  }
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const landscape = page.viewportSize().width > 1000;
   await page.setViewportSize(landscape ? { width: 844, height: 390 } : { width: 360, height: 740 });
