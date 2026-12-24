@@ -10,11 +10,6 @@
    south-africa-ai-policy.html
    ============================================================= */
 
-/* ===== VIEW TRANSITIONS ===== */
-@media (prefers-reduced-motion: no-preference) {
-    @view-transition { navigation: auto; }
-}
-
 /* ===== RESET ===== */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 /* scroll-padding-top clears the 64px sticky .nav so anchor targets and

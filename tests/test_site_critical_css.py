@@ -59,14 +59,23 @@ def _fouc_fixed_pages():
 
 def test_fouc_fix_applied_to_every_non_stub_page():
     """Every non-stub page under site/ carries the critical-CSS pattern."""
+    import re
+
+    # The next page can paint before its media="print" stylesheet swaps to
+    # "all". Opting into a cross-document fade on the outgoing page would
+    # then abort the transition. Check both inline and shared styles.
+    automatic = re.compile(r"@view-transition\s*\{[^}]*navigation\s*:\s*auto\b", re.I)
     pages = list(_fouc_fixed_pages())
     assert pages, "no pages found — glob regression?"
     missing = []
     for path, rel in pages:
         src = path.read_text()
+        assert not automatic.search(src), f"{rel}: automatic page fade with async CSS"
         for marker in REQUIRED_MARKERS:
             if marker not in src:
                 missing.append(f"{rel}: missing {marker!r}")
+    for css in (SITE / "assets").glob("*.css"):
+        assert not automatic.search(css.read_text(encoding="utf-8")), f"{css.name}: automatic page fade with async CSS"
     assert not missing, (
         "FOUC fix drift detected. Each page listed below is missing a critical-CSS\n"
         "marker it must carry. Re-run /tmp/apply_fouc_fix.py (or the equivalent)\n"
