@@ -2,7 +2,7 @@
   "lang": "pt-BR",
   "audience": "Lei de IA da UE · Verificação grátis",
   "h1": "Quais regras de IA verificar primeiro?",
-  "sub": "Responda a cinco perguntas sobre seu produto. Receba um resumo com regras relevantes e uma pergunta para sua equipe.",
+  "sub": "Responda a cinco perguntas sobre uma funcionalidade. Veja quais regras da UE verificar e o que perguntar à equipe.",
   "meta": "Esta verificação orienta a revisão. Ela não determina riscos, obrigações ou conformidade e não substitui orientação jurídica.",
   "questions": [
     {
@@ -285,7 +285,7 @@
     "trustHref": "https://github.com/kuzivaai/getregula/blob/main/docs/TRUST.md"
   },
   "start": "Começar grátis",
-  "full": "Avaliação completa por região",
+  "full": "Avaliar por região",
   "sample": "Exemplo de resumo",
   "app": "Atendimento com IA",
   "signal": "Uso informado",
@@ -294,8 +294,8 @@
   "exampleCheck": "Artigo 50 da Lei de IA da UE. Verifique se é preciso avisar o cliente e quais exceções se aplicam.",
   "ask": "Pergunte à equipe",
   "exampleAsk": "O que um novo cliente vê antes de enviar a primeira mensagem?",
-  "intro": "Seu produto",
-  "hint": "Escolha “Não tenho certeza” para o que ainda precisa confirmar.",
+  "intro": "Sua funcionalidade",
+  "hint": "Escolha “Não tenho certeza” se precisar confirmar algo.",
   "progress": "respondidas",
   "download": "Salvar resumo (.txt)",
   "edit": "Editar respostas",
@@ -304,7 +304,7 @@
     "ai": "Peça à engenharia que rastreie um teste. A função infere resultados ou a IA só ajudou a programar?",
     "decision": "Que decisão sobre uma pessoa essa função pode influenciar? Analise um caso fictício com a pessoa responsável.",
     "role": "Quem oferece o sistema em nome próprio e quem o opera? Confira a tela e o contrato do fornecedor com a equipe de produto.",
-    "chat": "Confira com a equipe de produto o aviso antes da primeira mensagem. Guarde uma captura de teste. Para pedidos, verifique acesso e retenção com um pedido fictício.",
+    "chat": "Confira o que aparece antes da primeira mensagem ou junto ao conteúdo gerado. Guarde uma captura de teste. Para pedidos, verifique acesso e retenção com um pedido fictício.",
     "purpose": "Registre com a equipe de produto a finalidade e quem usa o resultado em um exemplo fictício sem dados de clientes.",
     "conflict": "Peça à engenharia para rastrear uma solicitação fictícia. O modelo é usado em produção ou só ao programar?"
   },
@@ -314,5 +314,7 @@
   "created": "Gerado em",
   "conflict": "As respostas divergem sobre IA no produto entregue. Confira a função antes de tirar conclusões.",
   "emphasis": "regras de IA",
-  "privacy": "Sem cadastro. Respostas no navegador."
+  "privacy": "Sem cadastro. Respostas no navegador.",
+  "checkAnswers": "Revisar ou alterar uma resposta",
+  "change": "Alterar"
 }

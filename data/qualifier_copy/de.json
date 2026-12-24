@@ -2,7 +2,7 @@
   "lang": "de",
   "audience": "Kostenloser EU-KI-Check",
   "h1": "Welche KI-Regeln zuerst prüfen?",
-  "sub": "Fünf Antworten zu Ihrem Produkt ergeben eine Prüfnotiz mit relevanten Vorschriften und einer Frage an Ihr Team.",
+  "sub": "Fünf Fragen zu einer Funktion. Ihre Prüfnotiz zeigt, welche EU-Regeln und welche Fragen Sie im Team klären sollten.",
   "meta": "Der Check dient der Orientierung. Er legt weder Risikoklasse noch Pflichten oder Rechtskonformität fest und ersetzt keine Rechtsberatung.",
   "questions": [
     {
@@ -285,7 +285,7 @@
     "trustHref": "https://github.com/kuzivaai/getregula/blob/main/docs/TRUST.md"
   },
   "start": "Kostenlos starten",
-  "full": "Ausführliche Prüfung nach Region",
+  "full": "Prüfung nach Region",
   "sample": "Beispiel einer Prüfnotiz",
   "app": "KI im Kundenchat",
   "signal": "Angegebene Nutzung",
@@ -294,7 +294,7 @@
   "exampleCheck": "Artikel 50 der EU-KI-Verordnung. Prüfen Sie, ob ein Hinweis nötig ist und welche Ausnahmen gelten.",
   "ask": "Frage an Ihr Team",
   "exampleAsk": "Was sehen neue Kunden vor ihrer ersten Nachricht?",
-  "intro": "Ihr Produkt",
+  "intro": "Ihre Funktion",
   "hint": "Wählen Sie „Nicht sicher“, wenn Sie etwas noch klären müssen.",
   "progress": "beantwortet",
   "download": "Notiz speichern (.txt)",
@@ -304,7 +304,7 @@
     "ai": "Prüfen Sie mit der Entwicklung eine Testanfrage. Leitet das Produkt Ergebnisse ab oder half KI nur beim Programmieren?",
     "decision": "Welche Entscheidung über eine Person kann die Funktion beeinflussen? Besprechen Sie einen fiktiven Fall mit der verantwortlichen Person.",
     "role": "Wer bietet das System unter eigenem Namen an und wer nutzt es? Prüfen Sie Produktansicht und Liefervertrag mit der Produktleitung.",
-    "chat": "Prüfen Sie mit der Produktleitung den Hinweis vor der ersten Nachricht. Sichern Sie ein Testbild. Prüfen Sie bei einer fiktiven Bestellung Zugriff und Aufbewahrung.",
+    "chat": "Prüfen Sie, was vor der ersten Nachricht oder neben erzeugten Inhalten zu sehen ist. Sichern Sie ein Testbild. Prüfen Sie bei einer fiktiven Bestellung Zugriff und Aufbewahrung.",
     "purpose": "Dokumentieren Sie mit der Produktleitung Zweck und Nutzer der Ergebnisse anhand eines fiktiven Falls ohne Kundendaten.",
     "conflict": "Lassen Sie die Entwicklung eine Testanfrage verfolgen. Wird ein Modell im Betrieb aufgerufen oder nur beim Programmieren?"
   },
@@ -314,5 +314,7 @@
   "created": "Erstellt",
   "conflict": "Ihre Angaben zur KI im fertigen Produkt widersprechen sich. Klären Sie die Funktion vor jeder Schlussfolgerung.",
   "emphasis": "KI-Regeln",
-  "privacy": "Ohne Konto. Antworten bleiben im Browser."
+  "privacy": "Ohne Konto. Antworten bleiben im Browser.",
+  "checkAnswers": "Antwort prüfen oder ändern",
+  "change": "Ändern"
 }

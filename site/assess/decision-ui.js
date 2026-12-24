@@ -167,16 +167,22 @@
     const labels = factLabels(result.jurisdiction, options.questions);
     const form = options.copy || { answers: {} };
     const counts = review.counts;
-    const styleClass = review.conflict || result.result_type === "indication" ? "tier-high" : "tier-limited";
+    const styleClass = review.conflict ? "tier-conflict" : "tier-review";
     const title = review.conflict ? t.conflict : copy.labels[result.result_type];
     const primary = review.actions[0];
     const secondary = review.actions.slice(1).map(text => `<li>${escapeHtml(text)}</li>`).join("");
-    const stats = [[t.chosen, counts.answered + " / " + review.answers.length],
-      [copy.unknown, counts.unsure],
-      [form.answers.notApplicable, counts.not_applicable], [t.skipped, counts.skipped]]
+    const progress = mapped => {
+      const rows = review.answers.filter(row => Boolean(row.facts.length) === mapped);
+      return rows.filter(row => row.answer).length + " / " + rows.length;
+    };
+    const stats = [[form.core, progress(true)], [form.additional, progress(false)],
+      [copy.unknown, counts.unsure], [form.answers.notApplicable, counts.not_applicable]]
+      .filter(([label, n]) => label && n)
       .map(([label, n]) => `<span>${escapeHtml(label)} ${n}</span>`).join(" ");
-    const indications = (result.indications || []).map(item =>
-      copy.classifications[item.classification] || item.classification);
+    // Multiple provisions can raise the same concern. List it once in
+    // the overview and keep every provision in the evidence below.
+    const indications = [...new Set((result.indications || []).map(item =>
+      copy.classifications[item.classification] || item.classification))];
     let summary = indications.join(" · ") || copy.plain[result.result_type];
     if (result.result_type === "insufficient_information") {
       summary = review.interaction_reported ? t.interaction : t.summary;
@@ -186,6 +192,15 @@
         ["is_ai_system", "kr_is_ai_system", "co_is_ai_system", "biometric_data", "co_decisions", "co_material"].includes(row.id))
         .map(row => row.question + " " + (row.label || row.answer)).join(" ") || copy.contradictory;
     }
+    const next = review.next_question;
+    const suggestion = next && form.suggestion ? `
+      <section class="review-next">
+        <h2>${escapeHtml(form.suggestion)}</h2>
+        <p id="suggestedQuestion">${escapeHtml(next.question)}</p>
+        <button type="button" class="btn btn-primary" data-review-answer="${escapeHtml(next.id)}"
+                aria-describedby="suggestedQuestion">${escapeHtml(form.refine)} <span aria-hidden="true">→</span></button>
+        <details><summary>${escapeHtml(form.method)}</summary><p>${escapeHtml(form.relatedCount)} · ${next.affected_checks}</p><p>${escapeHtml(form.explain)}</p></details>
+      </section>` : "";
     options.tierElement.innerHTML = `
       <div class="result-tier ${styleClass}" role="region"
            aria-labelledby="resultLabel resultTitle" aria-describedby="resultSummary">
@@ -199,9 +214,9 @@
       </div>
       <section class="review-task">
         <h2>${escapeHtml(t.primary)}</h2><p>${escapeHtml(primary)}</p>
-        ${secondary ? `<h3>${escapeHtml(t.other)}</h3><ul>${secondary}</ul>` : ""}
+        ${secondary ? `<details><summary>${escapeHtml(t.other)}</summary><ul>${secondary}</ul></details>` : ""}
         <small>${escapeHtml(copy.exportDisclaimer)}</small>
-      </section>`;
+      </section>${suggestion}`;
     // Focus announces the named result once. A live region here would also
     // read out the whole card, including the answer counts, a second time.
     const resultTier = options.tierElement.querySelector(".result-tier");
@@ -243,8 +258,11 @@
     const otherFacts = remaining.length ? `<details><summary>${escapeHtml(t.otherFacts)} (${remaining.length})</summary>` +
       `<ul lang="en">${remaining.map(text => `<li>${escapeHtml(text)}</li>`).join("")}</ul></details>` : "";
     const answerRows = review.answers.map(row => {
-      return `<li>${escapeHtml(row.question)} <strong>${escapeHtml(row.label || t.skipped)}</strong>` +
-        (row.facts.length ? "" : " · " + escapeHtml(t.optional)) + "</li>";
+      const label = row.answer ? form.change : form.refine;
+      const control = !label ? "" : `<button type="button" class="row-edit"
+        aria-describedby="answer-${escapeHtml(row.id)}" data-review-answer="${escapeHtml(row.id)}">${escapeHtml(label)}</button>`;
+      return `<li><div class="answer-row"><span id="answer-${escapeHtml(row.id)}">${escapeHtml(row.question)} <strong>${escapeHtml(row.label || t.skipped)}</strong>` +
+        (row.facts.length ? "" : " · " + escapeHtml(t.optional)) + "</span>" + control + "</div></li>";
     });
     const answers = `<details><summary>${escapeHtml(t.answers)}</summary><ol>${answerRows.join("")}</ol></details>`;
     const details = Object.entries(groups).map(([key, ids]) => {

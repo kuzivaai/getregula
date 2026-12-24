@@ -2,7 +2,7 @@
   "lang": "en",
   "audience": "Free EU AI Act check",
   "h1": "Which AI rules should you check first?",
-  "sub": "Answer five questions about your product. Get a review note with relevant rules and a question for your team.",
+  "sub": "Answer five questions about one feature. Get a review note with the EU rules to check and what to ask your team.",
   "meta": "This check guides your review. It cannot determine risk, obligations or compliance and is not legal advice.",
   "questions": [
     {
@@ -285,7 +285,7 @@
     "trustHref": "https://github.com/kuzivaai/getregula/blob/main/docs/TRUST.md"
   },
   "start": "Start the free check",
-  "full": "Full assessment by region",
+  "full": "Assess by region",
   "sample": "Example review note",
   "app": "AI support chat",
   "signal": "Reported use",
@@ -294,8 +294,8 @@
   "exampleCheck": "EU AI Act, Article 50. Check whether a disclosure is needed and which exceptions apply.",
   "ask": "Ask your team",
   "exampleAsk": "What does a new customer see before they send their first message?",
-  "intro": "Your product",
-  "hint": "Choose “Not sure” for anything you still need to check.",
+  "intro": "Your feature",
+  "hint": "Choose “Not sure” for anything you need to verify.",
   "progress": "answered",
   "download": "Save note (.txt)",
   "edit": "Edit answers",
@@ -304,7 +304,7 @@
     "ai": "Ask engineering to trace a test request. Does the delivered feature infer an output, or was AI only used to write code?",
     "decision": "Which decision about a person can this feature influence? Walk through a fictional case with the person responsible.",
     "role": "Who offers this system under their name and who operates it? Compare the product screen and supplier agreement with the product lead.",
-    "chat": "Ask the product owner what users see before the first message. Keep a test screenshot. If orders are involved, trace a fictional order and check access and retention.",
+    "chat": "Check what people see before the first message or alongside generated content. Keep a test screenshot. If orders are involved, trace a fictional order and check access and retention.",
     "purpose": "Ask the product lead to describe the intended use and who relies on the output. Record a fictional example without customer data.",
     "conflict": "Ask engineering to trace a fictional request from input to output. Is a model called in production or only while writing code?"
   },
@@ -314,5 +314,7 @@
   "created": "Created",
   "conflict": "Your answers disagree about whether the delivered product uses AI. Check the feature before drawing conclusions.",
   "emphasis": "AI rules",
-  "privacy": "No sign-up. Answers stay in your browser."
+  "privacy": "No sign-up. Answers stay in your browser.",
+  "checkAnswers": "Review or change an answer",
+  "change": "Change"
 }

@@ -131,8 +131,6 @@
       .ans-btn.selected { border-color: var(--accent); background: var(--accent-dim); color: var(--accent); }
       .ans-btn.selected-no { border-color: var(--red); background: var(--red-dim); color: var(--red); }
       .ans-btn.selected-unsure { border-color: var(--amber); background: var(--amber-dim); color: var(--amber); }
-      /* "Not applicable" resolves the fact just as "No" does, so it is styled
-         as a decisive answer. Only "Not sure" carries the open-question amber. */
       .ans-btn.selected-na { border-color: var(--text-dim); background: var(--bg-hover); color: var(--text); }
       .answer-legend { font-size: 0.78rem; color: var(--text-dim); margin: 12px 0 0 0; line-height: 1.5; }
       .q-banner { background: var(--accent-dim); border: 1px solid var(--border-active); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 16px; font-size: 0.87rem; line-height: 1.55; color: var(--text); }
@@ -331,8 +329,8 @@
     <button type="button" class="nav-toggle" hidden aria-controls="nav-menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
     <div id="nav-menu" class="nav-right">
         <a href="/">Quick check</a>
-        <span class="active" aria-current="page">Assessment</span>
-        <a href="/product.html">Code scanner</a>
+        <a id="assessmentLink" href="#main" class="active" aria-current="page">Assessment</a>
+        <a id="scannerLink" href="#scanner">Code scanner</a>
         <a href="/coverage.html#methods">Methods &amp; limits</a>
         <a href="/pricing.html">Pricing</a>
         <span class="active">EN</span>
@@ -383,7 +381,6 @@
 
   <!-- QUESTIONNAIRE -->
   <div id="questionnaireSection" style="display:none;">
-    <div id="assessIntro" style="background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:20px 24px;margin-bottom:20px;font-size:0.9rem;line-height:1.6;color:var(--text-dim);"></div>
     <div class="progress-wrap" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Assessment progress" id="progressWrap">
       <div class="progress-label" aria-live="polite">
         <span id="progressText">Question 1</span>
@@ -396,14 +393,17 @@
       <button type="button" class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()" disabled>Back</button>
       <button type="button" class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" disabled title="Select an answer to continue">Next</button>
     </div>
-    <button type="button" class="btn btn-secondary draft-reset" onclick="resetAssessment()">Start over</button>
     <div id="earlyExit" style="display:none;"></div>
+    <p id="storageNotice"></p>
+    <details id="questionMap"></details>
+    <details id="assessIntro"></details>
+    <button type="button" class="btn btn-secondary draft-reset" onclick="resetAssessment()">Start over</button>
 
   </div>
 
   <!-- CODE SCANNER -->
   <div id="scannerSection" style="display:none;">
-    <div class="q-card">
+    <div class="q-card" id="scanner">
       <div class="q-number">CODE SCANNER</div>
       <h1 class="q-text">Paste code or choose a local file</h1>
       <div class="q-help">Scan for EU AI Act indicators and security patterns. Code stays in this tab. Clear it when you finish. <button type="button" onclick="backToHero()">Switch to the questionnaire</button></div>
@@ -455,10 +455,13 @@
   <!-- RESULTS -->
   <div class="results" id="resultsSection">
     <div id="tierResult"></div>
-    <button type="button" class="btn btn-secondary" onclick="editAssessment()" style="margin-bottom:20px">Edit answers</button>
+    <div class="report-actions">
+      <button type="button" class="btn btn-secondary" onclick="editAssessment()">Edit answers</button>
+      <a href="#exportReview">Save or share <span aria-hidden="true">↓</span></a>
+    </div>
     <div id="obligationsList"></div>
 
-    <div class="export-section">
+    <div class="export-section" id="exportReview" tabindex="-1">
       <p id="shareNotice">Links and exports reveal your answers, including optional details. The link is unencrypted. Anyone with a copy can read it. Results may change as rules change.</p>
       <h3>Export your results</h3>
       <div class="export-buttons">
@@ -875,7 +878,6 @@ const QUESTIONS = [
 RegulaAssessFlow.install({
   questions: { eu: QUESTIONS, kr: QUESTIONS_KR, co: QUESTIONS_CO },
   jurisdictionInfo: JURISDICTION_INFO,
-  scopeQuestionId: { eu: "deployment_eu", kr: "kr_scope", co: "co_scope" },
   copy: {
     developer: "Developer",
     deployer: "Deployer",
@@ -883,12 +885,28 @@ RegulaAssessFlow.install({
     invalid: "Incomplete or incompatible link. No result was loaded. Choose a region to start again.",
     copied: "Link copied.",
     manual: "Copy the selected link manually.",
-    jurisdictionMeta: (info, questions, minutes) =>
-      `${info.law} · ${info.status} · ${questions} questions, about ${minutes} minutes`,
+    jurisdictionMeta: (info, questions, minutes, extra) =>
+      `${info.law} · ${info.status} · ${questions} main questions (~${minutes} min) + ${extra} optional`,
+    completed: (count, total) => `${count} / ${total} answered`,
     progress: (n, total) => `Question ${n} of ${total}`,
     optionalProgress: (n, total) => `Optional question ${n} of ${total}`,
     next: "Next",
     seeResults: "See results",
+    back: "Back",
+    cancel: "Cancel",
+    update: "Update results",
+    addContext: "Add optional details",
+    blank: "Unanswered",
+    map: "All questions and answers",
+    about: "How this review works",
+    core: "Main questions",
+    additional: "Optional",
+    relatedCount: "Open checks linked to this question",
+    suggestion: "Next question to answer",
+    refine: "Answer this question",
+    method: "Why this question?",
+    explain: "Regula tries each definite answer in this browser. It compares how many open checks each question could settle, starting with the least helpful answer. Only your own choices enter the report.",
+    change: "Edit",
     answerGroupLabel: "Select your answer",
     answers: {
       yes: "Yes",
@@ -896,7 +914,7 @@ RegulaAssessFlow.install({
       unsure: "Not sure",
       notApplicable: "Not applicable",
     },
-    answerLegend: "“Not sure” and “Not applicable” stay open for review. A skipped question remains unanswered.",
+    answerLegend: "“Not sure” and “Not applicable” leave the question open for review.",
     keys: { yes: "y", no: "n", unsure: "u", notApplicable: "a" },
     readiness: {
       title: "Optional context.",
@@ -904,10 +922,10 @@ RegulaAssessFlow.install({
     },
     earlyExit: {
       seeResult: "See results now",
-      note: "You can stop at any point. Unanswered questions are reported as unresolved, never as no.",
-      finalBody: "You reported no local connection. Check the scope before relying on this. You can still review all the questions.",
+      note: "You can return to any question. Skipped answers stay blank.",
+      finalBody: "A scope condition was answered “No”. Review that answer before relying on this result. You can stop here or continue.",
     },
-    storageNotice: "Answers are saved in this tab when session storage is available. Start over clears the draft. Sharing and exports reveal answers.",
+    storageNotice: "This tab can keep a draft. Start over clears it. Anyone with your link or export can read your answers.",
     intros: {
       eu: "The EU AI Act uses intended purpose and deployment context in determining legal obligations. This questionnaire reports indicators for human review; it does not determine your legal classification, compliance, or applicable obligations.",
       kr: "South Korea's AI Basic Act regulates specified AI systems. This questionnaire reports indicators for human review; it does not determine whether your system is legally covered or compliant.",
@@ -938,7 +956,8 @@ function invalidateScan() {
 document.getElementById("scanLang").addEventListener("change", invalidateScan);
 
 function startScanner() {
-  const keyboardEntry = document.activeElement.matches(".region-other button:focus-visible");
+  RegulaAssessFlow.enterScanner();
+  const keyboardEntry = document.activeElement.matches(".region-other button:focus-visible, #scannerLink:focus-visible");
   document.getElementById("heroSection").style.display = "none";
   document.getElementById("questionnaireSection").style.display = "none";
   document.getElementById("resultsSection").classList.remove("active");
@@ -963,11 +982,10 @@ function startScanner() {
 function backToHero() {
   resetScanner();
   if (location.hash === "#scanner") {
-    try { history.replaceState(null, "", location.pathname); } catch (_) { /* disabled */ }
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (_) { /* disabled */ }
   }
   document.getElementById("scannerSection").style.display = "none";
-  document.getElementById("heroSection").style.display = "block";
-  document.getElementById("jur-" + activeJurisdiction).focus();
+  RegulaAssessFlow.leaveScanner();
 }
 
 function resetScanner() {

@@ -19,6 +19,8 @@
   let activeJurisdiction = "eu";
   let interaction = 0;
   let pointerActivation = false;
+  let edit = null;
+  let scannerReturn = null;
 
   function escapeHtml(value) {
     return String(value).replace(/[&<>'"]/g, character => ({
@@ -66,10 +68,6 @@
     return partitionFor(jurisdiction).decision.length;
   }
 
-  function scopeQuestionId() {
-    return config.scopeQuestionId[activeJurisdiction];
-  }
-
   function forgetProgress() {
     try { sessionStorage.removeItem(STORAGE_KEY); } catch (_) { /* disabled */ }
   }
@@ -101,6 +99,7 @@
       legacyAnswers = data.legacyAnswers === true;
       answers = saved;
       startAssessment();
+      return true;
     } catch (_) { forgetProgress(); }
   }
 
@@ -133,16 +132,17 @@
     if (!info) return;
     const decisions = decisionCount(activeJurisdiction);
     const minutes = Math.max(1, Math.round(decisions * SECONDS_PER_QUESTION / 60));
-    target.textContent = config.copy.jurisdictionMeta(info, decisions, minutes);
+    const extra = partitionFor(activeJurisdiction).readiness.length;
+    target.textContent = config.copy.jurisdictionMeta(info, decisions, minutes, extra);
   }
 
   function updateAssessIntro() {
     const target = byId("assessIntro");
     if (!target) return;
     const intro = config.copy.intros[activeJurisdiction] || config.copy.intros.eu;
-    target.innerHTML = '<p style="margin:0 0 8px 0;">' + escapeHtml(intro) +
-      '</p><p style="margin:0;font-size:0.8rem;color:var(--text-muted);">' +
-      escapeHtml(config.copy.storageNotice) + "</p>";
+    target.innerHTML = "<summary>" + escapeHtml(config.copy.about) +
+      "</summary><p>" + escapeHtml(intro) + "</p>";
+    byId("storageNotice").textContent = config.copy.storageNotice;
   }
 
   // Let the old view leave the accessibility tree before moving focus.
@@ -168,6 +168,7 @@
   }
 
   function startAssessment() {
+    byId("main").classList.add("review-mode");
     clearResult();
     byId("linkStatus").textContent = "";
     if (new URLSearchParams(window.location.search).has("j")) {
@@ -178,19 +179,50 @@
     byId("heroSection").style.display = "none";
     byId("questionnaireSection").style.display = "block";
     byId("resultsSection").classList.remove("active");
-    byId("assessIntro").style.display = "block";
+    byId("assessIntro").open = false;
     updateAssessIntro();
     renderQuestion(true);
   }
 
   function answeredCount() { return Object.keys(answers).length; }
 
-  // The scope question is decisive on its own: when it resolves false the
-  // kernel returns outside_scope_candidate whatever the remaining answers say,
-  // so continuing cannot change the outcome. Verified against the kernel for
-  // all three jurisdictions before this shortcut was offered.
-  function scopeResolvedOut() {
-    return answers[scopeQuestionId()] === "no";
+  // Completion measures responses in this stage, not the question position
+  // or how many legal conditions have been resolved.
+  function updateProgress() {
+    if (!assessmentStarted) return;
+    const { decision, readiness } = partitionFor(activeJurisdiction);
+    const optional = currentQuestion >= decision.length;
+    const indices = optional ? readiness : decision;
+    const position = currentQuestion + 1 - (optional ? decision.length : 0);
+    const questions = activeQuestions();
+    const count = indices.filter(index => answers[questions[index].id]).length;
+    const pct = Math.round(100 * count / indices.length);
+    const copy = config.copy;
+    const progress = (optional ? copy.optionalProgress : copy.progress)(position, indices.length);
+    const done = copy.completed(count, indices.length);
+    byId("progressBar").style.width = pct + "%";
+    byId("progressPct").textContent = done;
+    byId("progressText").textContent = progress;
+    byId("progressWrap").setAttribute("aria-valuetext", progress + ", " + done);
+    byId("progressWrap").setAttribute("aria-valuenow", pct);
+    const map = byId("questionMap");
+    map.hidden = Boolean(edit);
+    if (edit) return;
+    const items = [...decision, ...readiness].map((index, position) => {
+      const question = questions[index];
+      const value = answers[question.id];
+      const label = question.id === "co_role" && ["yes", "no"].includes(value)
+        ? (value === "yes" ? copy.developer : copy.deployer)
+        : value === "both" ? copy.both : value === "not_applicable" ? copy.answers.notApplicable
+        : copy.answers[value] || copy.blank;
+      return '<li><button type="button" data-position="' + position + '"' +
+        (position === currentQuestion ? ' aria-current="step"' : '') + '><span>' +
+        escapeHtml(question.text) + '</span><strong>' + escapeHtml(label) + '</strong></button></li>';
+    });
+    map.innerHTML = "<summary>" + escapeHtml(copy.map) + "</summary><ol>" +
+      items.slice(0, decision.length).join("") + "</ol>" +
+      (readiness.length ? "<h2>" + escapeHtml(copy.readiness.title) + "</h2><ol>" +
+        items.slice(decision.length).join("") + "</ol>" : "");
   }
 
   function renderQuestion(entering = false) {
@@ -206,11 +238,7 @@
     const copy = config.copy;
 
     const position = isReadiness ? currentQuestion - decisions + 1 : currentQuestion + 1;
-    const total = isReadiness ? order.length - decisions : decisions;
     const region = byId("jur-" + activeJurisdiction).textContent;
-    const progress = isReadiness
-      ? copy.optionalProgress(position, total)
-      : copy.progress(position, total);
 
     let banner = "";
     if (isReadiness && position === 1) {
@@ -237,23 +265,16 @@
       </div>
     `;
 
-    byId("assessIntro").style.display = currentQuestion === 0 ? "block" : "none";
-
-    // Progress counts the current question as in progress, so the bar starts
-    // above zero and reaches full on the final question rather than showing
-    // 0% to someone who has already committed to answering.
-    const pct = Math.round(((position) / total) * 100);
-    byId("progressBar").style.width = pct + "%";
-    byId("progressPct").textContent = pct + "%";
-    byId("progressText").textContent = progress;
-    byId("progressWrap").setAttribute("aria-valuetext", progress);
-    byId("progressWrap").setAttribute("aria-valuenow", pct);
-
-    byId("prevBtn").disabled = currentQuestion === 0;
+    updateProgress();
+    byId("prevBtn").disabled = !edit && currentQuestion === 0;
+    byId("prevBtn").textContent = edit ? copy.cancel : copy.back;
     byId("nextBtn").disabled = !existing;
     byId("nextBtn").removeAttribute("title");
-    byId("nextBtn").textContent = currentQuestion === order.length - 1
-      ? copy.seeResults : copy.next;
+    byId("nextBtn").textContent = edit ? copy.update :
+      currentQuestion === order.length - 1 ? copy.seeResults :
+      currentQuestion === decisions - 1 ? copy.addContext : copy.next;
+    byId("questionnaireSection").classList.toggle("single-edit", Boolean(edit));
+    byId("storageNotice").hidden = currentQuestion !== 0 || Boolean(edit);
 
     renderEarlyExit();
 
@@ -275,13 +296,16 @@
     const order = activeDisplayOrder();
     const onLastQuestion = currentQuestion === order.length - 1;
 
-    if (!answeredCount() || onLastQuestion) {
+    if (edit || !answeredCount() || (onLastQuestion && answers[activeQuestions()[order[currentQuestion]].id])) {
       host.innerHTML = "";
       host.style.display = "none";
       return;
     }
     host.style.display = "block";
-    if (scopeResolvedOut()) {
+    // Scope is a conjunction of several facts, not just geography. Use
+    // the real scope trace, including the Korean and Colorado role gates.
+    const scope = calculateResults().decision_trace[0];
+    if (scope.state === "false") {
       host.innerHTML = '<div class="early-exit early-exit-final" role="note">' +
         "<p>" + escapeHtml(copy.earlyExit.finalBody) + "</p>" +
         '<button type="button" class="btn btn-primary" onclick="showResults()">' +
@@ -311,11 +335,19 @@
     else button.className = "ans-btn selected-na";
 
     byId("nextBtn").disabled = false;
+    updateProgress();
     renderEarlyExit();
-    saveProgress();
+    if (!edit) saveProgress();
   }
 
   function nextQuestion() {
+    if (byId("nextBtn").disabled) return;
+    if (edit) {
+      edit = null;
+      saveProgress();
+      showResults();
+      return;
+    }
     if (currentQuestion < activeDisplayOrder().length - 1) {
       currentQuestion++;
       renderQuestion();
@@ -326,6 +358,13 @@
   }
 
   function prevQuestion() {
+    if (edit) {
+      answers = edit.original;
+      currentQuestion = edit.previous;
+      edit = null;
+      showResults();
+      return;
+    }
     if (currentQuestion > 0) {
       currentQuestion--;
       renderQuestion();
@@ -348,7 +387,19 @@
     }
   }
 
+  // Resolve by ID, since share links use schema order while the form
+  // groups optional questions last. Cancel must not overwrite a local draft.
+  function editQuestion(id) {
+    const questions = activeQuestions();
+    const position = activeDisplayOrder().findIndex(i => questions[i].id === id);
+    if (position < 0 || !byId("resultsSection").classList.contains("active")) return;
+    edit = { original: { ...answers }, previous: currentQuestion };
+    currentQuestion = position;
+    startAssessment();
+  }
+
   function editAssessment() {
+    edit = null;
     currentQuestion = 0;
     startAssessment();
     saveProgress();
@@ -364,6 +415,7 @@
 
   let legacyAnswers = false;
   function showResults() {
+    byId("main").classList.add("review-mode");
     clearResult();
     byId("questionnaireSection").style.display = "none";
     byId("resultsSection").classList.add("active");
@@ -398,6 +450,9 @@
   }
 
   function resetAssessment() {
+    byId("main").classList.remove("review-mode");
+    edit = null;
+    scannerReturn = null;
     clearResult();
     legacyAnswers = false;
     byId("questionContainer").textContent = "";
@@ -429,16 +484,59 @@
     const pick = index => {
       if (buttons.length > index) { buttons[index].click(); buttons[index].focus(); }
     };
-    if (key === "ArrowRight" || key === "ArrowDown") {
+    // Vertical arrows scroll long explanations on narrow screens.
+    if (!edit && key === "ArrowRight") {
       event.preventDefault();
       if (!byId("nextBtn").disabled) nextQuestion();
-    } else if (key === "ArrowLeft" || key === "ArrowUp") {
+    } else if (!edit && key === "ArrowLeft") {
       event.preventDefault();
       if (!byId("prevBtn").disabled) prevQuestion();
     } else if (key === "1" || key === config.copy.keys.yes) pick(0);
     else if (key === "2" || key === config.copy.keys.no) pick(1);
     else if (key === "3" || key === config.copy.keys.unsure) pick(2);
     else if (key === "4" || key === config.copy.keys.notApplicable) pick(3);
+  }
+
+  function scannerNav(active) {
+    const nav = byId("nav");
+    if (!nav?.querySelector) return;
+    const assessment = byId("assessmentLink");
+    const scanner = byId("scannerLink");
+    if (!assessment || !scanner) return;
+    for (const link of [assessment, scanner]) {
+      const selected = active ? link === scanner : link === assessment;
+      link.classList.toggle("active", selected);
+      if (selected) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    }
+    for (const link of nav.querySelectorAll("a[lang]")) {
+      link.hash = active ? "scanner" : "";
+    }
+    nav.querySelector(".nav-toggle")?.setAttribute("aria-expanded", "false");
+  }
+
+  function enterScanner() {
+    byId("main").classList.remove("review-mode");
+    if (byId("scannerSection").style.display !== "block") {
+      scannerReturn = byId("resultsSection").classList.contains("active") ? "report" :
+        byId("questionnaireSection").style.display === "block" ? "form" : null;
+    }
+    scannerNav(true);
+  }
+
+  function leaveScanner() {
+    const view = scannerReturn;
+    scannerReturn = null;
+    scannerNav(false);
+    if (view === "report") showResults();
+    else if (view === "form") startAssessment();
+    else {
+      // Direct links to the editor bypass draft restoration on arrival.
+      // Restore it when the user actually asks for the assessment.
+      if (loadProgress(new URLSearchParams(window.location.search).get("j"))) return;
+      byId("heroSection").style.display = "block";
+      byId("jur-" + activeJurisdiction).focus();
+    }
   }
 
   function install(options) {
@@ -462,6 +560,17 @@
     window.exportJSON = exportJSON;
     window.resetAssessment = resetAssessment;
     window.editAssessment = editAssessment;
+    document.addEventListener("click", event => {
+      const action = event.target.closest("[data-review-answer]");
+      if (action && byId("resultsSection").contains(action)) editQuestion(action.dataset.reviewAnswer);
+      const item = event.target.closest("#questionMap [data-position]");
+      if (item && !edit) {
+        currentQuestion = Number(item.dataset.position);
+        byId("questionMap").open = false;
+        renderQuestion();
+        if (answeredCount()) saveProgress();
+      }
+    });
     window.updateAssessIntro = updateAssessIntro;
 
     // The scanner section still lives in each page and reads the active
@@ -483,10 +592,43 @@
       document.addEventListener(name, recordInteraction, true);
     }
     document.addEventListener("keydown", handleKeydown);
+    const nav = byId("nav");
+    if (nav?.querySelector) {
+      nav.addEventListener("click", event => {
+        if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || event.button !== 0) return;
+        const link = event.target.closest("a");
+        if (!link) return;
+        if (link.id === "assessmentLink") {
+          event.preventDefault();
+          if (byId("scannerSection").style.display === "block") window.backToHero();
+          else {
+            scannerNav(false);
+            const target = byId("resultsSection").classList.contains("active")
+              ? byId("tierResult").querySelector(".result-tier")
+              : byId("questionContainer").querySelector("h1") || byId("jur-" + activeJurisdiction);
+            target.focus();
+          }
+        } else if (link.id === "scannerLink") {
+          event.preventDefault();
+          if (window.location.hash !== "#scanner") {
+            try { history.pushState(null, "", location.pathname + location.search + "#scanner"); }
+            catch (_) { /* Navigation still works with history disabled. */ }
+          }
+          window.startScanner();
+        }
+      });
+    }
 
     const readShared = () => {
       const link = window.RegulaLinks.take(window.location, window.history, "r");
       if (!link) return false;
+      byId("main").classList.remove("review-mode");
+      edit = null;
+      scannerReturn = null;
+      scannerNav(false);
+      // A shared link may be the initial URL, before the scanner has
+      // initialised its state. Only clear an editor we are actually leaving.
+      if (byId("scannerSection").style.display === "block") window.resetScanner();
       const decoded = link.code && (link.legacy || link.code.startsWith("4")) &&
         window.RegulaDecisionAdapters.decodeAnswers(link.region, link.code, questionsFor(link.region));
       clearResult();
@@ -547,7 +689,7 @@
   }
 
   return {
-    install, focusNewView,
+    install, focusNewView, enterScanner, leaveScanner,
     // Exposed for contract tests: these derive from the adapter at runtime,
     // so a test can assert the split without copying any question list.
     partitionFor,

@@ -85,6 +85,11 @@
       "Klären Sie den Zweck mit der Produktleitung. Vergleichen Sie einen Testablauf und seine Nutzer mit Anhang III. Lassen Sie Artikel 5 und mögliche separate Pflichten aus Artikel 50 prüfen.",
       "Confirme o uso pretendido com a equipe de produto. Compare um fluxo de teste e seus usuários com o anexo III. Peça revisão jurídica do artigo 5.º e de possíveis deveres do artigo 50.º.",
     ],
+    operator: [
+      "Check who develops or provides the AI product or service. Confirm the operator’s role and the scope of the review with a local specialist.",
+      "Klären Sie, wer das KI-Produkt oder den Dienst entwickelt oder anbietet. Prüfen Sie die Rolle des Unternehmens und den Geltungsbereich mit einer Fachperson vor Ort.",
+      "Confira quem desenvolve ou oferece o produto ou serviço de IA. Confirme o papel da empresa e o escopo da análise com um especialista local.",
+    ],
     kr: [
       "Check the intended use and likely impact with the service owner. Bring a fictional workflow to a Korean reviewer for the high-impact assessment under Articles 33–34.",
       "Zweck und mögliche Folgen mit der Serviceleitung prüfen. Lassen Sie einen Testablauf in Korea nach Artikel 33–34 auf hohe Auswirkungen prüfen.",
@@ -139,7 +144,9 @@
     }
     if (!yes(scope) || (j === "co" && !yes("co_doing_business"))) tasks.push("scope");
     if (!yes(ai) && !conflict) tasks.push("definition");
-    if (!conflict && yes(scope) && yes(ai)) {
+    if (j === "kr" && !yes("kr_operator")) tasks.push("operator");
+    if (!conflict && yes(scope) && yes(ai) &&
+        (j !== "kr" || yes("kr_operator")) && (j !== "co" || yes("co_doing_business"))) {
       if (j === "eu") {
         if (yes("affected_domain") || yes("autonomous_decisions")) tasks.push("domain");
         if (open("role_provider") || open("role_deployer") ||
@@ -186,6 +193,38 @@
     return { open: groups, other_absent: Object.fromEntries(other) };
   }
 
+  // Rank unanswered questions by one-step minimax reduction in open checks.
+  // Try each definite answer in isolation, using the same three-valued kernel
+  // as the report. A check only counts if its own trace becomes true or false.
+  // New checks opened by resolving scope are not part of the original set.
+  // This is a navigation aid, never a probability or a new decision.
+  function nextQuestion(result, rows, answers) {
+    const open = new Set(result.decision_trace.filter(t => t.state === "unresolved")
+      .map(t => t.predicate_id));
+    if (!open.size) return null;
+    const dependencies = new Map((result.unresolved_predicates || []).map(f =>
+      [f.fact_id, f.would_resolve.map(p => p.predicate_id)]));
+    const candidates = [];
+    for (const row of rows) {
+      if (row.answer) continue; // Also respect explicit uncertainty and N/A.
+      const related = new Set(row.facts.flatMap(id => dependencies.get(id) || []));
+      if (!related.size) continue;
+      const choices = row.id === "co_role" ? ["yes", "no", "both"] : ["yes", "no"];
+      const gains = choices.map(value => {
+        const trial = root.RegulaDecisionAdapters.evaluateQuestionnaireDecision(
+          result.jurisdiction, { ...answers, [row.id]: value });
+        return trial.decision_trace.filter(t => open.has(t.predicate_id) &&
+          (t.state === "true" || t.state === "false")).length;
+      });
+      candidates.push({ id: row.id, question: row.question, affected_checks: related.size,
+        min_resolved: Math.min(...gains), max_resolved: Math.max(...gains) });
+    }
+    // Break ties by possible gain, then distinct dependencies, then form order.
+    candidates.sort((a, b) => b.min_resolved - a.min_resolved ||
+      b.max_resolved - a.max_resolved || b.affected_checks - a.affected_checks);
+    return candidates[0] || null;
+  }
+
   function review(result, options) {
     const lang = String(options.locale).toLowerCase();
     const idx = lang.startsWith("de") ? 1 : lang.startsWith("pt") ? 2 : 0;
@@ -216,6 +255,7 @@
       jurisdiction: result.jurisdiction, locale: options.locale, legacy: Boolean(options.legacy),
       answers, counts, evidence: evidence(result, answers), conflict: tasks[0] === "conflict",
       actions: tasks.map(k => ACTIONS[k][idx]),
+      next_question: tasks[0] === "conflict" ? null : nextQuestion(result, answers, raw),
       interaction_reported: raw.public_facing === "yes",
       model_retrieved: root.RegulaDecisionModel.retrieved_on,
       selected_sources_checked: "2026-12-23", sources: SOURCES[result.jurisdiction],

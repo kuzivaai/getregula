@@ -323,6 +323,99 @@ for (const id of shippedIds) {
 for (const id of declaredIds) {
   check(shippedIds.has(id), `test list has no stale question id ${id}`);
 }
+// Navigation uses the live kernel without mutating a report or guessing facts.
+function guided(region, values) {
+  const answers = Object.freeze({ ...values });
+  const decision = adapters.evaluateQuestionnaireDecision(region, answers, NOW);
+  const before = JSON.stringify(decision);
+  const review = globalThis.RegulaReview.review(decision, {
+    locale: "en", answers, questions: ALL_QUESTION_IDS[region].map(id => ({ id, text: id })),
+  });
+  equal(JSON.stringify(decision), before, "recommendations leave the decision unchanged");
+  equal(review.counts.answered, Object.keys(values).length, "trials are never counted as answers");
+  return review;
+}
+for (const [region, scope] of Object.entries({
+  eu: ["deployment_eu", "is_ai_system"],
+  kr: ["kr_scope", "kr_is_ai_system", "kr_operator"],
+  co: ["co_scope", "co_is_ai_system", "co_doing_business"],
+})) {
+  for (const id of scope) {
+    const others = Object.fromEntries(scope.filter(k => k !== id).map(k => [k, "yes"]));
+    const next = guided(region, others).next_question;
+    equal(next.id, id, "finish scope before dependent questions");
+    equal(next.min_resolved, 1, "either definite answer resolves the last scope check");
+    for (const value of ["no", "unsure", "not_applicable"]) {
+      const report = guided(region, { ...others, [id]: value });
+      equal(report.next_question, null, "respect excluded and explicitly open scope");
+      if (id === "kr_operator") check(report.actions[0].includes("operator"), "review operator status first");
+      if (id === "co_doing_business") equal(report.actions.length, 1, "do not presume coverage");
+    }
+  }
+}
+const krScope = { kr_scope: "yes", kr_is_ai_system: "yes", kr_operator: "yes" };
+const gate = guided("kr", krScope).next_question;
+equal(gate.id, "kr_provides", "prefer the gate over narrower disclosures");
+equal(gate.min_resolved, 1, "positive answer resolves advance review");
+equal(gate.max_resolved, 6, "negative answer closes six linked predicates");
+const krNoService = { ...krScope, kr_provides: "no" };
+equal(guided("kr", krNoService).next_question.id, "kr_foreign_operator", "only the agent branch remains");
+equal(guided("kr", { ...krNoService, kr_foreign_operator: "no" }).next_question, null,
+  "never ask questions on a closed branch");
+const coNext = guided("co", { co_scope: "yes", co_is_ai_system: "yes", co_doing_business: "yes",
+  co_personal_data: "yes", co_decisions: "yes", co_domain: "yes", co_material: "yes",
+  co_excluded: "no", co_other_law_exemption: "no" }).next_question;
+equal(coNext.id, "co_role", "role question covers both Colorado facts");
+equal(coNext.affected_checks, 6, "count a check only once when both roles affect it");
+equal(coNext.min_resolved, 4, "include the both-roles answer when ranking");
+equal(guided("eu", { ...context, is_ai_system: "no" }).next_question, null, "correct contradictions first");
+const closedDomain = guided("eu", { ...context, social_scoring: "no", emotion_recognition: "no" });
+equal(closedDomain.next_question, null, "unasked exceptions and optional context are not proposed");
+check(closedDomain.evidence.open.unasked.length > 0, "no suggestion does not imply clearance");
+
+// Walk three synthetic paths, then exhaust every definite completion of
+// the remaining mapped questions. Compare rule outcomes, not the raw trace:
+// additional answers legitimately change evidence and the context advice.
+function outcome(result) {
+  return JSON.stringify([result.result_type, result.rule_resolution,
+    (result.indications || []).map(row => row.predicate_id),
+    (result.obligations || []).map(row => row.obligation_id),
+    (result.unresolved_predicates || []).map(row => row.fact_id).sort(),
+    result.outside_scope_basis?.predicate_id]);
+}
+for (const [region, negatives, expectedCount] of [
+  ["eu", ["affected_domain", "social_scoring", "emotion_recognition"], 64],
+  ["kr", ["kr_provides", "kr_foreign_operator"], 2048],
+  ["co", ["co_personal_data"], 192],
+]) {
+  const inputs = {};
+  const ids = ALL_QUESTION_IDS[region].filter(id => adapters.factIdsForQuestion(region, id).length);
+  const evaluate = values => adapters.evaluateQuestionnaireDecision(region, values, NOW);
+  for (let step = 0; step <= ids.length; step++) {
+    const next = guided(region, inputs).next_question;
+    if (!next) break;
+    check(ids.includes(next.id) && !inputs[next.id], "only an unanswered, mapped question is offered");
+    inputs[next.id] = negatives.includes(next.id) ? "no" : "yes";
+  }
+  const initial = outcome(evaluate(inputs));
+  const remaining = ids.filter(id => !inputs[id]);
+  let completions = 0;
+  let changes = 0;
+  function visit(index, values) {
+    if (index === remaining.length) {
+      completions++;
+      if (outcome(evaluate(values)) !== initial) changes++;
+      return;
+    }
+    const id = remaining[index];
+    const choices = id === "co_role" ? ["yes", "no", "both"] : ["yes", "no"];
+    for (const choice of choices) visit(index + 1, { ...values, [id]: choice });
+  }
+  visit(0, inputs);
+  equal(completions, expectedCount, region + " remaining definite answers");
+  equal(changes, 0, region + " outcomes stable across all completions");
+}
+
 // Locale parity: the same questions in the same order in all three pages.
 for (const localeFile of ["de.html", "pt-br.html"]) {
   check(localeQuestionIds[localeFile].join(",") === localeQuestionIds["index.html"].join(","),

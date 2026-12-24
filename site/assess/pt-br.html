@@ -130,8 +130,6 @@
       .ans-btn.selected { border-color: var(--accent); background: var(--accent-dim); color: var(--accent); }
       .ans-btn.selected-no { border-color: var(--red); background: var(--red-dim); color: var(--red); }
       .ans-btn.selected-unsure { border-color: var(--amber); background: var(--amber-dim); color: var(--amber); }
-      /* "Not applicable" resolves the fact just as "No" does, so it is styled
-         as a decisive answer. Only "Not sure" carries the open-question amber. */
       .ans-btn.selected-na { border-color: var(--text-dim); background: var(--bg-hover); color: var(--text); }
       .answer-legend { font-size: 0.78rem; color: var(--text-dim); margin: 12px 0 0 0; line-height: 1.5; }
       .q-banner { background: var(--accent-dim); border: 1px solid var(--border-active); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 16px; font-size: 0.87rem; line-height: 1.55; color: var(--text); }
@@ -330,8 +328,8 @@
     <button type="button" class="nav-toggle" hidden aria-controls="nav-menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
     <div id="nav-menu" class="nav-right">
         <a href="/locales/pt-br.html">Verificação rápida</a>
-        <span class="active" aria-current="page">Avaliação</span>
-        <a href="/product-pt-br.html">Analisar código</a>
+        <a id="assessmentLink" href="#main" class="active" aria-current="page">Avaliação</a>
+        <a id="scannerLink" href="#scanner">Analisar código</a>
         <a href="/coverage-pt-br.html#methods">Métodos e limites</a>
         <a href="/pricing.html" hreflang="en">Preços (EN)</a>
         <a href="/assess/" lang="en" aria-label="English (EN)">EN</a>
@@ -382,7 +380,6 @@
 
   <!-- QUESTIONNAIRE -->
   <div id="questionnaireSection" style="display:none;">
-    <div id="assessIntro" style="background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:20px 24px;margin-bottom:20px;font-size:0.9rem;line-height:1.6;color:var(--text-dim);"></div>
     <div class="progress-wrap" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso da avaliação" id="progressWrap">
       <div class="progress-label" aria-live="polite">
         <span id="progressText">Pergunta 1</span>
@@ -396,13 +393,16 @@
       <button type="button" class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" disabled title="Selecione uma resposta para continuar">Próxima</button>
     </div>
 
-    <button type="button" class="btn btn-secondary draft-reset" onclick="resetAssessment()">Recomeçar</button>
     <div id="earlyExit" style="display:none;"></div>
+    <p id="storageNotice"></p>
+    <details id="questionMap"></details>
+    <details id="assessIntro"></details>
+    <button type="button" class="btn btn-secondary draft-reset" onclick="resetAssessment()">Recomeçar</button>
   </div>
 
   <!-- CODE SCANNER -->
   <div id="scannerSection" style="display:none;">
-    <div class="q-card">
+    <div class="q-card" id="scanner">
       <div class="q-number">SCANNER DE CÓDIGO</div>
       <h1 class="q-text">Cole o código ou escolha um arquivo local</h1>
       <div class="q-help">Busque indícios sobre a Lei de IA da UE e padrões de segurança. O código fica nesta aba. Limpe o campo ao terminar. <button type="button" onclick="backToHero()">Ir para o questionário</button></div>
@@ -454,10 +454,13 @@
   <!-- RESULTS -->
   <div class="results" id="resultsSection">
     <div id="tierResult"></div>
-    <button type="button" class="btn btn-secondary" onclick="editAssessment()" style="margin-bottom:20px">Editar respostas</button>
+    <div class="report-actions">
+      <button type="button" class="btn btn-secondary" onclick="editAssessment()">Editar respostas</button>
+      <a href="#exportReview">Salvar ou compartilhar <span aria-hidden="true">↓</span></a>
+    </div>
     <div id="obligationsList"></div>
 
-    <div class="export-section">
+    <div class="export-section" id="exportReview" tabindex="-1">
       <p id="shareNotice">Links e arquivos revelam suas respostas, inclusive as opcionais. O link não tem criptografia. Quem o recebe pode ler tudo. Os resultados podem mudar com as regras.</p>
       <h3>Exportar seus resultados</h3>
       <div class="export-buttons">
@@ -780,7 +783,6 @@ const QUESTIONS = [
 RegulaAssessFlow.install({
   questions: { eu: QUESTIONS, kr: QUESTIONS_KR, co: QUESTIONS_CO },
   jurisdictionInfo: JURISDICTION_INFO,
-  scopeQuestionId: { eu: "deployment_eu", kr: "kr_scope", co: "co_scope" },
   copy: {
     developer: "Desenvolvedor",
     deployer: "Implantador",
@@ -788,12 +790,28 @@ RegulaAssessFlow.install({
     invalid: "Link incompleto ou incompatível. Nenhum resultado carregado. Escolha uma região para recomeçar.",
     copied: "Link copiado.",
     manual: "Copie o link selecionado.",
-    jurisdictionMeta: (info, questions, minutes) =>
-      `${info.law} · ${info.status} · ${questions} perguntas, cerca de ${minutes} minutos`,
+    jurisdictionMeta: (info, questions, minutes, extra) =>
+      `${info.law} · ${info.status} · ${questions} perguntas principais (~${minutes} min) + ${extra} opcionais`,
+    completed: (count, total) => `${count} / ${total} respondidas`,
     progress: (n, total) => `Pergunta ${n} de ${total}`,
     optionalProgress: (n, total) => `Pergunta opcional ${n} de ${total}`,
     next: "Próxima",
     seeResults: "Ver resultados",
+    back: "Voltar",
+    cancel: "Cancelar",
+    update: "Atualizar resultado",
+    addContext: "Adicionar detalhes opcionais",
+    blank: "Sem resposta",
+    map: "Todas as perguntas e respostas",
+    about: "Como funciona a análise",
+    core: "Principais",
+    additional: "Opcionais",
+    relatedCount: "Verificações em aberto ligadas à pergunta",
+    suggestion: "Próxima pergunta",
+    refine: "Responder agora",
+    method: "Por que esta pergunta?",
+    explain: "O Regula testa cada resposta definida no navegador e compara quantas verificações em aberto ela pode resolver. Prioriza o maior ganho mínimo e, em caso de empate, o maior ganho possível. Só as suas respostas entram no relatório.",
+    change: "Editar",
     answerGroupLabel: "Selecione sua resposta",
     answers: {
       yes: "Sim",
@@ -801,7 +819,7 @@ RegulaAssessFlow.install({
       unsure: "Não tenho certeza",
       notApplicable: "Não se aplica",
     },
-    answerLegend: "“Não tenho certeza” e “Não se aplica” ficam em aberto. Perguntas ignoradas ficam sem resposta.",
+    answerLegend: "“Não sei” e “Não se aplica” deixam a questão em aberto para revisão.",
     keys: { yes: "s", no: "n", unsure: "u", notApplicable: "a" },
     readiness: {
       title: "Contexto opcional.",
@@ -809,10 +827,10 @@ RegulaAssessFlow.install({
     },
     earlyExit: {
       seeResult: "Ver resultados agora",
-      note: "Você pode parar a qualquer momento. Perguntas não respondidas são relatadas como em aberto, nunca como não.",
-      finalBody: "Você não indicou vínculo local. Confira o escopo antes de concluir. Você pode revisar as demais perguntas.",
+      note: "Você pode voltar a qualquer pergunta. As que pular ficam em branco.",
+      finalBody: "Você respondeu “Não” a uma condição de escopo. Confira essa resposta. Você pode ver o resultado agora ou continuar.",
     },
-    storageNotice: "As respostas ficam nesta aba se o armazenamento de sessão estiver disponível. Recomeçar apaga o rascunho. Links e arquivos revelam respostas.",
+    storageNotice: "Esta aba pode guardar um rascunho. Recomeçar apaga os dados. Quem tiver o link ou o arquivo pode ler suas respostas.",
     intros: {
       eu: "A Lei de IA da UE considera a finalidade pretendida e o contexto de implantação ao determinar obrigações legais. Este questionário apresenta indicadores para revisão humana; ele não determina sua classificação jurídica, conformidade ou obrigações aplicáveis.",
       kr: "A Lei Básica de IA da Coreia do Sul regula sistemas de IA especificados. Este questionário apresenta indicadores para revisão humana; ele não determina se o seu sistema é legalmente abrangido ou conforme.",
@@ -843,7 +861,8 @@ function invalidateScan() {
 document.getElementById("scanLang").addEventListener("change", invalidateScan);
 
 function startScanner() {
-  const keyboardEntry = document.activeElement.matches(".region-other button:focus-visible");
+  RegulaAssessFlow.enterScanner();
+  const keyboardEntry = document.activeElement.matches(".region-other button:focus-visible, #scannerLink:focus-visible");
   document.getElementById("heroSection").style.display = "none";
   document.getElementById("questionnaireSection").style.display = "none";
   document.getElementById("resultsSection").classList.remove("active");
@@ -868,11 +887,10 @@ function startScanner() {
 function backToHero() {
   resetScanner();
   if (location.hash === "#scanner") {
-    try { history.replaceState(null, "", location.pathname); } catch (_) { /* disabled */ }
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (_) { /* disabled */ }
   }
   document.getElementById("scannerSection").style.display = "none";
-  document.getElementById("heroSection").style.display = "block";
-  document.getElementById("jur-" + activeJurisdiction).focus();
+  RegulaAssessFlow.leaveScanner();
 }
 
 function resetScanner() {
