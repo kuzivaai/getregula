@@ -415,13 +415,22 @@
       review: globalThis.RegulaReview.review(result, options),
       decision: result,
     };
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-    const anchor = document.createElement("a");
-    anchor.href = URL.createObjectURL(blob);
-    anchor.download = `regula-assessment-${new Date().toISOString().slice(0, 10)}.json`;
-    anchor.click();
-    URL.revokeObjectURL(anchor.href);
+    downloadJSON(data, "regula-assessment-");
   }
 
-  return { exportResult, renderQuestionnaireResult };
+  function downloadJSON(data, prefix) {
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    const anchor = document.createElement("a");
+    const url = URL.createObjectURL(blob);
+    anchor.href = url;
+    anchor.download = prefix + new Date().toISOString().slice(0, 10) + ".json";
+    try {
+      anchor.click();
+    } finally {
+      // Give the browser time to start the download, then release the local data.
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+  }
+
+  return { downloadJSON, exportResult, renderQuestionnaireResult };
 });

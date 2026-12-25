@@ -54,6 +54,7 @@
     --accent: var(--aqua); --accent-dim: #163d39;
     --red: #ffb4ae; --green: #90e5bc; --amber: #ffcc77; --purple: #c6bbff;
   }
+  #scanResults .tier-prohibited :is(.tier-label, .tier-name) { color: var(--purple); }
   #scanResults:focus-visible { outline: 3px solid #ffce76; outline-offset: 3px; }
   .shell { max-width: 1160px; width: 90%; overflow-wrap: anywhere; padding: 24px 0 60px; }
   .shell > :not(.hero) { max-width: 800px; margin-inline: auto; }
