@@ -76,7 +76,7 @@ def test_fact_state_contract_and_model_version_are_explicit():
         "yes", "no", "unknown", "not_applicable"
     }
     assert kernel.model["schema_version"] == "1.0"
-    assert kernel.model_version == "2026-08-26.1"
+    assert kernel.model_version == "2026-12-25.1"
 
 
 @pytest.mark.parametrize("jurisdiction", ["eu", "kr", "co"])
@@ -117,7 +117,8 @@ def test_partial_input_lists_actionable_resolvable_facts_in_rank_order(jurisdict
         ((row["resolution_count"], row["fact_id"]) for row in rows),
         key=lambda item: (-item[0], item[1]),
     )
-    row = next(item for item in rows if item["fact_id"] == "is_ai_system")
+    scope_id = "co_consumer" if jurisdiction == "co" else "is_ai_system"
+    row = next(item for item in rows if item["fact_id"] == scope_id)
     assert row["question"]
     assert row["would_resolve"] == [{
         "predicate_id": f"{jurisdiction}_scope",
@@ -438,7 +439,8 @@ def test_colorado_covered_admt_indication_and_future_applicability():
     facts = _resolved_map(kernel, "co")
     facts.update({
         "jurisdiction_in_scope": _value("yes", "co"),
-        "is_ai_system": _value("yes", "co"),
+        "co_consumer": _value("yes", "co"),
+        "is_ai_system": _value("no", "co"),  # Rules-based automation can qualify.
         "role_deployer": _value("yes", "co"),
         "co_doing_business": _value("yes", "co"),
         "co_processes_personal_data": _value("yes", "co"),

@@ -1,0 +1,4561 @@
+{
+  "model_version": "2026-12-25.1",
+  "schema_version": "1.0",
+  "shard_index": 7,
+  "vectors": [
+    {
+      "category": "obligation_edge",
+      "expected": {
+        "result": {
+          "decision_trace": [
+            {
+              "predicate_id": "co_scope",
+              "provision": "Colorado SB26-189, C.R.S. 6-1-1701",
+              "state": "true",
+              "trace": {
+                "children": [
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "jurisdiction_in_scope",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "co_consumer",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "co_doing_business",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  }
+                ],
+                "operator": "all",
+                "state": "true"
+              }
+            },
+            {
+              "predicate_id": "co_covered_admt",
+              "provision": "Colorado SB26-189, C.R.S. 6-1-1701 and 6-1-1708",
+              "state": "true",
+              "trace": {
+                "children": [
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "co_processes_personal_data",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "co_computational_output",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "co_substantial_factor",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "co_consequential_domain",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "no",
+                    "expected": "no",
+                    "fact": "co_excluded_technology",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "no",
+                    "expected": "no",
+                    "fact": "co_other_law_exemption",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  }
+                ],
+                "operator": "all",
+                "state": "true"
+              }
+            },
+            {
+              "predicate_id": "co_developer_docs_1702",
+              "provision": "Colorado SB26-189, C.R.S. 6-1-1702",
+              "state": "false",
+              "trace": {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "rule": "co_covered_admt",
+                        "state": "true"
+                      }
+                    ],
+                    "operator": "any",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "no",
+                    "expected": "yes",
+                    "fact": "role_provider",
+                    "fact_status": "resolved",
+                    "state": "false"
+                  }
+                ],
+                "operator": "all",
+                "state": "false"
+              }
+            },
+            {
+              "predicate_id": "co_developer_records_1702_4",
+              "provision": "Colorado SB26-189, C.R.S. 6-1-1702(4)",
+              "state": "false",
+              "trace": {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "rule": "co_covered_admt",
+                        "state": "true"
+                      }
+                    ],
+                    "operator": "any",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "no",
+                    "expected": "yes",
+                    "fact": "role_provider",
+                    "fact_status": "resolved",
+                    "state": "false"
+                  }
+                ],
+                "operator": "all",
+                "state": "false"
+              }
+            },
+            {
+              "predicate_id": "co_deployer_records_1703",
+              "provision": "Colorado SB26-189, C.R.S. 6-1-1703",
+              "state": "true",
+              "trace": {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "rule": "co_covered_admt",
+                        "state": "true"
+                      }
+                    ],
+                    "operator": "any",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "role_deployer",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  }
+                ],
+                "operator": "all",
+                "state": "true"
+              }
+            },
+            {
+              "predicate_id": "co_notice_1704",
+              "provision": "Colorado SB26-189, C.R.S. 6-1-1704",
+              "state": "true",
+              "trace": {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "rule": "co_covered_admt",
+                        "state": "true"
+                      }
+                    ],
+                    "operator": "any",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "role_deployer",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  }
+                ],
+                "operator": "all",
+                "state": "true"
+              }
+            },
+            {
+              "predicate_id": "co_adverse_disclosure_1704",
+              "provision": "Colorado SB26-189, C.R.S. 6-1-1704",
+              "state": "false",
+              "trace": {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "rule": "co_covered_admt",
+                        "state": "true"
+                      }
+                    ],
+                    "operator": "any",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "role_deployer",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "no",
+                    "expected": "yes",
+                    "fact": "co_adverse_outcome",
+                    "fact_status": "resolved",
+                    "state": "false"
+                  }
+                ],
+                "operator": "all",
+                "state": "false"
+              }
+            },
+            {
+              "predicate_id": "co_consumer_rights_1705",
+              "provision": "Colorado SB26-189, C.R.S. 6-1-1705",
+              "state": "false",
+              "trace": {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "rule": "co_covered_admt",
+                        "state": "true"
+                      }
+                    ],
+                    "operator": "any",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "role_deployer",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "no",
+                    "expected": "yes",
+                    "fact": "co_adverse_outcome",
+                    "fact_status": "resolved",
+                    "state": "false"
+                  }
+                ],
+                "operator": "all",
+                "state": "false"
+              }
+            }
+          ],
+          "evidence_completeness": {
+            "absent_fact_count": 0,
+            "considered_fact_count": 12,
+            "contradictory_fact_count": 0,
+            "explicit_unknown_fact_count": 0,
+            "resolved_fact_count": 12
+          },
+          "indications": [
+            {
+              "applicability_note": "Check the rebuttable presumption and evidence under 4 CCR 904-6, Rules 6.2\u20136.3 from 2027-01-14. The Act and the rules have different effective dates.",
+              "applicable_from": "2027-01-01",
+              "classification": "covered_admt_candidate",
+              "predicate_id": "co_covered_admt",
+              "provision": "Colorado SB26-189, C.R.S. 6-1-1701 and 6-1-1708",
+              "satisfied_predicate_path": {
+                "children": [
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "co_processes_personal_data",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "co_computational_output",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "co_substantial_factor",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "co_consequential_domain",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "no",
+                    "expected": "no",
+                    "fact": "co_excluded_technology",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "no",
+                    "expected": "no",
+                    "fact": "co_other_law_exemption",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  }
+                ],
+                "operator": "all",
+                "state": "true"
+              }
+            }
+          ],
+          "jurisdiction": "co",
+          "matched_evidence": [
+            {
+              "fact_id": "co_computational_output",
+              "state": "yes",
+              "status": "resolved",
+              "values": [
+                {
+                  "jurisdiction": "co",
+                  "provenance": {
+                    "source_ref": "conformance-witness",
+                    "source_type": "user_attestation"
+                  },
+                  "state": "yes",
+                  "timestamp": "2026-08-12T12:00:00+00:00"
+                }
+              ]
+            },
+            {
+              "fact_id": "co_consequential_domain",
+              "state": "yes",
+              "status": "resolved",
+              "values": [
+                {
+                  "jurisdiction": "co",
+                  "provenance": {
+                    "source_ref": "conformance-witness",
+                    "source_type": "user_attestation"
+                  },
+                  "state": "yes",
+                  "timestamp": "2026-08-12T12:00:00+00:00"
+                }
+              ]
+            },
+            {
+              "fact_id": "co_consumer",
+              "state": "yes",
+              "status": "resolved",
+              "values": [
+                {
+                  "jurisdiction": "co",
+                  "provenance": {
+                    "source_ref": "conformance-witness",
+                    "source_type": "user_attestation"
+                  },
+                  "state": "yes",
+                  "timestamp": "2026-08-12T12:00:00+00:00"
+                }
+              ]
+            },
+            {
+              "fact_id": "co_doing_business",
+              "state": "yes",
+              "status": "resolved",
+              "values": [
+                {
+                  "jurisdiction": "co",
+                  "provenance": {
+                    "source_ref": "conformance-witness",
+                    "source_type": "user_attestation"
+                  },
+                  "state": "yes",
+                  "timestamp": "2026-08-12T12:00:00+00:00"
+                }
+              ]
+            },
+            {
+              "fact_id": "co_excluded_technology",
+              "state": "no",
+              "status": "resolved",
+              "values": [
+                {
+                  "jurisdiction": "co",
+                  "provenance": {
+                    "source_ref": "conformance-witness",
+                    "source_type": "user_attestation"
+                  },
+                  "state": "no",
+                  "timestamp": "2026-08-12T12:00:00+00:00"
+                }
+              ]
+            },
+            {
+              "fact_id": "co_other_law_exemption",
+              "state": "no",
+              "status": "resolved",
+              "values": [
+                {
+                  "jurisdiction": "co",
+                  "provenance": {
+                    "source_ref": "conformance-witness",
+                    "source_type": "user_attestation"
+                  },
+                  "state": "no",
+                  "timestamp": "2026-08-12T12:00:00+00:00"
+                }
+              ]
+            },
+            {
+              "fact_id": "co_processes_personal_data",
+              "state": "yes",
+              "status": "resolved",
+              "values": [
+                {
+                  "jurisdiction": "co",
+                  "provenance": {
+                    "source_ref": "conformance-witness",
+                    "source_type": "user_attestation"
+                  },
+                  "state": "yes",
+                  "timestamp": "2026-08-12T12:00:00+00:00"
+                }
+              ]
+            },
+            {
+              "fact_id": "co_substantial_factor",
+              "state": "yes",
+              "status": "resolved",
+              "values": [
+                {
+                  "jurisdiction": "co",
+                  "provenance": {
+                    "source_ref": "conformance-witness",
+                    "source_type": "user_attestation"
+                  },
+                  "state": "yes",
+                  "timestamp": "2026-08-12T12:00:00+00:00"
+                }
+              ]
+            },
+            {
+              "fact_id": "jurisdiction_in_scope",
+              "state": "yes",
+              "status": "resolved",
+              "values": [
+                {
+                  "jurisdiction": "co",
+                  "provenance": {
+                    "source_ref": "conformance-witness",
+                    "source_type": "user_attestation"
+                  },
+                  "state": "yes",
+                  "timestamp": "2026-08-12T12:00:00+00:00"
+                }
+              ]
+            }
+          ],
+          "model_version": "2026-12-25.1",
+          "obligations": [
+            {
+              "applicability_by_rule": {},
+              "applicability_note": null,
+              "applicable_from": "2027-01-01",
+              "evidence_path": [
+                {
+                  "fact_id": "co_computational_output",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_consequential_domain",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_excluded_technology",
+                  "state": "no",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "no",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_other_law_exemption",
+                  "state": "no",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "no",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_processes_personal_data",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_substantial_factor",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "role_deployer",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                }
+              ],
+              "name": "Retain deployer compliance records for at least three years",
+              "obligation_id": "co_deployer_records_1703",
+              "provision": "Colorado SB26-189, C.R.S. 6-1-1703",
+              "satisfied_predicate_path": {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "rule": "co_covered_admt",
+                        "state": "true"
+                      }
+                    ],
+                    "operator": "any",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "role_deployer",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  }
+                ],
+                "operator": "all",
+                "state": "true"
+              }
+            },
+            {
+              "applicability_by_rule": {},
+              "applicability_note": null,
+              "applicable_from": "2027-01-01",
+              "evidence_path": [
+                {
+                  "fact_id": "co_computational_output",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_consequential_domain",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_excluded_technology",
+                  "state": "no",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "no",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_other_law_exemption",
+                  "state": "no",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "no",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_processes_personal_data",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_substantial_factor",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "role_deployer",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                }
+              ],
+              "name": "Give clear, conspicuous notice with instructions before use. Check the prominent public notice option.",
+              "obligation_id": "co_notice_1704",
+              "provision": "Colorado SB26-189, C.R.S. 6-1-1704",
+              "satisfied_predicate_path": {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "rule": "co_covered_admt",
+                        "state": "true"
+                      }
+                    ],
+                    "operator": "any",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "role_deployer",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  }
+                ],
+                "operator": "all",
+                "state": "true"
+              }
+            }
+          ],
+          "probability_calibration": {
+            "available": false,
+            "condition": "Representative labelled outcomes are required before a correctness probability can be calibrated."
+          },
+          "result_type": "indication",
+          "rule_resolution": "resolved",
+          "schema_version": "1.0",
+          "unresolved_predicates": []
+        }
+      },
+      "id": "co:edge:co_deployer_records_1703:co_covered_admt",
+      "request": {
+        "facts": {
+          "co_adverse_outcome": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-default",
+                  "source_type": "user_attestation"
+                },
+                "state": "no",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          },
+          "co_computational_output": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-witness",
+                  "source_type": "user_attestation"
+                },
+                "state": "yes",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          },
+          "co_consequential_domain": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-witness",
+                  "source_type": "user_attestation"
+                },
+                "state": "yes",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          },
+          "co_consumer": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-witness",
+                  "source_type": "user_attestation"
+                },
+                "state": "yes",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          },
+          "co_doing_business": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-witness",
+                  "source_type": "user_attestation"
+                },
+                "state": "yes",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          },
+          "co_excluded_technology": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-witness",
+                  "source_type": "user_attestation"
+                },
+                "state": "no",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          },
+          "co_other_law_exemption": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-witness",
+                  "source_type": "user_attestation"
+                },
+                "state": "no",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          },
+          "co_processes_personal_data": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-witness",
+                  "source_type": "user_attestation"
+                },
+                "state": "yes",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          },
+          "co_substantial_factor": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-witness",
+                  "source_type": "user_attestation"
+                },
+                "state": "yes",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          },
+          "is_ai_system": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-default",
+                  "source_type": "user_attestation"
+                },
+                "state": "no",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          },
+          "jurisdiction_in_scope": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-witness",
+                  "source_type": "user_attestation"
+                },
+                "state": "yes",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          },
+          "role_deployer": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-witness",
+                  "source_type": "user_attestation"
+                },
+                "state": "yes",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          },
+          "role_provider": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-default",
+                  "source_type": "user_attestation"
+                },
+                "state": "no",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          }
+        },
+        "jurisdiction": "co",
+        "model_version": "2026-12-25.1"
+      }
+    },
+    {
+      "category": "obligation_edge",
+      "expected": {
+        "result": {
+          "decision_trace": [
+            {
+              "predicate_id": "co_scope",
+              "provision": "Colorado SB26-189, C.R.S. 6-1-1701",
+              "state": "true",
+              "trace": {
+                "children": [
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "jurisdiction_in_scope",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "co_consumer",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "co_doing_business",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  }
+                ],
+                "operator": "all",
+                "state": "true"
+              }
+            },
+            {
+              "predicate_id": "co_covered_admt",
+              "provision": "Colorado SB26-189, C.R.S. 6-1-1701 and 6-1-1708",
+              "state": "true",
+              "trace": {
+                "children": [
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "co_processes_personal_data",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "co_computational_output",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "co_substantial_factor",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "co_consequential_domain",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "no",
+                    "expected": "no",
+                    "fact": "co_excluded_technology",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "no",
+                    "expected": "no",
+                    "fact": "co_other_law_exemption",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  }
+                ],
+                "operator": "all",
+                "state": "true"
+              }
+            },
+            {
+              "predicate_id": "co_developer_docs_1702",
+              "provision": "Colorado SB26-189, C.R.S. 6-1-1702",
+              "state": "false",
+              "trace": {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "rule": "co_covered_admt",
+                        "state": "true"
+                      }
+                    ],
+                    "operator": "any",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "no",
+                    "expected": "yes",
+                    "fact": "role_provider",
+                    "fact_status": "resolved",
+                    "state": "false"
+                  }
+                ],
+                "operator": "all",
+                "state": "false"
+              }
+            },
+            {
+              "predicate_id": "co_developer_records_1702_4",
+              "provision": "Colorado SB26-189, C.R.S. 6-1-1702(4)",
+              "state": "false",
+              "trace": {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "rule": "co_covered_admt",
+                        "state": "true"
+                      }
+                    ],
+                    "operator": "any",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "no",
+                    "expected": "yes",
+                    "fact": "role_provider",
+                    "fact_status": "resolved",
+                    "state": "false"
+                  }
+                ],
+                "operator": "all",
+                "state": "false"
+              }
+            },
+            {
+              "predicate_id": "co_deployer_records_1703",
+              "provision": "Colorado SB26-189, C.R.S. 6-1-1703",
+              "state": "true",
+              "trace": {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "rule": "co_covered_admt",
+                        "state": "true"
+                      }
+                    ],
+                    "operator": "any",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "role_deployer",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  }
+                ],
+                "operator": "all",
+                "state": "true"
+              }
+            },
+            {
+              "predicate_id": "co_notice_1704",
+              "provision": "Colorado SB26-189, C.R.S. 6-1-1704",
+              "state": "true",
+              "trace": {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "rule": "co_covered_admt",
+                        "state": "true"
+                      }
+                    ],
+                    "operator": "any",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "role_deployer",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  }
+                ],
+                "operator": "all",
+                "state": "true"
+              }
+            },
+            {
+              "predicate_id": "co_adverse_disclosure_1704",
+              "provision": "Colorado SB26-189, C.R.S. 6-1-1704",
+              "state": "false",
+              "trace": {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "rule": "co_covered_admt",
+                        "state": "true"
+                      }
+                    ],
+                    "operator": "any",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "role_deployer",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "no",
+                    "expected": "yes",
+                    "fact": "co_adverse_outcome",
+                    "fact_status": "resolved",
+                    "state": "false"
+                  }
+                ],
+                "operator": "all",
+                "state": "false"
+              }
+            },
+            {
+              "predicate_id": "co_consumer_rights_1705",
+              "provision": "Colorado SB26-189, C.R.S. 6-1-1705",
+              "state": "false",
+              "trace": {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "rule": "co_covered_admt",
+                        "state": "true"
+                      }
+                    ],
+                    "operator": "any",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "role_deployer",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "no",
+                    "expected": "yes",
+                    "fact": "co_adverse_outcome",
+                    "fact_status": "resolved",
+                    "state": "false"
+                  }
+                ],
+                "operator": "all",
+                "state": "false"
+              }
+            }
+          ],
+          "evidence_completeness": {
+            "absent_fact_count": 0,
+            "considered_fact_count": 12,
+            "contradictory_fact_count": 0,
+            "explicit_unknown_fact_count": 0,
+            "resolved_fact_count": 12
+          },
+          "indications": [
+            {
+              "applicability_note": "Check the rebuttable presumption and evidence under 4 CCR 904-6, Rules 6.2\u20136.3 from 2027-01-14. The Act and the rules have different effective dates.",
+              "applicable_from": "2027-01-01",
+              "classification": "covered_admt_candidate",
+              "predicate_id": "co_covered_admt",
+              "provision": "Colorado SB26-189, C.R.S. 6-1-1701 and 6-1-1708",
+              "satisfied_predicate_path": {
+                "children": [
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "co_processes_personal_data",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "co_computational_output",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "co_substantial_factor",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "co_consequential_domain",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "no",
+                    "expected": "no",
+                    "fact": "co_excluded_technology",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "no",
+                    "expected": "no",
+                    "fact": "co_other_law_exemption",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  }
+                ],
+                "operator": "all",
+                "state": "true"
+              }
+            }
+          ],
+          "jurisdiction": "co",
+          "matched_evidence": [
+            {
+              "fact_id": "co_computational_output",
+              "state": "yes",
+              "status": "resolved",
+              "values": [
+                {
+                  "jurisdiction": "co",
+                  "provenance": {
+                    "source_ref": "conformance-witness",
+                    "source_type": "user_attestation"
+                  },
+                  "state": "yes",
+                  "timestamp": "2026-08-12T12:00:00+00:00"
+                }
+              ]
+            },
+            {
+              "fact_id": "co_consequential_domain",
+              "state": "yes",
+              "status": "resolved",
+              "values": [
+                {
+                  "jurisdiction": "co",
+                  "provenance": {
+                    "source_ref": "conformance-witness",
+                    "source_type": "user_attestation"
+                  },
+                  "state": "yes",
+                  "timestamp": "2026-08-12T12:00:00+00:00"
+                }
+              ]
+            },
+            {
+              "fact_id": "co_consumer",
+              "state": "yes",
+              "status": "resolved",
+              "values": [
+                {
+                  "jurisdiction": "co",
+                  "provenance": {
+                    "source_ref": "conformance-witness",
+                    "source_type": "user_attestation"
+                  },
+                  "state": "yes",
+                  "timestamp": "2026-08-12T12:00:00+00:00"
+                }
+              ]
+            },
+            {
+              "fact_id": "co_doing_business",
+              "state": "yes",
+              "status": "resolved",
+              "values": [
+                {
+                  "jurisdiction": "co",
+                  "provenance": {
+                    "source_ref": "conformance-witness",
+                    "source_type": "user_attestation"
+                  },
+                  "state": "yes",
+                  "timestamp": "2026-08-12T12:00:00+00:00"
+                }
+              ]
+            },
+            {
+              "fact_id": "co_excluded_technology",
+              "state": "no",
+              "status": "resolved",
+              "values": [
+                {
+                  "jurisdiction": "co",
+                  "provenance": {
+                    "source_ref": "conformance-witness",
+                    "source_type": "user_attestation"
+                  },
+                  "state": "no",
+                  "timestamp": "2026-08-12T12:00:00+00:00"
+                }
+              ]
+            },
+            {
+              "fact_id": "co_other_law_exemption",
+              "state": "no",
+              "status": "resolved",
+              "values": [
+                {
+                  "jurisdiction": "co",
+                  "provenance": {
+                    "source_ref": "conformance-witness",
+                    "source_type": "user_attestation"
+                  },
+                  "state": "no",
+                  "timestamp": "2026-08-12T12:00:00+00:00"
+                }
+              ]
+            },
+            {
+              "fact_id": "co_processes_personal_data",
+              "state": "yes",
+              "status": "resolved",
+              "values": [
+                {
+                  "jurisdiction": "co",
+                  "provenance": {
+                    "source_ref": "conformance-witness",
+                    "source_type": "user_attestation"
+                  },
+                  "state": "yes",
+                  "timestamp": "2026-08-12T12:00:00+00:00"
+                }
+              ]
+            },
+            {
+              "fact_id": "co_substantial_factor",
+              "state": "yes",
+              "status": "resolved",
+              "values": [
+                {
+                  "jurisdiction": "co",
+                  "provenance": {
+                    "source_ref": "conformance-witness",
+                    "source_type": "user_attestation"
+                  },
+                  "state": "yes",
+                  "timestamp": "2026-08-12T12:00:00+00:00"
+                }
+              ]
+            },
+            {
+              "fact_id": "jurisdiction_in_scope",
+              "state": "yes",
+              "status": "resolved",
+              "values": [
+                {
+                  "jurisdiction": "co",
+                  "provenance": {
+                    "source_ref": "conformance-witness",
+                    "source_type": "user_attestation"
+                  },
+                  "state": "yes",
+                  "timestamp": "2026-08-12T12:00:00+00:00"
+                }
+              ]
+            }
+          ],
+          "model_version": "2026-12-25.1",
+          "obligations": [
+            {
+              "applicability_by_rule": {},
+              "applicability_note": null,
+              "applicable_from": "2027-01-01",
+              "evidence_path": [
+                {
+                  "fact_id": "co_computational_output",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_consequential_domain",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_excluded_technology",
+                  "state": "no",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "no",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_other_law_exemption",
+                  "state": "no",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "no",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_processes_personal_data",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_substantial_factor",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "role_deployer",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                }
+              ],
+              "name": "Retain deployer compliance records for at least three years",
+              "obligation_id": "co_deployer_records_1703",
+              "provision": "Colorado SB26-189, C.R.S. 6-1-1703",
+              "satisfied_predicate_path": {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "rule": "co_covered_admt",
+                        "state": "true"
+                      }
+                    ],
+                    "operator": "any",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "role_deployer",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  }
+                ],
+                "operator": "all",
+                "state": "true"
+              }
+            },
+            {
+              "applicability_by_rule": {},
+              "applicability_note": null,
+              "applicable_from": "2027-01-01",
+              "evidence_path": [
+                {
+                  "fact_id": "co_computational_output",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_consequential_domain",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_excluded_technology",
+                  "state": "no",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "no",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_other_law_exemption",
+                  "state": "no",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "no",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_processes_personal_data",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_substantial_factor",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "role_deployer",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                }
+              ],
+              "name": "Give clear, conspicuous notice with instructions before use. Check the prominent public notice option.",
+              "obligation_id": "co_notice_1704",
+              "provision": "Colorado SB26-189, C.R.S. 6-1-1704",
+              "satisfied_predicate_path": {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "rule": "co_covered_admt",
+                        "state": "true"
+                      }
+                    ],
+                    "operator": "any",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "role_deployer",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  }
+                ],
+                "operator": "all",
+                "state": "true"
+              }
+            }
+          ],
+          "probability_calibration": {
+            "available": false,
+            "condition": "Representative labelled outcomes are required before a correctness probability can be calibrated."
+          },
+          "result_type": "indication",
+          "rule_resolution": "resolved",
+          "schema_version": "1.0",
+          "unresolved_predicates": []
+        }
+      },
+      "id": "co:edge:co_notice_1704:co_covered_admt",
+      "request": {
+        "facts": {
+          "co_adverse_outcome": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-default",
+                  "source_type": "user_attestation"
+                },
+                "state": "no",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          },
+          "co_computational_output": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-witness",
+                  "source_type": "user_attestation"
+                },
+                "state": "yes",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          },
+          "co_consequential_domain": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-witness",
+                  "source_type": "user_attestation"
+                },
+                "state": "yes",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          },
+          "co_consumer": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-witness",
+                  "source_type": "user_attestation"
+                },
+                "state": "yes",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          },
+          "co_doing_business": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-witness",
+                  "source_type": "user_attestation"
+                },
+                "state": "yes",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          },
+          "co_excluded_technology": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-witness",
+                  "source_type": "user_attestation"
+                },
+                "state": "no",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          },
+          "co_other_law_exemption": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-witness",
+                  "source_type": "user_attestation"
+                },
+                "state": "no",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          },
+          "co_processes_personal_data": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-witness",
+                  "source_type": "user_attestation"
+                },
+                "state": "yes",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          },
+          "co_substantial_factor": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-witness",
+                  "source_type": "user_attestation"
+                },
+                "state": "yes",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          },
+          "is_ai_system": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-default",
+                  "source_type": "user_attestation"
+                },
+                "state": "no",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          },
+          "jurisdiction_in_scope": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-witness",
+                  "source_type": "user_attestation"
+                },
+                "state": "yes",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          },
+          "role_deployer": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-witness",
+                  "source_type": "user_attestation"
+                },
+                "state": "yes",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          },
+          "role_provider": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-default",
+                  "source_type": "user_attestation"
+                },
+                "state": "no",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          }
+        },
+        "jurisdiction": "co",
+        "model_version": "2026-12-25.1"
+      }
+    },
+    {
+      "category": "obligation_edge",
+      "expected": {
+        "result": {
+          "decision_trace": [
+            {
+              "predicate_id": "co_scope",
+              "provision": "Colorado SB26-189, C.R.S. 6-1-1701",
+              "state": "true",
+              "trace": {
+                "children": [
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "jurisdiction_in_scope",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "co_consumer",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "co_doing_business",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  }
+                ],
+                "operator": "all",
+                "state": "true"
+              }
+            },
+            {
+              "predicate_id": "co_covered_admt",
+              "provision": "Colorado SB26-189, C.R.S. 6-1-1701 and 6-1-1708",
+              "state": "true",
+              "trace": {
+                "children": [
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "co_processes_personal_data",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "co_computational_output",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "co_substantial_factor",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "co_consequential_domain",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "no",
+                    "expected": "no",
+                    "fact": "co_excluded_technology",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "no",
+                    "expected": "no",
+                    "fact": "co_other_law_exemption",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  }
+                ],
+                "operator": "all",
+                "state": "true"
+              }
+            },
+            {
+              "predicate_id": "co_developer_docs_1702",
+              "provision": "Colorado SB26-189, C.R.S. 6-1-1702",
+              "state": "false",
+              "trace": {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "rule": "co_covered_admt",
+                        "state": "true"
+                      }
+                    ],
+                    "operator": "any",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "no",
+                    "expected": "yes",
+                    "fact": "role_provider",
+                    "fact_status": "resolved",
+                    "state": "false"
+                  }
+                ],
+                "operator": "all",
+                "state": "false"
+              }
+            },
+            {
+              "predicate_id": "co_developer_records_1702_4",
+              "provision": "Colorado SB26-189, C.R.S. 6-1-1702(4)",
+              "state": "false",
+              "trace": {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "rule": "co_covered_admt",
+                        "state": "true"
+                      }
+                    ],
+                    "operator": "any",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "no",
+                    "expected": "yes",
+                    "fact": "role_provider",
+                    "fact_status": "resolved",
+                    "state": "false"
+                  }
+                ],
+                "operator": "all",
+                "state": "false"
+              }
+            },
+            {
+              "predicate_id": "co_deployer_records_1703",
+              "provision": "Colorado SB26-189, C.R.S. 6-1-1703",
+              "state": "true",
+              "trace": {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "rule": "co_covered_admt",
+                        "state": "true"
+                      }
+                    ],
+                    "operator": "any",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "role_deployer",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  }
+                ],
+                "operator": "all",
+                "state": "true"
+              }
+            },
+            {
+              "predicate_id": "co_notice_1704",
+              "provision": "Colorado SB26-189, C.R.S. 6-1-1704",
+              "state": "true",
+              "trace": {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "rule": "co_covered_admt",
+                        "state": "true"
+                      }
+                    ],
+                    "operator": "any",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "role_deployer",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  }
+                ],
+                "operator": "all",
+                "state": "true"
+              }
+            },
+            {
+              "predicate_id": "co_adverse_disclosure_1704",
+              "provision": "Colorado SB26-189, C.R.S. 6-1-1704",
+              "state": "true",
+              "trace": {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "rule": "co_covered_admt",
+                        "state": "true"
+                      }
+                    ],
+                    "operator": "any",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "role_deployer",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "co_adverse_outcome",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  }
+                ],
+                "operator": "all",
+                "state": "true"
+              }
+            },
+            {
+              "predicate_id": "co_consumer_rights_1705",
+              "provision": "Colorado SB26-189, C.R.S. 6-1-1705",
+              "state": "true",
+              "trace": {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "rule": "co_covered_admt",
+                        "state": "true"
+                      }
+                    ],
+                    "operator": "any",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "role_deployer",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "co_adverse_outcome",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  }
+                ],
+                "operator": "all",
+                "state": "true"
+              }
+            }
+          ],
+          "evidence_completeness": {
+            "absent_fact_count": 0,
+            "considered_fact_count": 12,
+            "contradictory_fact_count": 0,
+            "explicit_unknown_fact_count": 0,
+            "resolved_fact_count": 12
+          },
+          "indications": [
+            {
+              "applicability_note": "Check the rebuttable presumption and evidence under 4 CCR 904-6, Rules 6.2\u20136.3 from 2027-01-14. The Act and the rules have different effective dates.",
+              "applicable_from": "2027-01-01",
+              "classification": "covered_admt_candidate",
+              "predicate_id": "co_covered_admt",
+              "provision": "Colorado SB26-189, C.R.S. 6-1-1701 and 6-1-1708",
+              "satisfied_predicate_path": {
+                "children": [
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "co_processes_personal_data",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "co_computational_output",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "co_substantial_factor",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "co_consequential_domain",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "no",
+                    "expected": "no",
+                    "fact": "co_excluded_technology",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "no",
+                    "expected": "no",
+                    "fact": "co_other_law_exemption",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  }
+                ],
+                "operator": "all",
+                "state": "true"
+              }
+            }
+          ],
+          "jurisdiction": "co",
+          "matched_evidence": [
+            {
+              "fact_id": "co_computational_output",
+              "state": "yes",
+              "status": "resolved",
+              "values": [
+                {
+                  "jurisdiction": "co",
+                  "provenance": {
+                    "source_ref": "conformance-witness",
+                    "source_type": "user_attestation"
+                  },
+                  "state": "yes",
+                  "timestamp": "2026-08-12T12:00:00+00:00"
+                }
+              ]
+            },
+            {
+              "fact_id": "co_consequential_domain",
+              "state": "yes",
+              "status": "resolved",
+              "values": [
+                {
+                  "jurisdiction": "co",
+                  "provenance": {
+                    "source_ref": "conformance-witness",
+                    "source_type": "user_attestation"
+                  },
+                  "state": "yes",
+                  "timestamp": "2026-08-12T12:00:00+00:00"
+                }
+              ]
+            },
+            {
+              "fact_id": "co_consumer",
+              "state": "yes",
+              "status": "resolved",
+              "values": [
+                {
+                  "jurisdiction": "co",
+                  "provenance": {
+                    "source_ref": "conformance-witness",
+                    "source_type": "user_attestation"
+                  },
+                  "state": "yes",
+                  "timestamp": "2026-08-12T12:00:00+00:00"
+                }
+              ]
+            },
+            {
+              "fact_id": "co_doing_business",
+              "state": "yes",
+              "status": "resolved",
+              "values": [
+                {
+                  "jurisdiction": "co",
+                  "provenance": {
+                    "source_ref": "conformance-witness",
+                    "source_type": "user_attestation"
+                  },
+                  "state": "yes",
+                  "timestamp": "2026-08-12T12:00:00+00:00"
+                }
+              ]
+            },
+            {
+              "fact_id": "co_excluded_technology",
+              "state": "no",
+              "status": "resolved",
+              "values": [
+                {
+                  "jurisdiction": "co",
+                  "provenance": {
+                    "source_ref": "conformance-witness",
+                    "source_type": "user_attestation"
+                  },
+                  "state": "no",
+                  "timestamp": "2026-08-12T12:00:00+00:00"
+                }
+              ]
+            },
+            {
+              "fact_id": "co_other_law_exemption",
+              "state": "no",
+              "status": "resolved",
+              "values": [
+                {
+                  "jurisdiction": "co",
+                  "provenance": {
+                    "source_ref": "conformance-witness",
+                    "source_type": "user_attestation"
+                  },
+                  "state": "no",
+                  "timestamp": "2026-08-12T12:00:00+00:00"
+                }
+              ]
+            },
+            {
+              "fact_id": "co_processes_personal_data",
+              "state": "yes",
+              "status": "resolved",
+              "values": [
+                {
+                  "jurisdiction": "co",
+                  "provenance": {
+                    "source_ref": "conformance-witness",
+                    "source_type": "user_attestation"
+                  },
+                  "state": "yes",
+                  "timestamp": "2026-08-12T12:00:00+00:00"
+                }
+              ]
+            },
+            {
+              "fact_id": "co_substantial_factor",
+              "state": "yes",
+              "status": "resolved",
+              "values": [
+                {
+                  "jurisdiction": "co",
+                  "provenance": {
+                    "source_ref": "conformance-witness",
+                    "source_type": "user_attestation"
+                  },
+                  "state": "yes",
+                  "timestamp": "2026-08-12T12:00:00+00:00"
+                }
+              ]
+            },
+            {
+              "fact_id": "jurisdiction_in_scope",
+              "state": "yes",
+              "status": "resolved",
+              "values": [
+                {
+                  "jurisdiction": "co",
+                  "provenance": {
+                    "source_ref": "conformance-witness",
+                    "source_type": "user_attestation"
+                  },
+                  "state": "yes",
+                  "timestamp": "2026-08-12T12:00:00+00:00"
+                }
+              ]
+            }
+          ],
+          "model_version": "2026-12-25.1",
+          "obligations": [
+            {
+              "applicability_by_rule": {},
+              "applicability_note": null,
+              "applicable_from": "2027-01-01",
+              "evidence_path": [
+                {
+                  "fact_id": "co_computational_output",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_consequential_domain",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_excluded_technology",
+                  "state": "no",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "no",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_other_law_exemption",
+                  "state": "no",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "no",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_processes_personal_data",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_substantial_factor",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "role_deployer",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                }
+              ],
+              "name": "Retain deployer compliance records for at least three years",
+              "obligation_id": "co_deployer_records_1703",
+              "provision": "Colorado SB26-189, C.R.S. 6-1-1703",
+              "satisfied_predicate_path": {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "rule": "co_covered_admt",
+                        "state": "true"
+                      }
+                    ],
+                    "operator": "any",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "role_deployer",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  }
+                ],
+                "operator": "all",
+                "state": "true"
+              }
+            },
+            {
+              "applicability_by_rule": {},
+              "applicability_note": null,
+              "applicable_from": "2027-01-01",
+              "evidence_path": [
+                {
+                  "fact_id": "co_computational_output",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_consequential_domain",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_excluded_technology",
+                  "state": "no",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "no",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_other_law_exemption",
+                  "state": "no",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "no",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_processes_personal_data",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_substantial_factor",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "role_deployer",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                }
+              ],
+              "name": "Give clear, conspicuous notice with instructions before use. Check the prominent public notice option.",
+              "obligation_id": "co_notice_1704",
+              "provision": "Colorado SB26-189, C.R.S. 6-1-1704",
+              "satisfied_predicate_path": {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "rule": "co_covered_admt",
+                        "state": "true"
+                      }
+                    ],
+                    "operator": "any",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "role_deployer",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  }
+                ],
+                "operator": "all",
+                "state": "true"
+              }
+            },
+            {
+              "applicability_by_rule": {},
+              "applicability_note": null,
+              "applicable_from": "2027-01-01",
+              "evidence_path": [
+                {
+                  "fact_id": "co_adverse_outcome",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_computational_output",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_consequential_domain",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_excluded_technology",
+                  "state": "no",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "no",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_other_law_exemption",
+                  "state": "no",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "no",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_processes_personal_data",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_substantial_factor",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "role_deployer",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                }
+              ],
+              "name": "Disclose the adverse outcome, technology\u2019s role, request process and rights within 30 days after the decision",
+              "obligation_id": "co_adverse_disclosure_1704",
+              "provision": "Colorado SB26-189, C.R.S. 6-1-1704",
+              "satisfied_predicate_path": {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "rule": "co_covered_admt",
+                        "state": "true"
+                      }
+                    ],
+                    "operator": "any",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "role_deployer",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "co_adverse_outcome",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  }
+                ],
+                "operator": "all",
+                "state": "true"
+              }
+            },
+            {
+              "applicability_by_rule": {},
+              "applicability_note": null,
+              "applicable_from": "2027-01-01",
+              "evidence_path": [
+                {
+                  "fact_id": "co_adverse_outcome",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_computational_output",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_consequential_domain",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_excluded_technology",
+                  "state": "no",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "no",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_other_law_exemption",
+                  "state": "no",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "no",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_processes_personal_data",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_substantial_factor",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "role_deployer",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                }
+              ],
+              "name": "On request, give data access and correction instructions and offer meaningful human review and reconsideration to the extent commercially reasonable",
+              "obligation_id": "co_consumer_rights_1705",
+              "provision": "Colorado SB26-189, C.R.S. 6-1-1705",
+              "satisfied_predicate_path": {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "rule": "co_covered_admt",
+                        "state": "true"
+                      }
+                    ],
+                    "operator": "any",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "role_deployer",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "co_adverse_outcome",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  }
+                ],
+                "operator": "all",
+                "state": "true"
+              }
+            }
+          ],
+          "probability_calibration": {
+            "available": false,
+            "condition": "Representative labelled outcomes are required before a correctness probability can be calibrated."
+          },
+          "result_type": "indication",
+          "rule_resolution": "resolved",
+          "schema_version": "1.0",
+          "unresolved_predicates": []
+        }
+      },
+      "id": "co:edge:co_adverse_disclosure_1704:co_covered_admt",
+      "request": {
+        "facts": {
+          "co_adverse_outcome": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-witness",
+                  "source_type": "user_attestation"
+                },
+                "state": "yes",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          },
+          "co_computational_output": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-witness",
+                  "source_type": "user_attestation"
+                },
+                "state": "yes",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          },
+          "co_consequential_domain": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-witness",
+                  "source_type": "user_attestation"
+                },
+                "state": "yes",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          },
+          "co_consumer": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-witness",
+                  "source_type": "user_attestation"
+                },
+                "state": "yes",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          },
+          "co_doing_business": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-witness",
+                  "source_type": "user_attestation"
+                },
+                "state": "yes",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          },
+          "co_excluded_technology": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-witness",
+                  "source_type": "user_attestation"
+                },
+                "state": "no",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          },
+          "co_other_law_exemption": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-witness",
+                  "source_type": "user_attestation"
+                },
+                "state": "no",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          },
+          "co_processes_personal_data": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-witness",
+                  "source_type": "user_attestation"
+                },
+                "state": "yes",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          },
+          "co_substantial_factor": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-witness",
+                  "source_type": "user_attestation"
+                },
+                "state": "yes",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          },
+          "is_ai_system": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-default",
+                  "source_type": "user_attestation"
+                },
+                "state": "no",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          },
+          "jurisdiction_in_scope": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-witness",
+                  "source_type": "user_attestation"
+                },
+                "state": "yes",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          },
+          "role_deployer": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-witness",
+                  "source_type": "user_attestation"
+                },
+                "state": "yes",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          },
+          "role_provider": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-default",
+                  "source_type": "user_attestation"
+                },
+                "state": "no",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          }
+        },
+        "jurisdiction": "co",
+        "model_version": "2026-12-25.1"
+      }
+    },
+    {
+      "category": "obligation_edge",
+      "expected": {
+        "result": {
+          "decision_trace": [
+            {
+              "predicate_id": "co_scope",
+              "provision": "Colorado SB26-189, C.R.S. 6-1-1701",
+              "state": "true",
+              "trace": {
+                "children": [
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "jurisdiction_in_scope",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "co_consumer",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "co_doing_business",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  }
+                ],
+                "operator": "all",
+                "state": "true"
+              }
+            },
+            {
+              "predicate_id": "co_covered_admt",
+              "provision": "Colorado SB26-189, C.R.S. 6-1-1701 and 6-1-1708",
+              "state": "true",
+              "trace": {
+                "children": [
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "co_processes_personal_data",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "co_computational_output",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "co_substantial_factor",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "co_consequential_domain",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "no",
+                    "expected": "no",
+                    "fact": "co_excluded_technology",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "no",
+                    "expected": "no",
+                    "fact": "co_other_law_exemption",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  }
+                ],
+                "operator": "all",
+                "state": "true"
+              }
+            },
+            {
+              "predicate_id": "co_developer_docs_1702",
+              "provision": "Colorado SB26-189, C.R.S. 6-1-1702",
+              "state": "false",
+              "trace": {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "rule": "co_covered_admt",
+                        "state": "true"
+                      }
+                    ],
+                    "operator": "any",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "no",
+                    "expected": "yes",
+                    "fact": "role_provider",
+                    "fact_status": "resolved",
+                    "state": "false"
+                  }
+                ],
+                "operator": "all",
+                "state": "false"
+              }
+            },
+            {
+              "predicate_id": "co_developer_records_1702_4",
+              "provision": "Colorado SB26-189, C.R.S. 6-1-1702(4)",
+              "state": "false",
+              "trace": {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "rule": "co_covered_admt",
+                        "state": "true"
+                      }
+                    ],
+                    "operator": "any",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "no",
+                    "expected": "yes",
+                    "fact": "role_provider",
+                    "fact_status": "resolved",
+                    "state": "false"
+                  }
+                ],
+                "operator": "all",
+                "state": "false"
+              }
+            },
+            {
+              "predicate_id": "co_deployer_records_1703",
+              "provision": "Colorado SB26-189, C.R.S. 6-1-1703",
+              "state": "true",
+              "trace": {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "rule": "co_covered_admt",
+                        "state": "true"
+                      }
+                    ],
+                    "operator": "any",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "role_deployer",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  }
+                ],
+                "operator": "all",
+                "state": "true"
+              }
+            },
+            {
+              "predicate_id": "co_notice_1704",
+              "provision": "Colorado SB26-189, C.R.S. 6-1-1704",
+              "state": "true",
+              "trace": {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "rule": "co_covered_admt",
+                        "state": "true"
+                      }
+                    ],
+                    "operator": "any",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "role_deployer",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  }
+                ],
+                "operator": "all",
+                "state": "true"
+              }
+            },
+            {
+              "predicate_id": "co_adverse_disclosure_1704",
+              "provision": "Colorado SB26-189, C.R.S. 6-1-1704",
+              "state": "true",
+              "trace": {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "rule": "co_covered_admt",
+                        "state": "true"
+                      }
+                    ],
+                    "operator": "any",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "role_deployer",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "co_adverse_outcome",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  }
+                ],
+                "operator": "all",
+                "state": "true"
+              }
+            },
+            {
+              "predicate_id": "co_consumer_rights_1705",
+              "provision": "Colorado SB26-189, C.R.S. 6-1-1705",
+              "state": "true",
+              "trace": {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "rule": "co_covered_admt",
+                        "state": "true"
+                      }
+                    ],
+                    "operator": "any",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "role_deployer",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "co_adverse_outcome",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  }
+                ],
+                "operator": "all",
+                "state": "true"
+              }
+            }
+          ],
+          "evidence_completeness": {
+            "absent_fact_count": 0,
+            "considered_fact_count": 12,
+            "contradictory_fact_count": 0,
+            "explicit_unknown_fact_count": 0,
+            "resolved_fact_count": 12
+          },
+          "indications": [
+            {
+              "applicability_note": "Check the rebuttable presumption and evidence under 4 CCR 904-6, Rules 6.2\u20136.3 from 2027-01-14. The Act and the rules have different effective dates.",
+              "applicable_from": "2027-01-01",
+              "classification": "covered_admt_candidate",
+              "predicate_id": "co_covered_admt",
+              "provision": "Colorado SB26-189, C.R.S. 6-1-1701 and 6-1-1708",
+              "satisfied_predicate_path": {
+                "children": [
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "co_processes_personal_data",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "co_computational_output",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "co_substantial_factor",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "co_consequential_domain",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "no",
+                    "expected": "no",
+                    "fact": "co_excluded_technology",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "no",
+                    "expected": "no",
+                    "fact": "co_other_law_exemption",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  }
+                ],
+                "operator": "all",
+                "state": "true"
+              }
+            }
+          ],
+          "jurisdiction": "co",
+          "matched_evidence": [
+            {
+              "fact_id": "co_computational_output",
+              "state": "yes",
+              "status": "resolved",
+              "values": [
+                {
+                  "jurisdiction": "co",
+                  "provenance": {
+                    "source_ref": "conformance-witness",
+                    "source_type": "user_attestation"
+                  },
+                  "state": "yes",
+                  "timestamp": "2026-08-12T12:00:00+00:00"
+                }
+              ]
+            },
+            {
+              "fact_id": "co_consequential_domain",
+              "state": "yes",
+              "status": "resolved",
+              "values": [
+                {
+                  "jurisdiction": "co",
+                  "provenance": {
+                    "source_ref": "conformance-witness",
+                    "source_type": "user_attestation"
+                  },
+                  "state": "yes",
+                  "timestamp": "2026-08-12T12:00:00+00:00"
+                }
+              ]
+            },
+            {
+              "fact_id": "co_consumer",
+              "state": "yes",
+              "status": "resolved",
+              "values": [
+                {
+                  "jurisdiction": "co",
+                  "provenance": {
+                    "source_ref": "conformance-witness",
+                    "source_type": "user_attestation"
+                  },
+                  "state": "yes",
+                  "timestamp": "2026-08-12T12:00:00+00:00"
+                }
+              ]
+            },
+            {
+              "fact_id": "co_doing_business",
+              "state": "yes",
+              "status": "resolved",
+              "values": [
+                {
+                  "jurisdiction": "co",
+                  "provenance": {
+                    "source_ref": "conformance-witness",
+                    "source_type": "user_attestation"
+                  },
+                  "state": "yes",
+                  "timestamp": "2026-08-12T12:00:00+00:00"
+                }
+              ]
+            },
+            {
+              "fact_id": "co_excluded_technology",
+              "state": "no",
+              "status": "resolved",
+              "values": [
+                {
+                  "jurisdiction": "co",
+                  "provenance": {
+                    "source_ref": "conformance-witness",
+                    "source_type": "user_attestation"
+                  },
+                  "state": "no",
+                  "timestamp": "2026-08-12T12:00:00+00:00"
+                }
+              ]
+            },
+            {
+              "fact_id": "co_other_law_exemption",
+              "state": "no",
+              "status": "resolved",
+              "values": [
+                {
+                  "jurisdiction": "co",
+                  "provenance": {
+                    "source_ref": "conformance-witness",
+                    "source_type": "user_attestation"
+                  },
+                  "state": "no",
+                  "timestamp": "2026-08-12T12:00:00+00:00"
+                }
+              ]
+            },
+            {
+              "fact_id": "co_processes_personal_data",
+              "state": "yes",
+              "status": "resolved",
+              "values": [
+                {
+                  "jurisdiction": "co",
+                  "provenance": {
+                    "source_ref": "conformance-witness",
+                    "source_type": "user_attestation"
+                  },
+                  "state": "yes",
+                  "timestamp": "2026-08-12T12:00:00+00:00"
+                }
+              ]
+            },
+            {
+              "fact_id": "co_substantial_factor",
+              "state": "yes",
+              "status": "resolved",
+              "values": [
+                {
+                  "jurisdiction": "co",
+                  "provenance": {
+                    "source_ref": "conformance-witness",
+                    "source_type": "user_attestation"
+                  },
+                  "state": "yes",
+                  "timestamp": "2026-08-12T12:00:00+00:00"
+                }
+              ]
+            },
+            {
+              "fact_id": "jurisdiction_in_scope",
+              "state": "yes",
+              "status": "resolved",
+              "values": [
+                {
+                  "jurisdiction": "co",
+                  "provenance": {
+                    "source_ref": "conformance-witness",
+                    "source_type": "user_attestation"
+                  },
+                  "state": "yes",
+                  "timestamp": "2026-08-12T12:00:00+00:00"
+                }
+              ]
+            }
+          ],
+          "model_version": "2026-12-25.1",
+          "obligations": [
+            {
+              "applicability_by_rule": {},
+              "applicability_note": null,
+              "applicable_from": "2027-01-01",
+              "evidence_path": [
+                {
+                  "fact_id": "co_computational_output",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_consequential_domain",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_excluded_technology",
+                  "state": "no",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "no",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_other_law_exemption",
+                  "state": "no",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "no",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_processes_personal_data",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_substantial_factor",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "role_deployer",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                }
+              ],
+              "name": "Retain deployer compliance records for at least three years",
+              "obligation_id": "co_deployer_records_1703",
+              "provision": "Colorado SB26-189, C.R.S. 6-1-1703",
+              "satisfied_predicate_path": {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "rule": "co_covered_admt",
+                        "state": "true"
+                      }
+                    ],
+                    "operator": "any",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "role_deployer",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  }
+                ],
+                "operator": "all",
+                "state": "true"
+              }
+            },
+            {
+              "applicability_by_rule": {},
+              "applicability_note": null,
+              "applicable_from": "2027-01-01",
+              "evidence_path": [
+                {
+                  "fact_id": "co_computational_output",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_consequential_domain",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_excluded_technology",
+                  "state": "no",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "no",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_other_law_exemption",
+                  "state": "no",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "no",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_processes_personal_data",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_substantial_factor",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "role_deployer",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                }
+              ],
+              "name": "Give clear, conspicuous notice with instructions before use. Check the prominent public notice option.",
+              "obligation_id": "co_notice_1704",
+              "provision": "Colorado SB26-189, C.R.S. 6-1-1704",
+              "satisfied_predicate_path": {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "rule": "co_covered_admt",
+                        "state": "true"
+                      }
+                    ],
+                    "operator": "any",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "role_deployer",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  }
+                ],
+                "operator": "all",
+                "state": "true"
+              }
+            },
+            {
+              "applicability_by_rule": {},
+              "applicability_note": null,
+              "applicable_from": "2027-01-01",
+              "evidence_path": [
+                {
+                  "fact_id": "co_adverse_outcome",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_computational_output",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_consequential_domain",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_excluded_technology",
+                  "state": "no",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "no",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_other_law_exemption",
+                  "state": "no",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "no",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_processes_personal_data",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_substantial_factor",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "role_deployer",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                }
+              ],
+              "name": "Disclose the adverse outcome, technology\u2019s role, request process and rights within 30 days after the decision",
+              "obligation_id": "co_adverse_disclosure_1704",
+              "provision": "Colorado SB26-189, C.R.S. 6-1-1704",
+              "satisfied_predicate_path": {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "rule": "co_covered_admt",
+                        "state": "true"
+                      }
+                    ],
+                    "operator": "any",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "role_deployer",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "co_adverse_outcome",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  }
+                ],
+                "operator": "all",
+                "state": "true"
+              }
+            },
+            {
+              "applicability_by_rule": {},
+              "applicability_note": null,
+              "applicable_from": "2027-01-01",
+              "evidence_path": [
+                {
+                  "fact_id": "co_adverse_outcome",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_computational_output",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_consequential_domain",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_excluded_technology",
+                  "state": "no",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "no",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_other_law_exemption",
+                  "state": "no",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "no",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_processes_personal_data",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "co_substantial_factor",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                },
+                {
+                  "fact_id": "role_deployer",
+                  "state": "yes",
+                  "status": "resolved",
+                  "values": [
+                    {
+                      "jurisdiction": "co",
+                      "provenance": {
+                        "source_ref": "conformance-witness",
+                        "source_type": "user_attestation"
+                      },
+                      "state": "yes",
+                      "timestamp": "2026-08-12T12:00:00+00:00"
+                    }
+                  ]
+                }
+              ],
+              "name": "On request, give data access and correction instructions and offer meaningful human review and reconsideration to the extent commercially reasonable",
+              "obligation_id": "co_consumer_rights_1705",
+              "provision": "Colorado SB26-189, C.R.S. 6-1-1705",
+              "satisfied_predicate_path": {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "rule": "co_covered_admt",
+                        "state": "true"
+                      }
+                    ],
+                    "operator": "any",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "role_deployer",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  },
+                  {
+                    "actual": "yes",
+                    "expected": "yes",
+                    "fact": "co_adverse_outcome",
+                    "fact_status": "resolved",
+                    "state": "true"
+                  }
+                ],
+                "operator": "all",
+                "state": "true"
+              }
+            }
+          ],
+          "probability_calibration": {
+            "available": false,
+            "condition": "Representative labelled outcomes are required before a correctness probability can be calibrated."
+          },
+          "result_type": "indication",
+          "rule_resolution": "resolved",
+          "schema_version": "1.0",
+          "unresolved_predicates": []
+        }
+      },
+      "id": "co:edge:co_consumer_rights_1705:co_covered_admt",
+      "request": {
+        "facts": {
+          "co_adverse_outcome": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-witness",
+                  "source_type": "user_attestation"
+                },
+                "state": "yes",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          },
+          "co_computational_output": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-witness",
+                  "source_type": "user_attestation"
+                },
+                "state": "yes",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          },
+          "co_consequential_domain": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-witness",
+                  "source_type": "user_attestation"
+                },
+                "state": "yes",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          },
+          "co_consumer": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-witness",
+                  "source_type": "user_attestation"
+                },
+                "state": "yes",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          },
+          "co_doing_business": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-witness",
+                  "source_type": "user_attestation"
+                },
+                "state": "yes",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          },
+          "co_excluded_technology": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-witness",
+                  "source_type": "user_attestation"
+                },
+                "state": "no",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          },
+          "co_other_law_exemption": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-witness",
+                  "source_type": "user_attestation"
+                },
+                "state": "no",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          },
+          "co_processes_personal_data": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-witness",
+                  "source_type": "user_attestation"
+                },
+                "state": "yes",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          },
+          "co_substantial_factor": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-witness",
+                  "source_type": "user_attestation"
+                },
+                "state": "yes",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          },
+          "is_ai_system": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-default",
+                  "source_type": "user_attestation"
+                },
+                "state": "no",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          },
+          "jurisdiction_in_scope": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-witness",
+                  "source_type": "user_attestation"
+                },
+                "state": "yes",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          },
+          "role_deployer": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-witness",
+                  "source_type": "user_attestation"
+                },
+                "state": "yes",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          },
+          "role_provider": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-default",
+                  "source_type": "user_attestation"
+                },
+                "state": "no",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          }
+        },
+        "jurisdiction": "co",
+        "model_version": "2026-12-25.1"
+      }
+    },
+    {
+      "category": "invalid",
+      "expected": {
+        "error": "DecisionInputError"
+      },
+      "id": "co:invalid_state",
+      "request": {
+        "facts": {
+          "jurisdiction_in_scope": {
+            "values": [
+              {
+                "jurisdiction": "co",
+                "provenance": {
+                  "source_ref": "conformance-invalid",
+                  "source_type": "user_attestation"
+                },
+                "state": "perhaps",
+                "timestamp": "2026-08-12T12:00:00+00:00"
+              }
+            ]
+          }
+        },
+        "jurisdiction": "co",
+        "model_version": "2026-12-25.1"
+      }
+    }
+  ]
+}

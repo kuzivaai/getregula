@@ -77,7 +77,7 @@
   function saveProgress() {
     try {
       sessionStorage.setItem(STORAGE_KEY, JSON.stringify({
-        version: 4, legacyAnswers, currentQuestion, activeJurisdiction, code: encodeAnswers(),
+        version: 5, legacyAnswers, currentQuestion, activeJurisdiction, code: encodeAnswers(),
       }));
     } catch (_) { forgetProgress(); }
   }
@@ -87,16 +87,16 @@
       const data = JSON.parse(sessionStorage.getItem(STORAGE_KEY));
       if (!data) return;
       const region = data.activeJurisdiction;
-      if (data.version !== 4 || !Object.hasOwn(config.questions, region) ||
+      if (![4, 5].includes(data.version) || !Object.hasOwn(config.questions, region) ||
           !Number.isInteger(data.currentQuestion) || data.currentQuestion < 0 ||
           data.currentQuestion >= questionsFor(region).length ||
-          typeof data.code !== "string" || !data.code.startsWith("4")) return forgetProgress();
+          typeof data.code !== "string" || !data.code.startsWith(String(data.version))) return forgetProgress();
       const saved = window.RegulaDecisionAdapters.decodeAnswers(region, data.code, questionsFor(region));
       if (!saved) return forgetProgress();
       if (requested && requested !== region) return;
       selectJurisdiction(region);
       currentQuestion = data.currentQuestion;
-      legacyAnswers = data.legacyAnswers === true;
+      legacyAnswers = data.version < 5 || data.legacyAnswers === true;
       answers = saved;
       startAssessment();
       return true;
@@ -196,10 +196,11 @@
     const position = currentQuestion + 1 - (optional ? decision.length : 0);
     const questions = activeQuestions();
     const count = indices.filter(index => answers[questions[index].id]).length;
-    const pct = Math.round(100 * count / indices.length);
+    const pct = edit?.specific ? (answers[edit.specific.id] ? 100 : 0)
+      : Math.round(100 * count / indices.length);
     const copy = config.copy;
-    const progress = (optional ? copy.optionalProgress : copy.progress)(position, indices.length);
-    const done = copy.completed(count, indices.length);
+    const progress = edit?.specific ? edit.specific.title : (optional ? copy.optionalProgress : copy.progress)(position, indices.length);
+    const done = edit?.specific ? edit.specific.article : copy.completed(count, indices.length);
     byId("progressBar").style.width = pct + "%";
     byId("progressPct").textContent = done;
     byId("progressText").textContent = progress;
@@ -229,7 +230,7 @@
     const questions = activeQuestions();
     const order = activeDisplayOrder();
     const decisions = decisionCount(activeJurisdiction);
-    const question = questions[order[currentQuestion]];
+    const question = edit?.specific || questions[order[currentQuestion]];
     const existing = answers[question.id] || null;
     const role = question.id === "co_role";
     const isReadiness = currentQuestion >= decisions;
@@ -241,7 +242,7 @@
     const region = byId("jur-" + activeJurisdiction).textContent;
 
     let banner = "";
-    if (isReadiness && position === 1) {
+    if (!edit?.specific && isReadiness && position === 1) {
       banner = '<div class="q-banner" role="note">' +
         "<strong>" + escapeHtml(copy.readiness.title) + "</strong> " +
         escapeHtml(copy.readiness.body) + "</div>";
@@ -321,7 +322,7 @@
   function answer(value, button) {
     const questions = activeQuestions();
     const order = activeDisplayOrder();
-    const question = questions[order[currentQuestion]];
+    const question = edit?.specific || questions[order[currentQuestion]];
     answers[question.id] = value;
 
     button.parentElement.querySelectorAll(".ans-btn").forEach(other => {
@@ -392,9 +393,13 @@
   function editQuestion(id) {
     const questions = activeQuestions();
     const position = activeDisplayOrder().findIndex(i => questions[i].id === id);
-    if (position < 0 || !byId("resultsSection").classList.contains("active")) return;
-    edit = { original: { ...answers }, previous: currentQuestion };
-    currentQuestion = position;
+    if (!byId("resultsSection").classList.contains("active")) return;
+    const specific = window.RegulaReview.specificQuestions(activeJurisdiction, document.documentElement.lang)
+      .find(q => q.id === id);
+    if (position < 0 && !specific) return;
+    edit = { original: { ...answers }, previous: currentQuestion, specific };
+    // The ordinary form cursor is also the position stored in a draft.
+    if (position >= 0) currentQuestion = position;
     startAssessment();
   }
 
@@ -632,7 +637,7 @@
       // A shared link may be the initial URL, before the scanner has
       // initialised its state. Only clear an editor we are actually leaving.
       if (byId("scannerSection").style.display === "block") window.resetScanner();
-      const decoded = link.code && (link.legacy || link.code.startsWith("4")) &&
+      const decoded = link.code && (link.legacy || /^[45]/.test(link.code)) &&
         window.RegulaDecisionAdapters.decodeAnswers(link.region, link.code, questionsFor(link.region));
       clearResult();
       legacyAnswers = false;
@@ -648,7 +653,7 @@
       if (decoded) {
         selectJurisdiction(link.region);
         answers = decoded;
-        legacyAnswers = link.legacy;
+        legacyAnswers = link.legacy || !link.code.startsWith("5");
         showResults();
       } else {
         byId("linkStatus").focus();

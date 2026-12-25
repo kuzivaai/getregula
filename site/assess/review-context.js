@@ -10,12 +10,14 @@
     ],
     kr: [
       ["AI Basic Act · Art. 31 (한국어)", "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1031810723"],
+      ["AI Basic Act · Art. 32 (한국어)", "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1031810739"],
+      ["AI Basic Act · Art. 33 (한국어)", "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1034285075"],
       ["Decree · Art. 24 (한국어)", "https://www.law.go.kr/lsLinkCommonInfo.do?lspttninfSeq=198077"],
       ["Decree · Art. 23 (한국어)", "https://www.law.go.kr/lsLinkCommonInfo.do?lspttninfSeq=198075"],
     ],
     co: [
       ["SB26-189 · §§ 6-1-1701–1705", "https://www.leg.colorado.gov/bill_files/116489/download"],
-      ["4 CCR 904-6 · 1.3, 4.2", "https://coag.gov/app/uploads/2026/12/AdoptedRules02026-00360.pdf"],
+      ["4 CCR 904-6 · 1.3, 4.2, 6.2–6.3", "https://coag.gov/app/uploads/2026/12/AdoptedRules02026-00360.pdf"],
       ["Colorado · 2026-00360", "https://www.sos.state.co.us/CCR/eDocketDetails.do?trackingNum=2026-00360"],
       ["Colorado AG", "https://coag.gov/ai/"],
     ],
@@ -33,9 +35,9 @@
       "Confira o texto coreano da Lei 21311 (2026-07-21) e do Decreto 36580 (2026-08-20). São datas das versões. Aviso e marcação no artigo 31 têm condições distintas. Confira métodos e exceções do artigo 23 com especialista local.",
     ],
     co: [
-      "SB26-189 duties start 2027-01-01. The model predates the final rules filed 2026-12-09. The state docket lists 2027-01-14 as the rule effective date (rule 1.3). Check multi-party documentation and downstream access under rule 4.2 separately.",
-      "Pflichten nach SB26-189 ab 2027-01-01. Das Modell ist älter als die am 2026-12-09 eingereichten endgültigen Regeln. Das amtliche Register nennt 2027-01-14 als Geltungsbeginn der Regeln (Regel 1.3). Dokumentation und Weitergabe in Lieferketten gemäß Regel 4.2 gesondert prüfen.",
-      "Deveres da SB26-189 a partir de 2027-01-01. O modelo antecede as regras finais protocoladas em 2026-12-09. O registro oficial indica vigência das regras em 2027-01-14 (regra 1.3). Verifique documentação e acesso na cadeia de fornecedores pela regra 4.2.",
+      "SB26-189 duties start 2027-01-01. The adopted rules take effect 2027-01-14. Check the rebuttable presumption of material influence under rules 6.2–6.3 and supply chain records under rule 4.2 separately. This check covers selected duties.",
+      "Pflichten nach SB26-189 ab 2027-01-01. Die beschlossenen Regeln gelten ab 2027-01-14. Widerlegbare Vermutung eines wesentlichen Einflusses nach Regeln 6.2–6.3 und Lieferkettendokumentation nach Regel 4.2 gesondert prüfen. Erfasst sind ausgewählte Pflichten.",
+      "Deveres da SB26-189 a partir de 2027-01-01. As regras adotadas entram em vigor em 2027-01-14. Verifique separadamente a presunção relativa de influência relevante das regras 6.2–6.3 e os registros da cadeia de fornecedores da regra 4.2. A análise cobre deveres selecionados.",
     ],
   };
 
@@ -56,9 +58,9 @@
       "Confira uma entrada e saída fictícias com a engenharia. Separe ferramentas de desenvolvimento das funções entregues e peça revisão especializada da definição legal.",
     ],
     practice: [
-      "Check a possible prohibited practice before use. Ask a qualified reviewer to compare the scoring or emotion feature, affected people and consequences with Article 5 and its narrow exceptions. Bring a fictional example.",
-      "Vor dem Einsatz ein mögliches Verbot prüfen. Lassen Sie Bewertung oder Emotionserkennung, Betroffene und Folgen anhand eines Testfalls rechtlich mit Artikel 5 und seinen engen Ausnahmen abgleichen.",
-      "Confira uma possível proibição antes do uso. Leve um caso fictício de pontuação ou reconhecimento de emoções a um especialista para comparar pessoas afetadas e consequências com o artigo 5.º e suas exceções.",
+      "Check a possible prohibited practice before use. Review the image sources, consequences of scoring or purpose of emotion inference with a qualified reviewer under Article 5. Confirm each condition and any narrow exception.",
+      "Vor dem Einsatz ein mögliches Verbot prüfen. Klären Sie Bildquellen, Folgen der Bewertung oder Zweck der Emotionserkennung nach Artikel 5. Lassen Sie Voraussetzungen und enge Ausnahmen rechtlich prüfen.",
+      "Confira uma possível proibição antes do uso. Revise fontes de imagens, consequências da pontuação ou finalidade da inferência de emoções com um especialista. Confira cada condição e exceção restrita do artigo 5.º.",
     ],
     domain: [
       "Map the exact decision to Annex III. Ask the decision owner to trace a fictional case, such as ranking job applicants. A sector alone is insufficient. Have counsel check profiling, significant risk and Article 6(3) before relying on any exception.",
@@ -105,6 +107,36 @@
       "Verfolgen Sie einen Testfall mit der verantwortlichen Person. Hat ein erhebliches Ergebnis aus personenbezogenen Daten die erfasste Entscheidung beeinflusst? Ausnahmen, Rollen und Hinweise nach §§ 6-1-1701–1705 und den endgültigen Regeln vor Ort prüfen.",
       "Simule uma decisão com o responsável. O resultado baseado em dados pessoais teve efeito relevante na decisão abrangida? Confira exclusões, funções e avisos pelos §§ 6-1-1701–1705 e regras finais com assessoria do Colorado.",
     ],
+    documentation: [
+      "Before relying on Article 6(3), document why this Annex III use qualifies for an exception under Article 6(4) before market placement or use. Check profiling and significant risk again.",
+      "Bevor Sie Artikel 6 Absatz 3 anwenden, prüfen Sie Profiling und erhebliches Risiko erneut. Dokumentieren Sie die Ausnahme für diesen Einsatz aus Anhang III vor Inverkehrbringen oder Inbetriebnahme nach Artikel 6 Absatz 4.",
+      "Antes de usar a exceção do artigo 6.º, n.º 3, confira perfilamento e risco significativo. Documente a avaliação deste uso do anexo III antes de colocar no mercado ou em serviço, conforme o n.º 4.",
+    ],
+    faces: [
+      "Check Article 5(1)(e) before collecting more images. Verify the sources, whether collection is untargeted and how images enter the recognition database. Seek legal review before continuing this use.",
+      "Vor weiteren Sammlungen Artikel 5 Absatz 1 Buchstabe e prüfen. Klären Sie Quellen, ungezielte Sammlung und Aufnahme in die Gesichtserkennungsdatenbank. Lassen Sie diesen Einsatz vor Fortsetzung rechtlich prüfen.",
+      "Confira o artigo 5.º, n.º 1, alínea e antes de coletar mais imagens. Verifique as fontes, se a coleta é indiscriminada e como as imagens entram na base de reconhecimento. Peça análise jurídica antes de continuar o uso.",
+    ],
+    product: [
+      "Check the product legislation and mandatory third-party assessment with the conformity lead. Article 6(1) can cover the product itself or its safety component. Check Section B limits separately.",
+      "Prüfen Sie Produktrecht und vorgeschriebene Drittprüfung mit der Konformitätsstelle. Artikel 6 Absatz 1 kann das Produkt selbst oder sein Sicherheitsbauteil erfassen. Grenzen von Abschnitt B gesondert prüfen.",
+      "Confira a legislação do produto e a avaliação obrigatória por terceiros. O artigo 6.º, n.º 1 pode abranger o próprio produto ou seu componente de segurança. Verifique os limites da seção B.",
+    ],
+    output: [
+      "Trace one fictional output to its audience. Check provider marking and deployer disclosure separately under Article 50(2)–(4). Verify the exceptions for that specific use.",
+      "Verfolgen Sie eine Testausgabe bis zum Publikum. Kennzeichnung durch Anbieter und Offenlegung durch Betreiber nach Artikel 50 Absätze 2–4 sowie Ausnahmen getrennt prüfen.",
+      "Acompanhe uma saída fictícia até seu público. Verifique em separado marcação pelo fornecedor, divulgação por quem usa o sistema e exceções do artigo 50.º, n.º 2–4.",
+    ],
+    safety: [
+      "Check training compute, frontier technology and widespread risk together with engineering under Decree Article 24. Review Article 32 safety and filing duties even before a service is offered.",
+      "Prüfen Sie Trainingsaufwand, Spitzentechnologie und weitreichendes Risiko zusammen nach Artikel 24 der Verordnung. Sicherheits- und Vorlagepflichten nach Artikel 32 auch vor einem Angebot prüfen.",
+      "Confira em conjunto computação de treino, tecnologia de ponta e risco amplo pelo artigo 24 do Decreto. Analise segurança e envio de documentos do artigo 32 mesmo antes de oferecer um serviço.",
+    ],
+    consumer: [
+      "Check the person’s connection to Colorado, including employment and job applications, under § 6-1-1701(4). Confirm which decision and person the assessment concerns.",
+      "Prüfen Sie den Bezug der Person zu Colorado einschließlich Beschäftigung und Bewerbungen nach § 6-1-1701(4). Klären Sie Person und Entscheidung.",
+      "Confira o vínculo da pessoa com o Colorado, incluindo emprego e candidatura, pelo § 6-1-1701(4). Confirme a pessoa e a decisão analisadas.",
+    ],
     records: [
       "Ask the supplier for its documentation and a record of what reaches downstream users. Rule 4.2 matters when covered technology is integrated and offered onward.",
       "Fordern Sie Unterlagen des Lieferanten und Weitergabenachweise an. Regel 4.2 betrifft die Integration und Weitergabe erfasster Technik.",
@@ -112,50 +144,233 @@
     ],
   };
 
+  // Optional checks are editable from the report. Missing answers stay absent.
+  // Their IDs, independent of translation and group order, are the model facts.
+  const TOPICS = {
+    eu: [
+      ["Art. 5(1)(e)", ["Facial image collection", "Sammlung von Gesichtsbildern", "Coleta de imagens faciais"],
+        ["Check how images enter the database. One-to-one login alone is different.",
+         "Prüfen Sie die Bildquellen. Eine reine Identitätsprüfung beim Login ist ein anderer Vorgang.",
+         "Confira como as imagens entram na base. Apenas verificar a identidade no login é outro processo."], {
+          eu_facial_database: [
+            "Does the system create or expand a facial recognition database?",
+            "Erstellt oder erweitert das System eine Datenbank zur Gesichtserkennung?",
+            "O sistema cria ou amplia uma base de reconhecimento facial?"],
+          eu_untargeted_scraping: [
+            "Does it do so by indiscriminately scraping facial images from the internet or CCTV footage?",
+            "Sammelt es dazu ungezielt Gesichtsbilder aus dem Internet oder aus Videoüberwachung?",
+            "Para isso, coleta indiscriminadamente imagens faciais da internet ou de câmeras de vigilância?"],
+        }],
+      ["Art. 5(1)(c)", ["Social scoring", "Soziale Bewertung", "Pontuação social"],
+        ["Also answer the main question on social evaluation over time. Trace the score to its consequences.",
+         "Beantworten Sie auch die Hauptfrage zur sozialen Bewertung über einen Zeitraum. Prüfen Sie die Folgen der Bewertung.",
+         "Responda também à pergunta principal sobre avaliação social ao longo do tempo. Confira as consequências da nota."], {
+          eu_social_detriment_unrelated_or_unjustified: [
+            "Does the score lead to worse treatment in an unrelated context, or treatment unjustified or disproportionate to the behaviour or its gravity?",
+            "Führt der Wert in einem sachfremden Zusammenhang zu Nachteilen oder sind diese angesichts des Verhaltens oder seiner Schwere ungerechtfertigt oder unverhältnismäßig?",
+            "A nota causa tratamento desfavorável em contexto sem relação com a coleta ou tratamento injustificado ou desproporcional à conduta ou à sua gravidade?"],
+        }],
+      ["Art. 5(1)(f)", ["Emotions at work or school", "Emotionen bei Arbeit oder Bildung", "Emoções no trabalho ou na escola"],
+        ["Check the intended purpose and actual use. A productivity target alone does not establish the exception.",
+         "Prüfen Sie Zweck und Einsatz. Ein Produktivitätsziel allein begründet keine Ausnahme.",
+         "Confira a finalidade e o uso real. Uma meta de produtividade por si só não justifica a exceção."], {
+          eu_emotion_medical_or_safety_reason: [
+            "Is this emotion inference intended for medical or safety reasons?",
+            "Ist diese Emotionserkennung für medizinische oder Sicherheitszwecke bestimmt?",
+            "A inferência de emoções se destina a fins médicos ou de segurança?"],
+        }],
+      ["Art. 6(1)", ["Regulated products", "Regulierte Produkte", "Produtos regulados"],
+        ["Check the product law in Annex I and the required conformity procedure. Section B has limited application under Article 2(2).",
+         "Prüfen Sie Produktrecht in Anhang I und vorgeschriebenes Konformitätsverfahren. Für Abschnitt B gilt Artikel 2 Absatz 2.",
+         "Confira a legislação do anexo I e o procedimento obrigatório de conformidade. A seção B tem aplicação limitada pelo artigo 2.º, n.º 2."], {
+          eu_annex_i_section_a_product: [
+            "Does Annex I section A legislation cover the product, for example as a medical device?",
+            "Fällt das Produkt etwa als Medizinprodukt unter eine Vorschrift in Anhang I Abschnitt A?",
+            "Uma norma do anexo I, seção A, abrange o produto, por exemplo como dispositivo médico?"],
+          eu_annex_i_section_b_product: [
+            "Does Annex I section B legislation cover the product, for example as a motor vehicle?",
+            "Fällt das Produkt etwa als Kraftfahrzeug unter eine Vorschrift in Anhang I Abschnitt B?",
+            "Uma norma do anexo I, seção B, abrange o produto, por exemplo como veículo automotor?"],
+          eu_itself_product: [
+            "Is the AI system itself the regulated product?",
+            "Ist das KI-System selbst das regulierte Produkt?",
+            "O próprio sistema de IA é o produto regulado?"],
+          eu_safety_component: [
+            "Is this a safety component, including where AI failure would endanger health and safety?",
+            "Ist die KI ein Sicherheitsbauteil, auch weil ein Ausfall Gesundheit und Sicherheit gefährden würde?",
+            "A IA é um componente de segurança, inclusive se uma falha colocar saúde e segurança em risco?"],
+          eu_third_party_assessment_required: [
+            "Does the law require third-party conformity assessment before sale or use, beyond checks solely unrelated to health and safety?",
+            "Ist vor Inverkehrbringen oder Inbetriebnahme eine Konformitätsbewertung durch Dritte nötig, die auch Gesundheit oder Sicherheit betrifft?",
+            "Antes da colocação no mercado ou em serviço, a lei exige avaliação de conformidade por terceiros que também trate de saúde ou segurança?"],
+        }],
+      ["Art. 50(1)", ["Chatbots and direct interaction", "Chatbots und direkte Interaktion", "Chatbots e interação direta"],
+        ["For providers. Check the first interaction in context. A public crime reporting tool can still require notice.",
+         "Für Anbieter. Prüfen Sie den ersten Kontakt im Kontext. Bei öffentlichen Meldewegen für Straftaten kann die Hinweispflicht bestehen bleiben.",
+         "Para fornecedores. Confira o primeiro contato em contexto. Canais públicos de denúncia de crimes ainda podem exigir aviso."], {
+          eu_direct_interaction: [
+            "Is the AI system designed to interact directly with people?",
+            "Soll das KI-System direkt mit Menschen interagieren?",
+            "O sistema de IA foi concebido para interagir diretamente com pessoas?"],
+          eu_interaction_obvious: [
+            "Would a reasonably informed, observant and careful person clearly recognise they are interacting with AI here?",
+            "Wäre es hier für eine angemessen informierte, aufmerksame und verständige Person offensichtlich, dass sie mit KI interagiert?",
+            "Seria óbvio para uma pessoa razoavelmente informada, atenta e prudente que está interagindo com IA nesse contexto?"],
+          eu_50_1_criminal_law_exception: [
+            "Does the law authorise this system to detect, prevent, investigate or prosecute crimes with appropriate safeguards for others?",
+            "Ist das System mit angemessenem Schutz Dritter gesetzlich zur Erkennung, Verhütung, Aufklärung oder Verfolgung von Straftaten zugelassen?",
+            "A lei autoriza o sistema a detectar, prevenir, investigar ou processar crimes com garantias adequadas para terceiros?"],
+          eu_50_1_public_crime_reporting: [
+            "Is the system available to the public to report crimes?",
+            "Kann die Öffentlichkeit damit Straftaten melden?",
+            "O público pode usar o sistema para denunciar crimes?"],
+        }],
+      ["Art. 50(2)", ["Synthetic content marking", "Kennzeichnung synthetischer Inhalte", "Marcação de conteúdo sintético"],
+        ["For providers. Check each feature separately. Either editing exception may apply to the relevant output.",
+         "Für Anbieter. Prüfen Sie jede Funktion einzeln. Jede der beiden Ausnahmen zur Bearbeitung kann eigenständig greifen.",
+         "Para fornecedores. Avalie cada função em separado. Cada exceção de edição pode se aplicar por si só."], {
+          eu_generates_synthetic_content: [
+            "Does it generate synthetic audio, images, video or text?",
+            "Erzeugt es synthetische Audio-, Bild-, Video- oder Textinhalte?",
+            "O sistema gera áudio, imagem, vídeo ou texto sintético?"],
+          eu_standard_editing_assistance_only: [
+            "Is its function here limited to assistance with standard editing?",
+            "Unterstützt diese Funktion nur die übliche Bearbeitung?",
+            "A função se limita a ajudar na edição comum?"],
+          eu_no_substantial_change: [
+            "Does the feature leave both the input data and their meaning substantially unchanged?",
+            "Bleiben die Eingabedaten und ihre Bedeutung im Wesentlichen unverändert?",
+            "Os dados de entrada e seu significado permanecem essencialmente inalterados?"],
+          eu_50_2_criminal_law_exception: [
+            "Is this generation legally authorised to detect, prevent, investigate or prosecute crimes?",
+            "Ist die Erzeugung gesetzlich zur Erkennung, Verhütung, Aufklärung oder Verfolgung von Straftaten zugelassen?",
+            "A lei autoriza essa geração para detectar, prevenir, investigar ou processar crimes?"],
+        }],
+      ["Art. 50(3)", ["Emotion and biometric notices", "Hinweise zu Emotionen und Biometrie", "Avisos de emoções e biometria"],
+        ["For deployers. Also check Article 5 prohibitions and the applicable data protection rules.",
+         "Für Betreiber. Prüfen Sie auch Verbote nach Artikel 5 und geltenden Datenschutz.",
+         "Para quem usa o sistema. Confira também as proibições do artigo 5.º e as normas de proteção de dados."], {
+          eu_emotion_recognition: [
+            "Does it infer emotions or intentions from biometric data?",
+            "Leitet das System Emotionen oder Absichten aus biometrischen Daten ab?",
+            "O sistema infere emoções ou intenções com base em dados biométricos?"],
+          eu_biometric_categorisation: [
+            "Does it assign people to categories based on biometric data as defined in Article 3(40)?",
+            "Ordnet es Personen anhand biometrischer Daten nach Artikel 3 Nummer 40 Kategorien zu?",
+            "Classifica pessoas a partir de dados biométricos conforme o artigo 3.º, ponto 40?"],
+          eu_50_3_persons_exposed: [
+            "Are people exposed to this recognition or categorisation?",
+            "Sind Menschen dieser Erkennung oder Kategorisierung ausgesetzt?",
+            "Há pessoas expostas a esse reconhecimento ou classificação?"],
+          eu_50_3_criminal_law_exception: [
+            "Does EU-compliant law permit this use to detect, prevent or investigate crimes with safeguards for third parties?",
+            "Erlaubt das Recht im Einklang mit EU-Recht diesen Einsatz zur Erkennung, Verhütung oder Ermittlung von Straftaten mit Schutz Dritter?",
+            "A lei, em conformidade com a UE, permite esse uso para detectar, prevenir ou investigar crimes com garantias para terceiros?"],
+        }],
+      ["Art. 50(4)", ["Deepfakes and published text", "Deepfakes und veröffentlichte Texte", "Deepfakes e textos publicados"],
+        ["For deployers. Editorial review concerns text. Artistic works can have different disclosure methods.",
+         "Für Betreiber. Die redaktionelle Prüfung betrifft Text. Für Kunstwerke kann die Art des Hinweises abweichen.",
+         "Para quem usa o sistema. Revisão editorial se refere a textos. A forma de divulgação pode variar em obras artísticas."], {
+          eu_deepfake_content: [
+            "Does it create or alter images, audio or video of real people, places, objects, organisations or events that could falsely appear authentic?",
+            "Erzeugt oder verändert es Bild, Ton oder Video mit Bezug zu echten Personen, Orten, Objekten, Einrichtungen oder Ereignissen, die fälschlich echt wirken?",
+            "Cria ou altera imagem, áudio ou vídeo de pessoas, lugares, objetos, entidades ou eventos reais com aparência enganosa de autenticidade?"],
+          eu_public_interest_text: [
+            "Is AI-generated or altered text published to inform the public on matters of public interest?",
+            "Wird KI-generierter oder veränderter Text zur Information über Themen von öffentlichem Interesse veröffentlicht?",
+            "O texto gerado ou alterado por IA é publicado para informar o público sobre assuntos de interesse público?"],
+          eu_human_review_or_editorial_control: [
+            "Has the text undergone human review or editorial control AND does a person or organisation hold editorial responsibility for publication?",
+            "Gab es eine menschliche Prüfung oder redaktionelle Kontrolle UND trägt eine Person oder Organisation die redaktionelle Verantwortung für die Veröffentlichung?",
+            "O texto passou por revisão humana ou controle editorial E uma pessoa ou organização assume a responsabilidade editorial pela publicação?"],
+          eu_50_4_criminal_law_exception: [
+            "Does the law authorise this use to detect, prevent, investigate or prosecute crimes?",
+            "Ist dieser Einsatz gesetzlich zur Erkennung, Verhütung, Aufklärung oder Verfolgung von Straftaten zugelassen?",
+            "A lei autoriza esse uso para detectar, prevenir, investigar ou processar crimes?"],
+        }],
+    ],
+    kr: [
+      ["Art. 31", ["Notice and labelling exceptions", "Ausnahmen von Hinweis und Kennzeichnung", "Exceções de aviso e marcação"],
+        ["Check Decree Article 23(4) separately for each duty. Obvious AI use, operator-only internal use or a specified case may qualify in whole or part. Answer yes only for a confirmed full exception to this duty. If partial or unclear, choose unsure.",
+         "Prüfen Sie Artikel 23 Absatz 4 der Verordnung je Pflicht. Offensichtliche KI, rein interner Einsatz oder festgelegte Fälle können ganz oder teilweise befreit sein. Ja nur bei bestätigter voller Ausnahme für diese Pflicht. Bei Teilbefreiung oder Zweifeln unsicher wählen.",
+         "Confira o artigo 23, § 4º do Decreto por dever. Uso evidente de IA, uso interno exclusivo do operador ou caso especificado podem gerar exceção total ou parcial. Marque sim só para exceção total confirmada desse dever. Se parcial ou incerta, indique dúvida."], {
+          kr_notice_exception: [
+            "Is the advance notice duty fully excepted for this use under Article 31(1)?",
+            "Entfällt der Vorabhinweis nach Artikel 31 Absatz 1 für diesen Einsatz vollständig?",
+            "Há exceção total ao aviso prévio do artigo 31, § 1º para esse uso?"],
+          kr_marking_exception: [
+            "Is the generative output labelling duty fully excepted under Article 31(2)?",
+            "Entfällt die Kennzeichnung generativer Ausgaben nach Artikel 31 Absatz 2 vollständig?",
+            "Há exceção total à marcação de resultados de IA generativa do artigo 31, § 2º?"],
+          kr_media_exception: [
+            "Is the clear disclosure duty for realistic synthetic media fully excepted under Article 31(3)?",
+            "Entfällt der deutliche Hinweis bei realistischen synthetischen Medien nach Artikel 31 Absatz 3 vollständig?",
+            "Há exceção total ao aviso claro sobre mídia sintética realista do artigo 31, § 3º?"],
+        }],
+    ],
+    co: [],
+  };
+
+  function specificQuestions(j, locale) {
+    const idx = /^de/i.test(locale) ? 1 : /^pt/i.test(locale) ? 2 : 0;
+    return TOPICS[j].flatMap(([article, title, help, items]) =>
+      Object.entries(items).map(([id, text]) => ({
+        id, article, title: title[idx], help: help[idx], text: text[idx],
+      })));
+  }
+
   function plan(result, answers) {
     const j = result.jurisdiction;
     const yes = id => answers[id] === "yes";
     const open = id => !["yes", "no", "both"].includes(answers[id]);
     const scope = { eu: "deployment_eu", kr: "kr_scope", co: "co_scope" }[j];
-    const ai = j === "eu" ? "is_ai_system" : j + "_is_ai_system";
-    // Scope can shorten the trace. Match reports to the model's Article 5
-    // conditions for review only. The kernel still evaluates the entire rule.
-    const reported = new Set(j === "eu" ? Object.keys(answers).filter(yes)
-      .flatMap(id => root.RegulaDecisionAdapters.factIdsForQuestion(j, id)) : []);
-    const mentionsPractice = ruleId => reported.size > 0 &&
-      root.RegulaDecisionModel.jurisdictions.eu.rules.some(rule =>
-        rule.id === ruleId && rule.all.some(c => c.is === "yes" && reported.has(c.fact)));
-    const emotion = mentionsPractice("eu_prohibited_5_1_f");
-    const practice = emotion || mentionsPractice("eu_prohibited_5_1_c");
+    const gate = { eu: "is_ai_system", kr: "kr_is_ai_system", co: "co_consumer" }[j];
+    const emotion = yes("emotion_recognition");
+    const practice = j === "eu" && (
+      (emotion && !yes("eu_emotion_medical_or_safety_reason")) ||
+      (yes("social_scoring") && answers.eu_social_detriment_unrelated_or_unjustified !== "no") ||
+      (yes("eu_facial_database") && answers.eu_untargeted_scraping !== "no"));
     const signals = {
-      eu: ["role_provider", "role_deployer", "public_facing"],
+      eu: ["role_provider", "role_deployer", "public_facing", "emotion_recognition",
+        "eu_emotion_recognition", "eu_biometric_categorisation", "eu_direct_interaction",
+        "eu_generates_synthetic_content"],
       kr: ["kr_generative", "kr_virtual_media", "kr_high_impact_domain"],
-      co: ["co_adverse_outcome"],
+      co: [],
     };
     const conflict = result.evidence_completeness.contradictory_fact_count > 0 ||
-      (answers[ai] === "no" && (practice || signals[j].some(yes))) ||
-      (emotion && answers.biometric_data === "no") ||
-      (yes("co_adverse_outcome") && (answers.co_decisions === "no" || answers.co_material === "no"));
+      (answers[gate] === "no" && (practice || signals[j].some(yes))) ||
+      ((emotion || yes("eu_emotion_recognition") || yes("eu_biometric_categorisation")) &&
+        answers.biometric_data === "no") || (emotion && answers.eu_emotion_recognition === "no");
     const tasks = [];
     if (conflict) tasks.push("conflict");
     if (practice ||
         (result.indications || []).some(i => i.classification === "prohibited_practice_candidate")) {
-      tasks.push("practice");
+      tasks.push(yes("eu_facial_database") && answers.eu_untargeted_scraping !== "no" ? "faces" : "practice");
     }
     if (!yes(scope) || (j === "co" && !yes("co_doing_business"))) tasks.push("scope");
-    if (!yes(ai) && !conflict) tasks.push("definition");
+    if (!yes(gate) && !conflict) tasks.push(j === "co" ? "consumer" : "definition");
     if (j === "kr" && !yes("kr_operator")) tasks.push("operator");
-    if (!conflict && yes(scope) && yes(ai) &&
+    if (!conflict && yes(scope) && yes(gate) &&
         (j !== "kr" || yes("kr_operator")) && (j !== "co" || yes("co_doing_business"))) {
       if (j === "eu") {
-        if (yes("affected_domain") || yes("autonomous_decisions")) tasks.push("domain");
+        const exempt = yes("affected_domain") && yes("role_provider") &&
+          result.decision_trace.some(r => r.predicate_id === "eu_high_risk_annex_iii" && r.state === "false");
+        if (yes("eu_annex_i_section_a_product") || yes("eu_annex_i_section_b_product")) tasks.push("product");
+        if (exempt) tasks.push("documentation");
+        else if (yes("affected_domain") || yes("autonomous_decisions")) tasks.push("domain");
+        if (["eu_generates_synthetic_content", "eu_emotion_recognition", "eu_biometric_categorisation",
+          "eu_deepfake_content", "eu_public_interest_text"].some(yes)) tasks.push("output");
         if (open("role_provider") || open("role_deployer") ||
             (!yes("role_provider") && !yes("role_deployer"))) tasks.push("role");
-        if (yes("public_facing")) tasks.push("interaction", "data");
+        if (yes("public_facing") || yes("eu_direct_interaction")) tasks.push("interaction", "data");
         if (open("affected_domain") || !tasks.length) tasks.push("purpose");
       } else if (j === "kr") {
-        if (yes("kr_generative") || yes("kr_virtual_media")) tasks.push("notice");
-        tasks.push("kr");
+        if (yes("kr_training_compute") && answers.kr_frontier_technology !== "no" &&
+            answers.kr_widespread_impact !== "no") tasks.push("safety");
+        if (yes("kr_virtual_media") || (yes("kr_provides") && (yes("kr_generative") ||
+            (yes("kr_high_impact_domain") && yes("kr_significant_impact"))))) tasks.push("notice");
+        if (answers.kr_provides !== "no") tasks.push("kr");
+        if (!tasks.length) tasks.push("operator");
       } else {
         tasks.push("co");
         if (yes("co_role") || answers.co_role === "both") tasks.push("records");
@@ -241,10 +456,24 @@
         if (row.answer === "unsure" || row.answer === "not_applicable") counts[row.answer]++;
       }
     }
+    const specific = specificQuestions(result.jurisdiction, lang).map(q => ({
+      ...q, question: q.text, answer: raw[q.id] || null, facts: [q.id],
+    }));
+    // Only suggest a specialist topic the person has raised. The kernel
+    // further restricts candidates to live dependencies of open rules.
+    const started = new Set(specific.filter(q => q.answer).map(q => q.article));
+    const follow = specific.filter(q => started.has(q.article) ||
+      (q.id === "kr_media_exception" && raw.kr_virtual_media === "yes") ||
+      (q.article === "Art. 31" && raw.kr_provides === "yes" &&
+        (raw.kr_generative === "yes" ||
+          (raw.kr_high_impact_domain === "yes" && raw.kr_significant_impact === "yes"))) ||
+      (q.article === "Art. 5(1)(c)" && raw.social_scoring === "yes") ||
+      (q.article === "Art. 5(1)(f)" && raw.emotion_recognition === "yes") ||
+      (q.id === "eu_direct_interaction" && raw.public_facing === "yes"));
     const tasks = plan(result, raw);
     const a = options.copy && options.copy.answers;
     if (a) {
-      for (const row of answers) {
+      for (const row of [...answers, ...specific]) {
         if (row.id === "co_role" && ["yes", "no"].includes(row.answer)) {
           row.label = row.answer === "yes" ? options.copy.developer : options.copy.deployer;
         } else if (row.answer === "both") row.label = options.copy.both;
@@ -253,15 +482,16 @@
     }
     return {
       jurisdiction: result.jurisdiction, locale: options.locale, legacy: Boolean(options.legacy),
-      answers, counts, evidence: evidence(result, answers), conflict: tasks[0] === "conflict",
+      answers, specific, counts, evidence: evidence(result, answers), conflict: tasks[0] === "conflict",
       actions: tasks.map(k => ACTIONS[k][idx]),
-      next_question: tasks[0] === "conflict" ? null : nextQuestion(result, answers, raw),
-      interaction_reported: raw.public_facing === "yes",
+      next_question: tasks[0] === "conflict" ? null : nextQuestion(result, [...answers, ...follow], raw),
+      interaction_reported: raw.public_facing === "yes" && result.decision_trace.some(r =>
+        r.predicate_id === "eu_transparency_direct_interaction" && r.state === "unresolved"),
       model_retrieved: root.RegulaDecisionModel.retrieved_on,
-      selected_sources_checked: "2026-12-23", sources: SOURCES[result.jurisdiction],
+      selected_sources_checked: "2026-12-25", sources: SOURCES[result.jurisdiction],
       limitations: NOTES[result.jurisdiction][idx],
     };
   }
 
-  root.RegulaReview = { review, plan };
+  root.RegulaReview = { review, plan, specificQuestions };
 })(typeof globalThis !== "undefined" ? globalThis : this);

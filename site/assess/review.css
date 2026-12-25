@@ -247,7 +247,7 @@
   .draft-reset { margin: 16px 0 0; }
   .review-mode #resultsSection { max-width: 1000px; }
   #tierResult { display: grid; gap: 22px; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
-  #tierResult > .result-tier, #tierResult .review-task:last-child { grid-column: 1 / -1; }
+  #tierResult > .result-tier, #tierResult .review-task:has(+ .specific-checks), #tierResult .review-task:last-child { grid-column: 1 / -1; }
   #tierResult .result-tier {
     margin: 0; text-align: left; padding: 0 0 18px; border: none;
     border-radius: 0; border-bottom: 1px solid var(--rule);
@@ -267,6 +267,14 @@
   .review-next { background: #e0f5ee; border-color: #9bcfc1; align-self: start; }
   #tierResult details { border-bottom: none; margin-top: 10px; }
   #tierResult summary { padding-block: 12px; }
+  #tierResult .specific-checks {
+    grid-column: 1 / -1; margin-top: 0; padding: 6px 20px; background: white;
+    border: 1px solid var(--rule); border-radius: 16px; overflow-wrap: anywhere;
+  }
+  #tierResult .specific-checks > summary { color: var(--sea); font-size: 1.12rem; }
+  #tierResult .specific-checks details { border-top: 1px solid var(--rule); }
+  #tierResult .specific-checks ol { margin: 0; padding: 0 0 10px 1.4em; }
+  #tierResult .specific-checks summary { min-height: 48px; }
   #tierResult .review-next .btn { margin-top: 10px; white-space: normal; }
   #tierResult .review-next .btn span { margin-inline-start: 8px; }
   .review-next details p { color: var(--slate); font-size: .95rem; }
