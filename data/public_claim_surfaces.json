@@ -7428,6 +7428,17 @@
       "reason": "README-reachable public documentation"
     },
     {
+      "stable_id": "repository_docs:e2340350b3cd46c8",
+      "channel": "repository_docs",
+      "source": "docs/ASSESSMENT_CASES.md",
+      "destination": "https://github.com/kuzivaai/getregula/blob/main/docs/ASSESSMENT_CASES.md",
+      "discovery_basis": "repository-relative Markdown link reachability from README.md",
+      "content_kind": "repository-document",
+      "claim_capable": true,
+      "classification": "active_product",
+      "reason": "README-reachable public documentation"
+    },
+    {
       "stable_id": "repository_docs:df3c82dc8231776f",
       "channel": "repository_docs",
       "source": "docs/ENGINEERING_ROADMAP.md",
@@ -8974,11 +8985,11 @@
       "cli": 639,
       "mcp": 3,
       "package": 2,
-      "repository_docs": 46,
+      "repository_docs": 47,
       "website": 103
     },
     "classification": {
-      "active_product": 784,
+      "active_product": 785,
       "historical_record": 1,
       "non_claim_asset": 30
     }

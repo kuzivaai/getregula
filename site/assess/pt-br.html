@@ -996,6 +996,10 @@ function runScan() {
 
 function renderScanResults(result) {
   const c = result.classification;
+  const social = c.suggested_provisions?.[0] === '5(1)(c)';
+  const findingLang = social ? document.documentElement.lang : 'en';
+  const findingTitle = social ? "Pontuação social ao longo do tempo em uso público ou privado" : c.description;
+  const findingDetail = social ? "Verifique a avaliação de pessoas ou grupos ao longo do tempo por comportamento social ou características pessoais. Confira tratamento desfavorável em contexto sem relação com a coleta ou tratamento injustificado ou desproporcional à conduta ou à sua gravidade." : c.message;
   const container = document.getElementById("scanResults");
   let html = '<div id="scanDecisionSummary"></div><div id="scanDecisionDetails"></div><div id="scanDecisionNext"></div>';
 
@@ -1027,7 +1031,7 @@ function renderScanResults(result) {
     <div class="result-tier ${tierStyles[c.detector_class] || 'tier-minimal'}">
       <div class="tier-label" id="scanLabel">RESULTADO DA ANÁLISE DE CÓDIGO</div>
       <h2 class="tier-name" id="scanTitle">${tierNames[c.detector_class] || c.detector_class}</h2>
-      <div class="tier-desc" lang="en">${c.message}</div>
+      <div class="tier-desc" lang="${findingLang}">${findingDetail}</div>
       ${(c.detector_class === 'article_5_pattern' || c.detector_class === 'annex_iii_pattern') ? '<div class="tier-caveat" style="margin-top:10px;font-size:0.82rem;line-height:1.45;">Isto é uma <strong>correspondência de padrão, não uma determinação</strong>: verifique se o código sinalizado realmente implementa a prática descrita. Falsos positivos são possíveis; isto não é aconselhamento jurídico.</div>' : ''}
       <div class="tier-caveat" style="margin-top:10px;font-size:0.82rem;line-height:1.45;"><strong>Por que a CLI pode ser diferente:</strong> o navegador verifica um arquivo sem política do projeto, fingerprint de importações ou <code>--domain</code> declarado. Ele mostra candidatos brutos; a CLI pode adiar achados de domínios opcionais até você fornecer esse contexto.</div>
       <div style="margin-top:12px;font-size:0.8rem;opacity:0.6;">
@@ -1051,10 +1055,10 @@ function renderScanResults(result) {
     if (c.detector_class === 'article_5_pattern') {
       html += `<div class="finding-card severity-critical">
         <div class="finding-header">
-          <div class="finding-title" lang="en">${c.description}</div>
+          <div class="finding-title" lang="${findingLang}">${findingTitle}</div>
           <span class="finding-badge badge-critical">PADRÃO DO ARTIGO 5</span>
         </div>
-        <div class="finding-desc" lang="en">${c.message}</div>
+        <div class="finding-desc" lang="${findingLang}">${findingDetail}</div>
         ${c.exceptions ? `<div class="finding-remediation"><strong>Exceções:</strong> <span lang="en">${c.exceptions}</span></div>` : ''}
         <div class="finding-meta">Dispositivos para revisão: ${c.suggested_provisions.join(', ')} &middot; Linhas: ${c.match_lines.join(', ')}</div>
       </div>`;

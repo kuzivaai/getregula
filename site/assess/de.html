@@ -995,6 +995,10 @@ function runScan() {
 
 function renderScanResults(result) {
   const c = result.classification;
+  const social = c.suggested_provisions?.[0] === '5(1)(c)';
+  const findingLang = social ? document.documentElement.lang : 'en';
+  const findingTitle = social ? "Soziale Bewertung im Zeitverlauf bei öffentlichem oder privatem Einsatz" : c.description;
+  const findingDetail = social ? "Prüfen Sie die Bewertung von Menschen oder Gruppen über einen Zeitraum anhand von Sozialverhalten oder persönlichen Merkmalen. Prüfen Sie Nachteile in sachfremden Zusammenhängen oder im Verhältnis zum Verhalten oder dessen Schwere ungerechtfertigte oder unverhältnismäßige Nachteile." : c.message;
   const container = document.getElementById("scanResults");
   let html = '<div id="scanDecisionSummary"></div><div id="scanDecisionDetails"></div><div id="scanDecisionNext"></div>';
 
@@ -1026,7 +1030,7 @@ function renderScanResults(result) {
     <div class="result-tier ${tierStyles[c.detector_class] || 'tier-minimal'}">
       <div class="tier-label" id="scanLabel">CODE-SCAN-ERGEBNIS</div>
       <h2 class="tier-name" id="scanTitle">${tierNames[c.detector_class] || c.detector_class}</h2>
-      <div class="tier-desc" lang="en">${c.message}</div>
+      <div class="tier-desc" lang="${findingLang}">${findingDetail}</div>
       ${(c.detector_class === 'article_5_pattern' || c.detector_class === 'annex_iii_pattern') ? '<div class="tier-caveat" style="margin-top:10px;font-size:0.82rem;line-height:1.45;">Dies ist ein <strong>Mustertreffer, keine Feststellung</strong>: Prüfen Sie, ob der markierte Code die beschriebene Praktik tatsächlich umsetzt. Fehlalarme sind möglich; dies ist keine Rechtsberatung.</div>' : ''}
       <div class="tier-caveat" style="margin-top:10px;font-size:0.82rem;line-height:1.45;"><strong>Warum die CLI abweichen kann:</strong> Der Browser prüft eine einzelne Datei ohne Projekt-Richtlinie, Import-Fingerprinting oder deklarierte <code>--domain</code>. Er zeigt rohe Kandidaten; die CLI kann optionale Domänenbefunde zurückstellen, bis Sie diesen Kontext angeben.</div>
       <div style="margin-top:12px;font-size:0.8rem;opacity:0.6;">
@@ -1050,10 +1054,10 @@ function renderScanResults(result) {
     if (c.detector_class === 'article_5_pattern') {
       html += `<div class="finding-card severity-critical">
         <div class="finding-header">
-          <div class="finding-title" lang="en">${c.description}</div>
+          <div class="finding-title" lang="${findingLang}">${findingTitle}</div>
           <span class="finding-badge badge-critical">MUSTER NACH ARTIKEL 5</span>
         </div>
-        <div class="finding-desc" lang="en">${c.message}</div>
+        <div class="finding-desc" lang="${findingLang}">${findingDetail}</div>
         ${c.exceptions ? `<div class="finding-remediation"><strong>Ausnahmen:</strong> <span lang="en">${c.exceptions}</span></div>` : ''}
         <div class="finding-meta">Zu prüfende Vorschriften: ${c.suggested_provisions.join(', ')} &middot; Zeilen: ${c.match_lines.join(', ')}</div>
       </div>`;

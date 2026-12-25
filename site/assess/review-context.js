@@ -161,7 +161,7 @@
             "Sammelt es dazu ungezielt Gesichtsbilder aus dem Internet oder aus Videoüberwachung?",
             "Para isso, coleta indiscriminadamente imagens faciais da internet ou de câmeras de vigilância?"],
         }],
-      ["Art. 5(1)(c)", ["Social scoring", "Soziale Bewertung", "Pontuação social"],
+      ["Art. 5(1)(c)", ["Social evaluation over time", "Soziale Bewertung im Zeitverlauf", "Avaliação social ao longo do tempo"],
         ["Also answer the main question on social evaluation over time. Trace the score to its consequences.",
          "Beantworten Sie auch die Hauptfrage zur sozialen Bewertung über einen Zeitraum. Prüfen Sie die Folgen der Bewertung.",
          "Responda também à pergunta principal sobre avaliação social ao longo do tempo. Confira as consequências da nota."], {
@@ -170,7 +170,7 @@
             "Führt der Wert in einem sachfremden Zusammenhang zu Nachteilen oder sind diese angesichts des Verhaltens oder seiner Schwere ungerechtfertigt oder unverhältnismäßig?",
             "A nota causa tratamento desfavorável em contexto sem relação com a coleta ou tratamento injustificado ou desproporcional à conduta ou à sua gravidade?"],
         }],
-      ["Art. 5(1)(f)", ["Emotions at work or school", "Emotionen bei Arbeit oder Bildung", "Emoções no trabalho ou na escola"],
+      ["Art. 5(1)(f)", ["Emotion inference in employment or education", "Emotionserkennung bei Arbeit oder Bildung", "Inferência de emoções no trabalho ou na educação"],
         ["Check the intended purpose and actual use. A productivity target alone does not establish the exception.",
          "Prüfen Sie Zweck und Einsatz. Ein Produktivitätsziel allein begründet keine Ausnahme.",
          "Confira a finalidade e o uso real. Uma meta de produtividade por si só não justifica a exceção."], {
@@ -319,26 +319,38 @@
       })));
   }
 
-  function plan(result, answers) {
+  // Scope can shorten the trace. Use the model's main-question conditions
+  // for review only. An answer about an exception cannot establish the use.
+  function mainReports(j, answers) {
+    if (j !== "eu") return () => false;
+    const specific = new Set(TOPICS.eu.flatMap(topic => Object.keys(topic[3])));
+    const reported = new Set(Object.keys(answers)
+      .filter(id => answers[id] === "yes" && !specific.has(id))
+      .flatMap(id => root.RegulaDecisionAdapters.factIdsForQuestion(j, id)));
+    return ruleId => root.RegulaDecisionModel.jurisdictions.eu.rules.some(rule =>
+      rule.id === ruleId && rule.all.some(c => c.is === "yes" && reported.has(c.fact)));
+  }
+
+  function plan(result, answers, reported = mainReports(result.jurisdiction, answers)) {
     const j = result.jurisdiction;
     const yes = id => answers[id] === "yes";
     const open = id => !["yes", "no", "both"].includes(answers[id]);
     const scope = { eu: "deployment_eu", kr: "kr_scope", co: "co_scope" }[j];
     const gate = { eu: "is_ai_system", kr: "kr_is_ai_system", co: "co_consumer" }[j];
-    const emotion = yes("emotion_recognition");
+    const emotion = reported("eu_prohibited_5_1_f");
     const practice = j === "eu" && (
       (emotion && !yes("eu_emotion_medical_or_safety_reason")) ||
-      (yes("social_scoring") && answers.eu_social_detriment_unrelated_or_unjustified !== "no") ||
+      (reported("eu_prohibited_5_1_c") && answers.eu_social_detriment_unrelated_or_unjustified !== "no") ||
       (yes("eu_facial_database") && answers.eu_untargeted_scraping !== "no"));
     const signals = {
-      eu: ["role_provider", "role_deployer", "public_facing", "emotion_recognition",
+      eu: ["role_provider", "role_deployer", "public_facing",
         "eu_emotion_recognition", "eu_biometric_categorisation", "eu_direct_interaction",
         "eu_generates_synthetic_content"],
       kr: ["kr_generative", "kr_virtual_media", "kr_high_impact_domain"],
       co: [],
     };
     const conflict = result.evidence_completeness.contradictory_fact_count > 0 ||
-      (answers[gate] === "no" && (practice || signals[j].some(yes))) ||
+      (answers[gate] === "no" && (emotion || practice || signals[j].some(yes))) ||
       ((emotion || yes("eu_emotion_recognition") || yes("eu_biometric_categorisation")) &&
         answers.biometric_data === "no") || (emotion && answers.eu_emotion_recognition === "no");
     const tasks = [];
@@ -461,16 +473,17 @@
     }));
     // Only suggest a specialist topic the person has raised. The kernel
     // further restricts candidates to live dependencies of open rules.
+    const reported = mainReports(result.jurisdiction, raw);
     const started = new Set(specific.filter(q => q.answer).map(q => q.article));
     const follow = specific.filter(q => started.has(q.article) ||
       (q.id === "kr_media_exception" && raw.kr_virtual_media === "yes") ||
       (q.article === "Art. 31" && raw.kr_provides === "yes" &&
         (raw.kr_generative === "yes" ||
           (raw.kr_high_impact_domain === "yes" && raw.kr_significant_impact === "yes"))) ||
-      (q.article === "Art. 5(1)(c)" && raw.social_scoring === "yes") ||
-      (q.article === "Art. 5(1)(f)" && raw.emotion_recognition === "yes") ||
+      (q.article === "Art. 5(1)(c)" && reported("eu_prohibited_5_1_c")) ||
+      (q.article === "Art. 5(1)(f)" && reported("eu_prohibited_5_1_f")) ||
       (q.id === "eu_direct_interaction" && raw.public_facing === "yes"));
-    const tasks = plan(result, raw);
+    const tasks = plan(result, raw, reported);
     const a = options.copy && options.copy.answers;
     if (a) {
       for (const row of [...answers, ...specific]) {

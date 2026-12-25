@@ -43,6 +43,10 @@ function assertIn(value, list, msg) {
   }
 }
 
+const socialCase = classifyCode('import torch\ncitizen_score = model.predict(features)');
+assertEq(socialCase.suggested_provisions[0], '5(1)(c)', 'retains the Article 5(1)(c) review');
+assert(socialCase.description.includes('public or private'), 'social evaluation can concern private operators');
+
 // =====================================================================
 // Load benchmark fixtures
 // =====================================================================

@@ -1091,6 +1091,9 @@ function runScan() {
 
 function renderScanResults(result) {
   const c = result.classification;
+  const social = c.suggested_provisions?.[0] === '5(1)(c)';
+  const findingTitle = social ? "Social scoring over time in public or private use" : c.description;
+  const findingDetail = social ? "Check evaluation of people or groups over time based on social behaviour or personal characteristics. Verify detrimental treatment in an unrelated context or unjustified or disproportionate treatment relative to the behaviour or its gravity." : c.message;
   const container = document.getElementById("scanResults");
   let html = '<div id="scanDecisionSummary"></div><div id="scanDecisionDetails"></div><div id="scanDecisionNext"></div>';
 
@@ -1122,7 +1125,7 @@ function renderScanResults(result) {
     <div class="result-tier ${tierStyles[c.detector_class] || 'tier-minimal'}">
       <div class="tier-label" id="scanLabel">CODE SCAN RESULT</div>
       <h2 class="tier-name" id="scanTitle">${tierNames[c.detector_class] || c.detector_class}</h2>
-      <div class="tier-desc">${c.message}</div>
+      <div class="tier-desc">${findingDetail}</div>
       ${(c.detector_class === 'article_5_pattern' || c.detector_class === 'annex_iii_pattern') ? '<div class="tier-caveat" style="margin-top:10px;font-size:0.82rem;line-height:1.45;">This is a <strong>pattern match, not a determination</strong>: verify the flagged code actually implements the practice described. False positives are possible; this is not legal advice.</div>' : ''}
       <div class="tier-caveat" style="margin-top:10px;font-size:0.82rem;line-height:1.45;"><strong>Why the CLI may differ:</strong> this browser checks one file without project policy, import fingerprinting or a declared <code>--domain</code>. It shows raw candidates; the CLI may defer opt-in domain findings until you provide that context.</div>
       <div style="margin-top:12px;font-size:0.8rem;opacity:0.6;">
@@ -1146,10 +1149,10 @@ function renderScanResults(result) {
     if (c.detector_class === 'article_5_pattern') {
       html += `<div class="finding-card severity-critical">
         <div class="finding-header">
-          <div class="finding-title">${c.description}</div>
+          <div class="finding-title">${findingTitle}</div>
           <span class="finding-badge badge-critical">ARTICLE 5 PATTERN</span>
         </div>
-        <div class="finding-desc">${c.message}</div>
+        <div class="finding-desc">${findingDetail}</div>
         ${c.exceptions ? `<div class="finding-remediation"><strong>Exceptions:</strong> ${c.exceptions}</div>` : ''}
         <div class="finding-meta">Provisions to review: ${c.suggested_provisions.join(', ')} &middot; Lines: ${c.match_lines.join(', ')}</div>
       </div>`;
