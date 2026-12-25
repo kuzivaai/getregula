@@ -543,7 +543,7 @@ const QUESTIONS_KR = [
   },
   { id: "kr_is_ai_system", text: "Erfüllt der Gegenstand die Definition eines KI-Systems nach dem AI Basic Act?", help: "Artikel 2 definiert ein KI-System. Ein Code-Muster oder eine Produktbezeichnung allein belegt diese Tatsache nicht.", article: "Artikel 2" },
   { id: "kr_operator", text: "Ist die Organisation ein KI-Entwickler oder ein KI-nutzender Unternehmer nach dem Gesetz?", help: "Die Betreiberdefinitionen in Artikel 2 gehören zum Geltungsbereich des Gesetzes.", article: "Artikel 2" },
-  { id: "kr_provides", text: "Bietet der Betreiber KI oder ein Produkt oder eine Dienstleistung mit KI an?", help: "Die Artikel 31 bis 34 knüpfen an den Betreiber des jeweiligen KI-Produkts oder der Dienstleistung an.", article: "Artikel 31 bis 34" },
+  { id: "kr_provides", text: "Bietet das Unternehmen im geprüften Fall KI oder ein Produkt oder einen Dienst mit KI an?", help: "Bei geplantem Start den vorgesehenen Einsatz vorab prüfen. Vorabprüfung und Hinweise klären. Bei der Kennzeichnung tatsächliche Bereitstellung der Ausgabe prüfen. Die Sicherheitsprüfung nach Artikel 32 ist unabhängig.", article: "Art. 31, 33–34" },
   {
     id: "kr_high_impact_domain",
     text: "Ist dieses System in einem der folgenden Bereiche tätig: biometrische Identifizierung, strafrechtliche Ermittlungen, Bildungsbewertung, Beschäftigung/Einstellung, Kreditbewertung, Gesundheitswesen, Energie-/Wasser-/Nuklearinfrastruktur, staatliche Dienste mit Auswirkungen auf Sozialleistungen oder Steuern, oder Transportbetrieb?",
@@ -578,7 +578,7 @@ const QUESTIONS_KR = [
   {
     id: "kr_generative",
     text: "Erzeugt dieses System Inhalte (Text, Bilder, Audio oder Video)?",
-    help: "Kennzeichnung getrennt vom Vorabhinweis prüfen. Artikel 31 Absätze 2–3 und Artikel 23 der Verordnung einschließlich Ausnahmen beachten.",
+    help: "Prüfen Sie im Ergebnis Hinweis und Kennzeichnung nach Artikel 31 getrennt. Bei maschinenlesbarer Kennzeichnung verlangt Artikel 23 Absatz 2 der Verordnung mindestens einen Nutzerhinweis.",
     article: "Artikel 31",
   },
   { id: "kr_virtual_media", text: "Erzeugt das System virtuelle Ton-, Bild- oder Videoausgaben, die schwer von realen Ausgaben zu unterscheiden sind?", help: "Artikel 31(3) enthält hierfür eine besondere klare Hinweis- oder Kennzeichnungspflicht.", article: "Artikel 31(3)" },
@@ -621,29 +621,29 @@ const QUESTIONS_CO = [
     help: "Prüfen Sie den Geltungsbereich getrennt von der Verarbeitung personenbezogener Daten.",
     article: "Section 6-1-1701",
   },
-  { id: "co_is_ai_system", text: "Erfüllt der Gegenstand die gesetzliche Definition regulierter automatisierter Entscheidungstechnologie?", help: "Ein Code-Muster oder eine Produktbezeichnung allein belegt diese Definition nicht.", article: "Section 6-1-1701" },
+  { id: "co_consumer", text: "Ist die Person nach dem Recht von Colorado Verbraucher, einschließlich der unten genannten Beschäftigungs- und Zugangsfälle?", help: "Prüfen Sie Einwohner von Colorado im Privat- oder Haushaltsbereich. Erfasst sind auch Beschäftigte, Bewerber mit Wohnsitz in Colorado und Personen, deren Zugang, Berechtigung oder Chance in Colorado bewertet wird.", article: "§ 6-1-1701(4)" },
   { id: "co_doing_business", text: "Ist der betreffende Entwickler oder Betreiber in Colorado geschäftlich tätig?", help: "Geschäftstätigkeit in Colorado ist eine Geltungsbereichsbedingung.", article: "Section 6-1-1701" },
   { id: "co_personal_data", text: "Verarbeitet die Technologie personenbezogene Daten einer Person?", help: "Dies ist ein notwendiges Merkmal abgedeckter ADMT.", article: "Section 6-1-1701" },
   {
     id: "co_decisions",
-    text: "Trifft dieses System Entscheidungen über Einzelpersonen oder beeinflusst es diese wesentlich?",
-    help: "Das Gesetz gilt für ADMT, die folgenreiche Entscheidungen trifft oder wesentlich beeinflusst. Nebensächliche oder triviale Verwendungen sind ausgenommen.",
-    article: "Section 6-1-1701",
+    text: "Trägt ein berechnetes Ergebnis zu einer Entscheidung über diese Person bei oder trifft es die Entscheidung?",
+    help: "Auch regelbasierte Filter, Empfehlungen, Ranglisten und Punktwerte zählen. Maschinelles Lernen ist keine Voraussetzung. Tatsächliche Wirkung gesondert prüfen.",
+    article: "§ 6-1-1701(2)",
   },
   {
     id: "co_domain",
-    text: "Ist es in einem erfassten Bereich tätig: Beschäftigung, Bildung, Finanzen/Kreditvergabe, Wohnungswesen, Versicherung, Gesundheitswesen oder wesentliche staatliche Dienste?",
-    help: "Colorado erfasst 7 spezifische Bereiche, in denen automatisierte Entscheidungen über Einzelpersonen Offenlegungspflichten auslösen.",
-    article: "Section 6-1-1701",
+    text: "Betrifft die Entscheidung nach den Ausnahmen Zugang, Auswahl, Berechtigung, Bezahlung oder andere erfasste Bedingungen in einem geschützten Bereich?",
+    help: "Prüfen Sie Bildung, Beschäftigung, Finanzen, Wohnraum in Colorado, Versicherungen, Gesundheit und wesentliche staatliche Leistungen. Liste und Preisschwelle genau prüfen. Ausnahmen umfassen routinemäßige Weiterleitung ohne wesentlichen Einfluss, Werbung und Betrugsprävention.",
+    article: "§ 6-1-1701(3), (6)",
   },
   {
     id: "co_material",
-    text: "Beeinflusst das Ergebnis die folgenreiche Entscheidung über eine geringfügige Rolle hinaus?",
-    help: "Prüfen Sie, ob etwa Rangfolge oder Bewertung das Ergebnis verändert. Beiläufige, unerhebliche und rein administrative Nutzung ist ausgenommen.",
-    article: "Section 6-1-1701",
+    text: "Hatte das Ergebnis mehr als nur geringfügige Bedeutung und wirkte es sich auf den Ausgang der Entscheidung aus?",
+    help: "Ab 2027-01-14 Regeln 6.2–6.3 prüfen. Eine vor oder bei der Entscheidung geprüfte Rangliste, gefilterte Informationen oder automatisches Handeln können eine widerlegbare Vermutung begründen. Menschliche Beteiligung allein genügt zur Klärung nicht. Bei Lücken unsicher wählen.",
+    article: "§ 6-1-1701(13) · 4 CCR 904-6",
   },
-  { id: "co_excluded", text: "Fällt die Technologie unter einen gesetzlichen Ausschluss von abgedeckter ADMT?", help: "Bestätigen Sie den genauen Ausschluss, bevor Sie mit Ja antworten.", article: "Section 6-1-1701" },
-  { id: "co_other_law_exemption", text: "Gilt eine bestimmte Ausnahme, weil eine benannte alternative Rechtspflicht erfüllt wird?", help: "Eine allgemeine Regulierung in einem anderen Bereich genügt allein nicht.", article: "Section 6-1-1701" },
+  { id: "co_excluded", text: "Fällt die Technologie unter einen gesetzlichen Ausschluss von abgedeckter ADMT?", help: "Beispiele sind Rechner oder Hilfen, die ausschließlich Informationen zur menschlichen Prüfung bei Verwaltungsvorgängen ordnen oder zusammenfassen. Voraussetzungen prüfen. Eine Bewerberrangliste nach Eignung geht darüber hinaus.", article: "§ 6-1-1701(2)(b)" },
+  { id: "co_other_law_exemption", text: "Gilt für diese Tätigkeit und Organisation eine vollständige gesetzliche Ausnahme?", help: "Prüfen Sie Voraussetzungen für Gesundheit und Versicherungen, Sonderfälle bei Beschäftigung und verbleibende Patientenhinweise. Branche oder alternativer Hinweis allein reichen nicht. Teilweise abweichende Pflichten gesondert prüfen.", article: "§ 6-1-1708" },
   {
     id: "co_role",
     text: "Welche Rollen in Colorado kommen in Betracht?",
@@ -653,7 +653,7 @@ const QUESTIONS_CO = [
   {
     id: "co_pre_notice",
     text: "Wird den Verbrauchern vor Verwendung der ADMT ein Vorab-Hinweis gegeben?",
-    help: "Section 6-1-1704 verlangt von Betreibern, Verbrauchern einen klaren Hinweis zu geben, bevor ADMT für eine folgenreiche Entscheidung verwendet wird.",
+    help: "Vor der Nutzung deutliche, gut sichtbare Hinweise und Anleitungen prüfen. Öffentliche Hinweise und Alternativen nach § 6-1-1704 prüfen.",
     article: "Section 6-1-1704",
   },
   {
@@ -662,11 +662,11 @@ const QUESTIONS_CO = [
     help: "Section 6-1-1704 verlangt von Betreibern, Verbraucher innerhalb von 30 Tagen nach einer nachteiligen folgenreichen Entscheidung zu benachrichtigen, einschließlich einer Beschreibung der Entscheidung, der Rolle der ADMT und der Verbraucherrechte.",
     article: "Section 6-1-1704",
   },
-  { id: "co_adverse_outcome", text: "Hat die abgedeckte Entscheidung zu einem nachteiligen Ergebnis für den Verbraucher geführt?", help: "Offenlegung und Überprüfungsrechte setzen ein nachteiliges Ergebnis voraus.", article: "Sections 6-1-1704 bis 6-1-1705" },
+  { id: "co_adverse_outcome", text: "Hatte die Person einen Nachteil, etwa Ablehnung oder wesentlich eingeschränkten Zugang?", help: "Prüfen Sie nachteilige Bedingungen nach § 6-1-1701(1). Nachteile sind auch ohne technischen Einfluss möglich. Einfluss gesondert prüfen.", article: "Sections 6-1-1704 bis 6-1-1705" },
   {
     id: "co_consumer_rights",
-    text: "Können Verbraucher Zugang zu ihren Daten, Berichtigung und eine aussagekräftige menschliche Überprüfung verlangen?",
-    help: "Section 6-1-1705 gewährt Verbrauchern das Recht auf Zugang zu den für die Entscheidung verwendeten Daten, Berichtigung von Fehlern und aussagekräftige menschliche Überprüfung nachteiliger Entscheidungen.",
+    text: "Können Sie auf Anfragen zu Daten, Berichtigungswegen und menschlicher Prüfung nachteiliger Entscheidungen reagieren?",
+    help: "Prüfen Sie sachlich falsche oder wesentlich ungenaue personenbezogene Daten. Meinungen, Prognosen und Punktwerte müssen hiernach nicht berichtigt werden. Menschliche Prüfung und erneute Entscheidung gelten im wirtschaftlich zumutbaren Umfang.",
     article: "Section 6-1-1705",
   },
 ];
@@ -688,30 +688,30 @@ const QUESTIONS = [
   {
     id: "affected_domain",
     text: "Entspricht der Zweck einem konkreten Einsatz in Anhang III?",
-    help: "Vergleichen Sie den Zweck mit der genauen Liste, etwa Bewerberauswahl. Die Branche allein genügt nicht.",
+    help: "Verwendungszweck genau prüfen. Bewerberfilter und Bonitätsprüfung natürlicher Personen sind erfasst. Erkennung von Finanzbetrug ist vom Bonitätseintrag ausgenommen, reine Identitätsbestätigung von der biometrischen Fernidentifizierung. Regulierte Produkte im Ergebnis getrennt prüfen.",
     article: "Artikel 6(2), Anhang III",
   },
   {
     id: "autonomous_decisions",
     text: "Trifft dieses System Entscheidungen über Einzelpersonen oder beeinflusst es diese wesentlich, ohne dass ein Mensch jede Entscheidung überprüft?",
-    help: "Artikel 14 verlangt menschliche Aufsicht für Hochrisiko-Systeme. Systeme, bei denen Menschen jede Ausgabe vor der Umsetzung überprüfen, können ein geringeres Risiko aufweisen.",
+    help: "Dokumentieren Sie, wer ein Ergebnis prüft und ändern kann. Menschliche Freigabe allein klärt Artikel 6 Absatz 3 nicht.",
     article: "Artikel 14",
   },
   {
     id: "significant_harm",
-    text: "Könnten Fehler oder Ausfälle dieses Systems erheblichen Schaden für Gesundheit, Sicherheit oder Grundrechte einer Person verursachen (z. B. Recht auf Nichtdiskriminierung, Privatsphäre, faires Verfahren, Bildung)?",
-    help: "Artikel 6 Absatz 3 betrifft Anhang III. Erhebliches Risiko, Einfluss und genaue Voraussetzungen zusammen prüfen. Profiling natürlicher Personen schließt diese Ausnahme bei Systemen aus Anhang III aus.",
-    article: "Artikel 6(2)",
+    text: "Birgt der vorgesehene Einsatz erhebliche Risiken für Gesundheit, Sicherheit oder Grundrechte, auch wenn das System wie vorgesehen funktioniert?",
+    help: "Berücksichtigen Sie Diskriminierung, Datenschutz und wesentlichen Einfluss trotz menschlicher Kontrolle. Für eine Ausnahme von Anhang III zusätzlich eine Bedingung aus Artikel 6 Absatz 3 und das Fehlen von Profiling prüfen.",
+    article: "Art. 6(3)",
   },
   {
     id: "biometric_data",
     text: "Verarbeitet dieses System biometrische Daten (Gesicht, Fingerabdruck, Stimme, Gangart)?",
-    help: "Die Verarbeitung biometrischer Daten kann von hochriskant (bei Verwendung zur Identifizierung oder Kategorisierung) bis verboten (bei Echtzeit-Überwachung im öffentlichen Raum) reichen. Die Einstufung hängt davon ab, wie Sie die Daten verwenden, nicht allein davon, dass Sie sie verarbeiten.",
+    help: "Prüfen Sie technische Verarbeitung und Zweck. Ein Foto allein belegt keine biometrische Identifizierung. Prüfen Sie Bildsammlung, Kategorisierung und Hinweise im Ergebnis.",
     article: "Anhang III(1), Artikel 5",
   },
   {
     id: "social_scoring",
-    text: "Bewertet oder benotet dieses System Einzelpersonen anhand ihres Sozialverhaltens, ihrer Persönlichkeitsmerkmale oder vorhergesagter Eigenschaften?",
+    text: "Bewertet oder klassifiziert es Menschen oder Gruppen über einen Zeitraum anhand von Sozialverhalten oder bekannten, abgeleiteten oder vorhergesagten persönlichen Merkmalen oder Charaktereigenschaften?",
     help: "Zeitraum, Kontext und sachfremde, ungerechtfertigte oder unverhältnismäßige Benachteiligung prüfen. Dies betrifft öffentliche und private Nutzung.",
     article: "Artikel 5(1)(c)",
   },
@@ -754,20 +754,20 @@ const QUESTIONS = [
   // --- New questions (positions 12-14, appended to preserve URL encoding) ---
   {
     id: "profiling",
-    text: "Erstellt dieses System Profile von Einzelpersonen auf Basis ihrer personenbezogenen Daten (z. B. Leistungsverfolgung, Verhaltensanalyse, Präferenzmodellierung, Risikobewertung auf Grundlage persönlicher Merkmale)?",
-    help: "Artikel 6 Absatz 3 betrifft Anhang III. Erhebliches Risiko, Einfluss und genaue Voraussetzungen zusammen prüfen. Profiling natürlicher Personen schließt diese Ausnahme bei Systemen aus Anhang III aus.",
+    text: "Verarbeitet es personenbezogene Daten automatisiert, um persönliche Aspekte wie Arbeitsleistung, finanzielle Lage oder Verhalten zu bewerten?",
+    help: "Auch eine einmalige Bewertung kann genügen. Prüfen Sie Artikel 4 Nummer 4 DSGVO und die einschlägige Definition. Bei Anhang III schließt Profiling die Ausnahme nach Artikel 6 Absatz 3 aus.",
     article: "Article 6(3), GDPR Article 4(4)",
   },
   {
     id: "pattern_detection",
-    text: "Erkennt dieses System Muster zur menschlichen Überprüfung, OHNE die eigene Beurteilung des Menschen zu ersetzen oder zu substituieren (z. B. Anomalien für einen Analysten kennzeichnen, potenzielle Übereinstimmungen für einen Prüfer hervorheben)?",
-    help: "Artikel 6 Absatz 3 betrifft Anhang III. Erhebliches Risiko, Einfluss und genaue Voraussetzungen zusammen prüfen. Profiling natürlicher Personen schließt diese Ausnahme bei Systemen aus Anhang III aus.",
+    text: "Erkennt es Entscheidungsmuster oder Abweichungen, ohne eine abgeschlossene menschliche Bewertung ohne angemessene menschliche Kontrolle zu ersetzen oder zu beeinflussen?",
+    help: "Prüfen Sie frühere Entscheidungen und die vorgesehene Funktion. Auffälligkeiten in neuen Anträgen vor der ersten Entscheidung reichen nicht aus.",
     article: "Artikel 6(3)(c)",
   },
   {
     id: "preparatory_task",
-    text: "Führt dieses System NUR vorbereitende Aufgaben für einen menschlichen Beurteiler aus (z. B. Anträge vorsortieren, zentrale Datenpunkte zur Überprüfung extrahieren, Zusammenfassungen für menschliche Entscheidungsträger erstellen)?",
-    help: "Artikel 6 Absatz 3 betrifft Anhang III. Erhebliches Risiko, Einfluss und genaue Voraussetzungen zusammen prüfen. Profiling natürlicher Personen schließt diese Ausnahme bei Systemen aus Anhang III aus.",
+    text: "Soll das System nur eine Bewertung für einen Einsatz nach Anhang III vorbereiten?",
+    help: "Das Indexieren von Dokumenten kann vorbereitend sein. Bewerber auszusortieren oder nach Eignung zu ordnen kann das Ergebnis beeinflussen. Spätere menschliche Kontrolle allein begründet diese Ausnahme nicht.",
     article: "Artikel 6(3)(d)",
   }
 ];
@@ -995,6 +995,10 @@ function runScan() {
 
 function renderScanResults(result) {
   const c = result.classification;
+  const social = c.suggested_provisions?.[0] === '5(1)(c)';
+  const findingLang = social ? document.documentElement.lang : 'en';
+  const findingTitle = social ? "Soziale Bewertung im Zeitverlauf bei öffentlichem oder privatem Einsatz" : c.description;
+  const findingDetail = social ? "Prüfen Sie die Bewertung von Menschen oder Gruppen über einen Zeitraum anhand von Sozialverhalten oder persönlichen Merkmalen. Prüfen Sie Nachteile in sachfremden Zusammenhängen oder im Verhältnis zum Verhalten oder dessen Schwere ungerechtfertigte oder unverhältnismäßige Nachteile." : c.message;
   const container = document.getElementById("scanResults");
   let html = '<div id="scanDecisionSummary"></div><div id="scanDecisionDetails"></div><div id="scanDecisionNext"></div>';
 
@@ -1026,7 +1030,7 @@ function renderScanResults(result) {
     <div class="result-tier ${tierStyles[c.detector_class] || 'tier-minimal'}">
       <div class="tier-label" id="scanLabel">CODE-SCAN-ERGEBNIS</div>
       <h2 class="tier-name" id="scanTitle">${tierNames[c.detector_class] || c.detector_class}</h2>
-      <div class="tier-desc" lang="en">${c.message}</div>
+      <div class="tier-desc" lang="${findingLang}">${findingDetail}</div>
       ${(c.detector_class === 'article_5_pattern' || c.detector_class === 'annex_iii_pattern') ? '<div class="tier-caveat" style="margin-top:10px;font-size:0.82rem;line-height:1.45;">Dies ist ein <strong>Mustertreffer, keine Feststellung</strong>: Prüfen Sie, ob der markierte Code die beschriebene Praktik tatsächlich umsetzt. Fehlalarme sind möglich; dies ist keine Rechtsberatung.</div>' : ''}
       <div class="tier-caveat" style="margin-top:10px;font-size:0.82rem;line-height:1.45;"><strong>Warum die CLI abweichen kann:</strong> Der Browser prüft eine einzelne Datei ohne Projekt-Richtlinie, Import-Fingerprinting oder deklarierte <code>--domain</code>. Er zeigt rohe Kandidaten; die CLI kann optionale Domänenbefunde zurückstellen, bis Sie diesen Kontext angeben.</div>
       <div style="margin-top:12px;font-size:0.8rem;opacity:0.6;">
@@ -1050,10 +1054,10 @@ function renderScanResults(result) {
     if (c.detector_class === 'article_5_pattern') {
       html += `<div class="finding-card severity-critical">
         <div class="finding-header">
-          <div class="finding-title" lang="en">${c.description}</div>
+          <div class="finding-title" lang="${findingLang}">${findingTitle}</div>
           <span class="finding-badge badge-critical">MUSTER NACH ARTIKEL 5</span>
         </div>
-        <div class="finding-desc" lang="en">${c.message}</div>
+        <div class="finding-desc" lang="${findingLang}">${findingDetail}</div>
         ${c.exceptions ? `<div class="finding-remediation"><strong>Ausnahmen:</strong> <span lang="en">${c.exceptions}</span></div>` : ''}
         <div class="finding-meta">Zu prüfende Vorschriften: ${c.suggested_provisions.join(', ')} &middot; Zeilen: ${c.match_lines.join(', ')}</div>
       </div>`;
@@ -1217,11 +1221,7 @@ function exportScanJSON() {
     is_training: scanResult.is_training,
     decision: scanResult.decision,
   };
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "regula-scan-" + new Date().toISOString().slice(0, 10) + ".json";
-  a.click();
+  RegulaDecisionUI.downloadJSON(data, "regula-scan-");
 }
 
 

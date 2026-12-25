@@ -43,7 +43,7 @@
     },
     co: {
       co_scope: "jurisdiction_in_scope",
-      co_is_ai_system: "is_ai_system",
+      co_consumer: "co_consumer",
       co_doing_business: "co_doing_business",
       co_personal_data: "co_processes_personal_data",
       co_decisions: "co_computational_output",
@@ -54,6 +54,28 @@
       co_adverse_outcome: "co_adverse_outcome",
     },
   };
+  // V5 binds the supplementary facts to the link, even when unanswered.
+  // Keep this wire order independent of translated labels and display order.
+  const SPECIFIC = {
+    eu: [
+      "eu_facial_database", "eu_untargeted_scraping",
+      "eu_social_detriment_unrelated_or_unjustified", "eu_emotion_medical_or_safety_reason",
+      "eu_annex_i_section_a_product", "eu_annex_i_section_b_product", "eu_itself_product",
+      "eu_safety_component", "eu_third_party_assessment_required",
+      "eu_direct_interaction", "eu_interaction_obvious", "eu_50_1_criminal_law_exception",
+      "eu_50_1_public_crime_reporting", "eu_generates_synthetic_content",
+      "eu_standard_editing_assistance_only", "eu_no_substantial_change", "eu_50_2_criminal_law_exception",
+      "eu_emotion_recognition", "eu_biometric_categorisation", "eu_50_3_persons_exposed",
+      "eu_50_3_criminal_law_exception", "eu_deepfake_content", "eu_public_interest_text",
+      "eu_human_review_or_editorial_control", "eu_50_4_criminal_law_exception",
+    ],
+    kr: ["kr_notice_exception", "kr_marking_exception", "kr_media_exception"],
+    co: [],
+  };
+  for (const [region, ids] of Object.entries(SPECIFIC)) {
+    for (const id of ids) SIMPLE_MAPPINGS[region][id] = id;
+  }
+
   const LEGACY_QUESTION_ORDER = {
     eu: ["deployment_eu", "affected_domain", "autonomous_decisions",
       "significant_harm", "biometric_data", "social_scoring",
@@ -144,14 +166,14 @@
   }
 
   function encodeAnswers(jurisdiction, answers, questions) {
-    const ids = questions.map(q => q.id);
+    const ids = [...questions.map(q => q.id), ...SPECIFIC[jurisdiction]];
     const payload = ids.map(id => {
       if (answers[id] === undefined) return "-";
       const code = Object.keys(STATES).find(key => STATES[key] === answers[id]);
       if (!code || (code === "b" && id !== "co_role")) throw new Error("invalid answer");
       return code;
     }).join("");
-    return "4" + payload + "." + fingerprint(jurisdiction, ids, payload);
+    return "5" + payload + "." + fingerprint(jurisdiction, ids, "5" + payload);
   }
 
   function decodeAnswers(jurisdiction, code, questions) {
@@ -159,9 +181,14 @@
     let ids = questions.map(q => q.id);
     let raw = code;
     let invert = false;
-    if (code.startsWith("4")) {
-      const match = /^4([ynuab-]+)\.([a-z0-9]+)$/.exec(code);
-      if (!match || fingerprint(jurisdiction, ids, match[1]) !== match[2]) return null;
+    const current = code.startsWith("5");
+    if (current) ids.push(...SPECIFIC[jurisdiction]);
+    else if (jurisdiction === "co") {
+      ids = ids.map(id => id === "co_consumer" ? "co_is_ai_system" : id);
+    }
+    if (current || code.startsWith("4")) {
+      const match = /^[45]([ynuab-]+)\.([a-z0-9]+)$/.exec(code);
+      if (!match || fingerprint(jurisdiction, ids, (current ? "5" : "") + match[1]) !== match[2]) return null;
       raw = match[1];
     } else {
       if (code.startsWith("3")) {
@@ -183,6 +210,23 @@
       if (key === "b" && id !== "co_role") return null;
       if (invert && id === "public_facing") key = key === "y" ? "n" : key === "n" ? "y" : key;
       decoded[id] = STATES[key];
+    }
+    // A previous answer to a different legal test cannot attest the new fact.
+    // Retain unaffected answers, flag legacy reports and ask again where needed.
+    if (!current) {
+      if (jurisdiction === "co") {
+        delete decoded.co_is_ai_system;
+        delete decoded.co_domain;
+        delete decoded.co_other_law_exemption;
+        if (decoded.co_decisions === "no") delete decoded.co_decisions;
+      }
+      if (jurisdiction === "eu") {
+        if (decoded.social_scoring === "yes") delete decoded.social_scoring;
+        if (decoded.pattern_detection === "yes") delete decoded.pattern_detection;
+        if (decoded.preparatory_task === "yes") delete decoded.preparatory_task;
+        if (decoded.profiling === "no") delete decoded.profiling;
+        if (decoded.significant_harm === "no") delete decoded.significant_harm;
+      }
     }
     return Object.keys(decoded).length ? decoded : null;
   }

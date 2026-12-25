@@ -10,63 +10,69 @@
       "obligation_edge": 46,
       "outside_scope": 3,
       "partial": 3,
-      "predicate_branch": 90
+      "predicate_branch": 97
     },
     "by_jurisdiction": {
       "co": 20,
-      "eu": 99,
-      "kr": 41
+      "eu": 102,
+      "kr": 45
     },
     "reconciled_by_category": true,
     "reconciled_by_jurisdiction": true,
-    "total": 160
+    "total": 167
   },
   "generated_by": "scripts/build_decision_conformance.py",
-  "model_sha256": "5701711459bc3a7cc64ffecd43900fb1f3750512ef59ac4a6218cffe539a395e",
-  "model_version": "2026-08-26.1",
+  "model_sha256": "d737929c55d8d28e013dfb68b929240ff470d930a73f29cff3b937cc5eb4779e",
+  "model_version": "2026-12-25.1",
   "schema_version": "1.0",
   "shards": [
     {
-      "bytes": 1466621,
+      "bytes": 1446810,
       "file": "decision_conformance.v1/part-000.json",
-      "sha256": "0aed12fdfd765a9422c000a01be4684ceb3c242e91b0d2933ceae9db2cb492b4",
-      "vector_count": 25
+      "sha256": "c5ead7907aff675d681ca3e5dc1d17553db46e952a34d8e5cb56bbaae0577427",
+      "vector_count": 24
     },
     {
-      "bytes": 1465406,
+      "bytes": 1498106,
       "file": "decision_conformance.v1/part-001.json",
-      "sha256": "d419008e6b9f3ab0732685ef4612d6fa552c5e814224f08e652254e9e1f2fc2b",
+      "sha256": "867564ede9dae4e7a1e608a78f85ac839ed09c00096581de660c9809d91af44c",
       "vector_count": 21
     },
     {
-      "bytes": 1469042,
+      "bytes": 1437624,
       "file": "decision_conformance.v1/part-002.json",
-      "sha256": "c01f03fd83b12bc38af244e5ae46f8504e0815b462292c6e81784dc253653d37",
-      "vector_count": 20
+      "sha256": "1bdbcc149109fe200da7ad44bde66ab23d0b39572785580f73994f085c56c311",
+      "vector_count": 19
     },
     {
-      "bytes": 1433830,
+      "bytes": 1453269,
       "file": "decision_conformance.v1/part-003.json",
-      "sha256": "6e454342f151b35ea19453734150a83a1d1489c1c37af3d11af8950d8a14b8cd",
-      "vector_count": 13
+      "sha256": "b51280ffbf5ef0fa3decb3a368629a569d5f44f301d8e9b967bd0d129b07017b",
+      "vector_count": 15
     },
     {
-      "bytes": 1448750,
+      "bytes": 1409940,
       "file": "decision_conformance.v1/part-004.json",
-      "sha256": "67d90f7029dbe30c37ce87790b1b7e051705fa0fc20ec6680083c549bab1aed4",
-      "vector_count": 12
+      "sha256": "92e823810b75b2f61b8960b81b3407ba90e00b02efddcf833b2a72d7cd3a6e84",
+      "vector_count": 10
     },
     {
-      "bytes": 1465486,
+      "bytes": 1495801,
       "file": "decision_conformance.v1/part-005.json",
-      "sha256": "a6e1211e9ebfb43f45f3aab0aebf798027021d6ac87065ff85846c0f59c35339",
-      "vector_count": 37
+      "sha256": "c2b70de498dd5235d00d990a2f4bdf4df66a5caef8a468712a84cfd528274548",
+      "vector_count": 27
     },
     {
-      "bytes": 842651,
+      "bytes": 1498484,
       "file": "decision_conformance.v1/part-006.json",
-      "sha256": "fb70643a227340d32987af03031776930184ab565f419659efc814df0df950c9",
-      "vector_count": 32
+      "sha256": "af2797d84a9ff596e446634d599224a226cea23d6056176ee849a1355e5bde9a",
+      "vector_count": 46
+    },
+    {
+      "bytes": 155719,
+      "file": "decision_conformance.v1/part-007.json",
+      "sha256": "8ff9f8002941bb96417d8abd5d50320a4a41539f0920d92b01de2d3a88c736b6",
+      "vector_count": 5
     }
   ],
   "storage": {

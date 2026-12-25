@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "model_version": "2026-08-26.1",
-  "retrieved_on": "2026-08-26",
+  "model_version": "2026-12-25.1",
+  "retrieved_on": "2026-12-25",
   "sources": {
     "eu_ai_act": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
     "eu_digital_omnibus": "https://eur-lex.europa.eu/eli/reg/2026/1744/oj",
@@ -9,6 +9,11 @@
     "eu_gdpr": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
     "korea_ai_basic_act": "https://elaw.klri.re.kr/eng_service/lawView.do?hseq=73499&lang=ENG",
     "korea_ai_basic_act_decree": "https://elaw.klri.re.kr/eng_mobile/newLawViewer.do?hseq=73696&key=%EC%9D%B8%EA%B3%B5%EC%A7%80%EB%8A%A5+%EB%B0%9C%EC%A0%84%EA%B3%BC+%EC%8B%A0%EB%A2%B0+%EA%B8%B0%EB%B0%98+%EC%A1%B0%EC%84%B1+%EB%93%B1%EC%97%90+%EA%B4%80%ED%95%9C+%EA%B8%B0%EB%B3%B8%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&pCode=&pName=&type=tot",
+    "korea_article_31": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1031810723",
+    "korea_article_32": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1031810739",
+    "korea_decree_article_23": "https://www.law.go.kr/lsLinkCommonInfo.do?lspttninfSeq=198075",
+    "korea_decree_article_24": "https://www.law.go.kr/lsLinkCommonInfo.do?lspttninfSeq=198077",
+    "colorado_adopted_rules": "https://coag.gov/app/uploads/2026/12/AdoptedRules02026-00360.pdf",
     "colorado_sb26_189": "https://leg.colorado.gov/bill_files/116489/download"
   },
   "fact_definitions": {
@@ -19,8 +24,9 @@
 
     "eu_annex_i_section_a_product": {"jurisdiction": "eu", "question": "Is the system a product, or part of a product, governed by Annex I Section A harmonisation legislation?"},
     "eu_annex_i_section_b_product": {"jurisdiction": "eu", "question": "Is the system a product, or part of a product, governed by Annex I Section B harmonisation legislation?"},
-    "eu_safety_component": {"jurisdiction": "eu", "question": "Is the system a safety component, including because failure or malfunction would endanger health or safety?"},
-    "eu_third_party_assessment_required": {"jurisdiction": "eu", "question": "Must the product undergo third-party conformity assessment for market placement or service?"},
+    "eu_itself_product": {"jurisdiction": "eu", "question": "Is the AI system itself the product covered by the identified Annex I legislation?"},
+    "eu_safety_component": {"jurisdiction": "eu", "question": "Is the AI intended as a safety component, including where failure or malfunction would endanger health and safety under Article 6(1a)–(1b)?"},
+    "eu_third_party_assessment_required": {"jurisdiction": "eu", "question": "Is third-party conformity assessment mandatory for this product under Annex I legislation after excluding requirements based solely on non-health and non-safety risks (Article 6(1c))?"},
     "eu_annex_iii_use": {"jurisdiction": "eu", "question": "Is the intended purpose one of the use cases specifically listed in Annex III?"},
     "eu_significant_risk": {"jurisdiction": "eu", "question": "Does the Annex III use pose a significant risk of harm to health, safety, or fundamental rights, including material influence on decision outcomes?"},
     "eu_profiling": {"jurisdiction": "eu", "question": "Does the system perform profiling of natural persons within the referenced data-protection definition?"},
@@ -64,7 +70,8 @@
     "eu_50_3_criminal_law_exception": {"jurisdiction": "eu", "question": "Is the system authorised by law to detect, prevent, or investigate criminal offences for the Article 50(3) exception?"},
     "eu_50_4_criminal_law_exception": {"jurisdiction": "eu", "question": "Is the use authorised by law to detect, prevent, investigate, or prosecute criminal offences for the Article 50(4) exception?"},
     "eu_generates_synthetic_content": {"jurisdiction": "eu", "question": "Does the provider's system generate synthetic audio, image, video, or text content?"},
-    "eu_standard_editing_assistance_only": {"jurisdiction": "eu", "question": "Does it only assist standard editing without substantially altering input data or its semantics?"},
+    "eu_no_substantial_change": {"jurisdiction": "eu", "question": "Does this use leave both the input supplied by the deployer and its semantics substantially unchanged under Article 50(2)?"},
+    "eu_standard_editing_assistance_only": {"jurisdiction": "eu", "question": "For the output being assessed, is this an assistive function for standard editing under Article 50(2)?"},
     "eu_emotion_recognition": {"jurisdiction": "eu", "question": "Is the deployed system an emotion-recognition system?"},
     "eu_biometric_categorisation": {"jurisdiction": "eu", "question": "Is the deployed system a biometric-categorisation system?"},
     "eu_deepfake_content": {"jurisdiction": "eu", "question": "Does the deployer generate or manipulate image, audio, or video content constituting a deep fake?"},
@@ -81,28 +88,32 @@
     "kr_training_compute_threshold_met": {"jurisdiction": "kr", "question": "Was cumulative training computation at least 10^26 floating-point operations, as specified by Enforcement Decree Article 24(1)(1)?"},
     "kr_frontier_technology_configuration": {"jurisdiction": "kr", "question": "At the review date, is the system configured and operated using the most advanced AI technology among technologies currently used in AI systems, as required by Enforcement Decree Article 24(1)(2)?"},
     "kr_widespread_significant_impact_risk": {"jurisdiction": "kr", "question": "Is the system's risk likely to have a widespread and significant impact on human life, bodily safety, and fundamental rights, as required by Enforcement Decree Article 24(1)(3)?"},
+    "kr_notice_exception": {"jurisdiction": "kr", "question": "Has a full exception under Decree Article 23(4) been established specifically for the Article 31(1) duty?"},
+    "kr_marking_exception": {"jurisdiction": "kr", "question": "Has a full exception under Decree Article 23(4) been established specifically for the Article 31(2) duty?"},
+    "kr_media_exception": {"jurisdiction": "kr", "question": "Has a full exception under Decree Article 23(4) been established specifically for the Article 31(3) duty?"},
     "kr_foreign_operator": {"jurisdiction": "kr", "question": "Does the operator lack an address or business office in Korea?"},
     "kr_total_revenue_at_least_1trn_krw": {"jurisdiction": "kr", "question": "Was the operator's total revenue in the previous year (or previous fiscal year for a corporation) at least KRW 1 trillion under Enforcement Decree Article 29(1)(1)?"},
     "kr_ai_services_revenue_at_least_10bn_krw": {"jurisdiction": "kr", "question": "Was the operator's AI-services revenue in the previous year (or previous fiscal year for a corporation) at least KRW 10 billion under Enforcement Decree Article 29(1)(2)?"},
     "kr_average_daily_domestic_users_at_least_1m": {"jurisdiction": "kr", "question": "Were the operator's AI products and services used by an average of at least 1 million domestic users per day over the three months immediately before the end of the previous year, under Enforcement Decree Article 29(1)(3)?"},
     "kr_article_43_1_3_administrative_fine": {"jurisdiction": "kr", "question": "Has the operator been subject to the administrative fine specified in Act Article 43(1)(3), as referenced by Enforcement Decree Article 29(1)(4)?"},
 
+    "co_consumer": {"jurisdiction": "co", "question": "Is the individual a consumer under C.R.S. 6-1-1701(4), including an employee, a resident job applicant or a person evaluated for a Colorado opportunity?"},
     "co_doing_business": {"jurisdiction": "co", "question": "Is the relevant developer or deployer doing business in Colorado?"},
     "co_processes_personal_data": {"jurisdiction": "co", "question": "Does the technology process personal data concerning an individual?"},
     "co_computational_output": {"jurisdiction": "co", "question": "Does it use computation to generate output used to make, guide, or assist a decision concerning an individual?"},
     "co_substantial_factor": {"jurisdiction": "co", "question": "Is the technology a substantial factor in making the consequential decision?"},
-    "co_consequential_domain": {"jurisdiction": "co", "question": "Does the decision concern education, employment, housing, financial or lending services, insurance, health-care services, or essential government services and public benefits?"},
+    "co_consequential_domain": {"jurisdiction": "co", "question": "Does the decision concern a covered opportunity or material terms within section 6-1-1701(3) and (6), after excluding routine and other listed decisions?"},
     "co_excluded_technology": {"jurisdiction": "co", "question": "Is the technology within a statutory exclusion?"},
-    "co_other_law_exemption": {"jurisdiction": "co", "question": "Does a specified entity or activity exemption apply because the entity complies with an identified alternative legal obligation?"},
-    "co_adverse_outcome": {"jurisdiction": "co", "question": "Did the consequential decision materially influenced by covered ADMT result in an adverse outcome for the consumer?"}
+    "co_other_law_exemption": {"jurisdiction": "co", "question": "Does section 6-1-1708 displace these specific duties for this use, taking account of the employment carve-outs and any separate patient notices?"},
+    "co_adverse_outcome": {"jurisdiction": "co", "question": "Did the consumer experience an adverse outcome under section 6-1-1701(1), independently of whether the technology materially influenced it?"}
   },
   "jurisdictions": {
     "eu": {
       "default_applicable_from": "2025-02-02",
       "scope": {"id": "eu_scope", "provision": "Regulation (EU) 2024/1689, Article 2", "all": [{"fact": "jurisdiction_in_scope", "is": "yes"}, {"fact": "is_ai_system", "is": "yes"}]},
       "rules": [
-        {"id": "eu_high_risk_annex_i_section_a", "classification": "high_risk_candidate", "provision": "Regulation (EU) 2024/1689, Article 6(1), as amended by Regulation (EU) 2026/1744", "applicable_from": "2028-08-02", "all": [{"fact": "eu_annex_i_section_a_product", "is": "yes"}, {"fact": "eu_safety_component", "is": "yes"}, {"fact": "eu_third_party_assessment_required", "is": "yes"}]},
-        {"id": "eu_high_risk_annex_i_section_b_limited", "classification": "high_risk_candidate", "provision": "Regulation (EU) 2024/1689, Articles 2(2) and 6(1), as amended by Regulation (EU) 2026/1744", "applicable_from": "2028-08-02", "all": [{"fact": "eu_annex_i_section_b_product", "is": "yes"}, {"fact": "eu_safety_component", "is": "yes"}, {"fact": "eu_third_party_assessment_required", "is": "yes"}]},
+        {"id": "eu_high_risk_annex_i_section_a", "classification": "high_risk_candidate", "provision": "Regulation (EU) 2024/1689, Article 6(1), as amended by Regulation (EU) 2026/1744", "applicable_from": "2028-08-02", "all": [{"fact": "eu_annex_i_section_a_product", "is": "yes"}, {"any": [{"fact": "eu_safety_component", "is": "yes"}, {"fact": "eu_itself_product", "is": "yes"}]}, {"fact": "eu_third_party_assessment_required", "is": "yes"}]},
+        {"id": "eu_high_risk_annex_i_section_b_limited", "classification": "high_risk_candidate", "provision": "Regulation (EU) 2024/1689, Articles 2(2) and 6(1), as amended by Regulation (EU) 2026/1744", "applicable_from": "2028-08-02", "all": [{"fact": "eu_annex_i_section_b_product", "is": "yes"}, {"any": [{"fact": "eu_safety_component", "is": "yes"}, {"fact": "eu_itself_product", "is": "yes"}]}, {"fact": "eu_third_party_assessment_required", "is": "yes"}]},
         {"id": "eu_high_risk_annex_iii", "classification": "high_risk_candidate", "provision": "Regulation (EU) 2024/1689, Article 6(2)-(3) and Annex III", "applicable_from": "2027-12-02", "all": [{"fact": "eu_annex_iii_use", "is": "yes"}, {"any": [{"fact": "eu_profiling", "is": "yes"}, {"fact": "eu_significant_risk", "is": "yes"}, {"all": [{"fact": "eu_narrow_procedural_task", "is": "no"}, {"fact": "eu_improves_completed_human_activity", "is": "no"}, {"fact": "eu_pattern_detection_without_replacement", "is": "no"}, {"fact": "eu_preparatory_task", "is": "no"}]}]}]},
         {"id": "eu_prohibited_5_1_a", "classification": "prohibited_practice_candidate", "provision": "Regulation (EU) 2024/1689, Article 5(1)(a)", "all": [{"fact": "eu_manipulative_technique", "is": "yes"}, {"fact": "eu_distorts_decision", "is": "yes"}, {"fact": "eu_significant_harm_likely", "is": "yes"}]},
         {"id": "eu_prohibited_5_1_b", "classification": "prohibited_practice_candidate", "provision": "Regulation (EU) 2024/1689, Article 5(1)(b)", "all": [{"fact": "eu_exploits_vulnerability", "is": "yes"}, {"fact": "eu_distorts_decision", "is": "yes"}, {"fact": "eu_significant_harm_likely", "is": "yes"}]},
@@ -115,7 +126,7 @@
         {"id": "eu_prohibited_5_1_ba", "classification": "prohibited_practice_candidate", "provision": "Regulation (EU) 2024/1689, Article 5(1)(ba) and 5(1a)-(1b), inserted by Regulation (EU) 2026/1744", "applicable_from": "2026-12-02", "all": [{"fact": "eu_ncii_generation_or_manipulation", "is": "yes"}, {"fact": "eu_ncii_explicit_consent", "is": "no"}, {"any": [{"all": [{"fact": "role_provider", "is": "yes"}, {"fact": "eu_ncii_provider_intended_or_foreseeable_use", "is": "yes"}]}, {"all": [{"fact": "role_deployer", "is": "yes"}, {"fact": "eu_ncii_deployer_use_purpose", "is": "yes"}]}]}]},
         {"id": "eu_prohibited_5_1_bb", "classification": "prohibited_practice_candidate", "provision": "Regulation (EU) 2024/1689, Article 5(1)(bb) and 5(1a), inserted by Regulation (EU) 2026/1744", "applicable_from": "2026-12-02", "all": [{"fact": "eu_csam_generation_or_manipulation", "is": "yes"}, {"fact": "eu_csam_without_right_defence", "is": "no"}, {"any": [{"all": [{"fact": "role_provider", "is": "yes"}, {"fact": "eu_csam_provider_intended_or_foreseeable_use", "is": "yes"}]}, {"all": [{"fact": "role_deployer", "is": "yes"}, {"fact": "eu_csam_deployer_use_purpose", "is": "yes"}]}]}]},
         {"id": "eu_transparency_direct_interaction", "classification": "transparency_duty_candidate", "provision": "Regulation (EU) 2024/1689, Article 50(1)", "applicable_from": "2026-08-02", "all": [{"fact": "role_provider", "is": "yes"}, {"fact": "eu_direct_interaction", "is": "yes"}, {"fact": "eu_interaction_obvious", "is": "no"}, {"any": [{"fact": "eu_50_1_criminal_law_exception", "is": "no"}, {"fact": "eu_50_1_public_crime_reporting", "is": "yes"}]}]},
-        {"id": "eu_transparency_synthetic_content", "classification": "transparency_duty_candidate", "provision": "Regulation (EU) 2024/1689, Article 50(2), with the transition in Article 111(4) as amended", "applicable_from": "2026-08-02", "applicability_note": "For systems placed on the market before 2 August 2026, amended Article 111(4) sets 2 December 2026 for Article 50(2) compliance.", "all": [{"fact": "role_provider", "is": "yes"}, {"fact": "eu_generates_synthetic_content", "is": "yes"}, {"fact": "eu_standard_editing_assistance_only", "is": "no"}, {"fact": "eu_50_2_criminal_law_exception", "is": "no"}]},
+        {"id": "eu_transparency_synthetic_content", "classification": "transparency_duty_candidate", "provision": "Regulation (EU) 2024/1689, Article 50(2), with the transition in Article 111(4) as amended", "applicable_from": "2026-08-02", "applicability_note": "For systems placed on the market before 2 August 2026, amended Article 111(4) sets 2 December 2026 for Article 50(2) compliance.", "all": [{"fact": "role_provider", "is": "yes"}, {"fact": "eu_generates_synthetic_content", "is": "yes"}, {"fact": "eu_standard_editing_assistance_only", "is": "no"}, {"fact": "eu_no_substantial_change", "is": "no"}, {"fact": "eu_50_2_criminal_law_exception", "is": "no"}]},
         {"id": "eu_transparency_emotion_or_biometric", "classification": "transparency_duty_candidate", "provision": "Regulation (EU) 2024/1689, Article 50(3)", "applicable_from": "2026-08-02", "all": [{"fact": "role_deployer", "is": "yes"}, {"any": [{"fact": "eu_emotion_recognition", "is": "yes"}, {"fact": "eu_biometric_categorisation", "is": "yes"}]}, {"fact": "eu_50_3_persons_exposed", "is": "yes"}, {"fact": "eu_50_3_criminal_law_exception", "is": "no"}]},
         {"id": "eu_transparency_deepfake", "classification": "transparency_duty_candidate", "provision": "Regulation (EU) 2024/1689, Article 50(4)", "applicable_from": "2026-08-02", "all": [{"fact": "role_deployer", "is": "yes"}, {"fact": "eu_deepfake_content", "is": "yes"}, {"fact": "eu_50_4_criminal_law_exception", "is": "no"}]},
         {"id": "eu_transparency_public_interest_text", "classification": "transparency_duty_candidate", "provision": "Regulation (EU) 2024/1689, Article 50(4)", "applicable_from": "2026-08-02", "all": [{"fact": "role_deployer", "is": "yes"}, {"fact": "eu_public_interest_text", "is": "yes"}, {"fact": "eu_human_review_or_editorial_control", "is": "no"}, {"fact": "eu_50_4_criminal_law_exception", "is": "no"}]}
@@ -145,10 +156,11 @@
       "rules": [
         {"id": "kr_advance_review", "classification": "advance_review_duty_candidate", "provision": "Korea AI Basic Act, Article 33(1)", "applicable_from": "2026-01-22", "all": [{"fact": "kr_provides_ai_product_or_service", "is": "yes"}]},
         {"id": "kr_high_impact", "classification": "high_impact_candidate", "provision": "Korea AI Basic Act, Article 2(4) and Article 33", "applicable_from": "2026-01-22", "all": [{"fact": "kr_provides_ai_product_or_service", "is": "yes"}, {"fact": "kr_high_impact_area", "is": "yes"}, {"fact": "kr_significant_impact_or_risk", "is": "yes"}]},
-        {"id": "kr_high_compute", "classification": "article_32_safety_duty_candidate", "provision": "Korea AI Basic Act, Article 32 and Enforcement Decree, Article 24(1)", "applicability_note": "All three Decree Article 24(1) criteria must be established; the compute threshold alone is not sufficient.", "all": [{"fact": "kr_provides_ai_product_or_service", "is": "yes"}, {"fact": "kr_training_compute_threshold_met", "is": "yes"}, {"fact": "kr_frontier_technology_configuration", "is": "yes"}, {"fact": "kr_widespread_significant_impact_risk", "is": "yes"}]},
-        {"id": "kr_transparency_high_impact", "classification": "transparency_duty_candidate", "provision": "Korea AI Basic Act, Article 31(1)", "all": [{"fact": "kr_provides_ai_product_or_service", "is": "yes"}, {"fact": "kr_high_impact_area", "is": "yes"}, {"fact": "kr_significant_impact_or_risk", "is": "yes"}]},
-        {"id": "kr_transparency_generative", "classification": "transparency_duty_candidate", "provision": "Korea AI Basic Act, Article 31(1)-(2)", "all": [{"fact": "kr_provides_ai_product_or_service", "is": "yes"}, {"fact": "kr_generative_ai", "is": "yes"}]},
-        {"id": "kr_transparency_virtual_media", "classification": "transparency_duty_candidate", "provision": "Korea AI Basic Act, Article 31(3)", "all": [{"fact": "kr_provides_ai_product_or_service", "is": "yes"}, {"fact": "kr_virtual_realistic_media", "is": "yes"}]},
+        {"id": "kr_high_compute", "classification": "article_32_safety_duty_candidate", "provision": "Korea AI Basic Act, Article 32 and Enforcement Decree, Article 24(1)", "applicability_note": "Check the operator and all three Decree Article 24(1) criteria independently of the Article 33 product or service review.", "all": [{"fact": "kr_training_compute_threshold_met", "is": "yes"}, {"fact": "kr_frontier_technology_configuration", "is": "yes"}, {"fact": "kr_widespread_significant_impact_risk", "is": "yes"}]},
+        {"id": "kr_transparency_high_impact", "classification": "transparency_duty_candidate", "provision": "Korea AI Basic Act, Article 31(1) and Enforcement Decree, Article 23(4)", "all": [{"fact": "kr_provides_ai_product_or_service", "is": "yes"}, {"fact": "kr_high_impact_area", "is": "yes"}, {"fact": "kr_significant_impact_or_risk", "is": "yes"}, {"fact": "kr_notice_exception", "is": "no"}]},
+        {"id": "kr_transparency_generative", "classification": "transparency_duty_candidate", "provision": "Korea AI Basic Act, Article 31(1) and Enforcement Decree, Article 23(4)", "all": [{"fact": "kr_provides_ai_product_or_service", "is": "yes"}, {"fact": "kr_generative_ai", "is": "yes"}, {"fact": "kr_notice_exception", "is": "no"}]},
+        {"id": "kr_transparency_output", "classification": "transparency_duty_candidate", "provision": "Korea AI Basic Act, Article 31(2) and Enforcement Decree, Article 23(4)", "all": [{"fact": "kr_provides_ai_product_or_service", "is": "yes"}, {"fact": "kr_generative_ai", "is": "yes"}, {"fact": "kr_marking_exception", "is": "no"}]},
+        {"id": "kr_transparency_virtual_media", "classification": "transparency_duty_candidate", "provision": "Korea AI Basic Act, Article 31(3) and Enforcement Decree, Article 23(4)", "all": [{"fact": "kr_virtual_realistic_media", "is": "yes"}, {"fact": "kr_media_exception", "is": "no"}]},
         {"id": "kr_domestic_agent", "classification": "domestic_agent_duty_candidate", "provision": "Korea AI Basic Act, Article 36 and Enforcement Decree, Article 29", "applicability_note": "For an operator without a Korean address or business office, any one of the four Decree Article 29(1) criteria is sufficient.", "all": [{"fact": "kr_foreign_operator", "is": "yes"}, {"any": [{"fact": "kr_total_revenue_at_least_1trn_krw", "is": "yes"}, {"fact": "kr_ai_services_revenue_at_least_10bn_krw", "is": "yes"}, {"fact": "kr_average_daily_domestic_users_at_least_1m", "is": "yes"}, {"fact": "kr_article_43_1_3_administrative_fine", "is": "yes"}]}]}
       ],
       "obligations": [
@@ -159,7 +171,7 @@
         {"id": "kr_human_oversight_34", "name": "Assign human management and oversight", "provision": "Korea AI Basic Act, Article 34(1)(4)", "when_rule_any": ["kr_high_impact"]},
         {"id": "kr_records_34", "name": "Prepare and retain documents verifying safety and trustworthiness measures", "provision": "Korea AI Basic Act, Article 34(1)(5)", "when_rule_any": ["kr_high_impact"]},
         {"id": "kr_notice_31_1", "name": "Notify users in advance that a product or service is AI-operated", "provision": "Korea AI Basic Act, Article 31(1)", "when_rule_any": ["kr_transparency_high_impact", "kr_transparency_generative"]},
-        {"id": "kr_label_31_2", "name": "Label generative AI output", "provision": "Korea AI Basic Act, Article 31(2)", "when_rule_any": ["kr_transparency_generative"]},
+        {"id": "kr_label_31_2", "name": "Label generative AI output", "provision": "Korea AI Basic Act, Article 31(2)", "when_rule_any": ["kr_transparency_output"]},
         {"id": "kr_label_31_3", "name": "Clearly notify or label realistic virtual sound, image, or video", "provision": "Korea AI Basic Act, Article 31(3)", "when_rule_any": ["kr_transparency_virtual_media"]},
         {"id": "kr_safety_32_1", "name": "Identify, assess, and mitigate lifecycle risks and establish a safety-incident risk-management system", "provision": "Korea AI Basic Act, Article 32(1)", "when_rule_any": ["kr_high_compute"]},
         {"id": "kr_submit_32_2", "name": "Submit Article 32 implementation results to the Minister", "provision": "Korea AI Basic Act, Article 32(2)", "when_rule_any": ["kr_high_compute"]},
@@ -168,17 +180,17 @@
     },
     "co": {
       "default_applicable_from": "2027-01-01",
-      "scope": {"id": "co_scope", "provision": "Colorado SB26-189, C.R.S. 6-1-1701", "all": [{"fact": "jurisdiction_in_scope", "is": "yes"}, {"fact": "is_ai_system", "is": "yes"}, {"fact": "co_doing_business", "is": "yes"}]},
+      "scope": {"id": "co_scope", "provision": "Colorado SB26-189, C.R.S. 6-1-1701", "all": [{"fact": "jurisdiction_in_scope", "is": "yes"}, {"fact": "co_consumer", "is": "yes"}, {"fact": "co_doing_business", "is": "yes"}]},
       "rules": [
-        {"id": "co_covered_admt", "classification": "covered_admt_candidate", "provision": "Colorado SB26-189, C.R.S. 6-1-1701", "applicable_from": "2027-01-01", "all": [{"fact": "co_processes_personal_data", "is": "yes"}, {"fact": "co_computational_output", "is": "yes"}, {"fact": "co_substantial_factor", "is": "yes"}, {"fact": "co_consequential_domain", "is": "yes"}, {"fact": "co_excluded_technology", "is": "no"}, {"fact": "co_other_law_exemption", "is": "no"}]}
+        {"id": "co_covered_admt", "classification": "covered_admt_candidate", "provision": "Colorado SB26-189, C.R.S. 6-1-1701 and 6-1-1708", "applicable_from": "2027-01-01", "all": [{"fact": "co_processes_personal_data", "is": "yes"}, {"fact": "co_computational_output", "is": "yes"}, {"fact": "co_substantial_factor", "is": "yes"}, {"fact": "co_consequential_domain", "is": "yes"}, {"fact": "co_excluded_technology", "is": "no"}, {"fact": "co_other_law_exemption", "is": "no"}], "applicability_note": "Check the rebuttable presumption and evidence under 4 CCR 904-6, Rules 6.2–6.3 from 2027-01-14. The Act and the rules have different effective dates."}
       ],
       "obligations": [
         {"id": "co_developer_docs_1702", "name": "Provide covered-ADMT documentation and material-update notices to deployers", "provision": "Colorado SB26-189, C.R.S. 6-1-1702", "all": [{"rule_any": ["co_covered_admt"]}, {"fact": "role_provider", "is": "yes"}]},
         {"id": "co_developer_records_1702_4", "name": "Retain developer compliance records for at least three years", "provision": "Colorado SB26-189, C.R.S. 6-1-1702(4)", "all": [{"rule_any": ["co_covered_admt"]}, {"fact": "role_provider", "is": "yes"}]},
         {"id": "co_deployer_records_1703", "name": "Retain deployer compliance records for at least three years", "provision": "Colorado SB26-189, C.R.S. 6-1-1703", "all": [{"rule_any": ["co_covered_admt"]}, {"fact": "role_deployer", "is": "yes"}]},
-        {"id": "co_notice_1704", "name": "Provide clear and conspicuous notice at the point of interaction", "provision": "Colorado SB26-189, C.R.S. 6-1-1704", "all": [{"rule_any": ["co_covered_admt"]}, {"fact": "role_deployer", "is": "yes"}]},
-        {"id": "co_adverse_disclosure_1704", "name": "Provide the required plain-language post-adverse-outcome disclosure within 30 days", "provision": "Colorado SB26-189, C.R.S. 6-1-1704", "all": [{"rule_any": ["co_covered_admt"]}, {"fact": "role_deployer", "is": "yes"}, {"fact": "co_adverse_outcome", "is": "yes"}]},
-        {"id": "co_consumer_rights_1705", "name": "Provide data access and correction instructions and meaningful human review and reconsideration on request", "provision": "Colorado SB26-189, C.R.S. 6-1-1705", "all": [{"rule_any": ["co_covered_admt"]}, {"fact": "role_deployer", "is": "yes"}, {"fact": "co_adverse_outcome", "is": "yes"}]}
+        {"id": "co_notice_1704", "name": "Give clear, conspicuous notice with instructions before use. Check the prominent public notice option.", "provision": "Colorado SB26-189, C.R.S. 6-1-1704", "all": [{"rule_any": ["co_covered_admt"]}, {"fact": "role_deployer", "is": "yes"}]},
+        {"id": "co_adverse_disclosure_1704", "name": "Disclose the adverse outcome, technology’s role, request process and rights within 30 days after the decision", "provision": "Colorado SB26-189, C.R.S. 6-1-1704", "all": [{"rule_any": ["co_covered_admt"]}, {"fact": "role_deployer", "is": "yes"}, {"fact": "co_adverse_outcome", "is": "yes"}]},
+        {"id": "co_consumer_rights_1705", "name": "On request, give data access and correction instructions and offer meaningful human review and reconsideration to the extent commercially reasonable", "provision": "Colorado SB26-189, C.R.S. 6-1-1705", "all": [{"rule_any": ["co_covered_admt"]}, {"fact": "role_deployer", "is": "yes"}, {"fact": "co_adverse_outcome", "is": "yes"}]}
       ]
     }
   }

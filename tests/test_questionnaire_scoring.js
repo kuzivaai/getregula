@@ -55,7 +55,7 @@ const ALL_QUESTION_IDS = {
     "kr_risk_management", "kr_human_oversight", "kr_foreign_operator",
     "kr_total_revenue", "kr_ai_services_revenue", "kr_domestic_users",
     "kr_admin_fine", "kr_representative"],
-  co: ["co_scope", "co_is_ai_system", "co_doing_business", "co_personal_data",
+  co: ["co_scope", "co_consumer", "co_doing_business", "co_personal_data",
     "co_decisions", "co_domain", "co_material", "co_excluded",
     "co_other_law_exemption", "co_role", "co_pre_notice", "co_adverse",
     "co_adverse_outcome", "co_consumer_rights"],
@@ -115,10 +115,17 @@ for (const jurisdiction of ["eu", "kr", "co"]) {
     ["yes", "no", "unsure", "not_applicable"][index % 4],
   ]));
   const encoded = adapters.encodeAnswers(jurisdiction, answers, questions);
-  check(encoded.startsWith("4"), `${jurisdiction} writes versioned links with missing state`);
+  check(encoded.startsWith("5"), `${jurisdiction} writes versioned links with missing state`);
   const old = "3" + questions.map((q, i) => "ynua"[i % 4]).join("");
+  const eligible = { ...answers };
+  if (jurisdiction === "co") {
+    delete eligible.co_consumer;
+    delete eligible.co_domain;
+    delete eligible.co_other_law_exemption;
+  }
+  if (jurisdiction === "eu") delete eligible.significant_harm;
   check(JSON.stringify(adapters.decodeAnswers(jurisdiction, old, questions)) ===
-    JSON.stringify(answers), `${jurisdiction} restores version 3 vectors exactly`);
+    JSON.stringify(eligible), `${jurisdiction} restores unchanged version 3 facts`);
   for (const bad of ["", "3", "3y", old.slice(0, -1), old + "n", encoded + ".",
     encoded.slice(0, -1), encoded.replace("y", "n"), "1??", "5nnn", "yn"]) {
     equal(adapters.decodeAnswers(jurisdiction, bad, questions), null, "reject invalid or short vectors");
@@ -130,15 +137,15 @@ for (const jurisdiction of ["eu", "kr", "co"]) {
   equal(adapters.decodeAnswers(jurisdiction, partial, questions.slice().reverse()), null,
     "changed position mapping rejected");
   check(JSON.stringify(adapters.decodeAnswers(jurisdiction, encoded, questions)) ===
-    JSON.stringify(answers), `${jurisdiction} version 4 share link round-trips all states`);
+    JSON.stringify(answers), `${jurisdiction} version 5 share link round-trips all states`);
 }
 
 check(adapters.decodeAnswers("eu", "2yn" + "n".repeat(13), ALL_QUESTION_IDS.eu.map(id => ({ id }))).deployment_eu === "yes",
   "legacy EU version 2 link decodes with legacy order");
 check(adapters.decodeAnswers("kr", "yn" + "n".repeat(7), ALL_QUESTION_IDS.kr.map(id => ({ id }))).kr_high_impact_domain === "no",
   "legacy Korea link decodes with legacy order");
-check(adapters.decodeAnswers("co", "yn" + "n".repeat(6), ALL_QUESTION_IDS.co.map(id => ({ id }))).co_decisions === "no",
-  "legacy Colorado link decodes with legacy order");
+check(adapters.decodeAnswers("co", "yn" + "n".repeat(6), ALL_QUESTION_IDS.co.map(id => ({ id }))).co_decisions === undefined,
+  "old Colorado materiality answer cannot resolve computation");
 
 const oldEU = adapters.decodeAnswers("eu", "y".repeat(15), ALL_QUESTION_IDS.eu.map(id => ({ id })));
 equal(oldEU.public_facing, "no", "original EU disclosure polarity is preserved");
@@ -279,7 +286,7 @@ check(obligationIds(krAgent).has("kr_agent_36"),
 
 const co = adapters.evaluateQuestionnaireDecision("co", {
   co_scope: "yes",
-  co_is_ai_system: "yes",
+  co_consumer: "yes",
   co_doing_business: "yes",
   co_personal_data: "yes",
   co_decisions: "yes",
@@ -323,6 +330,52 @@ for (const id of shippedIds) {
 for (const id of declaredIds) {
   check(shippedIds.has(id), `test list has no stale question id ${id}`);
 }
+// Each example tests specific statutory predicates and paired boundaries.
+// These are synthetic facts built around public workflows, not company findings.
+// See docs/ASSESSMENT_CASES.md for the sources and assumptions.
+const examples = require("./fixtures/assessment_cases.json");
+const previous = {
+  eu: ["4yyyyyynyyyyyyyyyyy.80j", ["significant_harm", "social_scoring", "pattern_detection", "preparatory_task"]],
+  kr: ["4yyyyyyyyyyyyyyyyyyyyy.hj9", []],
+  co: ["4yyyyyyyyyyyyyy.x7t", ["co_consumer", "co_domain", "co_other_law_exemption"]],
+};
+for (const [region, ids] of Object.entries(ALL_QUESTION_IDS)) {
+  const questions = localeQuestionIds["index.html"].filter(id => ids.includes(id)).map(id => ({ id }));
+  const [link, cleared] = previous[region];
+  const restored = adapters.decodeAnswers(region, link, questions);
+  for (const { id } of questions) {
+    equal(restored?.[id], cleared.includes(id) ? undefined : "yes", "previous link " + id);
+  }
+  equal(adapters.decodeAnswers(region, link.replace("y", "n"), questions), null, "reject stale checksum");
+  const extra = globalThis.RegulaReview.specificQuestions(region, "en");
+  for (const locale of ["de", "pt-BR"]) {
+    const rows = globalThis.RegulaReview.specificQuestions(region, locale);
+    equal(rows.map(q => q.id).join(), extra.map(q => q.id).join(), locale + " specific IDs");
+    rows.forEach((q, i) => {
+      check(q.text && q.text !== extra[i].text && q.help && q.help !== extra[i].help,
+        locale + " specific labels " + q.id);
+      equal(adapters.factIdsForQuestion(region, q.id).join(), q.id, "exact mapping " + q.id);
+    });
+  }
+  for (const row of examples.filter(t => t.region === region)) {
+    const code = adapters.encodeAnswers(region, row.answers, questions);
+    const saved = adapters.decodeAnswers(region, code, questions);
+    const entries = values => JSON.stringify(Object.entries(values).sort());
+    equal(entries(saved), entries(row.answers), row.case + " saved answers");
+    check(Object.keys(row.answers).every(id => [...questions, ...extra].some(q => q.id === id)),
+      row.case + " can be answered");
+    const decision = adapters.evaluateQuestionnaireDecision(region, saved, NOW);
+    const hits = new Set([...(decision.indications || []).map(x => x.predicate_id), ...obligationIds(decision)]);
+    const open = new Set((decision.unresolved_predicates || []).map(x => x.fact_id));
+    for (const id of row.include) check(hits.has(id), row.case + " requires " + id);
+    for (const id of row.exclude) check(!hits.has(id), row.case + " rules out " + id);
+    for (const id of row.unresolved) check(open.has(id), row.case + " leaves open " + id);
+    if (row.result) equal(decision.result_type, row.result, row.case + " result");
+    const report = globalThis.RegulaReview.review(decision, { locale: "en", answers: saved, questions });
+    check(!report.conflict && report.actions[0], row.case + " valid review");
+  }
+}
+
 // Navigation uses the live kernel without mutating a report or guessing facts.
 function guided(region, values) {
   const answers = Object.freeze({ ...values });
@@ -338,7 +391,7 @@ function guided(region, values) {
 for (const [region, scope] of Object.entries({
   eu: ["deployment_eu", "is_ai_system"],
   kr: ["kr_scope", "kr_is_ai_system", "kr_operator"],
-  co: ["co_scope", "co_is_ai_system", "co_doing_business"],
+  co: ["co_scope", "co_consumer", "co_doing_business"],
 })) {
   for (const id of scope) {
     const others = Object.fromEntries(scope.filter(k => k !== id).map(k => [k, "yes"]));
@@ -357,12 +410,12 @@ const krScope = { kr_scope: "yes", kr_is_ai_system: "yes", kr_operator: "yes" };
 const gate = guided("kr", krScope).next_question;
 equal(gate.id, "kr_provides", "prefer the gate over narrower disclosures");
 equal(gate.min_resolved, 1, "positive answer resolves advance review");
-equal(gate.max_resolved, 6, "negative answer closes six linked predicates");
+equal(gate.max_resolved, 5, "negative answer closes five linked predicates");
 const krNoService = { ...krScope, kr_provides: "no" };
-equal(guided("kr", krNoService).next_question.id, "kr_foreign_operator", "only the agent branch remains");
-equal(guided("kr", { ...krNoService, kr_foreign_operator: "no" }).next_question, null,
+equal(guided("kr", krNoService).next_question.id, "kr_training_compute", "safety remains independent of market provision");
+equal(guided("kr", { ...krNoService, kr_foreign_operator: "no", kr_training_compute: "no", kr_virtual_media: "no" }).next_question, null,
   "never ask questions on a closed branch");
-const coNext = guided("co", { co_scope: "yes", co_is_ai_system: "yes", co_doing_business: "yes",
+const coNext = guided("co", { co_scope: "yes", co_consumer: "yes", co_doing_business: "yes",
   co_personal_data: "yes", co_decisions: "yes", co_domain: "yes", co_material: "yes",
   co_excluded: "no", co_other_law_exemption: "no" }).next_question;
 equal(coNext.id, "co_role", "role question covers both Colorado facts");
@@ -370,8 +423,8 @@ equal(coNext.affected_checks, 6, "count a check only once when both roles affect
 equal(coNext.min_resolved, 4, "include the both-roles answer when ranking");
 equal(guided("eu", { ...context, is_ai_system: "no" }).next_question, null, "correct contradictions first");
 const closedDomain = guided("eu", { ...context, social_scoring: "no", emotion_recognition: "no" });
-equal(closedDomain.next_question, null, "unasked exceptions and optional context are not proposed");
-check(closedDomain.evidence.open.unasked.length > 0, "no suggestion does not imply clearance");
+equal(closedDomain.next_question.id, "eu_direct_interaction", "offer the reported direct interaction check");
+check(closedDomain.evidence.open.unasked.length > 0, "other specific conditions may remain open");
 
 // Walk three synthetic paths, then exhaust every definite completion of
 // the remaining mapped questions. Compare rule outcomes, not the raw trace:
@@ -385,7 +438,7 @@ function outcome(result) {
 }
 for (const [region, negatives, expectedCount] of [
   ["eu", ["affected_domain", "social_scoring", "emotion_recognition"], 64],
-  ["kr", ["kr_provides", "kr_foreign_operator"], 2048],
+  ["kr", ["kr_provides", "kr_foreign_operator", "kr_training_compute", "kr_virtual_media"], 512],
   ["co", ["co_personal_data"], 192],
 ]) {
   const inputs = {};

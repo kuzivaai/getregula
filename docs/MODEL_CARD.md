@@ -54,12 +54,14 @@ The task journeys, failure paths, and three capability levels are defined in
 
 ### Decision meaning and evidence contract
 
-Decision model `2026-08-26.1` is stored in
+Decision model `2026-12-25.1` is stored in
 `references/decision_model.v1.json`. A decision-critical fact has one or more
 sourced values, each with `yes`, `no`, `unknown`, or `not_applicable` state,
 provenance, jurisdiction, and timestamp. Absence, explicit unknown, no, and
 not applicable remain distinct. Conflicting sourced values remain
 contradictory rather than being averaged.
+
+For examples and paired controls, see the [assessment cases](ASSESSMENT_CASES.md).
 
 The kernel emits a tagged result:
 

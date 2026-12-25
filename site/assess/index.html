@@ -556,9 +556,9 @@ const QUESTIONS_KR = [
   },
   {
     id: "kr_provides",
-    text: "Does the operator provide AI, or a product or service using AI?",
-    help: "Articles 31 to 34 attach to an operator providing the relevant AI product or service.",
-    article: "Articles 31 to 34"
+    text: "In the use you are assessing, does the operator supply AI or an AI product or service?",
+    help: "For a planned release, assess the intended use before launch. Check advance review and notice. For marking, confirm actual provision of the output. The Article 32 safety test is independent.",
+    article: "Art. 31, 33–34"
   },
   {
     id: "kr_high_impact_domain",
@@ -599,7 +599,7 @@ const QUESTIONS_KR = [
   {
     id: "kr_generative",
     text: "Does this system generate content (text, images, audio, or video)?",
-    help: "Review output marking separately from advance notice. Check Article 31(2)–(3) and Decree Article 23, including exceptions.",
+    help: "Check Article 31 notice and output marking separately in the results. Decree Article 23(2) requires a user notification at least once when using machine-readable marking.",
     article: "Article 31",
   },
   {
@@ -673,10 +673,10 @@ const QUESTIONS_CO = [
     article: "Section 6-1-1701",
   },
   {
-    id: "co_is_ai_system",
-    text: "Does the subject meet the enacted definition of regulated automated decision-making technology?",
-    help: "A code pattern or product label alone does not establish this statutory definition.",
-    article: "Section 6-1-1701"
+    id: "co_consumer",
+    text: "Is the person a consumer under Colorado law, including the employment and opportunity cases below?",
+    help: "Check Colorado residents acting personally or for their household. Also include employees, Colorado-resident job applicants and people evaluated for access, eligibility or an opportunity in Colorado.",
+    article: "§ 6-1-1701(4)"
   },
   {
     id: "co_doing_business",
@@ -692,33 +692,33 @@ const QUESTIONS_CO = [
   },
   {
     id: "co_decisions",
-    text: "Does this system make or materially influence decisions about individuals?",
-    help: "The law applies to ADMT that makes or is a material factor in consequential decisions. Incidental or trivial uses are excluded.",
-    article: "Section 6-1-1701",
+    text: "Does a computed output make, guide or help a decision about this person?",
+    help: "Include rule-based filters, recommendations, rankings and scores. Machine learning is not required. Check the actual effect separately.",
+    article: "§ 6-1-1701(2)",
   },
   {
     id: "co_domain",
-    text: "Does it operate in a covered domain: employment, education, financial/lending, housing, insurance, healthcare, or essential government services?",
-    help: "Colorado covers 7 specific domains where automated decisions about individuals trigger disclosure obligations.",
-    article: "Section 6-1-1701",
+    text: "Does the decision affect access, selection, eligibility, pay or other qualifying terms in a covered area after exclusions?",
+    help: "Check education, employment, financial services, Colorado residential housing, insurance, health care and essential government benefits. Check the exact list and material pricing threshold. Routine routing without material influence, advertising and fraud prevention are examples of exclusions.",
+    article: "§ 6-1-1701(3), (6)",
   },
   {
     id: "co_material",
-    text: "Is the output a non-trivial factor that affects the consequential decision outcome?",
-    help: "Check whether the output changes the outcome by ranking, scoring or otherwise affecting the decision. Incidental, trivial and clerical uses are excluded.",
-    article: "Section 6-1-1701",
+    text: "Did the output play a non-trivial role and affect the outcome of this decision?",
+    help: "From 2027-01-14, check rules 6.2–6.3. A ranking seen before or during a decision, filtering what the reviewer sees or automatic action may create a rebuttable presumption. Human involvement alone does not settle it. If evidence is incomplete, choose unsure.",
+    article: "§ 6-1-1701(13) · 4 CCR 904-6",
   },
   {
     id: "co_excluded",
     text: "Is the technology within a statutory exclusion from covered ADMT?",
-    help: "The enacted definition lists excluded technologies. Confirm the exact exclusion before answering yes.",
-    article: "Section 6-1-1701"
+    help: "Examples include calculators and tools used solely to summarise or organise information for human review in administrative processing. Check all statutory conditions. Ranking applicants for suitability goes beyond organising records.",
+    article: "§ 6-1-1701(2)(b)"
   },
   {
     id: "co_other_law_exemption",
-    text: "Does a specified entity or activity exemption apply because an identified alternative legal obligation is met?",
-    help: "The enacted Act contains specified exemptions. General regulation in another field is not enough by itself.",
-    article: "Section 6-1-1701"
+    text: "Does a full statutory exemption cover this specific activity and organisation?",
+    help: "Check the exact health and insurance conditions, employment carve-outs and remaining patient notices. A sector label or an alternative notice alone is insufficient. If only some duties change, review those separately.",
+    article: "§ 6-1-1708"
   },
   {
     id: "co_role",
@@ -729,7 +729,7 @@ const QUESTIONS_CO = [
   {
     id: "co_pre_notice",
     text: "Is a pre-use notice provided to consumers before the ADMT is used?",
-    help: "Section 6-1-1704 requires deployers to provide clear notice to consumers before using ADMT to make a consequential decision.",
+    help: "Check clear, conspicuous notice and instructions before use. Check the prominent public notice option and specific alternatives in § 6-1-1704.",
     article: "Section 6-1-1704",
   },
   {
@@ -740,14 +740,14 @@ const QUESTIONS_CO = [
   },
   {
     id: "co_adverse_outcome",
-    text: "Has the covered consequential decision resulted in an adverse outcome for the consumer?",
-    help: "The post-decision disclosure and consumer-review duties require an adverse outcome.",
+    text: "Did the person experience an adverse outcome, such as a denial or materially restricted access?",
+    help: "Check adverse terms against § 6-1-1701(1). An adverse result can occur even if technology had no influence. Check that influence separately.",
     article: "Sections 6-1-1704 to 6-1-1705"
   },
   {
     id: "co_consumer_rights",
-    text: "Can consumers request access to their data, correction, and meaningful human review?",
-    help: "Section 6-1-1705 grants consumers the right to access data used in the decision, request correction, and obtain meaningful human review of adverse decisions.",
+    text: "Can you respond to requests for data and correction instructions and for human review of adverse decisions?",
+    help: "Check factual errors or materially inaccurate personal data. Opinions, predictions and scores need not be corrected under this provision. Meaningful human review and reconsideration apply to the extent commercially reasonable.",
     article: "Section 6-1-1705",
   },
 ];
@@ -784,30 +784,30 @@ const QUESTIONS = [
   {
     id: "affected_domain",
     text: "Does the intended use match a specific use listed in Annex III?",
-    help: "Compare the intended purpose with the exact list, including recruitment or candidate ranking. A sector alone is insufficient.",
+    help: "Check the exact use. Filtering candidates and assessing a person’s creditworthiness are listed. Financial fraud detection is excluded from that credit entry. Identity confirmation alone is excluded from the remote biometric identification entry. Check regulated products separately in the results.",
     article: "Article 6(2), Annex III",
   },
   {
     id: "autonomous_decisions",
     text: "Does this system make or materially influence decisions about individuals without a human reviewing each decision?",
-    help: "Article 14 requires human oversight for high-risk systems. Systems where humans review every output before action may have lower risk.",
+    help: "Document who reviews and can override a result. A human sign-off alone does not resolve Article 6(3).",
     article: "Article 14",
   },
   {
     id: "significant_harm",
-    text: "Could errors or failures in this system cause significant harm to someone's health, safety, or fundamental rights (e.g. right to non-discrimination, privacy, fair trial, education)?",
-    help: "Article 6(3) concerns Annex III uses. Check significant risk, material influence and the exact conditions together. Profiling people rules out that exception for an Annex III system.",
-    article: "Article 6(2)",
+    text: "Does the intended use pose significant risk to health, safety or fundamental rights, even when it works as designed?",
+    help: "Consider discrimination, privacy and material influence over a decision, including when a person checks the output. For an Annex III exception, also verify a specific condition in Article 6(3) and absence of profiling.",
+    article: "Art. 6(3)",
   },
   {
     id: "biometric_data",
     text: "Does this system process biometric data (face, fingerprint, voice, gait)?",
-    help: "Processing biometric data can range from high-risk (if used for identification or categorisation) to prohibited (if used for real-time surveillance in public spaces). The classification depends on how you use the data, not just that you process it.",
+    help: "Check the technical processing and purpose. A photo alone does not establish biometric identification. Also check face collection, categorisation and notices in the results.",
     article: "Annex III(1), Article 5",
   },
   {
     id: "social_scoring",
-    text: "Does this system evaluate or score individuals based on their social behaviour, personality traits, or predicted characteristics?",
+    text: "Does it evaluate or classify people or groups over time using social behaviour or known, inferred or predicted personal or personality characteristics?",
     help: "Review evaluation over time, the context and any unrelated, unjustified or disproportionate adverse treatment. Public and private uses can be relevant.",
     article: "Article 5(1)(c)",
   },
@@ -850,20 +850,20 @@ const QUESTIONS = [
   // --- New questions (positions 12-14, appended to preserve URL encoding) ---
   {
     id: "profiling",
-    text: "Does this system build profiles of individuals based on their personal data (e.g. performance tracking, behaviour analysis, preference modelling, risk scoring based on personal characteristics)?",
-    help: "Article 6(3) concerns Annex III uses. Check significant risk, material influence and the exact conditions together. Profiling people rules out that exception for an Annex III system.",
+    text: "Does it automatically process personal data to evaluate aspects of a person, such as work performance, financial situation or behaviour?",
+    help: "One assessment can qualify. Check GDPR Article 4(4) and the applicable definition. For an Annex III use, profiling rules out the Article 6(3) exception.",
     article: "Article 6(3), GDPR Article 4(4)",
   },
   {
     id: "pattern_detection",
-    text: "Does this system detect patterns for human review WITHOUT replacing or substituting the human's own assessment (e.g. flagging anomalies for an analyst, highlighting potential matches for a reviewer)?",
-    help: "Article 6(3) concerns Annex III uses. Check significant risk, material influence and the exact conditions together. Profiling people rules out that exception for an Annex III system.",
+    text: "Does it detect decision-making patterns or deviations without replacing or influencing a completed human assessment without proper human review?",
+    help: "Check previous decisions and the intended role of the tool. Flagging anomalies in new applications for a first decision is insufficient.",
     article: "Article 6(3)(c)",
   },
   {
     id: "preparatory_task",
-    text: "Does this system ONLY perform preparatory tasks for a human assessor (e.g. pre-sorting applications, extracting key data points for review, generating summaries for human decision-makers)?",
-    help: "Article 6(3) concerns Annex III uses. Check significant risk, material influence and the exact conditions together. Profiling people rules out that exception for an Annex III system.",
+    text: "Is the tool intended only to prepare an assessment relevant to an Annex III use?",
+    help: "Indexing documents can be preparatory. Screening out applicants or ranking them by suitability can affect the outcome. A later human review alone does not establish this exception.",
     article: "Article 6(3)(d)",
   }
 ];
@@ -1091,6 +1091,9 @@ function runScan() {
 
 function renderScanResults(result) {
   const c = result.classification;
+  const social = c.suggested_provisions?.[0] === '5(1)(c)';
+  const findingTitle = social ? "Social scoring over time in public or private use" : c.description;
+  const findingDetail = social ? "Check evaluation of people or groups over time based on social behaviour or personal characteristics. Verify detrimental treatment in an unrelated context or unjustified or disproportionate treatment relative to the behaviour or its gravity." : c.message;
   const container = document.getElementById("scanResults");
   let html = '<div id="scanDecisionSummary"></div><div id="scanDecisionDetails"></div><div id="scanDecisionNext"></div>';
 
@@ -1122,7 +1125,7 @@ function renderScanResults(result) {
     <div class="result-tier ${tierStyles[c.detector_class] || 'tier-minimal'}">
       <div class="tier-label" id="scanLabel">CODE SCAN RESULT</div>
       <h2 class="tier-name" id="scanTitle">${tierNames[c.detector_class] || c.detector_class}</h2>
-      <div class="tier-desc">${c.message}</div>
+      <div class="tier-desc">${findingDetail}</div>
       ${(c.detector_class === 'article_5_pattern' || c.detector_class === 'annex_iii_pattern') ? '<div class="tier-caveat" style="margin-top:10px;font-size:0.82rem;line-height:1.45;">This is a <strong>pattern match, not a determination</strong>: verify the flagged code actually implements the practice described. False positives are possible; this is not legal advice.</div>' : ''}
       <div class="tier-caveat" style="margin-top:10px;font-size:0.82rem;line-height:1.45;"><strong>Why the CLI may differ:</strong> this browser checks one file without project policy, import fingerprinting or a declared <code>--domain</code>. It shows raw candidates; the CLI may defer opt-in domain findings until you provide that context.</div>
       <div style="margin-top:12px;font-size:0.8rem;opacity:0.6;">
@@ -1146,10 +1149,10 @@ function renderScanResults(result) {
     if (c.detector_class === 'article_5_pattern') {
       html += `<div class="finding-card severity-critical">
         <div class="finding-header">
-          <div class="finding-title">${c.description}</div>
+          <div class="finding-title">${findingTitle}</div>
           <span class="finding-badge badge-critical">ARTICLE 5 PATTERN</span>
         </div>
-        <div class="finding-desc">${c.message}</div>
+        <div class="finding-desc">${findingDetail}</div>
         ${c.exceptions ? `<div class="finding-remediation"><strong>Exceptions:</strong> ${c.exceptions}</div>` : ''}
         <div class="finding-meta">Provisions to review: ${c.suggested_provisions.join(', ')} &middot; Lines: ${c.match_lines.join(', ')}</div>
       </div>`;
@@ -1313,11 +1316,7 @@ function exportScanJSON() {
     is_training: scanResult.is_training,
     decision: scanResult.decision,
   };
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "regula-scan-" + new Date().toISOString().slice(0, 10) + ".json";
-  a.click();
+  RegulaDecisionUI.downloadJSON(data, "regula-scan-");
 }
 
 
