@@ -38,6 +38,7 @@ __all__ = [
 import argparse
 import re
 import sys
+import unicodedata
 from pathlib import Path
 from typing import Optional
 
@@ -585,7 +586,7 @@ def _compound_lines(name: str, source: str) -> list[int]:
 
 def is_ai_related(text: str, stripped_text: str = None) -> bool:
     """Check standard, compound and custom AI signals in the same source."""
-    check = (stripped_text if stripped_text is not None else text).lower()
+    check = unicodedata.normalize("NFC", stripped_text if stripped_text is not None else text).lower()
     for compiled_patterns in _AI_INDICATORS_COMPILED.values():
         for rx in compiled_patterns:
             if rx.search(check):
@@ -624,7 +625,7 @@ def _check_patterns(compiled_dict: dict, patterns_dict: dict,
         stripped_text: Comment-stripped text for false-positive filtering.
         custom_field_defaults: Default fields for custom rule matches.
     """
-    text_lower = (stripped_text if stripped_text is not None else text).lower()
+    text_lower = unicodedata.normalize("NFC", stripped_text if stripped_text is not None else text).lower()
     matches = []
 
     evidence = _without_metadata(text_lower) if custom_key == "limited_risk" else text_lower

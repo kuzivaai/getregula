@@ -593,12 +593,12 @@ const HIGH_RISK_PATTERNS = {
       "\\bloan[_\\W]?decision",
       "\\blending[_\\W]?model",
       "\\bcredit[_\\W]?assess",
-      "\\bfico\\b",
+      "(?:\\b|_)fico(?:\\b|_)",
       "\\bcredit[_\\W]?rating",
       "\\b(?:credit|lending)[_\\W]?(?:model|predict|classif|algorithm|automat)",
       "\\b(?:receive|grant|approve|deny|reject)[_\\W]{0,12}credit\\b",
       "\\b(?:score|assess|evaluate|rate)[_\\W]?(?:creditworth|borrower|applicant[_\\W]?credit)",
-      "(?:score|assess|evaluate|predict)[^\\\"\\\\n]{0,30}(?:credit|creditworth|borrower|lending|fico)"
+      "(?:score|assess|evaluate|predict)[^\\\"\\n]{0,30}(?:credit|borrower|lending)"
     ],
     "articles": [
       "9",
@@ -1517,6 +1517,9 @@ const GPAI_TRAINING_PATTERNS = [
 ];
 
 const TRANSPARENCY_METADATA = [
+  "\\b\\w{1,100}[ \\t]*:[ \\t]*[\"']art(?:icle|\\.)? +\\d{1,3}(?:\\(\\w{1,3}\\)){0,4}[\"']",
+  "\\b\\w{0,50}(?:disclosure|notice)\\w{0,50}[ \\t]*:[ \\t]*\\[[ \\t]*\"[^\"\\n]{1,512}\"(?:,[ \\t]*\"[^\"\\n]{1,512}\"){1,12}[ \\t]*\\]",
+  "\\[\\s*[\"']\\w{1,100}[\"'](?:\\s*,\\s*[\"']\\w{1,100}[\"']){1,31}\\s*\\]\\.includes\\(\\w{1,80}\\.id\\)",
   "\\bliteral[ \\t]*\\[[^\\[\\]]{0,4096}\\]",
   "(?:^|\\n)[ \\t]*class[ \\t]+\\w{1,128}\\([^\\n)]{0,128}\\b(?:basemodel|typeddict)\\b[^\\n)]{0,128}\\)[ \\t]*:[ \\t]*\\n[ \\t]+(\\x22{3}|\\x27{3})[\\s\\S]{0,8192}?\\1",
   "([\"'])chatbots?\\1",
@@ -1529,13 +1532,21 @@ const TRANSPARENCY_METADATA = [
 // Pattern compilation — pre-compile all patterns at load time
 // =====================================================================
 
+// Our rule boundaries touch ASCII tokens. JS sees a boundary between í
+// and f in "específico", even in Unicode mode. Keep the fast ASCII check,
+// then reject it if BOTH neighbours are Python word characters. No text
+// is consumed, so a later real FICO match keeps its original line number.
+function _compileTerm(pattern) {
+  if (!pattern.includes('\\b')) return new RegExp(pattern);
+  const boundary = String.raw`\b(?:(?<![\p{L}\p{N}_])|(?![\p{L}\p{N}_]))`;
+  // In u mode a double quote is a literal, not a valid identity escape.
+  return new RegExp(pattern.replaceAll('\\"', '"').replaceAll('\\b', boundary), 'u');
+}
+
 function _compilePatterns(patternsObj) {
   const compiled = {};
   for (const [name, cfg] of Object.entries(patternsObj)) {
-    compiled[name] = cfg.patterns.map(p => {
-      try { return new RegExp(p); }
-      catch(e) { return null; }
-    }).filter(Boolean);
+    compiled[name] = cfg.patterns.map(_compileTerm);
   }
   return compiled;
 }
@@ -1561,10 +1572,7 @@ function _compileList(patterns) {
 function _compileIndicators(indicatorsObj) {
   const compiled = {};
   for (const [cat, patterns] of Object.entries(indicatorsObj)) {
-    compiled[cat] = patterns.map(p => {
-      try { return new RegExp(p); }
-      catch(e) { return null; }
-    }).filter(Boolean);
+    compiled[cat] = patterns.map(_compileTerm);
   }
   return compiled;
 }
@@ -1683,7 +1691,7 @@ const _COMPOUND = new Map();
 for (const [name, rule] of Object.entries({...HIGH_RISK_PATTERNS, ...LIMITED_RISK_PATTERNS})) {
   if (rule.requires_all) {
     _COMPOUND.set(name, {
-      groups: rule.requires_all.map(group => group.map(p => new RegExp(p))),
+      groups: rule.requires_all.map(group => group.map(_compileTerm)),
       window: rule.within_lines,
     });
   }
@@ -1717,7 +1725,7 @@ function _compoundLines(name, source) {
 }
 
 function isAiRelated(text) {
-  const check = text.toLowerCase();
+  const check = text.normalize('NFC').toLowerCase();
   for (const rxList of Object.values(_AI_INDICATORS_C)) {
     for (const rx of rxList) {
       if (rx.test(check)) return true;
@@ -1737,7 +1745,7 @@ function isAiRelated(text) {
 const _METADATA_C = TRANSPARENCY_METADATA.map(pattern => new RegExp(pattern, 'g'));
 
 function _checkPatterns(compiledDict, patternsDict, text, strippedText) {
-  let textLo = (strippedText ?? text).toLowerCase();
+  let textLo = (strippedText ?? text).normalize('NFC').toLowerCase();
   if (compiledDict === _LIMITED_RISK_C) {
     for (const rx of _METADATA_C) {
       textLo = textLo.replace(rx, m => m.replace(/[^\n]/g, ' '));

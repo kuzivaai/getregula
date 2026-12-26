@@ -168,7 +168,19 @@ console.log(`  High-risk disagreements: ${labelStats.high_risk.article5} article
 // Small counterexamples derived from pinned public files. No external checkout
 // or execution of the scanned inputs is required by CI.
 const camera = 'track_eye(feed)\nestimate_head_pose(feed)\ndetect_person_and_phone(feed)';
+const credit = ['high_risk__credit_scoring'];
 const probeCases = [
+  ...['Verificar um uso específico', 'especifico', 'especi\u0301fico', 'score específico',
+    '科fico', 'fico文', 'Δfico', 'ficoü', '𐐀fico', 'éADAS', 'ADAS文', 'score_fico文', 'écredit_score'].map((label, i) =>
+    ['Unicode word ' + i, 'javascript', 'import openai\nconst specific = "' + label + '";', [], [], 'no_elevated_pattern']),
+  ['standalone FICO', 'javascript', 'import openai\nconst score = "FICO: 720"', credit, [2]],
+  ['FICO with punctuation', 'javascript', 'import openai\nconst x = "分数（FICO）"', credit, [2]],
+  ['FICO after label', 'javascript', 'import openai\nconst a = "específico";\nmodel.predict(FICO)', credit, [3]],
+  ['FICO feature', 'python', 'import torch\nmodel.predict(fico_score)', credit, [2]],
+  ['FICO function', 'python', 'import torch\nscore_fico(input)', credit, [2]],
+  ['legal labels', 'javascript', fs.readFileSync(path.join(repoRoot, 'site/assess/decision-ui.js'), 'utf8'), [], []],
+  ['unrelated metadata and action', 'javascript', 'import openai\nconst rules = {use_deepfake: "Art. 50(4)"};\ncreate_deepfake(frame)', ['synthetic_content'], [3]],
+  ['action in identifier lookup', 'javascript', 'import openai\nconst allowed = [emotion_recognition(video)].includes(user.id);', ['emotion_recognition'], [2]],
   ['browser file reader', 'typescript', 'import { x } from "@ai-sdk/react"\nreader.readAsDataURL(blob)', []],
   ['file upload type', 'python', 'import torch\nclass UploadAssetSpec: pass', []],
   ['driver assistance', 'python', 'import torch\nsystem = "ADAS"', ['safety_components','transportation']],

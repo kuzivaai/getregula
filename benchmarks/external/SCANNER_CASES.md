@@ -67,6 +67,10 @@ The [project description](https://github.com/vardanagarwal/Proctoring-AI/blob/4f
 | [proctoring-ai · eye_tracker.py](https://github.com/vardanagarwal/Proctoring-AI/blob/4f284a3f110d963cd7fba6f7febceadfe3c1b250/eye_tracker.py) | — | — | An eye tracker in isolation does not establish exam supervision. |
 | [llm-examples · 1_File_Q&A.py](https://github.com/streamlit/llm-examples/blob/7cf260745675e41f92e7436d3777aafdab9dad9f/pages/1_File_Q%26A.py) | — | — | A model call on a file alone does not establish a chat interface. |
 
+## Additional multilingual check
+
+This development check is outside the 41 cases. The [Portuguese interface label](https://github.com/kuzivaai/getregula/blob/27951b0c8421431dc82fc1773c09b1fedb714b32/site/assess/decision-ui.js#L49) ends with `específico`. An ASCII word boundary before the final four letters caused the browser to flag FICO. The Python and browser tests check the full interface file, composed and decomposed accents, and adjacent letters in other scripts. They also require an actual FICO reference on a later line to remain visible. Static legal references and translated disclosure labels do not demonstrate an AI operation.
+
 ## Reproduction and limits
 
 Run the [project diagnostic](README.md#reproduce-safely) unchanged. For each linked file, pass its contents and extension to the browser scanner, then compare the exported indicator IDs and lines with Python's single-file classification. Run the offline counterexamples with `node tests/test_scanner_js.js`. Check all generated tables with `python3 tests/test_pattern_sync.py`.

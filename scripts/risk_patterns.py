@@ -459,12 +459,12 @@ HIGH_RISK_PATTERNS = {
         "patterns": [r"\bcredit[_\W]?scor", r"\bcredit[_\W]?risk",
                      r"\bcreditworth", r"\bloan[_\W]?decision",
                      r"\blending[_\W]?model", r"\bcredit[_\W]?assess",
-                     r"\bfico\b", r"\bcredit[_\W]?rating",
+                     r"(?:\b|_)fico(?:\b|_)", r"\bcredit[_\W]?rating",
                      r"\b(?:credit|lending)[_\W]?(?:model|predict|classif|algorithm|automat)",
                      r"\b(?:receive|grant|approve|deny|reject)[_\W]{0,12}credit\b",
                      r"\b(?:score|assess|evaluate|rate)[_\W]?(?:creditworth|borrower|applicant[_\W]?credit)",
                      # Prompt-string templates.
-                     r"(?:score|assess|evaluate|predict)[^\"\\n]{0,30}(?:credit|creditworth|borrower|lending|fico)"],
+                     r"(?:score|assess|evaluate|predict)[^\"\n]{0,30}(?:credit|borrower|lending)"],
         "articles": ["9", "10", "11", "12", "13", "14", "15"],
         "category": "Annex III, Category 5(b)",
         "description": "Creditworthiness assessment",
@@ -610,6 +610,11 @@ HIGH_RISK_PATTERNS = {
 # label itself, so a real operation elsewhere in the file remains visible.
 # The bounds limit how much a malformed declaration can hide.
 TRANSPARENCY_METADATA = [
+    # An article citation, a translated disclosure label, or a list of IDs
+    # compared with another ID does not implement the named capability.
+    r"""\b\w{1,100}[ \t]*:[ \t]*["']art(?:icle|\.)? +\d{1,3}(?:\(\w{1,3}\)){0,4}["']""",
+    r"""\b\w{0,50}(?:disclosure|notice)\w{0,50}[ \t]*:[ \t]*\[[ \t]*"[^"\n]{1,512}"(?:,[ \t]*"[^"\n]{1,512}"){1,12}[ \t]*\]""",
+    r"""\[\s*["']\w{1,100}["'](?:\s*,\s*["']\w{1,100}["']){1,31}\s*\]\.includes\(\w{1,80}\.id\)""",
     r"\bliteral[ \t]*\[[^\[\]]{0,4096}\]",
     r"(?:^|\n)[ \t]*class[ \t]+\w{1,128}\([^\n)]{0,128}\b(?:basemodel|typeddict)\b[^\n)]{0,128}\)[ \t]*:[ \t]*\n[ \t]+(\x22{3}|\x27{3})[\s\S]{0,8192}?\1",
     r"""(["'])chatbots?\1""",
