@@ -647,6 +647,8 @@ def scan_files(project_path: str, respect_ignores: bool = True,
     for d in _declared:
         _domain_activated.update(_domain_to_subcats.get(d, set()))
     _domain_activated.update(_fingerprint.get("activate", set()))
+    if "biometrics" in _domain_activated:
+        _domain_activated.add("biometric_emotion")
     if "education" in _domain_activated:
         _domain_activated.add("education_monitoring")
 

@@ -151,20 +151,21 @@ HIGH_RISK_PATTERNS = {
     "biometrics": {
         "domain": "biometrics",
         # regula-ignore (pattern definitions, not practice).
-        # Recall expansion (Apr 2026): Annex III point 1 covers biometric
-        # identification, categorisation of natural persons, and biometric
-        # verification. Article 5(1)(g) prohibits untargeted facial scraping
-        # and Article 5(1)(h) restricts real-time remote biometric identification
-        # in publicly accessible spaces — those are handled in PROHIBITED_PATTERNS.
-        # The high-risk patterns below cover the broader LAWFUL biometric uses
-        # that still require Articles 9–15 compliance.
-        "patterns": [r"\bbiometric.?ident", r"\bfac(?:ial|e)\s*[\W_]?recogn",
+        # Face localisation and an imported package do not establish identity
+        # matching. Check actual purpose, including the verification exclusion
+        # in Annex III point 1(a), separately from these code signals.
+        "requires_all": [
+            [r"\bface_recognition(?:\.(?:compare_faces|face_distance)\s*\(|\s+import\b)", r"\b(?:compare_faces|face_distance)\s*\("],
+            [r"\b(?:create)?(?:lbph|fisher|eigen)facerecognizer(?:_create)?\s*\(",
+             r"\b\w{0,32}(?:recogni[sz]er|lbph|face_model)\.predict\s*\("],
+        ],
+        "patterns": [r"\bbiometric.?ident", r"\bfac(?:ial|e)(?!_recognition\b)\s*[\W_]?recogn",
                      r"\bfingerprint\s*[\W_]?recogn", r"\bvoice\s*[\W_]?recogn",
                      r"\biris\s*[\W_]?(?:recogn|scan|match|identif)",
                      r"\bretina\s*[\W_]?(?:scan|recogn)",
                      r"\bpalm\s*[\W_]?(?:print|recogn|scan)",
                      r"\bgait\s*[\W_]?(?:recogn|analysis|identif)",
-                     r"\b(?:face|voice|fingerprint|iris)[_\W]?(?:match|compar|identif|recogn)",
+                     r"\b(?:face(?!_recognition\b)|voice|fingerprint|iris)[_\W]?(?:match|compar|identif|recogn)",
                      r"\b(?:identify|recognise|recognize)[_\W]?(?:face|faces|person|people)\b",
                      r"\bbiometric[_\W]?(?:categoris|categoriz|classif|template|verif|match|enrol)",
                      r"\b(?:detect|infer|classify|predict)[_\W]?(?:age|gender|ethnicity|race)[_\W]?from[_\W]?(?:face|image|photo|voice)",
@@ -177,6 +178,21 @@ HIGH_RISK_PATTERNS = {
         "category": "Annex III, Category 1",
         "description": "Biometric identification and categorisation",
         "confidence": "medium", "likelihood": "high", "impact": "high",
+    },
+    "biometric_emotion": {
+        "domain": "biometrics",
+        # A face crop must actually enter inference. Keep this distinct
+        # from identity matching, including when both occur in one file.
+        "patterns": [],
+        "requires_all": [
+            [r"\b(?:emotion|expression)_?(?:classifier|model|net)\.predict\w{0,12}\s*\(\s*\w{0,24}face\w{0,24}\b"],
+            [r"\bdeepface\.analyze\s*\(", r"""\bactions\s*=\s*\[[^\]\n]{0,80}["']emotion["']"""],
+        ],
+        "within_lines": 5,
+        "articles": ["9", "10", "11", "12", "13", "14", "15", "50"],
+        "category": "Annex III, Category 1(c)",
+        "description": "Possible emotion inference from biometric data. Review purpose and setting under Articles 3(39), 5(1)(f) and 50(3).",
+        "confidence": "medium", "likelihood": "medium", "impact": "high",
     },
     "critical_infrastructure": {
         "domain": "critical_infrastructure",
@@ -247,6 +263,8 @@ HIGH_RISK_PATTERNS = {
             [r"(?<!def )(?<!function )\b(?:track[_]?eyes?|eye[_]?track(?:ing)?|track[_]?gaze|gaze[_]?track(?:ing)?)\s*\(",
              r"(?<!def )(?<!function )\b(?:(?:detect|estimate)_?)?head_?pose(?:_?estimation)?\s*\(",
              r"(?<!def )(?<!function )\b(?:detect|count)_?(?:phones?_?(?:and_?)?persons?|persons?_?(?:and_?)?phones?)\s*\("],
+            [r"\.(?:track_eyes|track_gaze)\s*\(", r"\.detect_multiple_faces\s*\(",
+             r"\.(?:log|capture)_violation\s*\("],
         ],
         "within_lines": 12,
         "articles": ["9", "10", "11", "12", "13", "14", "15"],
@@ -271,7 +289,7 @@ HIGH_RISK_PATTERNS = {
                      r"\b(?:classify|score|rank|evaluate|assess|filter|shortlist)[_\W]?resumes?\b",
                      r"\bresumes?[_\W]?(?:classif|scor|rank|evaluat|filter|shortlist|match)",
                      r"\b(?:score|rank|evaluate|shortlist)[_\W]?(?:job[_\W]?)?candidates?\b",
-                     r"\b(?:evaluate|assess|screen)(?:s|ed|ing|ment)?[^\"\\n]{0,30}(?:candidate|applicant)\b",
+                     r"(?<!questions to )\b(?!screening[ \t]+questions?\b)(?:evaluate|assess|screen)(?:s|ed|ing|ment)?[^\"\n]{0,30}(?:candidate|applicant)\b",
                      r"\bjob[_\W]?applicants?[_\W]?(?:scor|rank|filter|evaluat|shortlist)",
                      r"\b(?:score|rank|shortlist)[_\W]?job[_\W]?applicants?\b",
                      # Prompt-string templates that embed hiring instructions.
@@ -452,6 +470,11 @@ HIGH_RISK_PATTERNS = {
     },
     "high_risk__credit_scoring": {
         "domain": "credit",
+        "requires_all": [
+            [r"\bpredict_loan\s*\(", r"\bcredit_history\b", r"\b(?:applicant_?income|loan_amount)\b"],
+            [r"""['"/\x60](?:submit|assess|predict|apply)[_-]loan\b""",
+             r"""\bml_?prediction\s*={2,3}\s*["'](?:approved|rejected)["']"""],
+        ],
         # Annex III point 5(b): AI systems used to evaluate the
         # creditworthiness of natural persons (excluding fraud detection).
         # Complements the broader essential_services category with patterns
@@ -625,7 +648,12 @@ LIMITED_RISK_PATTERNS = {
     "chatbots": {
         # Alternatives of jointly required signals. A chat client or a generic
         # streaming call alone does not show a conversational interface.
+        # A scripted UI demo can use the same widgets as a model-backed app.
+        "widget": r"\b(?:gr|gradio)\.chat(?:bot|interface)\s*\(",
+        "display_only": r"\b(?:gr|gradio)\.chatbot\s*\(\s*value\s*=\s*\[|\b(?:bot_message|reply|response)\s*=\s*random\.choice\s*\(\s*\[|\.chatinterface\s*\(\s*(?:fn\s*=\s*)?echo\w*\s*[,)]",
+        "inference": r"\.(?:generate|predict|invoke|ainvoke|stream_chat|chat|respond|chat\.completions\.create|responses\.create|messages\.create)\s*\(|\b(?:llm|agent|model|pipeline)\s*\(",
         "requires_all": [
+            [r"\bsmolagents\b", r"\bgradioui\s*\(", r"\.launch\s*\("],
             [r"\.chat_input\s*\(", r"""\.chat_message\s*\(\s*['"]assistant['"]""",
              r"(?:\.chat\.completions\.create|\.stream_chat|\.invoke|\.ainvoke)\s*\("],
             [r"@ai-sdk/react\b", r"\busechat(?:<[^>\n]{1,100}>)?\s*\(", r"\bsendmessage\s*\("],
@@ -653,6 +681,13 @@ LIMITED_RISK_PATTERNS = {
         "confidence": "high", "likelihood": "high", "impact": "medium",
     },
     "synthetic_content": {
+        "requires_all": [
+            [r"\.post\s*\(\s*['\x22]/(?:v1/)?images/(?:generations|edits)['\x22]", r"\b(?:prompt|multipartformrequestoptions)\b"],
+            [r"\bmodels\.generate_images\s*\(", r"\b(?:prompt|model)\s*="],
+            [r"\b(?:synthesizer|tts)\.tts(?:_to_file)?\s*\(", r"\b(?:speaker_(?:name|wav)|language_name|synthesizer)\b"],
+            [r"\.get_conditioning_latents\s*\(", r"\.inference\s*\(", r"\bspeaker_embedding\s*=", r"\btext\s*="],
+            [r"\b(?:stablediffusion|flux)\w{0,32}pipeline\b", r"\.vae\.decode\s*\(", r"\.encode_prompt\s*\("],
+        ],
         "patterns": [r"deepfake", r"synthetic.?media", r"face.?swap", r"voice.?clon",
                      r"ai[\s_-]generated[\s_-]image", r"text[\s_-]to[\s_-]image",
                      r"generate_(?:deepfake|synthetic)", r"""(?<!`)image_generat(?:or|ion)(?!:\s*optional\[)""",
@@ -1192,6 +1227,7 @@ CATEGORY_LIFECYCLE_PHASES = {
     "csam_generation": ["plan"],
     # High-risk (Annex III) — primarily plan + develop
     "biometrics": ["plan", "develop"],
+    "biometric_emotion": ["plan", "develop", "deploy"],
     "critical_infrastructure": ["plan", "develop"],
     "education": ["plan", "develop"],
     "education_monitoring": ["plan", "develop"],

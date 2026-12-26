@@ -600,6 +600,10 @@ def is_ai_related(text: str, stripped_text: str = None) -> bool:
     return False
 
 
+_CHAT_WIDGET, _DISPLAY_ONLY, _INFERENCE = (
+    re.compile(LIMITED_RISK_PATTERNS["chatbots"][key])
+    for key in ("widget", "display_only", "inference")
+)
 _METADATA_COMPILED = [re.compile(pattern) for pattern in TRANSPARENCY_METADATA]
 
 
@@ -632,7 +636,11 @@ def _check_patterns(compiled_dict: dict, patterns_dict: dict,
     for name, compiled_patterns in compiled_dict.items():
         first_match = None
         all_lines = []
-        for rx in compiled_patterns:
+        # Only discount weak widget terms. Compound evidence and other
+        # operations in this file remain eligible for review.
+        display_only = (name == "chatbots" and _CHAT_WIDGET.search(evidence)
+                        and _DISPLAY_ONLY.search(evidence) and not _INFERENCE.search(evidence))
+        for rx in (() if display_only else compiled_patterns):
             m = rx.search(evidence)
             if m:
                 line_num = evidence[:m.start()].count("\n") + 1

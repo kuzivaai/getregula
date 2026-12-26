@@ -108,6 +108,7 @@ OPT_IN_CATEGORIES = {
     # biometric identification. Explicit declaration or a recognised
     # biometric-library fingerprint activates the category.
     "biometrics",
+    "biometric_emotion",
     "critical_infrastructure",
     "safety_components",
     "high_risk__worker_management",

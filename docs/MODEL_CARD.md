@@ -261,10 +261,24 @@ accuracy. Full available methodology:
 
 ---
 
+### Single-file operations
+
+The [source-file protocol](../benchmarks/external/operations/PROTOCOL.md)
+separates development from evaluation by repository. It measures agreement
+with one reading of the code. The unit is a complete file submitted to the
+web scanner, without project-wide policy or runtime context.
+
+The rules distinguish some static widgets from chat, face location from
+matching, and emotion inference from identity. They also check combinations
+of media generation, loan prediction and exam monitoring operations. Names,
+literal strings and proximity cannot prove data flow or purpose. Applications
+using wrappers, aliases or multiple files may be missed. A review signal
+never establishes that a legal restriction applies.
+
 ## Versioning
 
 This model card describes Regula v2.0.0. If the detection patterns, classification logic, or evaluation methodology change, this document should be updated in the same commit.
 
 ---
 
-*Last updated: 26 August 2026.*
+*Last updated 26 December 2026.*

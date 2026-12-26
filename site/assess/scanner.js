@@ -194,16 +194,26 @@ const PROHIBITED_PATTERNS = {
 const HIGH_RISK_PATTERNS = {
   "biometrics": {
     "domain": "biometrics",
+    "requires_all": [
+      [
+        "\\bface_recognition(?:\\.(?:compare_faces|face_distance)\\s*\\(|\\s+import\\b)",
+        "\\b(?:compare_faces|face_distance)\\s*\\("
+      ],
+      [
+        "\\b(?:create)?(?:lbph|fisher|eigen)facerecognizer(?:_create)?\\s*\\(",
+        "\\b\\w{0,32}(?:recogni[sz]er|lbph|face_model)\\.predict\\s*\\("
+      ]
+    ],
     "patterns": [
       "\\bbiometric.?ident",
-      "\\bfac(?:ial|e)\\s*[\\W_]?recogn",
+      "\\bfac(?:ial|e)(?!_recognition\\b)\\s*[\\W_]?recogn",
       "\\bfingerprint\\s*[\\W_]?recogn",
       "\\bvoice\\s*[\\W_]?recogn",
       "\\biris\\s*[\\W_]?(?:recogn|scan|match|identif)",
       "\\bretina\\s*[\\W_]?(?:scan|recogn)",
       "\\bpalm\\s*[\\W_]?(?:print|recogn|scan)",
       "\\bgait\\s*[\\W_]?(?:recogn|analysis|identif)",
-      "\\b(?:face|voice|fingerprint|iris)[_\\W]?(?:match|compar|identif|recogn)",
+      "\\b(?:face(?!_recognition\\b)|voice|fingerprint|iris)[_\\W]?(?:match|compar|identif|recogn)",
       "\\b(?:identify|recognise|recognize)[_\\W]?(?:face|faces|person|people)\\b",
       "\\bbiometric[_\\W]?(?:categoris|categoriz|classif|template|verif|match|enrol)",
       "\\b(?:detect|infer|classify|predict)[_\\W]?(?:age|gender|ethnicity|race)[_\\W]?from[_\\W]?(?:face|image|photo|voice)",
@@ -225,6 +235,35 @@ const HIGH_RISK_PATTERNS = {
     "description": "Biometric identification and categorisation",
     "confidence": "medium",
     "likelihood": "high",
+    "impact": "high"
+  },
+  "biometric_emotion": {
+    "domain": "biometrics",
+    "patterns": [],
+    "requires_all": [
+      [
+        "\\b(?:emotion|expression)_?(?:classifier|model|net)\\.predict\\w{0,12}\\s*\\(\\s*\\w{0,24}face\\w{0,24}\\b"
+      ],
+      [
+        "\\bdeepface\\.analyze\\s*\\(",
+        "\\bactions\\s*=\\s*\\[[^\\]\\n]{0,80}[\"']emotion[\"']"
+      ]
+    ],
+    "within_lines": 5,
+    "articles": [
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "50"
+    ],
+    "category": "Annex III, Category 1(c)",
+    "description": "Possible emotion inference from biometric data. Review purpose and setting under Articles 3(39), 5(1)(f) and 50(3).",
+    "confidence": "medium",
+    "likelihood": "medium",
     "impact": "high"
   },
   "critical_infrastructure": {
@@ -311,6 +350,11 @@ const HIGH_RISK_PATTERNS = {
         "(?<!def )(?<!function )\\b(?:track[_]?eyes?|eye[_]?track(?:ing)?|track[_]?gaze|gaze[_]?track(?:ing)?)\\s*\\(",
         "(?<!def )(?<!function )\\b(?:(?:detect|estimate)_?)?head_?pose(?:_?estimation)?\\s*\\(",
         "(?<!def )(?<!function )\\b(?:detect|count)_?(?:phones?_?(?:and_?)?persons?|persons?_?(?:and_?)?phones?)\\s*\\("
+      ],
+      [
+        "\\.(?:track_eyes|track_gaze)\\s*\\(",
+        "\\.detect_multiple_faces\\s*\\(",
+        "\\.(?:log|capture)_violation\\s*\\("
       ]
     ],
     "within_lines": 12,
@@ -352,7 +396,7 @@ const HIGH_RISK_PATTERNS = {
       "\\b(?:classify|score|rank|evaluate|assess|filter|shortlist)[_\\W]?resumes?\\b",
       "\\bresumes?[_\\W]?(?:classif|scor|rank|evaluat|filter|shortlist|match)",
       "\\b(?:score|rank|evaluate|shortlist)[_\\W]?(?:job[_\\W]?)?candidates?\\b",
-      "\\b(?:evaluate|assess|screen)(?:s|ed|ing|ment)?[^\\\"\\\\n]{0,30}(?:candidate|applicant)\\b",
+      "(?<!questions to )\\b(?!screening[ \\t]+questions?\\b)(?:evaluate|assess|screen)(?:s|ed|ing|ment)?[^\\\"\\n]{0,30}(?:candidate|applicant)\\b",
       "\\bjob[_\\W]?applicants?[_\\W]?(?:scor|rank|filter|evaluat|shortlist)",
       "\\b(?:score|rank|shortlist)[_\\W]?job[_\\W]?applicants?\\b",
       "(?:score|rank|classify|evaluate)[^\\\"\\\\n]{0,30}resumes?\\b",
@@ -586,6 +630,17 @@ const HIGH_RISK_PATTERNS = {
   },
   "high_risk__credit_scoring": {
     "domain": "credit",
+    "requires_all": [
+      [
+        "\\bpredict_loan\\s*\\(",
+        "\\bcredit_history\\b",
+        "\\b(?:applicant_?income|loan_amount)\\b"
+      ],
+      [
+        "['\"/\\x60](?:submit|assess|predict|apply)[_-]loan\\b",
+        "\\bml_?prediction\\s*={2,3}\\s*[\"'](?:approved|rejected)[\"']"
+      ]
+    ],
     "patterns": [
       "\\bcredit[_\\W]?scor",
       "\\bcredit[_\\W]?risk",
@@ -792,7 +847,15 @@ const HIGH_RISK_PATTERNS = {
 
 const LIMITED_RISK_PATTERNS = {
   "chatbots": {
+    "widget": "\\b(?:gr|gradio)\\.chat(?:bot|interface)\\s*\\(",
+    "display_only": "\\b(?:gr|gradio)\\.chatbot\\s*\\(\\s*value\\s*=\\s*\\[|\\b(?:bot_message|reply|response)\\s*=\\s*random\\.choice\\s*\\(\\s*\\[|\\.chatinterface\\s*\\(\\s*(?:fn\\s*=\\s*)?echo\\w*\\s*[,)]",
+    "inference": "\\.(?:generate|predict|invoke|ainvoke|stream_chat|chat|respond|chat\\.completions\\.create|responses\\.create|messages\\.create)\\s*\\(|\\b(?:llm|agent|model|pipeline)\\s*\\(",
     "requires_all": [
+      [
+        "\\bsmolagents\\b",
+        "\\bgradioui\\s*\\(",
+        "\\.launch\\s*\\("
+      ],
       [
         "\\.chat_input\\s*\\(",
         "\\.chat_message\\s*\\(\\s*['\"]assistant['\"]",
@@ -855,6 +918,31 @@ const LIMITED_RISK_PATTERNS = {
     "impact": "medium"
   },
   "synthetic_content": {
+    "requires_all": [
+      [
+        "\\.post\\s*\\(\\s*['\\x22]/(?:v1/)?images/(?:generations|edits)['\\x22]",
+        "\\b(?:prompt|multipartformrequestoptions)\\b"
+      ],
+      [
+        "\\bmodels\\.generate_images\\s*\\(",
+        "\\b(?:prompt|model)\\s*="
+      ],
+      [
+        "\\b(?:synthesizer|tts)\\.tts(?:_to_file)?\\s*\\(",
+        "\\b(?:speaker_(?:name|wav)|language_name|synthesizer)\\b"
+      ],
+      [
+        "\\.get_conditioning_latents\\s*\\(",
+        "\\.inference\\s*\\(",
+        "\\bspeaker_embedding\\s*=",
+        "\\btext\\s*="
+      ],
+      [
+        "\\b(?:stablediffusion|flux)\\w{0,32}pipeline\\b",
+        "\\.vae\\.decode\\s*\\(",
+        "\\.encode_prompt\\s*\\("
+      ]
+    ],
     "patterns": [
       "deepfake",
       "synthetic.?media",
@@ -1742,6 +1830,8 @@ function isAiRelated(text) {
 // Core pattern matching — _check_patterns()
 // =====================================================================
 
+const [_CHAT_WIDGET, _DISPLAY_ONLY, _INFERENCE] =
+  ['widget', 'display_only', 'inference'].map(key => _compileTerm(LIMITED_RISK_PATTERNS.chatbots[key]));
 const _METADATA_C = TRANSPARENCY_METADATA.map(pattern => new RegExp(pattern, 'g'));
 
 function _checkPatterns(compiledDict, patternsDict, text, strippedText) {
@@ -1757,7 +1847,9 @@ function _checkPatterns(compiledDict, patternsDict, text, strippedText) {
     let first = null;
     const allLines = [];
 
-    for (const rx of rxList) {
+    const displayOnly = name === 'chatbots' && _CHAT_WIDGET.test(textLo)
+      && _DISPLAY_ONLY.test(textLo) && !_INFERENCE.test(textLo);
+    for (const rx of displayOnly ? [] : rxList) {
       // Reset lastIndex for non-global regexes (safety)
       rx.lastIndex = 0;
       const m = rx.exec(textLo);

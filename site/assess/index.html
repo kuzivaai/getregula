@@ -1099,7 +1099,7 @@ function runScan() {
 const scanGuidance = {
   social_scoring: ["Social scoring over time in public or private use", "Check evaluation of people or groups over time based on social behaviour or personal characteristics. Verify detrimental treatment in an unrelated context or unjustified or disproportionate treatment relative to the behaviour or its gravity."],
   chatbots: ["Conversation with an AI system", "Does a person interact directly with the AI? Check whether this is obvious or disclosed at first contact under Article 50(1). A chat endpoint alone cannot answer that."],
-  education_monitoring: ["Possible exam monitoring", "The code combines gaze, head pose and phone or person detection. Check whether an education or training institution uses it to detect prohibited student behaviour during tests under Annex III, point 3(d)."],
+  education_monitoring: ["Possible exam monitoring", "The code combines video monitoring signals. Check whether an education or training institution uses them to detect prohibited student behaviour during tests under Annex III, point 3(d)."],
   education: ["Education and training", "Check what the system decides about admission, learning outcomes, placement or conduct during tests under Annex III, point 3."],
   emotion_recognition: ["Possible emotion recognition", "Check whether the system infers emotions or intentions from biometric data under Articles 3(39) and 50(3). Text sentiment alone does not establish this."],
   high_risk__worker_management: ["Worker evaluation", "Check whether the system evaluates people at work or assigns their tasks under Annex III, point 4(b). Distinguish human workers from software agents."],
@@ -1108,15 +1108,21 @@ const scanGuidance = {
   critical_infrastructure: ["Critical infrastructure", "Check whether the system is a safety component in the management or operation of infrastructure listed in Annex III, point 2."],
   safety_components: ["Product safety", "Check both conditions in Article 6(1), including whether the product requires a third-party conformity assessment under legislation listed in Annex I."],
   employment: ["Hiring and work decisions", "Check whether the system screens applicants or influences decisions about people at work under Annex III, point 4."],
+  biometric_emotion: ["Possible emotion inference from faces", "Check whether the system infers emotions or intentions from biometric data. Article 5(1)(f) prohibits this in workplaces and education except for medical or safety reasons. Review Annex III point 1(c) and the duty to inform people under Article 50(3)."],
   biometrics: ["Biometric identification", "Check who is identified and how. Annex III, point 1(a) excludes verification solely to confirm a claimed identity."],
-  synthetic_content: ["Synthetic content", "Check whether the system generates or manipulates media and who publishes it. Review the relevant marking and disclosure rules in Article 50(2) and (4)."],
+  synthetic_content: ["Synthetic content", "Check whether the system generates or alters speech, images, video or text. Review provider marking under Article 50(2) and any deployer disclosure under Article 50(4), including exceptions."],
   no_ai_pattern: ["No AI signal found", "This file did not show a recognised AI signal. Check where the model runs and how its output is used before drawing conclusions."],
   no_elevated_pattern: ["No elevated indicator found", "The scanner found an AI signal. Check the intended use and decisions that depend on the output. This single file cannot establish legal scope."],
 };
 
 function scanReviewText(c) {
   const signal = c.indicators_matched[0] || c.detector_class;
-  return scanGuidance[signal === "medical_devices" ? "safety_components" : signal];
+  const primary = scanGuidance[signal === "medical_devices" ? "safety_components" : signal];
+  if (signal === "biometrics" && c.indicators_matched.includes("biometric_emotion")) {
+    const emotion = scanGuidance.biometric_emotion;
+    return [primary[0] + " · " + emotion[0], primary[1] + " " + emotion[1]];
+  }
+  return primary;
 }
 
 function renderScanResults(result) {

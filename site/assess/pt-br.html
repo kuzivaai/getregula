@@ -1004,7 +1004,7 @@ function runScan() {
 const scanGuidance = {
   social_scoring: ["Pontuação social ao longo do tempo em uso público ou privado", "Verifique a avaliação de pessoas ou grupos ao longo do tempo por comportamento social ou características pessoais. Confira tratamento desfavorável em contexto sem relação com a coleta ou tratamento injustificado ou desproporcional à conduta ou à sua gravidade."],
   chatbots: ["Conversa com um sistema de IA", "Uma pessoa interage diretamente com a IA? Verifique se isso fica evidente ou é informado no primeiro contato, conforme o artigo 50(1). Uma API de chat não basta para confirmar isso."],
-  education_monitoring: ["Possível monitoramento de provas", "O código combina direção do olhar, posição da cabeça e detecção de celulares ou pessoas. Verifique se uma instituição de ensino ou formação usa esses dados para detectar condutas proibidas de estudantes durante provas. Consulte o anexo III, item 3(d)."],
+  education_monitoring: ["Possível monitoramento de provas", "O código combina sinais de monitoramento por vídeo. Verifique se uma instituição de ensino ou formação usa esses dados para detectar condutas proibidas de estudantes durante provas. Consulte o anexo III, item 3(d)."],
   education: ["Educação e formação", "Verifique como o sistema afeta o ingresso, a avaliação da aprendizagem, a classificação ou a supervisão de provas. Consulte o anexo III, item 3."],
   emotion_recognition: ["Possível reconhecimento de emoções", "Verifique se o sistema infere emoções ou intenções a partir de dados biométricos, conforme os artigos 3(39) e 50(3). A análise de sentimento em texto, por si só, não comprova esse uso."],
   high_risk__worker_management: ["Avaliação de trabalhadores", "Verifique se o sistema avalia pessoas no trabalho ou atribui tarefas a elas. Diferencie trabalhadores de agentes de software. Consulte o anexo III, item 4(b)."],
@@ -1013,15 +1013,21 @@ const scanGuidance = {
   critical_infrastructure: ["Infraestrutura crítica", "Verifique se o sistema atua como componente de segurança na gestão ou operação das infraestruturas indicadas no anexo III, item 2."],
   safety_components: ["Segurança de produtos", "Confira as duas condições do artigo 6(1). A legislação indicada no anexo I exige uma avaliação de conformidade do produto por terceiros?"],
   employment: ["Decisões sobre emprego", "Verifique se o sistema filtra candidaturas ou influencia decisões sobre trabalhadores. Consulte o anexo III, item 4."],
+  biometric_emotion: ["Possível inferência de emoções pelo rosto", "Verifique se o sistema infere emoções ou intenções a partir de dados biométricos. O artigo 5(1)(f) proíbe esse uso no trabalho e em instituições de ensino, salvo por motivos médicos ou de segurança. Verifique o anexo III, item 1(c), e o dever de informar as pessoas conforme o artigo 50(3)."],
   biometrics: ["Identificação biométrica", "Verifique quem é identificado e como. O anexo III, item 1(a), exclui a verificação que serve apenas para confirmar a identidade declarada."],
-  synthetic_content: ["Conteúdo sintético", "Verifique se o sistema gera ou altera conteúdo e quem o publica. Confira as regras de marcação e divulgação do artigo 50, parágrafos 2 e 4."],
+  synthetic_content: ["Conteúdo sintético", "Verifique se o sistema gera ou altera fala, imagens, vídeo ou texto. Confira a marcação pelo fornecedor segundo o artigo 50(2) e a eventual obrigação de divulgação por quem usa o sistema segundo o artigo 50(4), inclusive as exceções."],
   no_ai_pattern: ["Nenhum indício de IA encontrado", "O scanner não reconheceu indícios de IA neste arquivo. Confira também onde o modelo é executado e como o resultado é usado."],
   no_elevated_pattern: ["Nenhum indício de risco elevado", "O scanner encontrou um indício de IA. Confira a finalidade e as decisões que dependem do resultado. Um único arquivo não determina o enquadramento legal."],
 };
 
 function scanReviewText(c) {
   const signal = c.indicators_matched[0] || c.detector_class;
-  return scanGuidance[signal === "medical_devices" ? "safety_components" : signal];
+  const primary = scanGuidance[signal === "medical_devices" ? "safety_components" : signal];
+  if (signal === "biometrics" && c.indicators_matched.includes("biometric_emotion")) {
+    const emotion = scanGuidance.biometric_emotion;
+    return [primary[0] + " · " + emotion[0], primary[1] + " " + emotion[1]];
+  }
+  return primary;
 }
 
 function renderScanResults(result) {

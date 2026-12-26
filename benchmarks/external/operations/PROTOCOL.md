@@ -27,3 +27,7 @@ Read implementation and relevant calls. Count a supported operation even in an e
 ## Scoring
 
 The primary binary outcome compares any Article 5, higher-risk or Article 50 code flag with any supported operation. Both no-AI and no-elevated results predict negative. A wrong family can still pass this coarse check. Also compare **exact family sets** and report missed and extra families, collapsing overlapping indicators for the same operation. Count one file once. Report TP, FP, FN, TN, accuracy, precision, recall, specificity, F1 and MCC where defined. Show 95% Wilson intervals for proportions, paired changes, per-project and per-language results and purpose-selected versus sampled results. Files within a project are correlated. Wilson intervals only illustrate sample size and do not correct selection or reference bias. Preserve errors, unknowns and skips. A technical failure blocks a score. Never use the scanner priority as a probability.
+
+### Family mapping
+
+Map chatbots to chat, synthetic_content to generation, biometrics to identity, biometric_emotion and emotion_recognition to emotion, employment to hiring, education_monitoring and education to education, and high_risk__credit_scoring to credit. Map essential_services to credit only with a credit, loan, lending or mortgage term on a reported line. Keep every other ID unchanged. Use the same mapping on both versions without consulting labels. A file reporting a higher tier can hide a second, lower-tier operation. Score the indicators actually returned.

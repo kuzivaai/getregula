@@ -1003,7 +1003,7 @@ function runScan() {
 const scanGuidance = {
   social_scoring: ["Soziale Bewertung im Zeitverlauf bei öffentlichem oder privatem Einsatz", "Prüfen Sie die Bewertung von Menschen oder Gruppen über einen Zeitraum anhand von Sozialverhalten oder persönlichen Merkmalen. Prüfen Sie Nachteile in sachfremden Zusammenhängen oder im Verhältnis zum Verhalten oder dessen Schwere ungerechtfertigte oder unverhältnismäßige Nachteile."],
   chatbots: ["Gespräch mit einem KI-System", "Interagiert ein Mensch direkt mit der KI? Prüfen Sie nach Artikel 50 Absatz 1, ob das beim ersten Kontakt offensichtlich ist oder mitgeteilt wird. Ein Chat-Endpunkt allein belegt das nicht."],
-  education_monitoring: ["Mögliche Prüfungsaufsicht", "Der Code kombiniert Blick- und Kopfposition mit der Erkennung von Telefonen oder Personen. Prüfen Sie, ob eine Bildungseinrichtung damit bei Prüfungen unerlaubtes Verhalten von Lernenden erkennt. Siehe Anhang III Nummer 3 Buchstabe d."],
+  education_monitoring: ["Mögliche Prüfungsüberwachung", "Der Code kombiniert Signale der Videoüberwachung. Prüfen Sie, ob eine Bildungseinrichtung damit bei Prüfungen unerlaubtes Verhalten von Lernenden erkennt. Siehe Anhang III Nummer 3 Buchstabe d."],
   education: ["Bildung und Ausbildung", "Prüfen Sie, welche Rolle das System bei Zulassung, Lernergebnissen, Einstufung oder Prüfungsaufsicht spielt. Siehe Anhang III Nummer 3."],
   emotion_recognition: ["Mögliche Emotionserkennung", "Prüfen Sie nach Artikel 3 Nummer 39 und Artikel 50 Absatz 3, ob das System aus biometrischen Daten Emotionen oder Absichten ableitet. Eine Textanalyse allein belegt das nicht."],
   high_risk__worker_management: ["Bewertung von Beschäftigten", "Prüfen Sie, ob das System Beschäftigte bewertet oder ihnen Aufgaben zuweist. Unterscheiden Sie Menschen von Softwareagenten. Siehe Anhang III Nummer 4 Buchstabe b."],
@@ -1012,15 +1012,21 @@ const scanGuidance = {
   critical_infrastructure: ["Kritische Infrastruktur", "Prüfen Sie, ob das System als Sicherheitsbauteil bei der Verwaltung oder beim Betrieb der in Anhang III Nummer 2 genannten Infrastruktur dient."],
   safety_components: ["Produktsicherheit", "Prüfen Sie beide Voraussetzungen des Artikels 6 Absatz 1. Muss eine unabhängige Stelle die Konformität des Produkts nach einer in Anhang I genannten Vorschrift bewerten?"],
   employment: ["Personalentscheidungen", "Prüfen Sie, ob das System Bewerbungen filtert oder Entscheidungen über Beschäftigte beeinflusst. Siehe Anhang III Nummer 4."],
+  biometric_emotion: ["Mögliche Emotionserkennung anhand von Gesichtern", "Prüfen Sie, ob aus biometrischen Daten Emotionen oder Absichten abgeleitet werden. Artikel 5 Absatz 1 Buchstabe f verbietet dies am Arbeitsplatz und in Bildungseinrichtungen, außer aus medizinischen oder Sicherheitsgründen. Prüfen Sie Anhang III Nummer 1 Buchstabe c und die Informationspflicht nach Artikel 50 Absatz 3."],
   biometrics: ["Biometrische Identifizierung", "Prüfen Sie, wer wie identifiziert wird. Die reine Bestätigung einer angegebenen Identität ist nach Anhang III Nummer 1 Buchstabe a ausgenommen."],
-  synthetic_content: ["Synthetische Inhalte", "Prüfen Sie, ob das System Medien erzeugt oder verändert und wer sie veröffentlicht. Beachten Sie die Kennzeichnung und Offenlegung nach Artikel 50 Absätze 2 und 4."],
+  synthetic_content: ["Synthetische Inhalte", "Prüfen Sie, ob das System Sprache, Bilder, Videos oder Text erzeugt oder verändert. Prüfen Sie die Kennzeichnung durch Anbieter nach Artikel 50 Absatz 2 und mögliche Offenlegungspflichten der Betreiber nach Absatz 4 sowie die Ausnahmen."],
   no_ai_pattern: ["Kein KI-Hinweis gefunden", "In dieser Datei wurde kein KI-Hinweis erkannt. Prüfen Sie auch, wo das Modell ausgeführt und wie die Ausgabe verwendet wird."],
   no_elevated_pattern: ["Kein erhöhter Prüfhinweis", "Der Scanner hat einen KI-Hinweis erkannt. Prüfen Sie den Zweck und die Entscheidungen, die von der Ausgabe abhängen. Eine Datei allein klärt den rechtlichen Geltungsbereich nicht."],
 };
 
 function scanReviewText(c) {
   const signal = c.indicators_matched[0] || c.detector_class;
-  return scanGuidance[signal === "medical_devices" ? "safety_components" : signal];
+  const primary = scanGuidance[signal === "medical_devices" ? "safety_components" : signal];
+  if (signal === "biometrics" && c.indicators_matched.includes("biometric_emotion")) {
+    const emotion = scanGuidance.biometric_emotion;
+    return [primary[0] + " · " + emotion[0], primary[1] + " " + emotion[1]];
+  }
+  return primary;
 }
 
 function renderScanResults(result) {
