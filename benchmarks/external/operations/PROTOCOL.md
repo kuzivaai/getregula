@@ -31,3 +31,14 @@ The primary binary outcome compares any Article 5, higher-risk or Article 50 cod
 ### Family mapping
 
 Map chatbots to chat, synthetic_content to generation, biometrics to identity, biometric_emotion and emotion_recognition to emotion, employment to hiring, education_monitoring and education to education, and high_risk__credit_scoring to credit. Map essential_services to credit only with a credit, loan, lending or mortgage term on a reported line. Keep every other ID unchanged. Use the same mapping on both versions without consulting labels. A file reporting a higher tier can hide a second, lower-tier operation. Score the indicators actually returned.
+
+## Last comparison after addressing errors in the verification set
+
+The report for `948d0c7` stays in the history and case record. Its 66
+verification files now inform development. Freeze one further scanner
+revision before selecting a separate set of public repositories. Use
+the same labels, scoring and selection rules. Include conversational
+agents, speech, generative models, candidate evaluation, loan prediction
+and education alongside controls where available. Report every outcome
+on that final set without changing the detector in response. Keep the
+two measurements separate even if the later result is worse.

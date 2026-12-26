@@ -163,7 +163,7 @@ def main():
     p.add_argument("--root", type=Path, default=ROOT, help="Trusted Regula checkout")
     p.add_argument("--cache", type=Path, required=True)
     p.add_argument("--fetch", action="store_true", help="Download missing public files from GitHub")
-    p.add_argument("--split", choices=["dev", "test", "reserve", "confirm", "audit", "verify"], required=True)
+    p.add_argument("--split", choices=["dev", "test", "reserve", "confirm", "audit", "verify", "holdout"], required=True)
     opts = p.parse_args()
     cache = opts.cache.resolve()
     if cache.is_relative_to(ROOT) or cache.is_relative_to(opts.root.resolve()):
