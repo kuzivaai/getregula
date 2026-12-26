@@ -88,7 +88,9 @@ def test_redos_classify_risk_all_patterns():
         AI_INDICATORS, GPAI_TRAINING_PATTERNS,
     )
 
-    all_patterns = []
+    from risk_patterns import TRANSPARENCY_METADATA
+
+    all_patterns = [("METADATA", p) for p in TRANSPARENCY_METADATA]
     for name, config in PROHIBITED_PATTERNS.items():
         for p in config["patterns"]:
             all_patterns.append((f"PROHIBITED/{name}", p))

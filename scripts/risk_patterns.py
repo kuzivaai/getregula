@@ -606,6 +606,16 @@ HIGH_RISK_PATTERNS = {
     },
 }
 
+# Local exclusions for weak transparency terms. Mask only the declaration or
+# label itself, so a real operation elsewhere in the file remains visible.
+# The bounds limit how much a malformed declaration can hide.
+TRANSPARENCY_METADATA = [
+    r"\bliteral[ \t]*\[[^\[\]]{0,4096}\]",
+    r"(?:^|\n)[ \t]*class[ \t]+\w{1,128}\([^\n)]{0,128}\b(?:basemodel|typeddict)\b[^\n)]{0,128}\)[ \t]*:[ \t]*\n[ \t]+(\x22{3}|\x27{3})[\s\S]{0,8192}?\1",
+    r"""(["'])chatbots?\1""",
+    r"\b\w+[ \t]{0,24}[+,][ \t]{0,24}chatbot(?=[ \t]{0,24}[,;])",
+]
+
 LIMITED_RISK_PATTERNS = {
     "chatbots": {
         # Alternatives of jointly required signals. A chat client or a generic
@@ -619,7 +629,7 @@ LIMITED_RISK_PATTERNS = {
              r"\breturn\s+(?:await\s+)?[\w.]+\.(?:stream_)?chat\s*\(",
              r"""\b(?:ai models?|llm)\b|['"]role['"]\s*:\s*['"]assistant['"]"""],
         ],
-        "patterns": [r"""(?<![=/])\bchatbots?(?![a-z0-9"']|\.(?:py|ts|js)\b|_(?:token|error|api_key)\b|\s*=\s*["']<\|)""", r"conversational.?ai", r"conversational.?model", r"virtual.?assist",
+        "patterns": [r"""(?<![=/])\bchatbots?(?![a-z0-9]|\.(?:py|ts|js)\b|_(?:token|error|api_key)\b|\s*=\s*["']<\|)""", r"conversational.?ai", r"conversational.?model", r"virtual.?assist",
                      r"dialogue.?system", r"support.?bot\b|(?:gr|gradio)\.chatinterface\s*\("],
         "article": "50",
         "description": "Chatbots and conversational AI",
@@ -640,8 +650,8 @@ LIMITED_RISK_PATTERNS = {
     "synthetic_content": {
         "patterns": [r"deepfake", r"synthetic.?media", r"face.?swap", r"voice.?clon",
                      r"ai[\s_-]generated[\s_-]image", r"text[\s_-]to[\s_-]image",
-                     r"generate_(?:deepfake|synthetic)", r"""(?<!literal\[")(?<!literal\[')(?<!`)image_generat(?:or|ion)(?!:\s*optional\[)""",
-                     r"\.image\.create\b", r"generate.?image\b"],
+                     r"generate_(?:deepfake|synthetic)", r"""(?<!`)image_generat(?:or|ion)(?!:\s*optional\[)""",
+                     r"\.(?:image\.create|images\.(?:generate|edit|create_variation))\s*\(", r"generate.?image\b"],
         "article": "50",
         "description": "Synthetic content generation",
         "confidence": "high", "likelihood": "high", "impact": "medium",
@@ -1001,7 +1011,7 @@ AI_INDICATORS = {
                       r"api\.cohere\.ai", r"api\.mistral\.ai",
                       r"openrouter\.ai", r"OPENROUTER_API_KEY"],
     "ml_patterns": [r"model\.fit", r"model\.train", r"model\.(?:predict|score\b|rank\b)|(?:clf|classifier|cnn)\.predict(?:_proba)?\b", r"embedding",
-                    r"vectorstore", r"llm\.invoke", r"chat\.completions",
+                    r"vectorstore", r"llm\.invoke", r"chat\.completions|\.images\.generate\s*\([ \t\n]{0,48}(?:prompt|model)\s*=",
                     r"messages\.create", r"from_pretrained", r"fine.?tune",
                     r"neural.?network", r"deep.?learning", r"machine.?learning"],
     # Domain keywords so classify() works on plain-text system descriptions,

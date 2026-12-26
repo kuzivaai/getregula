@@ -50,7 +50,7 @@ from risk_types import RiskTier, Classification
 from risk_patterns import (
     PROHIBITED_PATTERNS, HIGH_RISK_PATTERNS, LIMITED_RISK_PATTERNS,
     AI_SECURITY_PATTERNS, AI_INDICATORS, GPAI_TRAINING_PATTERNS,
-    GOVERNANCE_OBSERVATIONS, BIAS_RISK_PATTERNS,
+    GOVERNANCE_OBSERVATIONS, BIAS_RISK_PATTERNS, TRANSPARENCY_METADATA,
 )
 
 # Policy configuration
@@ -599,6 +599,15 @@ def is_ai_related(text: str, stripped_text: str = None) -> bool:
     return False
 
 
+_METADATA_COMPILED = [re.compile(pattern) for pattern in TRANSPARENCY_METADATA]
+
+
+def _without_metadata(source: str) -> str:
+    for rx in _METADATA_COMPILED:
+        source = rx.sub(lambda m: re.sub(r"[^\n]", " ", m[0]), source)
+    return source
+
+
 def _check_patterns(compiled_dict: dict, patterns_dict: dict,
                      custom_key: str, text: str,
                      stripped_text: str = None,
@@ -618,18 +627,19 @@ def _check_patterns(compiled_dict: dict, patterns_dict: dict,
     text_lower = (stripped_text if stripped_text is not None else text).lower()
     matches = []
 
+    evidence = _without_metadata(text_lower) if custom_key == "limited_risk" else text_lower
     for name, compiled_patterns in compiled_dict.items():
         first_match = None
         all_lines = []
         for rx in compiled_patterns:
-            m = rx.search(text_lower)
+            m = rx.search(evidence)
             if m:
-                line_num = text_lower[:m.start()].count("\n") + 1
+                line_num = evidence[:m.start()].count("\n") + 1
                 all_lines.append(line_num)
                 if first_match is None:
                     first_match = patterns_dict[name] | {"indicator": name, "match_line": line_num}
         if name in _COMPOUND:
-            lines = _compound_lines(name, text_lower)
+            lines = _compound_lines(name, evidence)
             if lines:
                 all_lines.extend(lines)
                 if first_match is None:

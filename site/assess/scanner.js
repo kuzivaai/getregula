@@ -816,7 +816,7 @@ const LIMITED_RISK_PATTERNS = {
       ]
     ],
     "patterns": [
-      "(?<![=/])\\bchatbots?(?![a-z0-9\"']|\\.(?:py|ts|js)\\b|_(?:token|error|api_key)\\b|\\s*=\\s*[\"']<\\|)",
+      "(?<![=/])\\bchatbots?(?![a-z0-9]|\\.(?:py|ts|js)\\b|_(?:token|error|api_key)\\b|\\s*=\\s*[\"']<\\|)",
       "conversational.?ai",
       "conversational.?model",
       "virtual.?assist",
@@ -863,8 +863,8 @@ const LIMITED_RISK_PATTERNS = {
       "ai[\\s_-]generated[\\s_-]image",
       "text[\\s_-]to[\\s_-]image",
       "generate_(?:deepfake|synthetic)",
-      "(?<!literal\\[\")(?<!literal\\[')(?<!`)image_generat(?:or|ion)(?!:\\s*optional\\[)",
-      "\\.image\\.create\\b",
+      "(?<!`)image_generat(?:or|ion)(?!:\\s*optional\\[)",
+      "\\.(?:image\\.create|images\\.(?:generate|edit|create_variation))\\s*\\(",
       "generate.?image\\b"
     ],
     "article": "50",
@@ -1319,7 +1319,7 @@ const AI_INDICATORS = {
     "embedding",
     "vectorstore",
     "llm\\.invoke",
-    "chat\\.completions",
+    "chat\\.completions|\\.images\\.generate\\s*\\([ \\t\\n]{0,48}(?:prompt|model)\\s*=",
     "messages\\.create",
     "from_pretrained",
     "fine.?tune",
@@ -1514,6 +1514,13 @@ const GPAI_TRAINING_PATTERNS = [
   "\\blora\\b",
   "\\bqlora\\b",
   "\\bpeft\\b"
+];
+
+const TRANSPARENCY_METADATA = [
+  "\\bliteral[ \\t]*\\[[^\\[\\]]{0,4096}\\]",
+  "(?:^|\\n)[ \\t]*class[ \\t]+\\w{1,128}\\([^\\n)]{0,128}\\b(?:basemodel|typeddict)\\b[^\\n)]{0,128}\\)[ \\t]*:[ \\t]*\\n[ \\t]+(\\x22{3}|\\x27{3})[\\s\\S]{0,8192}?\\1",
+  "([\"'])chatbots?\\1",
+  "\\b\\w+[ \\t]{0,24}[+,][ \\t]{0,24}chatbot(?=[ \\t]{0,24}[,;])"
 ];
 
 // END generated rules
@@ -1727,8 +1734,15 @@ function isAiRelated(text) {
 // Core pattern matching — _check_patterns()
 // =====================================================================
 
+const _METADATA_C = TRANSPARENCY_METADATA.map(pattern => new RegExp(pattern, 'g'));
+
 function _checkPatterns(compiledDict, patternsDict, text, strippedText) {
-  const textLo = (strippedText ?? text).toLowerCase();
+  let textLo = (strippedText ?? text).toLowerCase();
+  if (compiledDict === _LIMITED_RISK_C) {
+    for (const rx of _METADATA_C) {
+      textLo = textLo.replace(rx, m => m.replace(/[^\n]/g, ' '));
+    }
+  }
   const matches = [];
 
   for (const [name, rxList] of Object.entries(compiledDict)) {
