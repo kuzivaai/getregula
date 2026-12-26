@@ -320,6 +320,12 @@ const HIGH_RISK_PATTERNS = {
     "domain": "education",
     "requires_all": [
       [
+        "\\bviolation_weights\\.get\\s*\\(",
+        "\\b(?:multiple_faces|no_face)\\b",
+        "\\bphone_detected\\b",
+        "\\.risk_score\\s*="
+      ],
+      [
         "\\bstudent[_ -]?grades?\\b",
         "\\.predict\\s*\\("
       ],
@@ -400,6 +406,11 @@ const HIGH_RISK_PATTERNS = {
     "patterns": [],
     "requires_all": [
       [
+        "(?<!def )(?<!function )\\bestimate_head_pose\\s*\\(",
+        "(?<!def )(?<!function )\\bis_looking_away\\s*\\(",
+        "(?<!def )(?<!function )\\bdetect_multiple_faces\\s*\\("
+      ],
+      [
         "(?<!def )(?<!function )\\b(?:track[_]?eyes?|eye[_]?track(?:ing)?|track[_]?gaze|gaze[_]?track(?:ing)?)\\s*\\(",
         "(?<!def )(?<!function )\\b(?:(?:detect|estimate)_?)?head_?pose(?:_?estimation)?\\s*\\(",
         "(?<!def )(?<!function )\\b(?:detect|count)_?(?:phones?_?(?:and_?)?persons?|persons?_?(?:and_?)?phones?)\\s*\\("
@@ -410,7 +421,7 @@ const HIGH_RISK_PATTERNS = {
         "\\.(?:log|capture)_violation\\s*\\("
       ]
     ],
-    "within_lines": 12,
+    "within_lines": 16,
     "articles": [
       "9",
       "10",
@@ -702,6 +713,31 @@ const HIGH_RISK_PATTERNS = {
     "domain": "credit",
     "requires_all": [
       [
+        "\\b\\w{0,25}credit_?scoring\\w{0,30}\\b",
+        "\\.predict(?:_proba)?\\s*\\("
+      ],
+      [
+        "\\bcredit_?data_?preprocessor\\s*\\(",
+        "\\b\\w{0,10}borrower\\b",
+        "\\.predict(?:_proba)?\\s*\\("
+      ],
+      [
+        "\\b\\w{0,25}scoring\\.csv\\b",
+        "\\[\\s*[\"']default[\"']\\s*\\]",
+        "\\.predict(?:_proba)?\\s*\\("
+      ],
+      [
+        "[\"']is_bad_loan[\"']\\s*:",
+        "\\brequests\\.post\\s*\\(",
+        "\\.json\\s*\\("
+      ],
+      [
+        "(?:\u043a\u0440\u0435\u0434\u0438\u0442\u043d[\u0430-\u044f\u0451]{1,6} \u043a\u0430\u0440\u0442[\u0430-\u044f\u0451]{1,4}|credit card|cart\u00e3o de cr\u00e9dito|kreditkarte)",
+        "/score[\"']",
+        "\\[\\s*[\"']approved[\"']\\s*\\]",
+        "\\.post\\s*\\("
+      ],
+      [
         "\\bprobability of default\\b",
         "\\bscaled_score\\b",
         "\\b(?:np|math)\\.log\\s*\\(\\s*odds\\s*\\)"
@@ -860,7 +896,7 @@ const HIGH_RISK_PATTERNS = {
       "\\b(?:level[_\\W]?[2-5]|l[2-5])[_\\W]?(?:autonomy|automat|driv)",
       "\\b(?:lane[_\\W]?keep|lane[_\\W]?assist|lane[_\\W]?departure|automatic[_\\W]?emergency[_\\W]?brak|aeb|collision[_\\W]?avoid|adaptive[_\\W]?cruise|autopilot)",
       "\\b(?:pedestrian|cyclist)[_\\W]?detect(?:ion|or)?\\b",
-      "\\b(?:obstacle|vehicle|object)[_\\W]?detect(?:ion|or)?[_\\W]?(?:ai|model|classif|lidar|radar|camera|adas|autonom)",
+      "\\b(?:(?:obstacle|vehicle)[_ -]?detect(?:ion|or)?[_ -]?(?:ai|model|classif|lidar|radar|camera|adas|autonom)|object[_ -]?detect(?:ion|or)?[_ -]?(?:lidar|radar|adas|autonom))",
       "\\b(?:perception|planning|prediction|control)[_\\W]?stack[_\\W]?(?:av|autonomous|self[_\\W]?driv)",
       "\\b(?:drone|uav|uas)[_\\W]?(?:autonomous|obstacle|collision|flight[_\\W]?control|safety)",
       "\\b(?:robot|cobot|industrial[_\\W]?robot|manipulator)[_\\W]?(?:safety|collision|safe[_\\W]?stop|force[_\\W]?limit)",
@@ -935,6 +971,37 @@ const LIMITED_RISK_PATTERNS = {
     "display_only": "\\b(?:gr|gradio)\\.chatbot\\s*\\(\\s*value\\s*=\\s*\\[|\\b(?:bot_message|reply|response)\\s*=\\s*random\\.choice\\s*\\(\\s*\\[|\\.chatinterface\\s*\\(\\s*(?:fn\\s*=\\s*)?echo\\w*\\s*[,)]",
     "inference": "\\.(?:generate|predict|invoke|ainvoke|stream_chat|chat|respond|chat\\.completions\\.create|responses\\.create|messages\\.create)\\s*\\(|\\b(?:llm|agent|model|pipeline)\\s*\\(",
     "requires_all": [
+      [
+        "\\bvoicepipeline\\s*\\(",
+        "\\bpipeline\\.run\\s*\\(",
+        "\\baudio_?player\\w{0,10}\\b|\\bplayer\\.add_audio\\s*\\("
+      ],
+      [
+        "\\.live\\.connect\\s*\\(",
+        "\\.start_stream\\s*\\(",
+        "\\baudio/pcm\\b"
+      ],
+      [
+        "\\bwebrtc\\s*\\(",
+        "\\bmodelturn\\b",
+        "\\baudio/pcm\\b",
+        "\\.recv\\s*\\("
+      ],
+      [
+        "\\busestream(?:<[^>]{1,300}>)?\\s*\\(",
+        "\\bassistantid\\s*:",
+        "\\bthread\\.submit\\s*\\("
+      ],
+      [
+        "\\bstate\\s*\\[\\s*[\"']messages[\"']\\s*\\]",
+        "\\bllm\\.(?:invoke|ainvoke)\\s*\\(",
+        "[\"']messages[\"']\\s*:\\s*\\[\\s*aimessage\\s*\\("
+      ],
+      [
+        "\\bdef\\s+(?:a?chat|a?stream_chat)\\s*\\(",
+        "\\bmessagerole\\.assistant\\b",
+        "\\.(?:a?query|a?synthesize)\\s*\\("
+      ],
       [
         "\\bapi\\.bland\\.ai/v1/calls\\b",
         "[\"']task[\"']\\s*:",
@@ -1025,7 +1092,7 @@ const LIMITED_RISK_PATTERNS = {
     "patterns": [
       "(?<![=/])\\bchatbots?(?![a-z0-9]|\\.(?:py|ts|js)\\b|_(?:token|error|api_key)\\b|\\s*=\\s*[\"']<\\|)",
       "conversational.?ai",
-      "conversational[_-]model",
+      "(?:conversational[_-]model|\\b(?:train|tune|use|build|deploy|host)(?:s|ing)? (?:an? )?conversational model\\b)",
       "virtual.?assist",
       "dialogue.?system",
       "support.?bot\\b|(?:gr|gradio)\\.chatinterface\\s*\\("
@@ -1080,12 +1147,58 @@ const LIMITED_RISK_PATTERNS = {
   "synthetic_content": {
     "requires_all": [
       [
+        "\\bvoicepipeline\\s*\\(",
+        "\\bpipeline\\.run\\s*\\(",
+        "\\baudio_?player\\w{0,10}\\b|\\bplayer\\.add_audio\\s*\\("
+      ],
+      [
+        "\\.live\\.connect\\s*\\(",
+        "\\.start_stream\\s*\\(",
+        "\\baudio/pcm\\b"
+      ],
+      [
+        "\\bwebrtc\\s*\\(",
+        "\\bmodelturn\\b",
+        "\\baudio/pcm\\b",
+        "\\.recv\\s*\\("
+      ],
+      [
+        "\\bdef\\s+ddim_sample\\s*\\(",
+        "\\bimage_size\\b",
+        "\\.(?:sample|save_image)\\s*\\("
+      ],
+      [
+        "\\.tts_to_file\\s*\\("
+      ],
+      [
+        "\\.images\\.(?:generate|edit)streaming\\s*\\("
+      ],
+      [
+        "\\bdef\\s+tts_to_file\\s*\\(",
+        "\\.infer\\s*\\(",
+        "\\bspeaker_id\\b"
+      ],
+      [
+        "\\b\\w{0,28}(?:tts|voiceconverter|chatterboxvc)\\.from_pretrained\\s*\\(",
+        "\\b(?:wav|audio|waveform)\\s*=\\s*\\w{1,48}\\.generate\\s*\\("
+      ],
+      [
+        "\\b(?:voice_?conversion|chatterboxvc)\\b",
+        "\\.inference\\s*\\(",
+        "\\bwav\\b"
+      ],
+      [
+        "\\btacotron\\w{0,8}\\.infer\\s*\\(",
+        "\\b(?:waveglow|vocoder)\\.infer\\s*\\(",
+        "\\btorchaudio\\.save\\s*\\("
+      ],
+      [
         "\\b(?:sampler|ddim|diffusion)\\.sample\\s*\\(",
         "\\.decode_first_stage\\s*\\("
       ],
       [
         "\\.(?:generate_?content|interactions\\.create)\\s*\\(",
-        "response_?modalities\\s*[:=]\\s*\\[[^\\]\\n]{0,70}[\"'](?:image|audio)[\"']"
+        "response_?modalities\\s*[:=]\\s*\\[[^\\]\\n]{0,70}(?:[\"'](?:image|audio)[\"']|\\bmodality\\.(?:image|audio)\\b)"
       ],
       [
         "\\btexttoaudio\\w{0,16}\\b",
@@ -1836,6 +1949,7 @@ const OPERATION_METADATA = [
 ];
 
 const TRANSPARENCY_METADATA = [
+  "\\.(?:slug|category|tag)\\s*={2,3}\\s*[\"'][\\w-]{1,100}[\"']",
   "\\b\\w{1,100}[ \\t]*:[ \\t]*[\"']art(?:icle|\\.)? +\\d{1,3}(?:\\(\\w{1,3}\\)){0,4}[\"']",
   "\\b\\w{0,50}(?:disclosure|notice)\\w{0,50}[ \\t]*:[ \\t]*\\[[ \\t]*\"[^\"\\n]{1,512}\"(?:,[ \\t]*\"[^\"\\n]{1,512}\"){1,12}[ \\t]*\\]",
   "\\[\\s*[\"']\\w{1,100}[\"'](?:\\s*,\\s*[\"']\\w{1,100}[\"']){1,31}\\s*\\]\\.includes\\(\\w{1,80}\\.id\\)",

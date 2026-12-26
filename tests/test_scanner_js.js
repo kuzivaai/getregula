@@ -182,6 +182,25 @@ assertEq(JSON.stringify(mixed.additional), JSON.stringify([
 assertEq(scanCode('client.images.generate(prompt=prompt)', 'image.py').additional.length, 0, 'no duplicate');
 assertEq(scanCode('import openai\nrank_candidates(data)\n# client.images.generate(prompt=x)', 'hr.py').additional.length, 0, 'no comment in additional evidence');
 const probeCases = [
+  ...['credit card', 'Kreditkarte', 'Cartão de crédito', 'Кредитная карта'].map(title =>
+    ['card response ' + title, 'python', 'label="' + title + '"\nres = api.post("/score", application)\nshow(res["approved"])', ['high_risk__credit_scoring']]),
+  ['proctor functions only', 'python', 'def estimate_head_pose(x): pass\ndef is_looking_away(x): pass\ndef detect_multiple_faces(x): pass', []],
+  ['category comparison', 'python', 'import torch\nif result.slug == "text-to-image": pass', []],
+  ['category plus synthesis', 'python', 'import torch\nif result.slug == "text-to-image": client.images.generate(prompt=prompt)', ['synthetic_content']],
+  ['detector construction', 'python', 'import torch\nObjectDetector(model_path=p)', []],
+  ['vehicle safety', 'python', 'import torch\nvehicle_detection_model(frame)', ['safety_components']],
+  ['tuning a conversation model', 'python', 'import transformers; fine-tune conversational model', ['chatbots']],
+  ['text chat engine', 'python', 'def chat(user):\n answer = engine.query(user)\n return Message(role=MessageRole.ASSISTANT, content=answer)', ['chatbots']],
+  ['voice pipeline', 'python', 'pipeline = VoicePipeline(agent)\nresult = pipeline.run(audio)\nplayer.add_audio(response)', ['chatbots','synthetic_content']],
+  ['stream image', 'go', 'stream := client.Images.GenerateStreaming(ctx, opts)', ['synthetic_content']],
+  ['image output modality', 'javascript', 'ai.models.generateContent({responseModalities:[Modality.TEXT,Modality.IMAGE]})', ['synthetic_content']],
+  ['speak to file', 'python', 'model.tts_to_file(text, voice, path)', ['synthetic_content']],
+  ['speech model', 'python', 'model = ExampleTTS.from_pretrained(path)\naudio = model.generate(text)', ['synthetic_content']],
+  ['model import only', 'python', 'model = ExampleTTS.from_pretrained(path)', []],
+  ['monitoring cluster', 'python', 'estimate_head_pose(frame)\nis_looking_away(a)\ndetect_multiple_faces(frame)', ['education_monitoring']],
+  ['head measurements only', 'python', 'estimate_head_pose(frame)\nis_looking_away(a)', []],
+  ['default outcome', 'python', 'data=read("scoring.csv")\ny=data["default"]\nmodel.predict(test)', ['high_risk__credit_scoring']],
+  ['default configuration', 'python', 'y=data["default"]\nmodel.predict(test)', []],
   ['voice agent', 'python', 'requests.post("https://api.bland.ai/v1/calls", json={"task": prompt})', ['chatbots']],
   ['voice endpoint only', 'python', 'url = "https://api.bland.ai/v1/calls"', []],
   ['plain text pipeline', 'python', 'import torch\nclass TextGen:\n    """This can run a conversational model."""\n    def transform(self, x): return model.generate(x)', []],

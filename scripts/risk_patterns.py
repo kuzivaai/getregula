@@ -235,6 +235,8 @@ HIGH_RISK_PATTERNS = {
     "education": {
         "domain": "education",
         "requires_all": [
+            [r"\bviolation_weights\.get\s*\(", r"\b(?:multiple_faces|no_face)\b",
+             r"\bphone_detected\b", r"\.risk_score\s*="],
             [r"\bstudent[_ -]?grades?\b", r"\.predict\s*\("],
             [r"\b(?:proctor\w{0,18}|cheating)\b",
              r"""\b(?:violation|log_violation|flag_violation)\s*\(\s*["'](?:multiple_faces|looking_away|no_face)"""],
@@ -281,13 +283,16 @@ HIGH_RISK_PATTERNS = {
         # gaze estimator or phone detector alone. Project domain gating still
         # applies. Annex III point 3(d) requires the actual testing context.
         "requires_all": [
+            [r"(?<!def )(?<!function )\bestimate_head_pose\s*\(",
+             r"(?<!def )(?<!function )\bis_looking_away\s*\(",
+             r"(?<!def )(?<!function )\bdetect_multiple_faces\s*\("],
             [r"(?<!def )(?<!function )\b(?:track[_]?eyes?|eye[_]?track(?:ing)?|track[_]?gaze|gaze[_]?track(?:ing)?)\s*\(",
              r"(?<!def )(?<!function )\b(?:(?:detect|estimate)_?)?head_?pose(?:_?estimation)?\s*\(",
              r"(?<!def )(?<!function )\b(?:detect|count)_?(?:phones?_?(?:and_?)?persons?|persons?_?(?:and_?)?phones?)\s*\("],
             [r"\.(?:track_eyes|track_gaze)\s*\(", r"\.detect_multiple_faces\s*\(",
              r"\.(?:log|capture)_violation\s*\("],
         ],
-        "within_lines": 12,
+        "within_lines": 16,
         "articles": ["9", "10", "11", "12", "13", "14", "15"],
         "category": "Annex III, Category 3",
         "description": "Combined video monitoring signals. Check whether these detect prohibited student behaviour during tests in education or vocational training.",
@@ -500,6 +505,12 @@ HIGH_RISK_PATTERNS = {
     "high_risk__credit_scoring": {
         "domain": "credit",
         "requires_all": [
+            [r"\b\w{0,25}credit_?scoring\w{0,30}\b", r"\.predict(?:_proba)?\s*\("],
+            [r"\bcredit_?data_?preprocessor\s*\(", r"\b\w{0,10}borrower\b", r"\.predict(?:_proba)?\s*\("],
+            [r"""\b\w{0,25}scoring\.csv\b""", r"""\[\s*["']default["']\s*\]""", r"\.predict(?:_proba)?\s*\("],
+            [r"""["']is_bad_loan["']\s*:""", r"\brequests\.post\s*\(", r"\.json\s*\("],
+            [r"(?:кредитн[а-яё]{1,6} карт[а-яё]{1,4}|credit card|cartão de crédito|kreditkarte)",
+             r"""/score["']""", r"""\[\s*["']approved["']\s*\]""", r"\.post\s*\("],
             [r"\bprobability of default\b", r"\bscaled_score\b", r"\b(?:np|math)\.log\s*\(\s*odds\s*\)"],
             [r"\bdefault_?(?:classifier|clf)\s*\(", r"\.predict_proba\s*\(", r"""\b(?:prob_default\w*|loss)\b"""],
             [r"\b(?:credit_?profile\w{0,15}|credit_income_ratio)\b",
@@ -603,7 +614,7 @@ HIGH_RISK_PATTERNS = {
                      r"\badas\b", r"\b(?:level[_\W]?[2-5]|l[2-5])[_\W]?(?:autonomy|automat|driv)",
                      r"\b(?:lane[_\W]?keep|lane[_\W]?assist|lane[_\W]?departure|automatic[_\W]?emergency[_\W]?brak|aeb|collision[_\W]?avoid|adaptive[_\W]?cruise|autopilot)",
                      r"\b(?:pedestrian|cyclist)[_\W]?detect(?:ion|or)?\b",
-                     r"\b(?:obstacle|vehicle|object)[_\W]?detect(?:ion|or)?[_\W]?(?:ai|model|classif|lidar|radar|camera|adas|autonom)",
+                     r"\b(?:(?:obstacle|vehicle)[_ -]?detect(?:ion|or)?[_ -]?(?:ai|model|classif|lidar|radar|camera|adas|autonom)|object[_ -]?detect(?:ion|or)?[_ -]?(?:lidar|radar|adas|autonom))",
                      r"\b(?:perception|planning|prediction|control)[_\W]?stack[_\W]?(?:av|autonomous|self[_\W]?driv)",
                      r"\b(?:drone|uav|uas)[_\W]?(?:autonomous|obstacle|collision|flight[_\W]?control|safety)",
                      r"\b(?:robot|cobot|industrial[_\W]?robot|manipulator)[_\W]?(?:safety|collision|safe[_\W]?stop|force[_\W]?limit)",
@@ -680,6 +691,7 @@ OPERATION_METADATA = [
 ]
 
 TRANSPARENCY_METADATA = [
+    r"""\.(?:slug|category|tag)\s*={2,3}\s*["'][\w-]{1,100}["']""",
     # An article citation, a translated disclosure label, or a list of IDs
     # compared with another ID does not implement the named capability.
     r"""\b\w{1,100}[ \t]*:[ \t]*["']art(?:icle|\.)? +\d{1,3}(?:\(\w{1,3}\)){0,4}["']""",
@@ -700,6 +712,14 @@ LIMITED_RISK_PATTERNS = {
         "display_only": r"\b(?:gr|gradio)\.chatbot\s*\(\s*value\s*=\s*\[|\b(?:bot_message|reply|response)\s*=\s*random\.choice\s*\(\s*\[|\.chatinterface\s*\(\s*(?:fn\s*=\s*)?echo\w*\s*[,)]",
         "inference": r"\.(?:generate|predict|invoke|ainvoke|stream_chat|chat|respond|chat\.completions\.create|responses\.create|messages\.create)\s*\(|\b(?:llm|agent|model|pipeline)\s*\(",
         "requires_all": [
+            [r"\bvoicepipeline\s*\(", r"\bpipeline\.run\s*\(", r"\baudio_?player\w{0,10}\b|\bplayer\.add_audio\s*\("],
+            [r"\.live\.connect\s*\(", r"\.start_stream\s*\(", r"\baudio/pcm\b"],
+            [r"\bwebrtc\s*\(", r"\bmodelturn\b", r"\baudio/pcm\b", r"\.recv\s*\("],
+            [r"\busestream(?:<[^>]{1,300}>)?\s*\(", r"\bassistantid\s*:", r"\bthread\.submit\s*\("],
+            [r"""\bstate\s*\[\s*["']messages["']\s*\]""", r"\bllm\.(?:invoke|ainvoke)\s*\(",
+             r"""["']messages["']\s*:\s*\[\s*aimessage\s*\("""],
+            [r"\bdef\s+(?:a?chat|a?stream_chat)\s*\(", r"\bmessagerole\.assistant\b",
+             r"\.(?:a?query|a?synthesize)\s*\("],
             [r"\bapi\.bland\.ai/v1/calls\b", r"""["']task["']\s*:""",
              r"""\.(?:post\s*\(|request\s*\(\s*["']post["'])"""],
             [r"\bfrom\s+swarm\.repl\s+import\b", r"\brun_demo_loop\s*\("],
@@ -728,7 +748,7 @@ LIMITED_RISK_PATTERNS = {
              r"\breturn\s+(?:await\s+)?[\w.]+\.(?:stream_)?chat\s*\(",
              r"""\b(?:ai models?|llm)\b|['"]role['"]\s*:\s*['"]assistant['"]"""],
         ],
-        "patterns": [r"""(?<![=/])\bchatbots?(?![a-z0-9]|\.(?:py|ts|js)\b|_(?:token|error|api_key)\b|\s*=\s*["']<\|)""", r"conversational.?ai", r"conversational[_-]model", r"virtual.?assist",
+        "patterns": [r"""(?<![=/])\bchatbots?(?![a-z0-9]|\.(?:py|ts|js)\b|_(?:token|error|api_key)\b|\s*=\s*["']<\|)""", r"conversational.?ai", r"(?:conversational[_-]model|\b(?:train|tune|use|build|deploy|host)(?:s|ing)? (?:an? )?conversational model\b)", r"virtual.?assist",
                      r"dialogue.?system", r"support.?bot\b|(?:gr|gradio)\.chatinterface\s*\("],
         "article": "50",
         "description": "Chatbots and conversational AI",
@@ -754,10 +774,21 @@ LIMITED_RISK_PATTERNS = {
     },
     "synthetic_content": {
         "requires_all": [
+            [r"\bvoicepipeline\s*\(", r"\bpipeline\.run\s*\(", r"\baudio_?player\w{0,10}\b|\bplayer\.add_audio\s*\("],
+            [r"\.live\.connect\s*\(", r"\.start_stream\s*\(", r"\baudio/pcm\b"],
+            [r"\bwebrtc\s*\(", r"\bmodelturn\b", r"\baudio/pcm\b", r"\.recv\s*\("],
+            [r"\bdef\s+ddim_sample\s*\(", r"\bimage_size\b", r"\.(?:sample|save_image)\s*\("],
+            [r"\.tts_to_file\s*\("],
+            [r"\.images\.(?:generate|edit)streaming\s*\("],
+            [r"\bdef\s+tts_to_file\s*\(", r"\.infer\s*\(", r"\bspeaker_id\b"],
+            [r"\b\w{0,28}(?:tts|voiceconverter|chatterboxvc)\.from_pretrained\s*\(",
+             r"\b(?:wav|audio|waveform)\s*=\s*\w{1,48}\.generate\s*\("],
+            [r"\b(?:voice_?conversion|chatterboxvc)\b", r"\.inference\s*\(", r"\bwav\b"],
+            [r"\btacotron\w{0,8}\.infer\s*\(", r"\b(?:waveglow|vocoder)\.infer\s*\(", r"\btorchaudio\.save\s*\("],
             # Sample and decode, or request generated media explicitly.
             [r"\b(?:sampler|ddim|diffusion)\.sample\s*\(", r"\.decode_first_stage\s*\("],
             [r"\.(?:generate_?content|interactions\.create)\s*\(",
-             r"""response_?modalities\s*[:=]\s*\[[^\]\n]{0,70}["'](?:image|audio)["']"""],
+             r"""response_?modalities\s*[:=]\s*\[[^\]\n]{0,70}(?:["'](?:image|audio)["']|\bmodality\.(?:image|audio)\b)"""],
             [r"\btexttoaudio\w{0,16}\b", r"\.generate\s*\(", r"\b(?:vocoder|audio)\b"],
             [r"\binfer_process\s*\(", r"\b(?:preprocess_ref_audio_text|load_vocoder)\s*\("],
             [r"\bmodel\.sample\s*\(", r"\bvocoder\.decode\s*\("],
