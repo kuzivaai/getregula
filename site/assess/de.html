@@ -427,7 +427,7 @@
       <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
         <button type="button" class="btn btn-secondary" id="chooseFile" onclick="document.getElementById('fileUpload').click()">Datei auswählen</button>
         <input type="file" id="fileUpload" accept=".py,.js,.ts,.jsx,.tsx,.java,.go,.rs,.c,.cpp,.h,.hpp,.rb,.r,.yml,.yaml,.sh,.kt,.kts,.scala,.mjs,.cjs" hidden>
-        <span id="fileName" role="status" style="font-size:0.8rem;color:var(--text-dim);"></span>
+        <span id="fileName" role="status" tabindex="-1" style="font-size:0.8rem;color:var(--text-dim);"></span>
         <div style="flex:1;"></div>
         <button type="button" class="btn btn-primary" id="scanBtn" onclick="runScan()" disabled>Code scannen</button>
       </div>
@@ -932,7 +932,9 @@ document.getElementById("fileUpload").addEventListener("change", function(e) {
     if (revision !== scanRevision) return;
     if (!ev.target.result.trim()) {
       resetScanner();
-      document.getElementById("fileName").textContent = "Die Datei ist leer. Wählen Sie eine andere Datei oder fügen Sie Code ein.";
+      const status = document.getElementById("fileName");
+      status.textContent = "Die Datei ist leer. Wählen Sie eine andere Datei oder fügen Sie Code ein.";
+      status.focus();
       return;
     }
     document.getElementById("codeInput").value = ev.target.result;

@@ -359,7 +359,8 @@ def test_assess_scanner_failure_state_is_localised_and_recovers_controls():
     }
     for relative, (message, empty_message) in expected.items():
         text = (root / relative).read_text(encoding="utf-8")
-        assert 'id="fileName" role="status"' in text
+        assert 'id="fileName" role="status" tabindex="-1"' in text
+        assert 'status.focus();' in text
         assert 'if (!ev.target.result.trim())' in text
         assert empty_message in text
         assert 'id="scanError" role="alert" tabindex="-1"' in text
