@@ -336,7 +336,10 @@ def test_prohibited_emotion_workplace():
     assert_eq(r.tier, RiskTier.PROHIBITED, "employee emotion")
 
     r = classify("sentiment analysis of employee performance with openai")
-    assert_eq(r.tier, RiskTier.PROHIBITED, "sentiment employee")
+    assert_eq(r.tier, RiskTier.HIGH_RISK, "employee evaluation requires review")
+    assert_true("high_risk__worker_management" in r.indicators_matched, "worker evaluation")
+    r = classify("facial sentiment analysis of employees with openai")
+    assert_eq(r.tier, RiskTier.PROHIBITED, "biometric employee sentiment")
     print("✓ Prohibited: emotion in workplace")
 
 
@@ -869,7 +872,9 @@ def test_limited_risk_emotion_no_workplace():
     assert_eq(r.tier, RiskTier.LIMITED_RISK, "emotion recognition general")
 
     r = classify("sentiment analysis tool with openai")
-    assert_eq(r.tier, RiskTier.LIMITED_RISK, "sentiment analysis general")
+    assert_eq(r.tier, RiskTier.MINIMAL_RISK, "text sentiment alone lacks a biometric signal")
+    r = classify("voice sentiment analysis with openai")
+    assert_eq(r.tier, RiskTier.LIMITED_RISK, "voice sentiment review")
     print("✓ Limited-risk: emotion recognition (no workplace)")
 
 

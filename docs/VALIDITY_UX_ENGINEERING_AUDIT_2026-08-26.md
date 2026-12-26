@@ -70,26 +70,11 @@ day remain in [`RESEARCH_BASIS_2026-08-25.md`](RESEARCH_BASIS_2026-08-25.md).
 
 ### Synthetic label fidelity
 
-The committed 38-fixture corpus contains 5 prohibited, 30 high-risk and 3
-negative fixtures. Fresh runs reproduced the committed artefact:
-
-| Runtime and gate condition | High-risk label fidelity | Prohibited label fidelity | Source |
-|---|---:|---:|---|
-| Context-free Python/browser classifier, no project/domain gates | 18/30 (60.0%) | 5/5 | [`benchmarks/synthetic/RECALL.json`](../benchmarks/synthetic/RECALL.json) |
-| CLI scanner, default scan, no flags | 4/30 (13.3%) | 5/5 | [`benchmarks/synthetic/RECALL.json`](../benchmarks/synthetic/RECALL.json) |
-| Scanner with all domains declared | 16/30 (53.3%) | 5/5 | [`benchmarks/synthetic/RECALL.json`](../benchmarks/synthetic/RECALL.json) |
-| Scanner with domains plus an injected AI import | 23/30 (76.7%) | 5/5 | [`benchmarks/synthetic/RECALL.json`](../benchmarks/synthetic/RECALL.json) |
-| Python classifier with all domains declared | 16/30 (53.3%) | 5/5 | [`benchmarks/synthetic/RECALL.json`](../benchmarks/synthetic/RECALL.json) |
-
-These are path-and-condition-specific label-fidelity measurements, not
-real-world recall. The three negatives remained negative. Core Python and
-browser JavaScript classification agree on all 38 fixtures, but the full CLI
-adds project policy, fingerprinting and opt-in domain gates. Consequently,
-same-file end-to-end labels differ: 12 of the CLI default misses are recovered
-by declaring all domains, seven more after injecting an AI import, and seven
-remain missed under the most permissive measured scanner condition. The 4/30
-default result is material under-detection in this authored corpus; the 18/30
-browser result is not evidence that the ungated browser is more accurate.
+The [dated measurements and original interpretation](https://github.com/kuzivaai/getregula/blob/27951b0c8421431dc82fc1773c09b1fedb714b32/docs/VALIDITY_UX_ENGINEERING_AUDIT_2026-08-26.md#synthetic-label-fidelity)
+are preserved at the pre-update revision. The [current measurements](../benchmarks/synthetic/RECALL.json)
+use the same 38 labelled fixtures. The [model card](MODEL_CARD.md#evaluation-methodology)
+separates browser results from the default CLI and domain-declared runs.
+Agreement between the two rule implementations cannot establish real-world accuracy.
 
 ### Real-code development records
 

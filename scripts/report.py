@@ -647,6 +647,8 @@ def scan_files(project_path: str, respect_ignores: bool = True,
     for d in _declared:
         _domain_activated.update(_domain_to_subcats.get(d, set()))
     _domain_activated.update(_fingerprint.get("activate", set()))
+    if "education" in _domain_activated:
+        _domain_activated.add("education_monitoring")
 
     # Side-channel counters so cmd_check can show an honest "files scanned"
     # number without refactoring every caller. Exposed on scan_files.last_stats.
@@ -1138,7 +1140,7 @@ def scan_files(project_path: str, respect_ignores: bool = True,
                         _early_indicator = prohibited_early.indicators_matched[0] if prohibited_early.indicators_matched else ""
                         finding = {
                             "file": rel_path,
-                            "line": 1,
+                            "line": prohibited_early.match_lines[0] if prohibited_early.match_lines else 1,
                             "tier": "prohibited",
                             "category": prohibited_early.category or "Prohibited (Article 5)",
                             "description": prohibited_early.description or prohibited_early.message or "",

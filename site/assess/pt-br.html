@@ -945,8 +945,8 @@ document.getElementById("fileUpload").addEventListener("change", function(e) {
 
 function runScan() {
   const revision = ++scanRevision;
-  const code = document.getElementById("codeInput").value.trim();
-  if (!code) return;
+  const code = document.getElementById("codeInput").value;
+  if (!code.trim()) return;
 
   const langSelect = document.getElementById("scanLang").value || undefined;
   const filename = uploadedFileName || undefined;
@@ -962,23 +962,24 @@ function runScan() {
   // Run scan asynchronously to allow UI to update
   setTimeout(function() {
     if (revision !== scanRevision) return;
+    // Remove the progress row before measuring the final report position.
+    document.getElementById("scanProgress").style.display = "none";
     try {
-      scanResult = scanCode(code, filename);
+      scanResult = scanCode(code, filename, langSelect);
       scanResult.decision = RegulaDecisionAdapters.evaluateQuestionnaireDecision(
         activeJurisdiction, {}
       );
-
-    // Override language if user selected one
-      if (langSelect) {
-        scanResult.language = langSelect;
-        scanResult.classification = classifyCode(code, langSelect);
-      }
 
       renderScanResults(scanResult);
       const report = document.getElementById("scanResults");
       report.style.display = "block";
       report.focus({ preventScroll: true });
-      report.scrollIntoView({ block: "start" });
+      // Root scroll padding and focus margins combine differently across engines.
+      const header = document.querySelector(".nav")?.getBoundingClientRect().bottom || 0;
+      window.scrollTo({
+        top: window.scrollY + report.getBoundingClientRect().top - Math.max(0, header) - 12,
+        behavior: "instant",
+      });
 
     } catch (error) {
       scanResult = null;
@@ -987,19 +988,41 @@ function runScan() {
       errorElement.focus();
       console.error("Regula browser scan failed", error);
     } finally {
-      document.getElementById("scanProgress").style.display = "none";
       document.getElementById("scanBtn").removeAttribute("aria-busy");
       document.getElementById("scanBtn").disabled = false;
     }
   }, 50);
 }
 
+const scanGuidance = {
+  social_scoring: ["Pontuação social ao longo do tempo em uso público ou privado", "Verifique a avaliação de pessoas ou grupos ao longo do tempo por comportamento social ou características pessoais. Confira tratamento desfavorável em contexto sem relação com a coleta ou tratamento injustificado ou desproporcional à conduta ou à sua gravidade."],
+  chatbots: ["Conversa com um sistema de IA", "Uma pessoa interage diretamente com a IA? Verifique se isso fica evidente ou é informado no primeiro contato, conforme o artigo 50(1). Uma API de chat não basta para confirmar isso."],
+  education_monitoring: ["Possível monitoramento de provas", "O código combina direção do olhar, posição da cabeça e detecção de celulares ou pessoas. Verifique se uma instituição de ensino ou formação usa esses dados para detectar condutas proibidas de estudantes durante provas. Consulte o anexo III, item 3(d)."],
+  education: ["Educação e formação", "Verifique como o sistema afeta o ingresso, a avaliação da aprendizagem, a classificação ou a supervisão de provas. Consulte o anexo III, item 3."],
+  emotion_recognition: ["Possível reconhecimento de emoções", "Verifique se o sistema infere emoções ou intenções a partir de dados biométricos, conforme os artigos 3(39) e 50(3). A análise de sentimento em texto, por si só, não comprova esse uso."],
+  high_risk__worker_management: ["Avaliação de trabalhadores", "Verifique se o sistema avalia pessoas no trabalho ou atribui tarefas a elas. Diferencie trabalhadores de agentes de software. Consulte o anexo III, item 4(b)."],
+  high_risk__credit_scoring: ["Pontuação de crédito", "Verifique se o sistema avalia a capacidade de crédito de uma pessoa física. O anexo III, item 5(b), exclui sistemas usados para detectar fraudes financeiras."],
+  essential_services: ["Acesso a serviços essenciais", "Identifique a decisão apoiada pelo sistema. O anexo III, item 5, abrange usos específicos, como avaliação de crédito e triagem em urgências médicas. Confira a finalidade e as exceções."],
+  critical_infrastructure: ["Infraestrutura crítica", "Verifique se o sistema atua como componente de segurança na gestão ou operação das infraestruturas indicadas no anexo III, item 2."],
+  safety_components: ["Segurança de produtos", "Confira as duas condições do artigo 6(1). A legislação indicada no anexo I exige uma avaliação de conformidade do produto por terceiros?"],
+  employment: ["Decisões sobre emprego", "Verifique se o sistema filtra candidaturas ou influencia decisões sobre trabalhadores. Consulte o anexo III, item 4."],
+  biometrics: ["Identificação biométrica", "Verifique quem é identificado e como. O anexo III, item 1(a), exclui a verificação que serve apenas para confirmar a identidade declarada."],
+  synthetic_content: ["Conteúdo sintético", "Verifique se o sistema gera ou altera conteúdo e quem o publica. Confira as regras de marcação e divulgação do artigo 50, parágrafos 2 e 4."],
+  no_ai_pattern: ["Nenhum indício de IA encontrado", "O scanner não reconheceu indícios de IA neste arquivo. Confira também onde o modelo é executado e como o resultado é usado."],
+  no_elevated_pattern: ["Nenhum indício de risco elevado", "O scanner encontrou um indício de IA. Confira a finalidade e as decisões que dependem do resultado. Um único arquivo não determina o enquadramento legal."],
+};
+
+function scanReviewText(c) {
+  const signal = c.indicators_matched[0] || c.detector_class;
+  return scanGuidance[signal === "medical_devices" ? "safety_components" : signal];
+}
+
 function renderScanResults(result) {
   const c = result.classification;
-  const social = c.suggested_provisions?.[0] === '5(1)(c)';
-  const findingLang = social ? document.documentElement.lang : 'en';
-  const findingTitle = social ? "Pontuação social ao longo do tempo em uso público ou privado" : c.description;
-  const findingDetail = social ? "Verifique a avaliação de pessoas ou grupos ao longo do tempo por comportamento social ou características pessoais. Confira tratamento desfavorável em contexto sem relação com a coleta ou tratamento injustificado ou desproporcional à conduta ou à sua gravidade." : c.message;
+  const guidance = scanReviewText(c);
+  const findingLang = guidance ? document.documentElement.lang : 'en';
+  const findingTitle = guidance?.[0] || c.description;
+  const findingDetail = guidance?.[1] || c.message;
   const container = document.getElementById("scanResults");
   let html = '<div id="scanDecisionSummary"></div><div id="scanDecisionDetails"></div><div id="scanDecisionNext"></div>';
 
@@ -1027,6 +1050,14 @@ function renderScanResults(result) {
     no_ai_pattern: "Nenhum indicador de IA detectado",
   };
 
+  // Product safety and regional rules share the legacy detector class.
+  // Its name alone does not identify an EU Annex III use.
+  const primary = c.indicators_matched[0];
+  const product = ['safety_components', 'medical_devices'].includes(primary);
+  const regional = ['housing', 'transportation'].includes(primary);
+  if (product) tierNames.annex_iii_pattern = "Análise de segurança do produto";
+  if (regional) tierNames.annex_iii_pattern = "Verifique a jurisdição";
+
   html += `
     <div class="result-tier ${tierStyles[c.detector_class] || 'tier-minimal'}">
       <div class="tier-label" id="scanLabel">RESULTADO DA ANÁLISE DE CÓDIGO</div>
@@ -1034,7 +1065,7 @@ function renderScanResults(result) {
       <div class="tier-desc" lang="${findingLang}">${findingDetail}</div>
       ${(c.detector_class === 'article_5_pattern' || c.detector_class === 'annex_iii_pattern') ? '<div class="tier-caveat" style="margin-top:10px;font-size:0.82rem;line-height:1.45;">Isto é uma <strong>correspondência de padrão, não uma determinação</strong>: verifique se o código sinalizado realmente implementa a prática descrita. Falsos positivos são possíveis; isto não é aconselhamento jurídico.</div>' : ''}
       <div class="tier-caveat" style="margin-top:10px;font-size:0.82rem;line-height:1.45;"><strong>Por que a CLI pode ser diferente:</strong> o navegador verifica um arquivo sem política do projeto, fingerprint de importações ou <code>--domain</code> declarado. Ele mostra candidatos brutos; a CLI pode adiar achados de domínios opcionais até você fornecer esse contexto.</div>
-      <div style="margin-top:12px;font-size:0.8rem;opacity:0.6;">
+      <div style="margin-top:12px;font-size:0.85rem;overflow-wrap:anywhere;">
         Prioridade do detector: ${c.detector_priority}/100 &middot; Linguagem: ${result.language}
         ${c.indicators_matched.length ? ' &middot; Indicadores: ' + c.indicators_matched.join(', ') : ''}
       </div>
@@ -1065,10 +1096,10 @@ function renderScanResults(result) {
     } else {
       html += `<div class="finding-card severity-${c.detector_class === 'annex_iii_pattern' ? 'high' : 'medium'}">
         <div class="finding-header">
-          <div class="finding-title" lang="en">${c.category || c.description}</div>
-          <span class="finding-badge badge-${c.detector_class === 'annex_iii_pattern' ? 'high' : 'medium'}">${c.detector_class === 'annex_iii_pattern' ? 'PADRÃO DO ANEXO III' : 'PADRÃO DO ARTIGO 50'}</span>
+          <div class="finding-title" lang="${findingLang}">${guidance ? tierNames[c.detector_class] : c.category || c.description}</div>
+          <span class="finding-badge badge-${c.detector_class === 'annex_iii_pattern' ? 'high' : 'medium'}">${product || regional ? 'VERIFICAR CONTEXTO' : c.detector_class === 'annex_iii_pattern' ? 'PADRÃO DO ANEXO III' : 'PADRÃO DO ARTIGO 50'}</span>
         </div>
-        <div class="finding-desc" lang="en">${c.description}</div>
+        <div class="finding-desc" lang="${findingLang}">${findingTitle}</div>
         <div class="finding-meta">
           Dispositivos para revisão: ${c.suggested_provisions.join(', ')}
           ${c.match_lines.length ? ' &middot; Linhas: ' + c.match_lines.join(', ') : ''}
@@ -1216,7 +1247,9 @@ function exportScanJSON() {
     detector_priority: c.detector_priority,
     indicators_matched: c.indicators_matched,
     suggested_provisions: c.suggested_provisions,
-    description: c.description,
+    match_lines: c.match_lines,
+    description: scanReviewText(c)?.[0] || c.description,
+    review_guidance: scanReviewText(c)?.[1] || c.message,
     security_findings: scanResult.security.length,
     observations: scanResult.observations.length,
     bias_findings: scanResult.bias.length,

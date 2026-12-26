@@ -145,56 +145,29 @@ directory writability, and policy file presence. INFO entries for
 optional features are not warnings — they are reminders that
 `pipx install "regula-ai[yaml,ast]"` would unlock more features.
 
-### 3.4 Synthetic precision and recall: classifier path, all domains declared, prohibited 5/5, high-risk 16/30
+### 3.4 Reproduce synthetic label fidelity
 
 ```bash
 python3 benchmarks/synthetic/run.py
-# Expected (corpus v2.0, measured 2026-07-28):
-#   prohibited   tp=5   fp=0  fn=0
-#   high_risk    tp=16  fp=0  fn=14
-# The command prints these as percentages. Prohibited recall is 5/5.
-# High-risk recall is 16 of 30 on the classifier path.
+python3 scripts/build_recall_artefact.py --check
+node tests/test_scanner_js.js
 ```
 
-**38 hand-crafted fixtures** covering 5 Article 5 prohibited practices,
-**30** Annex III high-risk categories, and 3 negative cases. Ground truth
-is the human-authored fixture set in `benchmarks/synthetic/fixtures/`.
+These commands use 38 hand-crafted fixtures. A hit requires an exact match
+between the highest tier reported and the fixture label. The set includes
+five Article 5 examples, 30 high-risk examples and three negative controls.
 
-> **This section previously claimed "100 / 100" against a 13-fixture
-> corpus (5 high-risk).** The high-risk set was expanded to 30 on
-> 28 July 2026 and recall fell to **16 of 30**. The old figure was not a
-> misstatement at the time; it was **underpowered** — 5 fixtures happened
-> to sample categories that pass. Corrected here rather than left
-> unreproducible.
->
-> **Gate conditions and runtime layer change the result materially.** The
-> 53% above is the `report.scan_files` path with all eight opt-in domains
-> declared. The **scanner** path (`regula check`, what a user actually runs)
-> with **no flags** currently gives **4 of 30** on the same corpus because
-> opt-in domain suppression and AI-indicator requirements gate raw matches.
-> The context-free core classifier used by the browser gives **18 of 30**; it
-> has no project policy, fingerprint or declared-domain context.
->
-> Every figure below is reproducible from `benchmarks/synthetic/RECALL.json`,
-> which `scripts/build_recall_artefact.py` produces from an actual run:
-> **core classifier, no context gates 18/30**; **scanner path, default scan
-> 4/30**; **scanner path, all domains declared 16/30**; **scanner path,
-> domains declared with an AI import injected 23/30**; **`report.scan_files`,
-> all domains declared 16/30**. Prohibited label fidelity is **5/5** on every
-> one of them.
->
-> **No recall figure may be quoted without naming its path and its gate
-> condition** — `claim_auditor --verify-facts` now rejects one that is not.
-> The earlier "14/30 domain-declared" and "19/30 with both gates" figures
-> are WITHDRAWN as NOT REPRODUCIBLE: the conditions behind them were never
-> committed. The current decomposition is in `docs/MODEL_CARD.md` and is
-> mechanically checked against the artefact.
->
-> Core Python/JavaScript rule parity does not imply parity with the full CLI:
-> the CLI deliberately adds project discovery, policy, fingerprinting and
-> domain gates. The browser now tells users that it displays raw single-file
-> pattern candidates and may therefore surface candidates the default CLI
-> defers until domain context is declared.
+The [model card](MODEL_CARD.md#evaluation-methodology) lists results for
+each path and gate condition. The
+[measurement file](../benchmarks/synthetic/RECALL.json) names every miss.
+The first command runs `report.scan_files` with all eight domains declared.
+The browser scans one file without project policy, import fingerprinting
+or declared domains. The default CLI uses project context and may defer a
+finding until a domain is declared. Compare the same conditions across runs.
+
+Historical claims based on the earlier 13-file corpus were withdrawn when
+the corpus grew. These examples help reproduce rule changes. They cannot
+establish real-world accuracy or legal status.
 
 ### 3.5 Dated OSS precision records — limited and not current validation
 

@@ -43,12 +43,12 @@ Detector observations (not legal facts):
   Lifecycle:          deploy: 1, develop: 2
 
   LIMITED-RISK (Article 50):
-    [INFO] [ 20] app.py:29 — Chatbots and conversational AI [develop]
+    [INFO] [ 20] app.py:1 — Chatbots and conversational AI [develop]
 
   Questions for human review (2):
     ? app.py:66 — AI Security (LLM06)
       AI API call detected — verify error handling is in place (detector priority: 40)
-    ? app.py:29 — Limited Risk (Article 50)
+    ? app.py:1 — Limited Risk (Article 50)
       Chatbots and conversational AI (detector priority: 20)
 ============================================================
 ```

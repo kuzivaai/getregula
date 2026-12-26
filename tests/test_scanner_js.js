@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// test_scanner_js.js — Tests for site/assess/scanner.js (648 detection patterns)
+// test_scanner_js.js — Tests for site/assess/scanner.js
 // Verifies Python↔browser parity across the complete canonical benchmark corpus.
 // Run: node tests/test_scanner_js.js
 
@@ -163,6 +163,75 @@ assertEq(labelStats.prohibited.exact, labelStats.prohibited.total, 'all prohibit
 console.log('\n  Runtime parity: 38/38 fixtures compared, including all 30 high-risk fixtures');
 console.log(`  Label fidelity (not real-world accuracy): prohibited ${labelStats.prohibited.exact}/${labelStats.prohibited.total}; high-risk ${labelStats.high_risk.exact}/${labelStats.high_risk.total}; negatives ${labelStats.not_high.correct}/${labelStats.not_high.total}`);
 console.log(`  High-risk disagreements: ${labelStats.high_risk.article5} article_5_pattern; ${labelStats.high_risk.noAi} no_ai_pattern; ${labelStats.high_risk.other} other`);
+
+// Independently assert the expected signal as well as cross-runtime agreement.
+// Small counterexamples derived from pinned public files. No external checkout
+// or execution of the scanned inputs is required by CI.
+const camera = 'track_eye(feed)\nestimate_head_pose(feed)\ndetect_person_and_phone(feed)';
+const probeCases = [
+  ['browser file reader', 'typescript', 'import { x } from "@ai-sdk/react"\nreader.readAsDataURL(blob)', []],
+  ['file upload type', 'python', 'import torch\nclass UploadAssetSpec: pass', []],
+  ['driver assistance', 'python', 'import torch\nsystem = "ADAS"', ['safety_components','transportation']],
+  ['weights', 'python', 'import torch\ntransformer.load_state_dict(state)', []],
+  ['power distribution', 'python', 'import torch\ntransformer_load_forecast(data)', ['critical_infrastructure']],
+  ['tensor selection', 'python', 'import torch\ntarget_dim = 4\ndef pe_selection(): pass', []],
+  ['electoral outreach', 'python', 'import torch\nprompt = "target undecided voters"', ['justice','high_risk__democratic_processes']],
+  ['embeddings', 'python', 'model = "Hugging Face embeddings"', []],
+  ['face embeddings', 'python', 'import torch\nface_embedding(input)', ['biometrics']],
+  ['agent evaluation', 'python', 'import crewai\nprompt = "evaluate the performance of agents"', []],
+  ['staff evaluation', 'python', 'import torch\nprompt = "evaluate the performance of employees"', ['high_risk__worker_management']],
+  ['label enum', 'python', 'from openai import Image\ntype: Literal["image_generation"]', []],
+  ['generated image', 'python', 'import openai\nopenai.Image.create(prompt=prompt)', ['synthetic_content']],
+  ['text review', 'python', 'import openai\nsentiment_analysis(review_text)', []],
+  ['voice review', 'python', 'import openai\nvoice_sentiment_analysis(audio)', ['emotion_recognition']],
+  ['error class', 'typescript', 'import { ChatbotError } from "./lib"; import { a } from "@ai-sdk/react";', []],
+  ['token name', 'cpp', 'std::string label = "<|CHATBOT_TOKEN|>";', []],
+  ['backend only', 'python', 'import openai\nclient.chat.completions.create(messages=batch)', []],
+  ['chat widget', 'python', 'import gradio as gr\ngr.ChatInterface(fn=reply)', ['chatbots'], [2]],
+  ['feedback chat', 'python', 'st.chat_input()\nclient.chat.completions.create(messages=msgs)\nst.chat_message("assistant")', ['chatbots'], [1,2,3]],
+  ['conversation route', 'python', '@api.post("/reply")\nasync def chat(body):\n    """Answer using an AI model."""\n    return await service.chat(body)', ['chatbots'], [1,2,3,4]],
+  ['validation route', 'python', '@api.post("/reply")\nasync def chat(body):\n    """Check an AI model."""\n    return await service.validate(body)', []],
+  ['streaming messages', 'typescript', 'const out = createUIMessageStream({})\nstreamText({ messages: input })', ['chatbots'], [1,2]],
+  ['streaming file', 'typescript', 'import { x } from "@ai-sdk/react"\nstreamText({ prompt: file })', []],
+  ['camera group', 'python', camera, ['education_monitoring'], [1,2,3]],
+  ['isolated gaze', 'python', 'import torch\ntrack_eye(feed)', []],
+  ['separate utilities', 'python', camera.replace('estimate_', '\n'.repeat(20)+'estimate_'), []],
+  ['later camera group', 'python', 'track_eye(old)\n'.padEnd(40, '\n')+camera, ['education_monitoring']],
+  ['commented import', 'python', '# import torch\nvalue = 1', [], [], 'no_ai_pattern'],
+  ['only a comment', 'javascript', '// citizen_score = model.predict(features)', [], [], 'no_ai_pattern'],
+  ['inline comment', 'typescript', 'const u = "https://example.org"; // citizen_score', []],
+  ['source location', 'python', '\n# citizen_score\n\ncitizen_score = model.predict(x)', ['social_scoring'], [4]],
+  ['single line header', 'javascript', '/* header */\nconst citizen_score = model.predict(x)', ['social_scoring'], [2]],
+  ['block ends mid-line', 'typescript', '/* citizen_score\n */ const citizen_score = model.predict(x)', ['social_scoring'], [2]],
+  ['quoted markers', 'javascript', 'const s = "/* test */ //"; /* text */ const citizen_score = 3', ['social_scoring'], [1]],
+  ['user override', 'javascript', 'const n = 2; // citizen_score', [], [], 'no_ai_pattern'],
+];
+const pyCases = spawnSync('python3', ['-c', String.raw`
+import sys, json
+sys.path.insert(0, "scripts")
+from classify_risk import classify
+out = []
+for _, lang, text, *_ in json.load(sys.stdin):
+    r = classify(text, lang)
+    out.append([r.tier.value, r.indicators_matched, r.match_lines])
+print(json.dumps(out))
+`], {cwd: repoRoot, input: JSON.stringify(probeCases), encoding: 'utf8',
+  env: {...process.env, REGULA_POLICY: path.join(repoRoot, 'configs', 'regula-policy.yaml')}});
+assertEq(pyCases.status, 0, 'Python counterexamples run ' + pyCases.stderr);
+const reference = JSON.parse(pyCases.stdout);
+probeCases.forEach(([name, lang, text, signals, lines, detector], i) => {
+  const c = scanCode(text, 'wrong.py', lang).classification;
+  const [tier, pySignals, pyLines] = reference[i];
+  assertEq(c.detector_class, detector || pythonTierToDetector[tier], name + ' detector');
+  assertEq(c.detector_class, pythonTierToDetector[tier], name + ' runtime class');
+  assertEq(JSON.stringify(c.indicators_matched), JSON.stringify(signals), name + ' signals');
+  assertEq(JSON.stringify(pySignals), JSON.stringify(signals), name + ' Python signals');
+  assertEq(JSON.stringify(c.match_lines), JSON.stringify(lines || pyLines), name + ' source lines');
+  assertEq(JSON.stringify(c.match_lines), JSON.stringify(pyLines), name + ' line parity');
+});
+assertEq(scanCode('// citizen_score').classification.detector_class, 'no_ai_pattern', 'paste comment');
+assertEq(scanCode('import client from "lib"; // citizen_score').classification.detector_class, 'no_ai_pattern', 'ES module');
+assert(!scanCode('let n = 1; // model.train()', 'one.py', 'javascript').is_training, 'override applies to training');
 
 // =====================================================================
 // 2. scanCode() integration tests

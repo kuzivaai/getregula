@@ -44,7 +44,7 @@
         "Detector summary: ARTICLE 50 PATTERNS",
         "Limited-risk:       1",
         "INFO tier:          2",
-        "[INFO] [ 20] app.py:29 — Chatbots and conversational AI [develop]",
+        "[INFO] [ 20] app.py:1 — Chatbots and conversational AI [develop]",
         "Chatbots and conversational AI (detector priority: 20)"
       ]
     },

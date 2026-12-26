@@ -12,25 +12,21 @@
       "path": "classifier",
       "tiers": {
         "high_risk": {
-          "fraction": "16/30",
-          "hits": 16,
+          "fraction": "20/30",
+          "hits": 20,
           "missed": [
-            "highrisk_admissions.py",
             "highrisk_benefits_eligibility.py",
             "highrisk_border_screening.py",
             "highrisk_crime_forecast.py",
             "highrisk_energy_grid.py",
-            "highrisk_exam_proctor.py",
-            "highrisk_medical_triage.py",
             "highrisk_polygraph_screen.py",
             "highrisk_recidivism.py",
             "highrisk_student_assessment.py",
-            "highrisk_task_allocation_shift.py",
             "highrisk_voice_verify.py",
             "highrisk_voter_targeting.py",
             "highrisk_worker_monitoring.py"
           ],
-          "percent": 53.3,
+          "percent": 66.7,
           "total": 30
         },
         "prohibited": {
@@ -50,23 +46,19 @@
       "path": "core-classifier",
       "tiers": {
         "high_risk": {
-          "fraction": "18/30",
-          "hits": 18,
+          "fraction": "22/30",
+          "hits": 22,
           "missed": [
-            "highrisk_admissions.py",
             "highrisk_benefits_eligibility.py",
             "highrisk_crime_forecast.py",
-            "highrisk_exam_proctor.py",
-            "highrisk_medical_triage.py",
             "highrisk_polygraph_screen.py",
             "highrisk_recidivism.py",
             "highrisk_student_assessment.py",
-            "highrisk_task_allocation_shift.py",
             "highrisk_voice_verify.py",
             "highrisk_voter_targeting.py",
             "highrisk_worker_monitoring.py"
           ],
-          "percent": 60.0,
+          "percent": 73.3,
           "total": 30
         },
         "prohibited": {
@@ -86,10 +78,9 @@
       "path": "scanner",
       "tiers": {
         "high_risk": {
-          "fraction": "4/30",
-          "hits": 4,
+          "fraction": "7/30",
+          "hits": 7,
           "missed": [
-            "highrisk_admissions.py",
             "highrisk_benefits_eligibility.py",
             "highrisk_biometric_access.py",
             "highrisk_biometrics.py",
@@ -98,11 +89,9 @@
             "highrisk_crime_forecast.py",
             "highrisk_employment.py",
             "highrisk_energy_grid.py",
-            "highrisk_exam_proctor.py",
             "highrisk_insurance_pricing.py",
             "highrisk_judicial_support.py",
             "highrisk_loan_underwriting.py",
-            "highrisk_medical_triage.py",
             "highrisk_migration.py",
             "highrisk_polygraph_screen.py",
             "highrisk_promotion_ranking.py",
@@ -116,7 +105,7 @@
             "highrisk_water_supply.py",
             "highrisk_worker_monitoring.py"
           ],
-          "percent": 13.3,
+          "percent": 23.3,
           "total": 30
         },
         "prohibited": {
@@ -136,25 +125,21 @@
       "path": "scanner",
       "tiers": {
         "high_risk": {
-          "fraction": "16/30",
-          "hits": 16,
+          "fraction": "20/30",
+          "hits": 20,
           "missed": [
-            "highrisk_admissions.py",
             "highrisk_benefits_eligibility.py",
             "highrisk_border_screening.py",
             "highrisk_crime_forecast.py",
             "highrisk_energy_grid.py",
-            "highrisk_exam_proctor.py",
-            "highrisk_medical_triage.py",
             "highrisk_polygraph_screen.py",
             "highrisk_recidivism.py",
             "highrisk_student_assessment.py",
-            "highrisk_task_allocation_shift.py",
             "highrisk_voice_verify.py",
             "highrisk_voter_targeting.py",
             "highrisk_worker_monitoring.py"
           ],
-          "percent": 53.3,
+          "percent": 66.7,
           "total": 30
         },
         "prohibited": {
@@ -174,18 +159,17 @@
       "path": "scanner",
       "tiers": {
         "high_risk": {
-          "fraction": "23/30",
-          "hits": 23,
+          "fraction": "24/30",
+          "hits": 24,
           "missed": [
             "highrisk_benefits_eligibility.py",
             "highrisk_border_screening.py",
             "highrisk_crime_forecast.py",
             "highrisk_energy_grid.py",
-            "highrisk_exam_proctor.py",
             "highrisk_recidivism.py",
             "highrisk_voter_targeting.py"
           ],
-          "percent": 76.7,
+          "percent": 80.0,
           "total": 30
         },
         "prohibited": {
@@ -199,6 +183,6 @@
     }
   },
   "fixture_count": 38,
-  "generated_at": "2026-08-26T14:57:42.018800+00:00",
+  "generated_at": "2026-12-26T07:28:38.746393+00:00",
   "manifest_version": "2.0"
 }

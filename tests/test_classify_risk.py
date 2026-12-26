@@ -181,9 +181,10 @@ class TestIsAiRelated:
     def test_empty_string(self):
         assert is_ai_related("") is False
 
-    def test_stripped_text_param_ignored(self):
-        """stripped_text is accepted for API compat but not used."""
-        assert is_ai_related("import torch", stripped_text="nothing here") is True
+    def test_stripped_text_filters_inactive_imports(self):
+        source = "# import torch"
+        assert is_ai_related(source, stripped_text=strip_comments(source)) is False
+        assert is_ai_related("import torch", stripped_text="import torch") is True
 
 
 # ═══════════════════════════════════════════════════════════════════════
@@ -577,7 +578,8 @@ class TestCheckLimitedRisk:
         assert result.tier == RiskTier.LIMITED_RISK
 
     def test_sentiment_analysis(self):
-        result = check_limited_risk("sentiment analysis on reviews")
+        assert check_limited_risk("sentiment analysis on reviews") is None
+        result = check_limited_risk("facial sentiment analysis from a camera")
         assert result is not None
         assert result.tier == RiskTier.LIMITED_RISK
 

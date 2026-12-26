@@ -358,72 +358,62 @@ def strip_comments(text: str, language: str = "python") -> str:
     which is intentional -- docstrings describe the code's actual purpose
     and are relevant for risk classification).
     """
-    lines = text.split("\n")
+    python = language == "python"
+    if not python and language not in ("javascript", "typescript", "java", "go", "rust", "c", "cpp"):
+        return text
+    if ("#" if python else "/") not in text:
+        return text
+
     result = []
-    in_block_comment = False
-
-    for line in lines:
-        stripped = line.strip()
-
-        if language == "python":
-            # Single-line comments (full line)
-            if stripped.startswith("#"):
-                result.append("")
+    block = False
+    quote = ""
+    backticks = language in ("javascript", "typescript", "go")
+    for line in text.split("\n"):
+        if not block and not quote and ("#" if python else "/") not in line and (
+            not backticks or "`" not in line
+        ) and (not python or ('"""' not in line and "'" * 3 not in line)):
+            result.append(line)
+            continue
+        parts = []
+        i = start = 0
+        while i < len(line):
+            if block:
+                end = line.find("*/", i)
+                if end == -1:
+                    start = len(line)
+                    break
+                block = False
+                i = start = end + 2
                 continue
-
-            # Inline comment -- keep the code part, strip the comment
-            if "#" in line:
-                # Strip from first # that's not inside quotes.
-                # Handles escaped quotes (\" \') and escaped backslashes (\\).
-                in_str = False
-                str_char = None
-                for i, c in enumerate(line):
-                    if c == "\\" and in_str:
-                        # Skip the next character (it's escaped)
-                        continue
-                    if c in ('"', "'") and not in_str:
-                        # Count preceding backslashes to handle \\\" etc.
-                        n_bs = 0
-                        j = i - 1
-                        while j >= 0 and line[j] == "\\":
-                            n_bs += 1
-                            j -= 1
-                        if n_bs % 2 == 0:
-                            in_str = True
-                            str_char = c
-                    elif c == str_char and in_str:
-                        n_bs = 0
-                        j = i - 1
-                        while j >= 0 and line[j] == "\\":
-                            n_bs += 1
-                            j -= 1
-                        if n_bs % 2 == 0:
-                            in_str = False
-                    elif c == "#" and not in_str:
-                        line = line[:i]
-                        break
-                result.append(line)
+            char = line[i]
+            if quote:
+                if char == "\\" and not (language == "go" and quote == "`"):
+                    i += 2
+                    continue
+                if line.startswith(quote, i):
+                    i += len(quote)
+                    quote = ""
+                    continue
+            elif char in ("'", '"') or (backticks and char == "`"):
+                quote = char * 3 if python and line.startswith(char * 3, i) else char
+                i += len(quote)
                 continue
-
-        elif language in ("javascript", "typescript", "java", "go", "rust", "c", "cpp"):
-            # Single-line comments
-            if stripped.startswith("//"):
-                result.append("")
+            elif (char == "#" if python else line.startswith("//", i)):
+                break
+            elif not python and line.startswith("/*", i):
+                parts.append(line[start:i])
+                block = True
+                i += 2
                 continue
-            # Block comment start
-            if stripped.startswith("/*"):
-                in_block_comment = True
-                result.append("")
-                continue
-            if in_block_comment:
-                if "*/" in stripped:
-                    in_block_comment = False
-                result.append("")
-                continue
-
-        result.append(line)
-
+            i += 1
+        if quote in ("'", '"') and i <= len(line):
+            quote = ""
+        if not block:
+            parts.append(line[start:i])
+        cleaned = " ".join(parts)
+        result.append(cleaned if cleaned.strip() else "")
     return "\n".join(result)
+
 
 # ---------------------------------------------------------------------------
 # ReDoS protection for custom rule patterns
@@ -559,20 +549,49 @@ def _compile_custom_pattern(pattern: str) -> "re.Pattern":
 # Core classification functions
 # ---------------------------------------------------------------------------
 
+# Each alternative requires all its signals. No match depends on a repository
+# or file name. A bounded window prevents unrelated camera utilities in a file
+# from combining into an education indicator.
+_COMPOUND = {
+    name: ([[re.compile(p) for p in group] for group in rule["requires_all"]],
+           rule.get("within_lines"))
+    for name, rule in (HIGH_RISK_PATTERNS | LIMITED_RISK_PATTERNS).items()
+    if "requires_all" in rule
+}
+
+
+def _compound_lines(name: str, source: str) -> list[int]:
+    groups, window = _COMPOUND[name]
+    for group in groups:
+        hits = []
+        for rx in group:
+            match = rx.search(source)
+            if not match:
+                break
+            hits.append(source.count("\n", 0, match.start()) + 1)
+        else:
+            if not window or max(hits) - min(hits) < window:
+                return sorted(set(hits))
+            # A later cluster can be valid even with an earlier isolated call.
+            latest = [0] * len(group)
+            for n, line in enumerate(source.split("\n"), 1):
+                for j, rx in enumerate(group):
+                    if rx.search(line):
+                        latest[j] = n
+                if min(latest) and n - min(latest) < window:
+                    return sorted(set(latest))
+    return []
+
+
 def is_ai_related(text: str, stripped_text: str = None) -> bool:
-    """Check if text contains AI indicators.
-
-    Uses full text by default -- AI library imports are in code, not comments.
-    stripped_text parameter is accepted for API compatibility but not used here
-    because import statements are never in comments.
-
-    Also checks custom AI indicators from regula-rules.yaml (if loaded).
-    """
-    check = text.lower()
+    """Check standard, compound and custom AI signals in the same source."""
+    check = (stripped_text if stripped_text is not None else text).lower()
     for compiled_patterns in _AI_INDICATORS_COMPILED.values():
         for rx in compiled_patterns:
             if rx.search(check):
                 return True
+    if any(_compound_lines(name, check) for name in _COMPOUND):
+        return True
     # Check custom AI indicators
     for indicator in _CUSTOM_RULES.get("ai_indicators", []):
         if indicator.lower() in check:
@@ -586,8 +605,7 @@ def _check_patterns(compiled_dict: dict, patterns_dict: dict,
                      custom_field_defaults: dict = None) -> list:
     """Shared pattern-matching logic for all risk tiers.
 
-    Matches compiled patterns, checks custom rules, and filters against
-    stripped (comment-free) text. Returns a list of match dicts.
+    Match built-in and custom rules on the same lines used for evidence.
 
     Args:
         compiled_dict: Pre-compiled regex dict for this tier.
@@ -597,8 +615,7 @@ def _check_patterns(compiled_dict: dict, patterns_dict: dict,
         stripped_text: Comment-stripped text for false-positive filtering.
         custom_field_defaults: Default fields for custom rule matches.
     """
-    text_lower = text.lower()
-    stripped_lower = stripped_text.lower() if stripped_text is not None else None
+    text_lower = (stripped_text if stripped_text is not None else text).lower()
     matches = []
 
     for name, compiled_patterns in compiled_dict.items():
@@ -611,6 +628,12 @@ def _check_patterns(compiled_dict: dict, patterns_dict: dict,
                 all_lines.append(line_num)
                 if first_match is None:
                     first_match = patterns_dict[name] | {"indicator": name, "match_line": line_num}
+        if name in _COMPOUND:
+            lines = _compound_lines(name, text_lower)
+            if lines:
+                all_lines.extend(lines)
+                if first_match is None:
+                    first_match = patterns_dict[name] | {"indicator": name, "match_line": lines[0]}
         if first_match is not None:
             # Store all match lines so AST context can check if ANY match
             # is in executable code (not just the first match, which may
@@ -653,17 +676,6 @@ def _check_patterns(compiled_dict: dict, patterns_dict: dict,
                     )
                 continue
 
-    # Filter: keep only matches that also appear in stripped (non-comment) text
-    if matches and stripped_lower is not None:
-        confirmed = []
-        for m in matches:
-            for pattern in m.get("patterns",
-                                 patterns_dict.get(m["indicator"], {}).get("patterns", [])):
-                if re.search(pattern, stripped_lower):
-                    confirmed.append(m)
-                    break
-        matches = confirmed
-
     return matches
 
 
@@ -686,7 +698,7 @@ def check_prohibited(text: str, stripped_text: str = None) -> Optional[Classific
             tier=RiskTier.PROHIBITED,
             confidence="high" if len(matches) >= 2 else "medium",
             indicators_matched=[m["indicator"] for m in matches],
-            applicable_articles=[primary["article"]],
+            applicable_articles=list(dict.fromkeys(m["article"] for m in matches)),
             category="Prohibited (Article 5)",
             description=primary["description"],
             action="block",
@@ -696,7 +708,7 @@ def check_prohibited(text: str, stripped_text: str = None) -> Optional[Classific
             pattern_confidence=primary.get("confidence"),
             pattern_likelihood=primary.get("likelihood"),
             pattern_impact=primary.get("impact"),
-            match_lines=match_lines,
+            match_lines=sorted(set(match_lines)),
         )
     return None
 
@@ -731,7 +743,7 @@ def check_high_risk(text: str, stripped_text: str = None) -> Optional[Classifica
             pattern_confidence=primary.get("confidence"),
             pattern_likelihood=primary.get("likelihood"),
             pattern_impact=primary.get("impact"),
-            match_lines=match_lines,
+            match_lines=sorted(set(match_lines)),
         )
     return None
 
@@ -763,7 +775,7 @@ def check_limited_risk(text: str, stripped_text: str = None) -> Optional[Classif
             pattern_confidence=primary.get("confidence"),
             pattern_likelihood=primary.get("likelihood"),
             pattern_impact=primary.get("impact"),
-            match_lines=match_lines,
+            match_lines=sorted(set(match_lines)),
         )
     return None
 
@@ -831,7 +843,7 @@ def classify(text: str, language: str = "python") -> Classification:
         text: The full source text to classify.
         language: Programming language for comment stripping (default: "python").
     """
-    # Strip comments/docstrings to reduce false positives
+    # Strip comments while keeping source line numbers and docstrings
     stripped = strip_comments(text, language)
 
     # Detect domains for multi-jurisdiction mapping (runs regardless of tier)

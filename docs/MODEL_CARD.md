@@ -221,14 +221,16 @@ Regula is explicitly **NOT** intended for:
 
 | Path and gate condition | High-risk | Prohibited |
 |---|---:|---:|
-| context-free core classifier, no project/domain gates (Python and browser JavaScript) | 18/30 = 60.0% | 5/5 |
-| scanner, default scan, no flags | 4/30 = 13.3% | 5/5 |
-| scanner, all eight domains declared | 16/30 = 53.3% | 5/5 |
-| scanner, domains declared + AI-library import present | 23/30 = 76.7% | 5/5 |
-| classifier (`report.scan_files`), all domains declared | 16/30 = 53.3% | 5/5 |
+| context-free core classifier, no project/domain gates (Python and browser JavaScript) | 22/30 = 73.3% | 5/5 |
+| scanner, default scan, no flags | 7/30 = 23.3% | 5/5 |
+| scanner, all eight domains declared | 20/30 = 66.7% | 5/5 |
+| scanner, domains declared + AI-library import present | 24/30 = 80.0% | 5/5 |
+| classifier (`report.scan_files`), all domains declared | 20/30 = 66.7% | 5/5 |
 Source: `benchmarks/synthetic/RECALL.json`, produced from an actual run by `scripts/build_recall_artefact.py`.
 
-**Corrected 29 July 2026.** This section previously described a 13-file corpus and reported **100% precision, 100% recall**. The corpus was expanded to 38 fixtures (high-risk 5 to 30) and the claim was never re-measured against it. The withdrawn figures are recorded here rather than deleted; the measured replacements are in the table above, from `benchmarks/synthetic/RECALL.json`. **Corrected again 29 July 2026.** The decomposition then published as “17 of 20 misses are gate behaviour” was not supported by the per-fixture artefact and was withdrawn. **Re-measured 26 August 2026 after the finance subcategories were brought under their intended opt-in domain gate and broad biometric matches were narrowed:** of the 26 high-risk fixtures missed by the default CLI, **12 are recovered by declaring the opt-in domains, a further 7 by also having an AI-library import present, and 7 are never recovered under any measured condition**. Thus **19 of 26 misses are gate behaviour and 7 are pattern-side exposure**. The context-free Python/browser classifier is reported separately because it has no project-policy, fingerprint or domain-gating layer. `tests/test_recall_decomposition.py` recomputes the three scanner-path numbers and fails if this paragraph disagrees.
+**Corrected 29 July 2026.** This section previously described a 13-file corpus and reported **100% precision, 100% recall**. The corpus was expanded to 38 fixtures (high-risk 5 to 30) and the claim was never re-measured against it. The withdrawn figures are recorded here rather than deleted; the measured replacements are in the table above, from `benchmarks/synthetic/RECALL.json`. **Corrected again 29 July 2026.** The decomposition then published as “17 of 20 misses are gate behaviour” was not supported by the per-fixture artefact and was withdrawn.
+
+**Measured on 26 December 2026.** Of the 23 high-risk fixtures missed by the default CLI, **13 are recovered by declaring the opt-in domains, a further 4 by also having an AI-library import present, and 6 are never recovered under those three CLI conditions**. Thus **17 of 23 misses are gate behaviour and 6 are pattern-side disagreements**. A disagreement includes cases where the highest reported tier differs from the label. See the named fixtures in the artefact. The context-free Python/browser classifier is reported separately because it has no project-policy, fingerprint or domain-gating layer. `tests/test_recall_decomposition.py` recomputes the three scanner-path numbers and fails if this paragraph disagrees.
 
 ### Curated library corpus (development baseline)
 
