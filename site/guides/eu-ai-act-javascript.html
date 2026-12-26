@@ -37,7 +37,7 @@
     <meta property="og:locale" content="en_GB">
     <meta property="og:site_name" content="Regula">
     <meta property="article:published_time" content="2026-06-25T00:00:00+00:00">
-    <meta property="article:modified_time" content="2026-06-25T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-12-26T00:00:00+00:00">
     <meta property="article:section" content="AI Governance">
     <meta property="article:tag" content="EU AI Act">
     <meta property="article:tag" content="JavaScript">
@@ -67,7 +67,7 @@
       "description": "JavaScript and TypeScript AI libraries like OpenAI SDK, LangChain, TensorFlow.js, and Vercel AI SDK trigger EU AI Act risk patterns. How to scan your JS/TS code and what the findings mean.",
       "image": "https://getregula.com/assets/og-image.png",
       "datePublished": "2026-06-25T00:00:00+00:00",
-      "dateModified": "2026-06-25T00:00:00+00:00",
+      "dateModified": "2026-12-26T00:00:00+00:00",
       "author": {
         "@type": "Person",
         "name": "Regula maintainers",
@@ -318,34 +318,34 @@ const filtered = filterApplicants(applications, criteria)</code></pre>
 
 <h3>AI API calls with no logging</h3>
 
-<pre tabindex="0"><code>// Flagged: API call with no record-keeping
+<pre tabindex="0"><code>// Check whether relevant events are recorded elsewhere
 const response = await openai.chat.completions.create({
   model: 'gpt-4',
   messages: [{ role: 'user', content: userData }]
 })
 return response.choices[0].message.content  // no log</code></pre>
 
-<p>Article 12 requires high-risk AI systems to have automatic logging of events during operation. If your application calls an AI API to process personal data and you are not logging the inputs, outputs, and timestamps, that is a gap. This is common in Express and Next.js API routes where developers focus on the response and forget the audit trail.</p>
+<p>For high-risk systems, Article 12 requires automatic event logging capabilities appropriate to the intended purpose. Check the system-wide audit trail and any specific fields required under Article 12(3). Avoid recording raw personal data by default. This snippet alone cannot establish a logging gap.</p>
 
 <h3>Content generation without disclosure</h3>
 
-<pre tabindex="0"><code>// Flagged: AI-generated content without transparency
+<pre tabindex="0"><code>// Check what the person sees at first contact
 const reply = await generateText({
   model: openai('gpt-4'),
   prompt: userMessage
 })
 res.json({ message: reply.text })  // user not told this is AI</code></pre>
 
-<p><a href="/guides/article-50-transparency.html">Article 50 (transparency obligations)</a> requires that people are told when they are interacting with an AI system. A chatbot that responds to users without disclosing it is AI-generated, or a content tool that produces text without labelling it as synthetic, has a transparency gap.</p>
+<p>For a system intended to interact directly with people, check the provider’s notice under <a href="/guides/article-50-transparency.html">Article 50(1)</a>, including whether the interaction is already obvious in context. Article 50(2) separately addresses machine-readable marking by providers of systems that generate synthetic content. Check the exceptions and inspect the actual output.</p>
 
 <h3>Sentiment analysis on user content</h3>
 
-<pre tabindex="0"><code>// Flagged: emotion/sentiment inference
+<pre tabindex="0"><code>// Classifies the text of a message
 import { pipeline } from '@xenova/transformers'
 const classifier = await pipeline('sentiment-analysis')
 const result = await classifier(customerMessage)</code></pre>
 
-<p>Running sentiment analysis or emotion detection on user-submitted content triggers Article 50 transparency requirements. If the results feed into decisions about the user &mdash; customer service priority, content moderation, access to services &mdash; the risk tier escalates further.</p>
+<p>Text sentiment alone does not establish emotion recognition under Article 3(39) of <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng">Regulation (EU) 2024/1689</a>. That definition requires using biometric data to identify or infer a person’s emotions or intentions. For such a use, check Article 5(1)(f) first, then the deployer’s information duty under <a href="/guides/article-50-transparency.html">Article 50(3)</a>. Direct interaction with a person is a separate question under Article 50(1).</p>
 
 <h2>What Regula does not check in JavaScript</h2>
 
@@ -418,7 +418,7 @@ jobs:
 <ol>
     <li><strong>Verify the context.</strong> Does the flagged pattern actually affect people in the EU? A candidate ranking function in an internal tool for a 5-person team in New Zealand is different from one in a SaaS product with EU customers.</li>
     <li><strong>Map to specific articles.</strong> Regula tells you which articles apply. Read them. <a href="/guides/article-9-risk-management.html">Article 9</a> requires a risk management system. <a href="/guides/article-14-human-oversight.html">Article 14</a> requires human oversight. These are specific obligations with specific requirements.</li>
-    <li><strong>Add logging and audit trails.</strong> Article 12 requires automatic logging. In a Node.js application, this means logging AI inputs, outputs, timestamps, and model versions. Structured logging libraries like Pino or Winston work well for this.</li>
+    <li><strong>Test event logging.</strong> Check which events the system must record under Article 12 and who can access those records. Minimise personal data.</li>
     <li><strong>Add human oversight controls.</strong> Article 14 requires that humans can understand and override AI decisions. In a hiring tool, this means a human reviews AI-ranked candidates before any decision is made.</li>
     <li><strong>Document everything.</strong> The AI Act requires technical documentation (Article 11) and transparency to users (Article 13). Start writing it now, not the week before the deadline.</li>
 </ol>
