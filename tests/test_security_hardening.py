@@ -81,23 +81,29 @@ def _check_pattern_redos(label, pattern, inputs, flags=re.IGNORECASE,
 
 
 def test_redos_classify_risk_all_patterns():
-    """All 182 classify_risk regex patterns resist pathological input."""
+    """Include every classifier expression and compound rule component."""
     from classify_risk import (
         PROHIBITED_PATTERNS, HIGH_RISK_PATTERNS,
         LIMITED_RISK_PATTERNS, AI_SECURITY_PATTERNS,
         AI_INDICATORS, GPAI_TRAINING_PATTERNS,
     )
 
-    all_patterns = []
+    from risk_patterns import TRANSPARENCY_METADATA
+
+    all_patterns = [("METADATA", p) for p in TRANSPARENCY_METADATA]
     for name, config in PROHIBITED_PATTERNS.items():
         for p in config["patterns"]:
             all_patterns.append((f"PROHIBITED/{name}", p))
     for name, config in HIGH_RISK_PATTERNS.items():
         for p in config["patterns"]:
             all_patterns.append((f"HIGH_RISK/{name}", p))
+        for group in config.get("requires_all", []):
+            all_patterns.extend((f"HIGH_RISK/{name}", p) for p in group)
     for name, config in LIMITED_RISK_PATTERNS.items():
         for p in config["patterns"]:
             all_patterns.append((f"LIMITED/{name}", p))
+        for group in config.get("requires_all", []):
+            all_patterns.extend((f"LIMITED/{name}", p) for p in group)
     for name, config in AI_SECURITY_PATTERNS.items():
         for p in config["patterns"]:
             all_patterns.append((f"SECURITY/{name}", p))

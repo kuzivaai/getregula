@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-08-27T21:17:49.797132+00:00",
+  "generated_at": "2026-12-26T07:46:11.828460+00:00",
   "source_of_truth": {
     "commands": "scripts/cli*.py (grep '^def cmd_' across all topic modules)",
     "patterns": "scripts/risk_patterns.py + scripts/code_analysis.py + scripts/credential_check.py",
@@ -10,8 +10,10 @@
   "counts": {
     "commands": 62,
     "patterns": {
-      "tier_groups": 57,
+      "tier_groups": 58,
       "tier_regexes": 423,
+      "compound_groups": 5,
+      "compound_components": 16,
       "ai_indicators": 215,
       "gpai_training": 17,
       "architecture": 38,
@@ -20,7 +22,7 @@
       "oversight": 4,
       "credential": 17,
       "agentic_categories": 10,
-      "grand_total": 728,
+      "grand_total": 744,
       "composite_tier_cred_agentic": 450,
       "historical_330_bucket": 482
     },
@@ -152,7 +154,7 @@
     }
   },
   "notes": {
-    "pattern_count_methodology": "Regula's landing pages cite 'tier_regexes risk patterns'. That figure is the total individual regexes in risk_patterns.py across all tiered groups (prohibited, high-risk, limited-risk, AI security, bias, governance, GPAI training). The `historical_330_bucket` adds architecture, credential, and oversight patterns from code_analysis.py. The `grand_total` also includes AI_INDICATORS.",
+    "pattern_count_methodology": "tier_regexes counts standalone tier expressions. Each group in requires_all needs every component. The grand total includes those components once, along with AI indicators, GPAI training expressions and supporting detectors. The historical bucket keeps its original standalone counting method.",
     "frameworks_vs_claim": "Regula's landing pages cite '13 framework identifiers with selected references'. All 13 are in _FRAMEWORK_KEYS with crosswalk data (OWASP ASI added 2026-07). Colorado SB-189, Canada AIDA, Singapore AI, OECD AI and South Korea AI have display handlers only (no filter keys, no crosswalk)."
   }
 }

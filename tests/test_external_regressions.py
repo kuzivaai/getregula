@@ -78,21 +78,27 @@ def test_employment_prompt_requires_and_responds_to_declared_context():
     )
 
 
-def test_credit_decision_label_requires_and_responds_to_declared_context():
-    with tempfile.TemporaryDirectory() as tmp:
-        Path(tmp, "model.py").write_text(
-            "from sklearn.linear_model import LogisticRegression\n"
-            "target = data['Receive or not receive credit']\n"
-            "prediction = LogisticRegression().fit(features, target).predict(features)\n"
-        )
-        undeclared = scan_files(tmp)
-        declared = scan_files(tmp, declared_domains={"finance"})
-    assert not any(f["tier"] == "high_risk" for f in undeclared)
-    assert any(
-        f["tier"] == "high_risk"
-        and "high_risk__credit_scoring" in f.get("indicators", [])
-        for f in declared
+def test_domain_sensitive_signals_require_and_respond_to_declared_context():
+    cases = (
+        ("finance", "high_risk__credit_scoring",
+         "from sklearn.linear_model import LogisticRegression\n"
+         "target = data['Receive or not receive credit']\n"
+         "prediction = LogisticRegression().fit(features, target).predict(features)\n"),
+        ("education", "education_monitoring",
+         "track_gaze(video)\nestimate_head_pose(video)\n"
+         "detect_person_and_phone(video)\n"),
     )
+    for domain, signal, code in cases:
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, "model.py").write_text(code)
+            undeclared = scan_files(tmp)
+            declared = scan_files(tmp, declared_domains={domain})
+            repeated = scan_files(tmp)
+        assert not any(f["tier"] == "high_risk" for f in undeclared + repeated), domain
+        assert any(
+            f["tier"] == "high_risk" and signal in f.get("indicators", [])
+            for f in declared
+        ), domain
 
 
 def test_agent_command_service_is_visible_in_agent_path():

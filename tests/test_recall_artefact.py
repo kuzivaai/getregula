@@ -44,13 +44,17 @@ def _artefact() -> dict:
     return json.loads(ARTEFACT.read_text(encoding="utf-8"))
 
 
+def _default_fraction() -> str:
+    return _artefact()["conditions"]["scanner/default"]["tiers"]["high_risk"]["fraction"]
+
+
 class TestF24RegressionPair(unittest.TestCase):
     """The pair the 1.5c directive requires."""
 
     def test_pair_compliant_fraction_passes(self):
         text = (
             "On the synthetic corpus the scanner path with no flags "
-            "(default scan) recalls 4/30 high-risk fixtures.\n")
+            f"(default scan) recalls {_default_fraction()} high-risk fixtures.\n")
         problems = ca.check_recall_claims(text, "docs/EXAMPLE.md", _artefact())
         self.assertEqual(
             problems, [],
@@ -62,19 +66,19 @@ class TestF24RegressionPair(unittest.TestCase):
         # so the paragraph was never inspected and an empty problem list
         # meant nothing. Strip the labels from the same sentence and it
         # must fail, which proves the paragraph is genuinely in scope.
-        stripped = "The corpus recalls 4/30 high-risk fixtures.\n"
+        stripped = f"The corpus recalls {_default_fraction()} high-risk fixtures.\n"
         self.assertTrue(
             ca.check_recall_claims(stripped, "docs/EXAMPLE.md", _artefact()),
             "the compliant case is passing because the paragraph is never "
             "inspected, not because it is compliant")
 
     def test_pair_bare_fraction_fails(self):
-        text = "Regula achieves 4/30 recall on the synthetic corpus.\n"
+        text = f"Regula achieves {_default_fraction()} recall on the synthetic corpus.\n"
         problems = ca.check_recall_claims(text, "docs/EXAMPLE.md", _artefact())
         self.assertTrue(
             problems,
             "a bare recall fraction passed. On this corpus the same tier "
-            "scores 4/30, 16/30, 18/30 and 23/30 depending on path and gates, so an "
+            "scores differently depending on path and gates, so an "
             "unlabelled fraction is not a measurement.")
 
     def test_mismatched_fraction_fails(self):
@@ -87,13 +91,13 @@ class TestF24RegressionPair(unittest.TestCase):
 
 class TestLabellingIsEnforcedOnBothAxes(unittest.TestCase):
     def test_path_named_but_gate_condition_missing_fails(self):
-        text = "The scanner recalls 4/30 high-risk fixtures.\n"
+        text = f"The scanner recalls {_default_fraction()} high-risk fixtures.\n"
         problems = ca.check_recall_claims(text, "docs/EXAMPLE.md", _artefact())
         self.assertTrue(problems)
         self.assertIn("gate condition", problems[0][1])
 
     def test_gate_condition_named_but_path_missing_fails(self):
-        text = "With a default scan, recall is 4/30 high-risk fixtures.\n"
+        text = f"With a default scan, recall is {_default_fraction()} high-risk fixtures.\n"
         problems = ca.check_recall_claims(text, "docs/EXAMPLE.md", _artefact())
         self.assertTrue(problems)
         self.assertIn("path", problems[0][1])

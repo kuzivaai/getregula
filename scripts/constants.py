@@ -111,6 +111,8 @@ OPT_IN_CATEGORIES = {
     "critical_infrastructure",
     "safety_components",
     "high_risk__worker_management",
+    # Combined camera signals alone do not establish an educational setting.
+    "education_monitoring",
     "high_risk__democratic_processes",
     # "justice" is Annex III Cat 8 (judicial decisions, election influence).
     # Benchmark shows 0 TP / 3 FP on random code — keyword patterns fire on

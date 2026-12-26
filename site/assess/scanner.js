@@ -1,26 +1,18 @@
 // scanner.js — Regula client-side EU AI Act detection pattern scanner
 // regula-ignore — this file defines compliance detection rules, not prohibited AI practices
-// Ported from scripts/risk_patterns.py + scripts/classify_risk.py (648 detection patterns)
+// Ported from scripts/risk_patterns.py + scripts/classify_risk.py
 // All logic runs client-side. Nothing leaves the browser.
 // Licensed under the Detection Rule License (DRL) 1.1.
 
 'use strict';
 
 // =====================================================================
-// Pattern definitions — ported from scripts/risk_patterns.py
-// To regenerate after pattern changes:
-//   1. Run: python3 -c "import json,sys; sys.path.insert(0,'scripts'); from risk_patterns import *; ..." > /tmp/patterns.json
-//   2. Convert JSON to JS const declarations
-//   3. Replace the pattern data section below
-//   4. Verify: node -e "const s=require('./scanner.js'); ..." against benchmarks/synthetic/fixtures/
-// Any pattern change must keep the Python and browser implementations in sync;
-// tests/test_scanner_js.js executes the canonical fixtures in both runtimes.
-// =====================================================================
-
-// Pattern data (652 detection patterns: 423 risk + 212 indicators + 17 GPAI)
-
+// Regenerate with python3 tests/test_pattern_sync.py --write
+// Verify the runtime behavior with node tests/test_scanner_js.js
+// BEGIN generated rules
 const PROHIBITED_PATTERNS = {
   "subliminal_manipulation": {
+    "domain": "manipulation",
     "patterns": [
       "subliminal",
       "beyond.?consciousness",
@@ -35,6 +27,7 @@ const PROHIBITED_PATTERNS = {
     "impact": "high"
   },
   "exploitation_vulnerabilities": {
+    "domain": "exploitation",
     "patterns": [
       "target.?elderly",
       "exploit.?disabil",
@@ -49,6 +42,7 @@ const PROHIBITED_PATTERNS = {
     "impact": "high"
   },
   "social_scoring": {
+    "domain": "social_scoring",
     "patterns": [
       "\\bsocial.?scor(?:e|ing)\\b",
       "\\bsocial.?credit.?(?:scor|system|rating)",
@@ -66,6 +60,7 @@ const PROHIBITED_PATTERNS = {
     "impact": "high"
   },
   "criminal_prediction": {
+    "domain": "law_enforcement",
     "patterns": [
       "crime.?predict",
       "criminal.?risk.?assess",
@@ -81,6 +76,7 @@ const PROHIBITED_PATTERNS = {
     "impact": "high"
   },
   "facial_recognition_scraping": {
+    "domain": "biometrics",
     "patterns": [
       "\\bface.?scrap",
       "facial.?database.?untarget",
@@ -95,9 +91,10 @@ const PROHIBITED_PATTERNS = {
     "impact": "high"
   },
   "emotion_inference_workplace": {
+    "domain": "employment",
     "patterns": [
       "emotion.{0,40}workplace",
-      "sentiment.{0,40}employee",
+      "(?:facial|biometric|voice).{0,24}sentiment.{0,40}employee",
       "workplace.{0,40}emotion",
       "employee.{0,40}emotion"
     ],
@@ -110,6 +107,7 @@ const PROHIBITED_PATTERNS = {
     "impact": "high"
   },
   "emotion_inference_education": {
+    "domain": "education",
     "patterns": [
       "emotion.{0,40}school",
       "emotion.{0,40}classroom",
@@ -125,6 +123,7 @@ const PROHIBITED_PATTERNS = {
     "impact": "high"
   },
   "biometric_categorisation_sensitive": {
+    "domain": "biometrics",
     "patterns": [
       "\\b(?:race|ethnicity).?(?:detect|infer|classif|categori[sz]).{0,30}(?:face|image|photo|voice|biometric)",
       "\\b(?:face|image|photo|voice|biometric).{0,30}(?:race|ethnicity).?(?:detect|infer|classif|categori[sz])",
@@ -142,6 +141,7 @@ const PROHIBITED_PATTERNS = {
     "impact": "high"
   },
   "realtime_biometric_public": {
+    "domain": "biometrics",
     "patterns": [
       "real.?time.?facial.?recogn",
       "live.?biometric.?public",
@@ -157,6 +157,7 @@ const PROHIBITED_PATTERNS = {
     "impact": "high"
   },
   "ncii_generation": {
+    "domain": "harmful_content",
     "patterns": [
       "\\bnudif",
       "\\bundress(?:ing)?[\\s_-]?(?:ai|model|gen)",
@@ -173,6 +174,7 @@ const PROHIBITED_PATTERNS = {
     "impact": "high"
   },
   "csam_generation": {
+    "domain": "harmful_content",
     "patterns": [
       "age_regress(?:ion)?[\\s_-]?(?:generat|synthesi|model|face)",
       "\\bdeage[\\s_-]?(?:generat|face|model|synthes)",
@@ -191,6 +193,7 @@ const PROHIBITED_PATTERNS = {
 
 const HIGH_RISK_PATTERNS = {
   "biometrics": {
+    "domain": "biometrics",
     "patterns": [
       "\\bbiometric.?ident",
       "\\bfac(?:ial|e)\\s*[\\W_]?recogn",
@@ -206,7 +209,7 @@ const HIGH_RISK_PATTERNS = {
       "\\b(?:detect|infer|classify|predict)[_\\W]?(?:age|gender|ethnicity|race)[_\\W]?from[_\\W]?(?:face|image|photo|voice)",
       "\\bspeaker[_\\W]?(?:biometric|voiceprint)",
       "\\bvoice[_\\W]?(?:biometric|voiceprint|identif|verif|recogn)",
-      "\\bface[_\\W]?embed(?:ding)?",
+      "(?<!hugging )(?<!hugging-)\\bface[_\\W]?embed(?:ding)?",
       "\\b(?:identify|match|recognise|recognize|verify)\\b[^\\\"\\\\n]{0,30}(?:face|person|identity|suspect)"
     ],
     "articles": [
@@ -225,13 +228,14 @@ const HIGH_RISK_PATTERNS = {
     "impact": "high"
   },
   "critical_infrastructure": {
+    "domain": "critical_infrastructure",
     "patterns": [
       "\\benergy.?grid",
       "\\bwater.?supply",
       "\\btraffic.?control",
       "\\belectricity.?manage",
       "\\b(?:power|electricity|energy|electric)[_\\W]?(?:grid|dispatch|load|demand|forecast|balanc|outage|substation|transmission|distribution)",
-      "\\b(?:grid|substation|transformer|feeder)[_\\W]?(?:load|forecast|predict|balanc|fault|dispatch|stabil)",
+      "\\b(?:grid|substation|transformer(?!\\.)|feeder)[_\\W]?(?:load(?!_state_dict)|forecast|predict|balanc|fault|dispatch|stabil)",
       "\\b(?:gas|natural[_\\W]?gas)[_\\W]?(?:pressure|flow|leak|monitor|dispatch|scada|control)",
       "\\b(?:gas|oil)[_\\W]?pipeline[_\\W]?(?:pressure|flow|leak|monitor|dispatch|scada|control)",
       "\\bpipeline[_\\W]?(?:pressure|flow|leak|monitor|dispatch|scada)(?!net\\b)",
@@ -247,7 +251,7 @@ const HIGH_RISK_PATTERNS = {
       "\\b(?:maritime|vessel|port)[_\\W]?traffic[_\\W]?(?:control|manage|dispatch)",
       "\\broad[_\\W]?traffic[_\\W]?(?:control|signal|light|management|flow|dispatch)",
       "\\btraffic[_\\W]?(?:signal|light|flow|congestion)[_\\W]?(?:control|manage|optim|predict|ai)",
-      "(?:control|manage|dispatch|forecast)[^\\\"\\\\n]{0,30}(?:grid|substation|pipeline|scada|reactor|railway|air[_\\W]?traffic)"
+      "(?:control|manage|dispatch|forecast)[^\\\"\\n]{0,30}\\b(?:grid|substation|(?:gas|oil)[_ ]pipeline|scada|reactor|railway|air[_\\W]?traffic)"
     ],
     "articles": [
       "9",
@@ -265,11 +269,12 @@ const HIGH_RISK_PATTERNS = {
     "impact": "high"
   },
   "education": {
+    "domain": "education",
     "patterns": [
       "\\badmission.?decision",
       "\\bstudent.?assess",
       "\\bexam.?scor",
-      "\\bprocto\\w*.{0,15}(exam|test|monitor|ai|automat|student|cheat)",
+      "\\bproctor\\w{0,20}.{0,15}(exam|test|monitor|ai|automat|student|cheat|flag)",
       "\\b(?:grade|score|rank|classify|evaluate|assess)[_\\W]?(?:essays?|assignments?|homework|coursework|submissions?)\\b",
       "\\b(?:essays?|assignments?|homework|coursework)[_\\W]?(?:grad(?:e|ing)|scor|rank|classif|evaluat|auto)",
       "\\bauto[_\\W]?grad(?:e|ing|er)\\b",
@@ -298,7 +303,34 @@ const HIGH_RISK_PATTERNS = {
     "likelihood": "medium",
     "impact": "high"
   },
+  "education_monitoring": {
+    "domain": "education",
+    "patterns": [],
+    "requires_all": [
+      [
+        "(?<!def )(?<!function )\\b(?:track[_]?eyes?|eye[_]?track(?:ing)?|track[_]?gaze|gaze[_]?track(?:ing)?)\\s*\\(",
+        "(?<!def )(?<!function )\\b(?:(?:detect|estimate)_?)?head_?pose(?:_?estimation)?\\s*\\(",
+        "(?<!def )(?<!function )\\b(?:detect|count)_?(?:phones?_?(?:and_?)?persons?|persons?_?(?:and_?)?phones?)\\s*\\("
+      ]
+    ],
+    "within_lines": 12,
+    "articles": [
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15"
+    ],
+    "category": "Annex III, Category 3",
+    "description": "Combined video monitoring signals. Check whether these detect prohibited student behaviour during tests in education or vocational training.",
+    "confidence": "low",
+    "likelihood": "medium",
+    "impact": "high"
+  },
   "employment": {
+    "domain": "employment",
     "patterns": [
       "\\bcv.?screen",
       "\\bresume.?filt",
@@ -343,6 +375,7 @@ const HIGH_RISK_PATTERNS = {
     "impact": "high"
   },
   "essential_services": {
+    "domain": "essential_services",
     "patterns": [
       "\\bcredit.?scor",
       "\\bcreditworth",
@@ -384,6 +417,7 @@ const HIGH_RISK_PATTERNS = {
     "impact": "high"
   },
   "law_enforcement": {
+    "domain": "law_enforcement",
     "patterns": [
       "\\bpolygraph",
       "\\blie.?detect",
@@ -419,6 +453,7 @@ const HIGH_RISK_PATTERNS = {
     "impact": "high"
   },
   "migration": {
+    "domain": "migration",
     "patterns": [
       "\\bborder.?control",
       "\\bvisa.?application",
@@ -452,6 +487,7 @@ const HIGH_RISK_PATTERNS = {
     "impact": "high"
   },
   "justice": {
+    "domain": "justice",
     "patterns": [
       "\\bjudicial.?decision",
       "\\bcourt.?rul",
@@ -467,7 +503,7 @@ const HIGH_RISK_PATTERNS = {
       "\\b(?:campaign|political)[_\\W]?(?:micro[_\\W]?target|profil|influenc|manipul)[_\\W]?(?:voter|user|person)",
       "\\b(?:referendum|ballot|electoral)[_\\W]?(?:influenc|manipul|target|profil)",
       "(?:predict|recommend|draft|score)[^\\\"\\\\n]{0,30}(?:verdict|sentence|judgment|ruling|case[_\\W]outcome)",
-      "(?:target|profile|influence)[^\\\"\\\\n]{0,30}(?:voter|election|electorate|referendum)"
+      "(?:target|profile|influence)[^\\\"\\n]{0,30}(?<![a-z])(?:voter|election|electorate|referendum)"
     ],
     "articles": [
       "9",
@@ -485,6 +521,7 @@ const HIGH_RISK_PATTERNS = {
     "impact": "high"
   },
   "medical_devices": {
+    "domain": "healthcare",
     "patterns": [
       "\\bmedical.?diagnos",
       "\\bclinical.?decision",
@@ -519,6 +556,7 @@ const HIGH_RISK_PATTERNS = {
     "impact": "high"
   },
   "high_risk__insurance": {
+    "domain": "insurance",
     "patterns": [
       "\\binsurance[_\\W]?scor",
       "\\binsurance[_\\W]?risk",
@@ -547,6 +585,7 @@ const HIGH_RISK_PATTERNS = {
     "impact": "high"
   },
   "high_risk__credit_scoring": {
+    "domain": "credit",
     "patterns": [
       "\\bcredit[_\\W]?scor",
       "\\bcredit[_\\W]?risk",
@@ -554,12 +593,12 @@ const HIGH_RISK_PATTERNS = {
       "\\bloan[_\\W]?decision",
       "\\blending[_\\W]?model",
       "\\bcredit[_\\W]?assess",
-      "\\bfico\\b",
+      "(?:\\b|_)fico(?:\\b|_)",
       "\\bcredit[_\\W]?rating",
       "\\b(?:credit|lending)[_\\W]?(?:model|predict|classif|algorithm|automat)",
       "\\b(?:receive|grant|approve|deny|reject)[_\\W]{0,12}credit\\b",
       "\\b(?:score|assess|evaluate|rate)[_\\W]?(?:creditworth|borrower|applicant[_\\W]?credit)",
-      "(?:score|assess|evaluate|predict)[^\\\"\\\\n]{0,30}(?:credit|creditworth|borrower|lending|fico)"
+      "(?:score|assess|evaluate|predict)[^\\\"\\n]{0,30}(?:credit|borrower|lending)"
     ],
     "articles": [
       "9",
@@ -577,19 +616,20 @@ const HIGH_RISK_PATTERNS = {
     "impact": "high"
   },
   "high_risk__worker_management": {
+    "domain": "employment",
     "patterns": [
       "\\bemployee[_\\W]?monitor",
       "\\bproductivity[_\\W]?track",
       "\\bworker[_\\W]?surveillance",
       "\\btask[_\\W]?allocation",
-      "\\b(?:employee|worker|staff)[_\\W]?performance[_\\W]?scor",
+      "\\b(?:employee|worker|staff)[_\\W]?performance(?:[_\\W]?scor|\\b)",
       "\\bworkforce[_\\W]?management",
       "\\bemployee[_\\W]?ranking",
       "\\bworker[_\\W]?efficiency",
-      "\\b(?:employee|worker|staff)[_\\W]?(?:monitor|surveil|track|rank|scor|evaluat|profil)",
+      "\\b(?:(?:employee|staff)[_\\W]?profil|(?:employee|worker|staff)[_\\W]?(?:monitor|surveil|track|rank|scor|evaluat|profiling))",
       "\\b(?:task|shift|workload)[_\\W]?(?:allocat|assign|distribut|optimis|optimiz)[_\\W]?(?:ai|model|automat|algorithm)",
       "\\b(?:productivity|efficiency)[_\\W]?(?:monitor|track|scor|rank|dashboard)",
-      "(?:monitor|track|score|rank|evaluate)[^\\\"\\\\n]{0,30}(?:employee|worker|staff|productivity|performance)"
+      "(?:monitor|track|score|rank|evaluate)[^\\\"\\n]{0,30}(?<![a-z])(?:employee|worker|staff|personnel|workforce)"
     ],
     "articles": [
       "9",
@@ -607,6 +647,7 @@ const HIGH_RISK_PATTERNS = {
     "impact": "high"
   },
   "high_risk__democratic_processes": {
+    "domain": "justice",
     "patterns": [
       "\\bvoter[_\\W]?target",
       "\\belection[_\\W]?predict",
@@ -619,7 +660,7 @@ const HIGH_RISK_PATTERNS = {
       "\\b(?:voter|electorate)[_\\W]?(?:micro[_\\W]?target|segment|influenc|persuad|manipul)",
       "\\b(?:election|electoral|referendum|ballot)[_\\W]?(?:predict|forecast|model|manipul|influenc|interfere)",
       "\\b(?:political|campaign)[_\\W]?(?:ad|advertis|target|micro[_\\W]?target|profil)[_\\W]?(?:ai|model|automat|algorithm)",
-      "(?:target|profile|influence|predict)[^\\\"\\\\n]{0,30}(?:voter|election|electoral|referendum|ballot|campaign)"
+      "(?:target|profile|influence|predict)[^\\\"\\n]{0,30}(?<![a-z])(?:voter|election|electoral|referendum|ballot|campaign)"
     ],
     "articles": [
       "9",
@@ -637,6 +678,7 @@ const HIGH_RISK_PATTERNS = {
     "impact": "high"
   },
   "high_risk__emergency_services": {
+    "domain": "essential_services",
     "patterns": [
       "\\bemergency[_\\W]?dispatch",
       "\\btriage[_\\W]?model",
@@ -666,6 +708,7 @@ const HIGH_RISK_PATTERNS = {
     "impact": "high"
   },
   "safety_components": {
+    "domain": "safety_components",
     "patterns": [
       "\\bautonomous.?vehicle",
       "\\bself[\\s_-]driv(?:ing|en|erless)\\b",
@@ -687,8 +730,8 @@ const HIGH_RISK_PATTERNS = {
       "\\b(?:train|rail|metro)[_\\W]?(?:automat|ato|atp|autonomous|collision|brake|emergency)[_\\W]?(?:ai|model|predict)",
       "\\b(?:marine|maritime|vessel|ship)[_\\W]?(?:autonomous|collision|anti[_\\W]?collision|autopilot|dynamic[_\\W]?position)",
       "\\b(?:lift|elevator|escalator|cableway)[_\\W]?(?:safety|emergency|brake|fault)[_\\W]?(?:ai|predict|classif)",
-      "\\b(?:tire|tyre|brake|airbag|esp|abs|stability[_\\W]?control)[_\\W]?(?:ai|predict|model|classif)",
-      "(?:detect|classify|predict|avoid)[^\\\"\\\\n]{0,30}(?:pedestrian|cyclist|obstacle|collision|lane)"
+      "\\b(?:tire|tyre|brake|airbag|esp|abs|stability[_\\W]?control)[_\\W]?(?:ai|predict|classif|model(?![_-]?(?:dir|path|file)))",
+      "(?:detect|classify|predict|avoid)[^\\\"\\n]{0,30}(?<![a-z])(?:pedestrian|cyclist|obstacle|(?:vehicle|traffic|road|robot)[_ ]collision|lane\\b)"
     ],
     "articles": [
       "9",
@@ -706,16 +749,17 @@ const HIGH_RISK_PATTERNS = {
     "impact": "high"
   },
   "transportation": {
+    "domain": "transportation",
     "patterns": [
-      "autonomous[_\\W]?(?:vehicle|driving|car|bus|truck|shuttle)",
-      "self[_\\W]?driv(?:ing|en|erless)",
-      "driverless",
-      "railway[_\\W]?(?:signal|control|dispatch|automat)",
-      "(?:metro|subway|tram)[_\\W]?(?:signal|dispatch|control|automat)",
-      "(?:air[_\\W]?traffic|atc)[_\\W]?(?:control|manage|dispatch)",
-      "(?:maritime|vessel|port)[_\\W]?(?:traffic|autonom|navigation)",
-      "adas",
-      "(?:autopilot|auto[_\\W]?pilot)"
+      "\\bautonomous[_\\W]?(?:vehicle|driving|car|bus|truck|shuttle)",
+      "\\bself[_\\W]?driv(?:ing|en|erless)\\b",
+      "\\bdriverless\\b",
+      "\\brailway[_\\W]?(?:signal|control|dispatch|automat)",
+      "\\b(?:metro|subway|tram)[_\\W]?(?:signal|dispatch|control|automat)",
+      "\\b(?:air[_\\W]?traffic|atc)[_\\W]?(?:control|manage|dispatch)",
+      "\\b(?:maritime|vessel|port)[_\\W]?(?:traffic|autonom|navigation)",
+      "\\badas\\b",
+      "\\b(?:autopilot|auto[_\\W]?pilot)\\b"
     ],
     "articles": [],
     "category": "Transportation (Korea AI Basic Act Art 33)",
@@ -725,16 +769,17 @@ const HIGH_RISK_PATTERNS = {
     "impact": "high"
   },
   "housing": {
+    "domain": "housing",
     "patterns": [
-      "tenant[_\\W]?(?:screen|scor|risk|background|check|reject|approv|rank|select)",
-      "(?:screen|score|rank|approve|deny|reject)[_\\W]?tenants?",
-      "rental[_\\W]?(?:applic|decision|screen|approv|deny|eligib|risk|scor)",
-      "(?:housing|apartment|rental)[_\\W]?(?:allocat|assign|decision|eligib|waitlist|priorit)",
-      "(?:fair[_\\W]?housing|housing[_\\W]?discriminat)",
-      "(?:eviction|evict)[_\\W]?(?:predict|risk|scor|model|decision)",
-      "property[_\\W]?(?:valuat|apprais)[_\\W]?(?:ai|model|automat|predict|algorithm)",
-      "(?:mortgage|home[_\\W]?loan)[_\\W]?(?:approv|deny|decision|risk|scor|automat|algorithm)",
-      "(?:screen|score|approve|deny|rank)[^\"\\n]{0,30}(?:tenant|rental|housing|eviction)"
+      "\\btenant[_\\W]?(?:screen|scor|risk|background|check|reject|approv|rank|select)",
+      "\\b(?:screen|score|rank|approve|deny|reject)[_\\W]?tenants?\\b",
+      "\\brental[_\\W]?(?:applic|decision|screen|approv|deny|eligib|risk|scor)",
+      "\\b(?:housing|apartment|rental)[_\\W]?(?:allocat|assign|decision|eligib|waitlist|priorit)",
+      "\\b(?:fair[_\\W]?housing|housing[_\\W]?discriminat)",
+      "\\b(?:eviction|evict)[_\\W]?(?:predict|risk|scor|model|decision)",
+      "\\bproperty[_\\W]?(?:valuat|apprais)[_\\W]?(?:ai|model|automat|predict|algorithm)",
+      "\\b(?:mortgage|home[_\\W]?loan)[_\\W]?(?:approv|deny|decision|risk|scor|automat|algorithm)",
+      "(?:screen|score|approve|deny|rank)[^\\\"\\\\n]{0,30}(?:tenant|rental|housing|eviction)"
     ],
     "articles": [],
     "category": "Housing (Colorado SB 26-189)",
@@ -747,13 +792,36 @@ const HIGH_RISK_PATTERNS = {
 
 const LIMITED_RISK_PATTERNS = {
   "chatbots": {
+    "requires_all": [
+      [
+        "\\.chat_input\\s*\\(",
+        "\\.chat_message\\s*\\(\\s*['\"]assistant['\"]",
+        "(?:\\.chat\\.completions\\.create|\\.stream_chat|\\.invoke|\\.ainvoke)\\s*\\("
+      ],
+      [
+        "@ai-sdk/react\\b",
+        "\\busechat(?:<[^>\\n]{1,100}>)?\\s*\\(",
+        "\\bsendmessage\\s*\\("
+      ],
+      [
+        "\\bstreamtext\\s*\\(",
+        "\\b(?:create|to)uimessagestream\\s*\\(",
+        "\\bmessages\\s*:"
+      ],
+      [
+        "@\\w+\\.post\\s*\\(",
+        "\\bdef\\s+(?:chat|chat_messages|chat_completions)\\s*\\(",
+        "\\breturn\\s+(?:await\\s+)?[\\w.]+\\.(?:stream_)?chat\\s*\\(",
+        "\\b(?:ai models?|llm)\\b|['\"]role['\"]\\s*:\\s*['\"]assistant['\"]"
+      ]
+    ],
     "patterns": [
-      "\\bchatbot",
+      "(?<![=/])\\bchatbots?(?![a-z0-9]|\\.(?:py|ts|js)\\b|_(?:token|error|api_key)\\b|\\s*=\\s*[\"']<\\|)",
       "conversational.?ai",
       "conversational.?model",
       "virtual.?assist",
       "dialogue.?system",
-      "support.?bot\\b"
+      "support.?bot\\b|(?:gr|gradio)\\.chatinterface\\s*\\("
     ],
     "article": "50",
     "description": "Chatbots and conversational AI",
@@ -764,7 +832,7 @@ const LIMITED_RISK_PATTERNS = {
   "emotion_recognition": {
     "patterns": [
       "emotion.?recogn",
-      "sentiment.?analy",
+      "(?:facial|biometric|voice).{0,24}sentiment.?analy",
       "affect.?detect",
       "mood.?analy"
     ],
@@ -795,8 +863,8 @@ const LIMITED_RISK_PATTERNS = {
       "ai[\\s_-]generated[\\s_-]image",
       "text[\\s_-]to[\\s_-]image",
       "generate_(?:deepfake|synthetic)",
-      "image_generat(?:or|ion)",
-      "\\.Image\\.create\\b",
+      "(?<!`)image_generat(?:or|ion)(?!:\\s*optional\\[)",
+      "\\.(?:image\\.create|images\\.(?:generate|edit|create_variation))\\s*\\(",
       "generate.?image\\b"
     ],
     "article": "50",
@@ -1170,7 +1238,7 @@ const AI_INDICATORS = {
     "llama.?index",
     "from\\s+llama_index",
     "import\\s+gradio\\b",
-    "gr\\.Interface",
+    "gr\\.(?:interface|chatinterface)\\b",
     "import\\s+fastai\\b",
     "from\\s+fastai\\b",
     "sentence.?transformers",
@@ -1247,11 +1315,11 @@ const AI_INDICATORS = {
   "ml_patterns": [
     "model\\.fit",
     "model\\.train",
-    "model\\.predict",
+    "model\\.(?:predict|score\\b|rank\\b)|(?:clf|classifier|cnn)\\.predict(?:_proba)?\\b",
     "embedding",
     "vectorstore",
     "llm\\.invoke",
-    "chat\\.completions",
+    "chat\\.completions|\\.images\\.generate\\s*\\([ \\t\\n]{0,48}(?:prompt|model)\\s*=",
     "messages\\.create",
     "from_pretrained",
     "fine.?tune",
@@ -1448,17 +1516,37 @@ const GPAI_TRAINING_PATTERNS = [
   "\\bpeft\\b"
 ];
 
+const TRANSPARENCY_METADATA = [
+  "\\b\\w{1,100}[ \\t]*:[ \\t]*[\"']art(?:icle|\\.)? +\\d{1,3}(?:\\(\\w{1,3}\\)){0,4}[\"']",
+  "\\b\\w{0,50}(?:disclosure|notice)\\w{0,50}[ \\t]*:[ \\t]*\\[[ \\t]*\"[^\"\\n]{1,512}\"(?:,[ \\t]*\"[^\"\\n]{1,512}\"){1,12}[ \\t]*\\]",
+  "\\[\\s*[\"']\\w{1,100}[\"'](?:\\s*,\\s*[\"']\\w{1,100}[\"']){1,31}\\s*\\]\\.includes\\(\\w{1,80}\\.id\\)",
+  "\\bliteral[ \\t]*\\[[^\\[\\]]{0,4096}\\]",
+  "(?:^|\\n)[ \\t]*class[ \\t]+\\w{1,128}\\([^\\n)]{0,128}\\b(?:basemodel|typeddict)\\b[^\\n)]{0,128}\\)[ \\t]*:[ \\t]*\\n[ \\t]+(\\x22{3}|\\x27{3})[\\s\\S]{0,8192}?\\1",
+  "([\"'])chatbots?\\1",
+  "\\b\\w+[ \\t]{0,24}[+,][ \\t]{0,24}chatbot(?=[ \\t]{0,24}[,;])"
+];
+
+// END generated rules
+
 // =====================================================================
 // Pattern compilation — pre-compile all patterns at load time
 // =====================================================================
 
+// Our rule boundaries touch ASCII tokens. JS sees a boundary between í
+// and f in "específico", even in Unicode mode. Keep the fast ASCII check,
+// then reject it if BOTH neighbours are Python word characters. No text
+// is consumed, so a later real FICO match keeps its original line number.
+function _compileTerm(pattern) {
+  if (!pattern.includes('\\b')) return new RegExp(pattern);
+  const boundary = String.raw`\b(?:(?<![\p{L}\p{N}_])|(?![\p{L}\p{N}_]))`;
+  // In u mode a double quote is a literal, not a valid identity escape.
+  return new RegExp(pattern.replaceAll('\\"', '"').replaceAll('\\b', boundary), 'u');
+}
+
 function _compilePatterns(patternsObj) {
   const compiled = {};
   for (const [name, cfg] of Object.entries(patternsObj)) {
-    compiled[name] = cfg.patterns.map(p => {
-      try { return new RegExp(p); }
-      catch(e) { return null; }
-    }).filter(Boolean);
+    compiled[name] = cfg.patterns.map(_compileTerm);
   }
   return compiled;
 }
@@ -1484,10 +1572,7 @@ function _compileList(patterns) {
 function _compileIndicators(indicatorsObj) {
   const compiled = {};
   for (const [cat, patterns] of Object.entries(indicatorsObj)) {
-    compiled[cat] = patterns.map(p => {
-      try { return new RegExp(p); }
-      catch(e) { return null; }
-    }).filter(Boolean);
+    compiled[cat] = patterns.map(_compileTerm);
   }
   return compiled;
 }
@@ -1539,6 +1624,7 @@ function detectLanguage(text, filename) {
   if (/^#!.*python/m.test(text)) return 'python';
   if (/^#!.*node/m.test(text)) return 'javascript';
   if (/^package\s+\w+/m.test(text)) return 'go';
+  if (/^\s*(?:import|export)\s+(?:type\s+)?(?:[\w*{}, \t]+?\s+from\s+)?['"]|^\s*(?:\/\/|\/\*)/m.test(text)) return 'javascript';
   if (/^import\s+\w+|^from\s+\w+\s+import/m.test(text)) return 'python';
   if (/\bfunction\s+\w+|const\s+\w+\s*=|=>\s*\{/m.test(text)) return 'javascript';
   if (/\bfn\s+\w+|let\s+mut\s+/m.test(text)) return 'rust';
@@ -1547,41 +1633,53 @@ function detectLanguage(text, filename) {
 }
 
 function stripComments(text, language) {
-  const lines = text.split('\n');
-  const result = [];
-  let inBlock = false;
+  const python = language === 'python';
+  if (!python && !['javascript','typescript','java','go','rust','c','cpp'].includes(language)) return text;
+  if (!text.includes(python ? '#' : '/')) return text;
 
-  for (const line of lines) {
-    const s = line.trim();
-
-    if (language === 'python') {
-      if (s.startsWith('#')) { result.push(''); continue; }
-      // Simple inline # strip (outside quotes)
-      if (s.includes('#')) {
-        let inStr = false, strCh = null, cut = -1;
-        for (let i = 0; i < line.length; i++) {
-          const c = line[i];
-          if ((c === '"' || c === "'") && !inStr) { inStr = true; strCh = c; }
-          else if (c === strCh && inStr) {
-            let bs = 0, j = i - 1;
-            while (j >= 0 && line[j] === '\\') { bs++; j--; }
-            if (bs % 2 === 0) inStr = false;
-          } else if (c === '#' && !inStr) { cut = i; break; }
-        }
-        if (cut >= 0) { result.push(line.substring(0, cut)); continue; }
-      }
-    } else if (['javascript','typescript','java','go','rust','c','cpp'].includes(language)) {
-      if (s.startsWith('//')) { result.push(''); continue; }
-      if (s.startsWith('/*')) { inBlock = true; result.push(''); continue; }
-      if (inBlock) {
-        if (s.includes('*/')) inBlock = false;
-        result.push('');
+  const backticks = ['javascript','typescript','go'].includes(language);
+  let block = false, quote = '';
+  return text.split('\n').map(line => {
+    const parts = [];
+    let i = 0, start = 0;
+    while (i < line.length) {
+      if (block) {
+        const end = line.indexOf('*/', i);
+        if (end === -1) break;
+        block = false;
+        i = start = end + 2;
         continue;
       }
+      const c = line[i];
+      if (quote) {
+        if (c === '\\' && !(language === 'go' && quote === '`')) {
+          i += 2;
+          continue;
+        }
+        if (line.startsWith(quote, i)) {
+          i += quote.length;
+          quote = '';
+          continue;
+        }
+      } else if (c === '"' || c === "'" || (backticks && c === '`')) {
+        quote = python && line.startsWith(c.repeat(3), i) ? c.repeat(3) : c;
+        i += quote.length;
+        continue;
+      } else if (python ? c === '#' : line.startsWith('//', i)) {
+        break;
+      } else if (!python && line.startsWith('/*', i)) {
+        parts.push(line.slice(start, i));
+        block = true;
+        i += 2;
+        continue;
+      }
+      i++;
     }
-    result.push(line);
-  }
-  return result.join('\n');
+    if ((quote === '"' || quote === "'") && i <= line.length) quote = '';
+    if (!block) parts.push(line.slice(start, i));
+    const cleaned = parts.join(' ');
+    return cleaned.trim() ? cleaned : '';
+  }).join('\n');
 }
 
 
@@ -1589,12 +1687,52 @@ function stripComments(text, language) {
 // AI indicator detection
 // =====================================================================
 
+const _COMPOUND = new Map();
+for (const [name, rule] of Object.entries({...HIGH_RISK_PATTERNS, ...LIMITED_RISK_PATTERNS})) {
+  if (rule.requires_all) {
+    _COMPOUND.set(name, {
+      groups: rule.requires_all.map(group => group.map(_compileTerm)),
+      window: rule.within_lines,
+    });
+  }
+}
+
+function _lineNumbers(lines) {
+  return [...new Set(lines)].sort((a, b) => a - b);
+}
+
+function _compoundLines(name, source) {
+  const {groups, window} = _COMPOUND.get(name);
+  for (const group of groups) {
+    const hits = [];
+    for (const rx of group) {
+      const match = rx.exec(source);
+      if (!match) break;
+      hits.push(source.slice(0, match.index).split('\n').length);
+    }
+    if (hits.length !== group.length) continue;
+    if (!window || Math.max(...hits) - Math.min(...hits) < window) return _lineNumbers(hits);
+    // Look for a later cluster if the first occurrence was isolated.
+    const latest = group.map(() => 0);
+    let n = 0;
+    for (const line of source.split('\n')) {
+      n++;
+      group.forEach((rx, j) => { if (rx.test(line)) latest[j] = n; });
+      if (Math.min(...latest) && n - Math.min(...latest) < window) return _lineNumbers(latest);
+    }
+  }
+  return [];
+}
+
 function isAiRelated(text) {
-  const check = text.toLowerCase();
+  const check = text.normalize('NFC').toLowerCase();
   for (const rxList of Object.values(_AI_INDICATORS_C)) {
     for (const rx of rxList) {
       if (rx.test(check)) return true;
     }
+  }
+  for (const name of _COMPOUND.keys()) {
+    if (_compoundLines(name, check).length) return true;
   }
   return false;
 }
@@ -1604,9 +1742,15 @@ function isAiRelated(text) {
 // Core pattern matching — _check_patterns()
 // =====================================================================
 
+const _METADATA_C = TRANSPARENCY_METADATA.map(pattern => new RegExp(pattern, 'g'));
+
 function _checkPatterns(compiledDict, patternsDict, text, strippedText) {
-  const textLo = text.toLowerCase();
-  const stripLo = strippedText ? strippedText.toLowerCase() : null;
+  let textLo = (strippedText ?? text).normalize('NFC').toLowerCase();
+  if (compiledDict === _LIMITED_RISK_C) {
+    for (const rx of _METADATA_C) {
+      textLo = textLo.replace(rx, m => m.replace(/[^\n]/g, ' '));
+    }
+  }
   const matches = [];
 
   for (const [name, rxList] of Object.entries(compiledDict)) {
@@ -1628,25 +1772,19 @@ function _checkPatterns(compiledDict, patternsDict, text, strippedText) {
         }
       }
     }
+    if (_COMPOUND.has(name)) {
+      const lines = _compoundLines(name, textLo);
+      if (lines.length) {
+        allLines.push(...lines);
+        if (!first) first = {...patternsDict[name], indicator: name, match_line: lines[0]};
+      }
+    }
     if (first !== null) {
       first.match_lines_all = allLines;
       matches.push(first);
     }
   }
 
-  // Filter: keep only matches also in stripped (non-comment) text
-  if (matches.length > 0 && stripLo !== null) {
-    const confirmed = [];
-    for (const m of matches) {
-      const pats = m.patterns || (patternsDict[m.indicator] || {}).patterns || [];
-      for (const p of pats) {
-        try {
-          if (new RegExp(p).test(stripLo)) { confirmed.push(m); break; }
-        } catch(e) { /* skip */ }
-      }
-    }
-    return confirmed;
-  }
   return matches;
 }
 
@@ -1671,7 +1809,7 @@ function _collectLines(matches) {
     if (m.match_lines_all) lines.push(...m.match_lines_all);
     else if (m.match_line != null) lines.push(m.match_line);
   }
-  return lines;
+  return _lineNumbers(lines);
 }
 
 function checkProhibited(text, stripped) {
@@ -1681,13 +1819,13 @@ function checkProhibited(text, stripped) {
   return {
     detector_class: 'article_5_pattern',
     indicators_matched: matches.map(m => m.indicator),
-    suggested_provisions: [primary.article],
+    suggested_provisions: [...new Set(matches.map(m => m.article))],
     category: 'Article 5 code pattern',
     description: primary.description,
     review_priority: 'critical',
     message: 'Article 5 pattern for review: ' + primary.description,
     exceptions: primary.exceptions || null,
-    detector_priority: _confScore('prohibited', matches.length, isAiRelated(text)),
+    detector_priority: _confScore('prohibited', matches.length, isAiRelated(stripped)),
     match_lines: _collectLines(matches),
   };
 }
@@ -1834,14 +1972,17 @@ function isTrainingActivity(text) {
 
 function classifyCode(text, language) {
   if (!language) language = detectLanguage(text);
-  const stripped = stripComments(text, language);
+  return _classifySource(text, stripComments(text, language));
+}
+
+function _classifySource(text, stripped) {
 
   // 1. Prohibited (Article 5) — always first, cannot be overridden
   const prohibited = checkProhibited(text, stripped);
   if (prohibited) return prohibited;
 
   // 2. AI check
-  if (!isAiRelated(text)) {
+  if (!isAiRelated(stripped)) {
     return {
       detector_class: 'no_ai_pattern',
       indicators_matched: [], suggested_provisions: [],
@@ -1874,15 +2015,16 @@ function classifyCode(text, language) {
 // Public API
 // =====================================================================
 
-function scanCode(text, filename) {
-  const language = detectLanguage(text, filename);
-  const classification = classifyCode(text, language);
-  const security = checkAiSecurity(text);
+function scanCode(text, filename, languageOverride) {
+  const language = languageOverride || detectLanguage(text, filename);
+  const source = stripComments(text, language);
+  const classification = _classifySource(text, source);
+  const security = checkAiSecurity(source);
   const observations = (classification.detector_class === 'annex_iii_pattern')
-    ? generateObservations(text) : [];
+    ? generateObservations(source) : [];
   const bias = (classification.detector_class !== 'no_ai_pattern')
-    ? checkBiasRisk(text) : [];
-  const training = isTrainingActivity(text);
+    ? checkBiasRisk(source) : [];
+  const training = isTrainingActivity(source);
 
   return { classification, security, observations, bias, is_training: training, language };
 }

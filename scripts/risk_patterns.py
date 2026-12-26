@@ -65,7 +65,7 @@ PROHIBITED_PATTERNS = {
     },
     "emotion_inference_workplace": {
         "domain": "employment",
-        "patterns": [r"emotion.{0,40}workplace", r"sentiment.{0,40}employee",
+        "patterns": [r"emotion.{0,40}workplace", r"(?:facial|biometric|voice).{0,24}sentiment.{0,40}employee",
                      r"workplace.{0,40}emotion", r"employee.{0,40}emotion"],
         "article": "5(1)(f)",
         "description": "Emotion inference in workplace settings",
@@ -170,7 +170,7 @@ HIGH_RISK_PATTERNS = {
                      r"\b(?:detect|infer|classify|predict)[_\W]?(?:age|gender|ethnicity|race)[_\W]?from[_\W]?(?:face|image|photo|voice)",
                      r"\bspeaker[_\W]?(?:biometric|voiceprint)",
                      r"\bvoice[_\W]?(?:biometric|voiceprint|identif|verif|recogn)",
-                     r"\bface[_\W]?embed(?:ding)?",
+                     r"(?<!hugging )(?<!hugging-)\bface[_\W]?embed(?:ding)?",
                      # Prompt-string templates.
                      r"\b(?:identify|match|recognise|recognize|verify)\b[^\"\\n]{0,30}(?:face|person|identity|suspect)"],
         "articles": ["9", "10", "11", "12", "13", "14", "15"],
@@ -191,7 +191,7 @@ HIGH_RISK_PATTERNS = {
         "patterns": [r"\benergy.?grid", r"\bwater.?supply", r"\btraffic.?control",
                      r"\belectricity.?manage",
                      r"\b(?:power|electricity|energy|electric)[_\W]?(?:grid|dispatch|load|demand|forecast|balanc|outage|substation|transmission|distribution)",
-                     r"\b(?:grid|substation|transformer|feeder)[_\W]?(?:load|forecast|predict|balanc|fault|dispatch|stabil)",
+                     r"\b(?:grid|substation|transformer(?!\.)|feeder)[_\W]?(?:load(?!_state_dict)|forecast|predict|balanc|fault|dispatch|stabil)",
                      r"\b(?:gas|natural[_\W]?gas)[_\W]?(?:pressure|flow|leak|monitor|dispatch|scada|control)",
                      r"\b(?:gas|oil)[_\W]?pipeline[_\W]?(?:pressure|flow|leak|monitor|dispatch|scada|control)",
                      r"\bpipeline[_\W]?(?:pressure|flow|leak|monitor|dispatch|scada)(?!net\b)",
@@ -206,7 +206,7 @@ HIGH_RISK_PATTERNS = {
                      r"\broad[_\W]?traffic[_\W]?(?:control|signal|light|management|flow|dispatch)",
                      r"\btraffic[_\W]?(?:signal|light|flow|congestion)[_\W]?(?:control|manage|optim|predict|ai)",
                      # Prompt-string templates.
-                     r"(?:control|manage|dispatch|forecast)[^\"\\n]{0,30}(?:grid|substation|pipeline|scada|reactor|railway|air[_\W]?traffic)"],
+                     r"(?:control|manage|dispatch|forecast)[^\"\n]{0,30}\b(?:grid|substation|(?:gas|oil)[_ ]pipeline|scada|reactor|railway|air[_\W]?traffic)"],
         "articles": ["9", "10", "11", "12", "13", "14", "15"],
         "category": "Annex III, Category 2",
         "description": "Critical infrastructure management",
@@ -215,7 +215,7 @@ HIGH_RISK_PATTERNS = {
     "education": {
         "domain": "education",
         "patterns": [r"\badmission.?decision", r"\bstudent.?assess", r"\bexam.?scor",
-                     r"\bprocto\w*.{0,15}(exam|test|monitor|ai|automat|student|cheat)",
+                     r"\bproctor\w{0,20}.{0,15}(exam|test|monitor|ai|automat|student|cheat|flag)",
                      # Recall expansion (Apr 2026): real-world ed-tech AI phrasings.
                      # Annex III point 3 covers AI for access to / placement at education,
                      # exam scoring, student monitoring, and dropout prediction.
@@ -236,6 +236,23 @@ HIGH_RISK_PATTERNS = {
         "category": "Annex III, Category 3",
         "description": "Education and vocational training",
         "confidence": "medium", "likelihood": "medium", "impact": "high",
+    },
+    "education_monitoring": {
+        "domain": "education",
+        "patterns": [],
+        # Monitoring cue only. Require multiple nearby calls, not a camera,
+        # gaze estimator or phone detector alone. Project domain gating still
+        # applies. Annex III point 3(d) requires the actual testing context.
+        "requires_all": [
+            [r"(?<!def )(?<!function )\b(?:track[_]?eyes?|eye[_]?track(?:ing)?|track[_]?gaze|gaze[_]?track(?:ing)?)\s*\(",
+             r"(?<!def )(?<!function )\b(?:(?:detect|estimate)_?)?head_?pose(?:_?estimation)?\s*\(",
+             r"(?<!def )(?<!function )\b(?:detect|count)_?(?:phones?_?(?:and_?)?persons?|persons?_?(?:and_?)?phones?)\s*\("],
+        ],
+        "within_lines": 12,
+        "articles": ["9", "10", "11", "12", "13", "14", "15"],
+        "category": "Annex III, Category 3",
+        "description": "Combined video monitoring signals. Check whether these detect prohibited student behaviour during tests in education or vocational training.",
+        "confidence": "low", "likelihood": "medium", "impact": "high",
     },
     "employment": {
         "domain": "employment",
@@ -379,7 +396,7 @@ HIGH_RISK_PATTERNS = {
                      r"\b(?:referendum|ballot|electoral)[_\W]?(?:influenc|manipul|target|profil)",
                      # Prompt-string templates.
                      r"(?:predict|recommend|draft|score)[^\"\\n]{0,30}(?:verdict|sentence|judgment|ruling|case[_\W]outcome)",
-                     r"(?:target|profile|influence)[^\"\\n]{0,30}(?:voter|election|electorate|referendum)"],
+                     r"(?:target|profile|influence)[^\"\n]{0,30}(?<![a-z])(?:voter|election|electorate|referendum)"],
         "articles": ["9", "10", "11", "12", "13", "14", "15"],
         "category": "Annex III, Category 8",
         "description": "Justice and democratic processes",
@@ -442,12 +459,12 @@ HIGH_RISK_PATTERNS = {
         "patterns": [r"\bcredit[_\W]?scor", r"\bcredit[_\W]?risk",
                      r"\bcreditworth", r"\bloan[_\W]?decision",
                      r"\blending[_\W]?model", r"\bcredit[_\W]?assess",
-                     r"\bfico\b", r"\bcredit[_\W]?rating",
+                     r"(?:\b|_)fico(?:\b|_)", r"\bcredit[_\W]?rating",
                      r"\b(?:credit|lending)[_\W]?(?:model|predict|classif|algorithm|automat)",
                      r"\b(?:receive|grant|approve|deny|reject)[_\W]{0,12}credit\b",
                      r"\b(?:score|assess|evaluate|rate)[_\W]?(?:creditworth|borrower|applicant[_\W]?credit)",
                      # Prompt-string templates.
-                     r"(?:score|assess|evaluate|predict)[^\"\\n]{0,30}(?:credit|creditworth|borrower|lending|fico)"],
+                     r"(?:score|assess|evaluate|predict)[^\"\n]{0,30}(?:credit|borrower|lending)"],
         "articles": ["9", "10", "11", "12", "13", "14", "15"],
         "category": "Annex III, Category 5(b)",
         "description": "Creditworthiness assessment",
@@ -462,13 +479,13 @@ HIGH_RISK_PATTERNS = {
         # behaviour, personal traits, or characteristics.
         "patterns": [r"\bemployee[_\W]?monitor", r"\bproductivity[_\W]?track",
                      r"\bworker[_\W]?surveillance", r"\btask[_\W]?allocation",
-                     r"\b(?:employee|worker|staff)[_\W]?performance[_\W]?scor", r"\bworkforce[_\W]?management",
+                     r"\b(?:employee|worker|staff)[_\W]?performance(?:[_\W]?scor|\b)", r"\bworkforce[_\W]?management",
                      r"\bemployee[_\W]?ranking", r"\bworker[_\W]?efficiency",
-                     r"\b(?:employee|worker|staff)[_\W]?(?:monitor|surveil|track|rank|scor|evaluat|profil)",
+                     r"\b(?:(?:employee|staff)[_\W]?profil|(?:employee|worker|staff)[_\W]?(?:monitor|surveil|track|rank|scor|evaluat|profiling))",
                      r"\b(?:task|shift|workload)[_\W]?(?:allocat|assign|distribut|optimis|optimiz)[_\W]?(?:ai|model|automat|algorithm)",
                      r"\b(?:productivity|efficiency)[_\W]?(?:monitor|track|scor|rank|dashboard)",
                      # Prompt-string templates.
-                     r"(?:monitor|track|score|rank|evaluate)[^\"\\n]{0,30}(?:employee|worker|staff|productivity|performance)"],
+                     r"(?:monitor|track|score|rank|evaluate)[^\"\n]{0,30}(?<![a-z])(?:employee|worker|staff|personnel|workforce)"],
         "articles": ["9", "10", "11", "12", "13", "14", "15"],
         "category": "Annex III, Category 4(b)",
         "description": "Worker monitoring and task allocation",
@@ -489,7 +506,7 @@ HIGH_RISK_PATTERNS = {
                      r"\b(?:election|electoral|referendum|ballot)[_\W]?(?:predict|forecast|model|manipul|influenc|interfere)",
                      r"\b(?:political|campaign)[_\W]?(?:ad|advertis|target|micro[_\W]?target|profil)[_\W]?(?:ai|model|automat|algorithm)",
                      # Prompt-string templates.
-                     r"(?:target|profile|influence|predict)[^\"\\n]{0,30}(?:voter|election|electoral|referendum|ballot|campaign)"],
+                     r"(?:target|profile|influence|predict)[^\"\n]{0,30}(?<![a-z])(?:voter|election|electoral|referendum|ballot|campaign)"],
         "articles": ["9", "10", "11", "12", "13", "14", "15"],
         "category": "Annex III, Category 8",
         "description": "Democratic processes and elections",
@@ -539,9 +556,9 @@ HIGH_RISK_PATTERNS = {
                      r"\b(?:train|rail|metro)[_\W]?(?:automat|ato|atp|autonomous|collision|brake|emergency)[_\W]?(?:ai|model|predict)",
                      r"\b(?:marine|maritime|vessel|ship)[_\W]?(?:autonomous|collision|anti[_\W]?collision|autopilot|dynamic[_\W]?position)",
                      r"\b(?:lift|elevator|escalator|cableway)[_\W]?(?:safety|emergency|brake|fault)[_\W]?(?:ai|predict|classif)",
-                     r"\b(?:tire|tyre|brake|airbag|esp|abs|stability[_\W]?control)[_\W]?(?:ai|predict|model|classif)",
+                     r"\b(?:tire|tyre|brake|airbag|esp|abs|stability[_\W]?control)[_\W]?(?:ai|predict|classif|model(?![_-]?(?:dir|path|file)))",
                      # Prompt-string templates.
-                     r"(?:detect|classify|predict|avoid)[^\"\\n]{0,30}(?:pedestrian|cyclist|obstacle|collision|lane)"],
+                     r"(?:detect|classify|predict|avoid)[^\"\n]{0,30}(?<![a-z])(?:pedestrian|cyclist|obstacle|(?:vehicle|traffic|road|robot)[_ ]collision|lane\b)"],
         "articles": ["9", "10", "11", "12", "13", "14", "15"],
         "category": "Safety Components",
         "description": "Safety components under Union harmonisation legislation",
@@ -589,16 +606,42 @@ HIGH_RISK_PATTERNS = {
     },
 }
 
+# Local exclusions for weak transparency terms. Mask only the declaration or
+# label itself, so a real operation elsewhere in the file remains visible.
+# The bounds limit how much a malformed declaration can hide.
+TRANSPARENCY_METADATA = [
+    # An article citation, a translated disclosure label, or a list of IDs
+    # compared with another ID does not implement the named capability.
+    r"""\b\w{1,100}[ \t]*:[ \t]*["']art(?:icle|\.)? +\d{1,3}(?:\(\w{1,3}\)){0,4}["']""",
+    r"""\b\w{0,50}(?:disclosure|notice)\w{0,50}[ \t]*:[ \t]*\[[ \t]*"[^"\n]{1,512}"(?:,[ \t]*"[^"\n]{1,512}"){1,12}[ \t]*\]""",
+    r"""\[\s*["']\w{1,100}["'](?:\s*,\s*["']\w{1,100}["']){1,31}\s*\]\.includes\(\w{1,80}\.id\)""",
+    r"\bliteral[ \t]*\[[^\[\]]{0,4096}\]",
+    r"(?:^|\n)[ \t]*class[ \t]+\w{1,128}\([^\n)]{0,128}\b(?:basemodel|typeddict)\b[^\n)]{0,128}\)[ \t]*:[ \t]*\n[ \t]+(\x22{3}|\x27{3})[\s\S]{0,8192}?\1",
+    r"""(["'])chatbots?\1""",
+    r"\b\w+[ \t]{0,24}[+,][ \t]{0,24}chatbot(?=[ \t]{0,24}[,;])",
+]
+
 LIMITED_RISK_PATTERNS = {
     "chatbots": {
-        "patterns": [r"\bchatbot", r"conversational.?ai", r"conversational.?model", r"virtual.?assist",
-                     r"dialogue.?system", r"support.?bot\b"],
+        # Alternatives of jointly required signals. A chat client or a generic
+        # streaming call alone does not show a conversational interface.
+        "requires_all": [
+            [r"\.chat_input\s*\(", r"""\.chat_message\s*\(\s*['"]assistant['"]""",
+             r"(?:\.chat\.completions\.create|\.stream_chat|\.invoke|\.ainvoke)\s*\("],
+            [r"@ai-sdk/react\b", r"\busechat(?:<[^>\n]{1,100}>)?\s*\(", r"\bsendmessage\s*\("],
+            [r"\bstreamtext\s*\(", r"\b(?:create|to)uimessagestream\s*\(", r"\bmessages\s*:"],
+            [r"@\w+\.post\s*\(", r"\bdef\s+(?:chat|chat_messages|chat_completions)\s*\(",
+             r"\breturn\s+(?:await\s+)?[\w.]+\.(?:stream_)?chat\s*\(",
+             r"""\b(?:ai models?|llm)\b|['"]role['"]\s*:\s*['"]assistant['"]"""],
+        ],
+        "patterns": [r"""(?<![=/])\bchatbots?(?![a-z0-9]|\.(?:py|ts|js)\b|_(?:token|error|api_key)\b|\s*=\s*["']<\|)""", r"conversational.?ai", r"conversational.?model", r"virtual.?assist",
+                     r"dialogue.?system", r"support.?bot\b|(?:gr|gradio)\.chatinterface\s*\("],
         "article": "50",
         "description": "Chatbots and conversational AI",
         "confidence": "high", "likelihood": "high", "impact": "medium",
     },
     "emotion_recognition": {
-        "patterns": [r"emotion.?recogn", r"sentiment.?analy", r"affect.?detect", r"mood.?analy"],
+        "patterns": [r"emotion.?recogn", r"(?:facial|biometric|voice).{0,24}sentiment.?analy", r"affect.?detect", r"mood.?analy"],
         "article": "50",
         "description": "Emotion recognition systems",
         "confidence": "medium", "likelihood": "medium", "impact": "medium",
@@ -612,8 +655,8 @@ LIMITED_RISK_PATTERNS = {
     "synthetic_content": {
         "patterns": [r"deepfake", r"synthetic.?media", r"face.?swap", r"voice.?clon",
                      r"ai[\s_-]generated[\s_-]image", r"text[\s_-]to[\s_-]image",
-                     r"generate_(?:deepfake|synthetic)", r"image_generat(?:or|ion)",
-                     r"\.Image\.create\b", r"generate.?image\b"],
+                     r"generate_(?:deepfake|synthetic)", r"""(?<!`)image_generat(?:or|ion)(?!:\s*optional\[)""",
+                     r"\.(?:image\.create|images\.(?:generate|edit|create_variation))\s*\(", r"generate.?image\b"],
         "article": "50",
         "description": "Synthetic content generation",
         "confidence": "high", "likelihood": "high", "impact": "medium",
@@ -932,7 +975,7 @@ AI_INDICATORS = {
                   # Major ML frameworks (M14 audit — April 2026)
                   r"import\s+jax\b", r"from\s+jax\b", r"import\s+flax\b",
                   r"llama.?index", r"from\s+llama_index",
-                  r"import\s+gradio\b", r"gr\.Interface",
+                  r"import\s+gradio\b", r"gr\.(?:interface|chatinterface)\b",
                   r"import\s+fastai\b", r"from\s+fastai\b",
                   r"sentence.?transformers",
                   r"import\s+deepspeed\b",
@@ -972,8 +1015,8 @@ AI_INDICATORS = {
                       r"generativelanguage\.googleapis\.com",
                       r"api\.cohere\.ai", r"api\.mistral\.ai",
                       r"openrouter\.ai", r"OPENROUTER_API_KEY"],
-    "ml_patterns": [r"model\.fit", r"model\.train", r"model\.predict", r"embedding",
-                    r"vectorstore", r"llm\.invoke", r"chat\.completions",
+    "ml_patterns": [r"model\.fit", r"model\.train", r"model\.(?:predict|score\b|rank\b)|(?:clf|classifier|cnn)\.predict(?:_proba)?\b", r"embedding",
+                    r"vectorstore", r"llm\.invoke", r"chat\.completions|\.images\.generate\s*\([ \t\n]{0,48}(?:prompt|model)\s*=",
                     r"messages\.create", r"from_pretrained", r"fine.?tune",
                     r"neural.?network", r"deep.?learning", r"machine.?learning"],
     # Domain keywords so classify() works on plain-text system descriptions,
@@ -1151,6 +1194,7 @@ CATEGORY_LIFECYCLE_PHASES = {
     "biometrics": ["plan", "develop"],
     "critical_infrastructure": ["plan", "develop"],
     "education": ["plan", "develop"],
+    "education_monitoring": ["plan", "develop"],
     "employment": ["plan", "develop"],
     "essential_services": ["plan", "develop"],
     "law_enforcement": ["plan", "develop"],
