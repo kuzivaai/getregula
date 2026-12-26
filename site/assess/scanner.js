@@ -242,6 +242,11 @@ const HIGH_RISK_PATTERNS = {
     "patterns": [],
     "requires_all": [
       [
+        "\\b(?:mouth_w|brow_gap|brow_raise)\\b",
+        "\\b\\w{0,12}valence\\w{0,12}\\s*=",
+        "\\b(?:smile|frown|surprise)\\s*="
+      ],
+      [
         "\\b(?:emotion|expression)_?(?:classifier|model|net)\\.predict\\w{0,12}\\s*\\(\\s*\\w{0,24}face\\w{0,24}\\b"
       ],
       [
@@ -314,6 +319,24 @@ const HIGH_RISK_PATTERNS = {
   "education": {
     "domain": "education",
     "requires_all": [
+      [
+        "\\bstudent[_ -]?grades?\\b",
+        "\\.predict\\s*\\("
+      ],
+      [
+        "\\b(?:proctor\\w{0,18}|cheating)\\b",
+        "\\b(?:violation|log_violation|flag_violation)\\s*\\(\\s*[\"'](?:multiple_faces|looking_away|no_face)"
+      ],
+      [
+        "\\b(?:seat_id|student_id|exam_id|proctor\\w{0,18})\\b",
+        "\\b(?:adjusted_)?p_cheat\\b",
+        "\\b(?:verify|process_seat|db_incident|verdict)\\s*\\("
+      ],
+      [
+        "\\b(?:exam|proctor\\w{0,18})\\b",
+        "\\b(?:p\\s*\\(\\s*cheating\\s*\\)|cheating_probability\\b)",
+        "\\.predict\\s*\\("
+      ],
       [
         "(?:\\b|\\\\n)student[_ -]performance[_ -]predict",
         "\\.fit\\s*\\(",
@@ -405,6 +428,23 @@ const HIGH_RISK_PATTERNS = {
   },
   "employment": {
     "domain": "employment",
+    "requires_all": [
+      [
+        "\\b(?:resume|applicant|candidate|cv) (?:is )?(?:suitable|qualified) for (?:this |the )?(?:job|position|role)\\b",
+        "\\.(?:chatcompletion|chat\\.completions|messages|responses)\\.create\\s*\\("
+      ],
+      [
+        "(?:\\b(?:resume|applicant|candidate)_?(?:state|workflow)\\b|\u7b80\u5386)",
+        "\\bscreening_?condition\\b",
+        "\\bfilter_node\\s*\\("
+      ],
+      [
+        "(?:\\b(?:resume|applicant|job candidate)s?\\b|\u7b80\u5386|\u5019\u9009\u4eba)",
+        "\\brag_service\\.query\\s*\\(",
+        "\\btop_k\\s*=",
+        "\\bsimilarity_score\\s*="
+      ]
+    ],
     "patterns": [
       "\\bcv.?screen",
       "\\bresume.?filt",
@@ -662,6 +702,16 @@ const HIGH_RISK_PATTERNS = {
     "domain": "credit",
     "requires_all": [
       [
+        "\\bprobability of default\\b",
+        "\\bscaled_score\\b",
+        "\\b(?:np|math)\\.log\\s*\\(\\s*odds\\s*\\)"
+      ],
+      [
+        "\\bdefault_?(?:classifier|clf)\\s*\\(",
+        "\\.predict_proba\\s*\\(",
+        "\\b(?:prob_default\\w*|loss)\\b"
+      ],
+      [
         "\\b(?:credit_?profile\\w{0,15}|credit_income_ratio)\\b",
         "\\b(?:scoring_service|credit_?model|risk_?model)\\.(?:score|predict(?:_proba)?)\\s*\\("
       ],
@@ -886,6 +936,21 @@ const LIMITED_RISK_PATTERNS = {
     "inference": "\\.(?:generate|predict|invoke|ainvoke|stream_chat|chat|respond|chat\\.completions\\.create|responses\\.create|messages\\.create)\\s*\\(|\\b(?:llm|agent|model|pipeline)\\s*\\(",
     "requires_all": [
       [
+        "\\bapi\\.bland\\.ai/v1/calls\\b",
+        "[\"']task[\"']\\s*:",
+        "\\.(?:post\\s*\\(|request\\s*\\(\\s*[\"']post[\"'])"
+      ],
+      [
+        "\\bfrom\\s+swarm\\.repl\\s+import\\b",
+        "\\brun_demo_loop\\s*\\("
+      ],
+      [
+        "\\b(?:agent|swarm)\\s*\\(",
+        "\\binput\\s*\\(",
+        "\\b(?:client|agent|runner)\\.run(?:_sync)?\\s*\\(",
+        "\\bmessages\\.append\\s*\\("
+      ],
+      [
         "\\binput\\s*\\(",
         "\\bmessages\\.append\\s*\\(",
         "\\.chat\\.completions\\.create\\s*\\(",
@@ -960,7 +1025,7 @@ const LIMITED_RISK_PATTERNS = {
     "patterns": [
       "(?<![=/])\\bchatbots?(?![a-z0-9]|\\.(?:py|ts|js)\\b|_(?:token|error|api_key)\\b|\\s*=\\s*[\"']<\\|)",
       "conversational.?ai",
-      "conversational.?model",
+      "conversational[_-]model",
       "virtual.?assist",
       "dialogue.?system",
       "support.?bot\\b|(?:gr|gradio)\\.chatinterface\\s*\\("
@@ -972,6 +1037,22 @@ const LIMITED_RISK_PATTERNS = {
     "impact": "medium"
   },
   "emotion_recognition": {
+    "requires_all": [
+      [
+        "\\bemotion_?(?:analyzer|classifier|detector)\\s*\\(",
+        "\\.(?:analyze|predict|detect)\\s*\\(\\s*\\w{0,16}face\\w{0,18}\\b"
+      ],
+      [
+        "\\bfer2013\\b",
+        "\\b(?:emotion|emotions)\\b",
+        "\\.predict\\s*\\("
+      ],
+      [
+        "\\b(?:emotion_?dict|emotion_?labels|emotion_?map)\\b",
+        "\\b(?:face_?cascade|detectmultiscale)\\b",
+        "\\.predict\\s*\\("
+      ]
+    ],
     "patterns": [
       "emotion.?recogn",
       "(?:facial|biometric|voice).{0,24}sentiment.?analy",
@@ -998,6 +1079,37 @@ const LIMITED_RISK_PATTERNS = {
   },
   "synthetic_content": {
     "requires_all": [
+      [
+        "\\b(?:sampler|ddim|diffusion)\\.sample\\s*\\(",
+        "\\.decode_first_stage\\s*\\("
+      ],
+      [
+        "\\.(?:generate_?content|interactions\\.create)\\s*\\(",
+        "response_?modalities\\s*[:=]\\s*\\[[^\\]\\n]{0,70}[\"'](?:image|audio)[\"']"
+      ],
+      [
+        "\\btexttoaudio\\w{0,16}\\b",
+        "\\.generate\\s*\\(",
+        "\\b(?:vocoder|audio)\\b"
+      ],
+      [
+        "\\binfer_process\\s*\\(",
+        "\\b(?:preprocess_ref_audio_text|load_vocoder)\\s*\\("
+      ],
+      [
+        "\\bmodel\\.sample\\s*\\(",
+        "\\bvocoder\\.decode\\s*\\("
+      ],
+      [
+        "\\b\\w{0,24}tts(?:forconditionalgeneration|streamer)\\b",
+        "(?:\\.generate|\\.audio_encoder\\.decode)\\s*\\(\\s*[^)\\s]",
+        "\\b(?:audio|audio_values|waveform)\\b"
+      ],
+      [
+        "\\bpyttsx3\\.init\\s*\\(",
+        "\\.say\\s*\\(",
+        "\\.runandwait\\s*\\("
+      ],
       [
         "\\.text_to_speech\\.(?:convert|convert_as_stream|stream)\\s*\\("
       ],
@@ -2239,7 +2351,18 @@ function scanCode(text, filename, languageOverride) {
     ? checkBiasRisk(source) : [];
   const training = isTrainingActivity(source);
 
-  return { classification, security, observations, bias, is_training: training, language };
+  // Keep the primary tier and its source lines intact. A separate review of
+  // conversation and media signals must not turn those signals into Annex III
+  // or Article 5 indicators, or change the decision or its priority.
+  const additional = [];
+  if (['annex_iii_pattern', 'article_5_pattern'].includes(classification.detector_class)) {
+    for (const match of _checkPatterns(_LIMITED_RISK_C, LIMITED_RISK_PATTERNS, text, source)) {
+      if (['chatbots', 'synthetic_content'].includes(match.indicator)) {
+        additional.push({indicator: match.indicator, match_lines: _collectLines([match])});
+      }
+    }
+  }
+  return { classification, security, observations, bias, is_training: training, language, additional };
 }
 
 // Export for Node.js testing; browser uses globals

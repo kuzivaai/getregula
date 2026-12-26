@@ -181,10 +181,12 @@ HIGH_RISK_PATTERNS = {
     },
     "biometric_emotion": {
         "domain": "biometrics",
-        # A face crop must actually enter inference. Keep this distinct
-        # from identity matching, including when both occur in one file.
+        # Inferring affect from facial measurements and matching identities
+        # are separate operations, including when both occur in one file.
         "patterns": [],
         "requires_all": [
+            [r"\b(?:mouth_w|brow_gap|brow_raise)\b", r"\b\w{0,12}valence\w{0,12}\s*=",
+             r"\b(?:smile|frown|surprise)\s*="],
             [r"\b(?:emotion|expression)_?(?:classifier|model|net)\.predict\w{0,12}\s*\(\s*\w{0,24}face\w{0,24}\b"],
             [r"\b(?:inference|predict)\s*\(\s*(?:\w{1,32},\s*)?\w{0,18}face\w{0,18}\s*\)",
              r"\b(?:index_emo|emotion_labels?|emotions|emotion_map)\s*\[\w"],
@@ -233,6 +235,13 @@ HIGH_RISK_PATTERNS = {
     "education": {
         "domain": "education",
         "requires_all": [
+            [r"\bstudent[_ -]?grades?\b", r"\.predict\s*\("],
+            [r"\b(?:proctor\w{0,18}|cheating)\b",
+             r"""\b(?:violation|log_violation|flag_violation)\s*\(\s*["'](?:multiple_faces|looking_away|no_face)"""],
+            [r"\b(?:seat_id|student_id|exam_id|proctor\w{0,18})\b", r"\b(?:adjusted_)?p_cheat\b",
+             r"\b(?:verify|process_seat|db_incident|verdict)\s*\("],
+            [r"\b(?:exam|proctor\w{0,18})\b", r"\b(?:p\s*\(\s*cheating\s*\)|cheating_probability\b)",
+             r"\.predict\s*\("],
             [r"(?:\b|\\n)student[_ -]performance[_ -]predict", r"\.fit\s*\(", r"\.predict\s*\("],
             [r"\banalyze_performance\s*\(\s*(?:self,\s*)?student_id\b", r"\bexam_results\b",
              r"\b(?:call_\w{0,20}llm|llm\.invoke)\s*\("],
@@ -286,6 +295,14 @@ HIGH_RISK_PATTERNS = {
     },
     "employment": {
         "domain": "employment",
+        "requires_all": [
+            [r"\b(?:resume|applicant|candidate|cv) (?:is )?(?:suitable|qualified) for (?:this |the )?(?:job|position|role)\b",
+             r"\.(?:chatcompletion|chat\.completions|messages|responses)\.create\s*\("],
+            [r"(?:\b(?:resume|applicant|candidate)_?(?:state|workflow)\b|简历)", r"\bscreening_?condition\b",
+             r"\bfilter_node\s*\("],
+            [r"(?:\b(?:resume|applicant|job candidate)s?\b|简历|候选人)", r"\brag_service\.query\s*\(",
+             r"\btop_k\s*=", r"\bsimilarity_score\s*="],
+        ],
         "patterns": [r"\bcv.?screen", r"\bresume.?filt", r"\bhiring.?decision", r"\brecruit\w*\W{0,3}automat",
                      r"\bautomat\w*\W{0,3}recruit", r"\bcandidate[_\W]?rank", r"rank[_\W]?candidate",
                      r"\bpromotion.?decision",
@@ -483,6 +500,8 @@ HIGH_RISK_PATTERNS = {
     "high_risk__credit_scoring": {
         "domain": "credit",
         "requires_all": [
+            [r"\bprobability of default\b", r"\bscaled_score\b", r"\b(?:np|math)\.log\s*\(\s*odds\s*\)"],
+            [r"\bdefault_?(?:classifier|clf)\s*\(", r"\.predict_proba\s*\(", r"""\b(?:prob_default\w*|loss)\b"""],
             [r"\b(?:credit_?profile\w{0,15}|credit_income_ratio)\b",
              r"\b(?:scoring_service|credit_?model|risk_?model)\.(?:score|predict(?:_proba)?)\s*\("],
             [r"\bpredict_loan\s*\(", r"\bcredit_history\b", r"\b(?:applicant_?income|loan_amount)\b"],
@@ -681,6 +700,11 @@ LIMITED_RISK_PATTERNS = {
         "display_only": r"\b(?:gr|gradio)\.chatbot\s*\(\s*value\s*=\s*\[|\b(?:bot_message|reply|response)\s*=\s*random\.choice\s*\(\s*\[|\.chatinterface\s*\(\s*(?:fn\s*=\s*)?echo\w*\s*[,)]",
         "inference": r"\.(?:generate|predict|invoke|ainvoke|stream_chat|chat|respond|chat\.completions\.create|responses\.create|messages\.create)\s*\(|\b(?:llm|agent|model|pipeline)\s*\(",
         "requires_all": [
+            [r"\bapi\.bland\.ai/v1/calls\b", r"""["']task["']\s*:""",
+             r"""\.(?:post\s*\(|request\s*\(\s*["']post["'])"""],
+            [r"\bfrom\s+swarm\.repl\s+import\b", r"\brun_demo_loop\s*\("],
+            [r"\b(?:agent|swarm)\s*\(", r"\binput\s*\(", r"\b(?:client|agent|runner)\.run(?:_sync)?\s*\(",
+             r"\bmessages\.append\s*\("],
             # Require a turn or handler and a model/response operation.
             [r"\binput\s*\(", r"\bmessages\.append\s*\(", r"\.chat\.completions\.create\s*\(",
              r"""["']role["']\s*:\s*["']user["']"""],
@@ -704,13 +728,19 @@ LIMITED_RISK_PATTERNS = {
              r"\breturn\s+(?:await\s+)?[\w.]+\.(?:stream_)?chat\s*\(",
              r"""\b(?:ai models?|llm)\b|['"]role['"]\s*:\s*['"]assistant['"]"""],
         ],
-        "patterns": [r"""(?<![=/])\bchatbots?(?![a-z0-9]|\.(?:py|ts|js)\b|_(?:token|error|api_key)\b|\s*=\s*["']<\|)""", r"conversational.?ai", r"conversational.?model", r"virtual.?assist",
+        "patterns": [r"""(?<![=/])\bchatbots?(?![a-z0-9]|\.(?:py|ts|js)\b|_(?:token|error|api_key)\b|\s*=\s*["']<\|)""", r"conversational.?ai", r"conversational[_-]model", r"virtual.?assist",
                      r"dialogue.?system", r"support.?bot\b|(?:gr|gradio)\.chatinterface\s*\("],
         "article": "50",
         "description": "Chatbots and conversational AI",
         "confidence": "high", "likelihood": "high", "impact": "medium",
     },
     "emotion_recognition": {
+        "requires_all": [
+            [r"\bemotion_?(?:analyzer|classifier|detector)\s*\(", r"\.(?:analyze|predict|detect)\s*\(\s*\w{0,16}face\w{0,18}\b"],
+            [r"\bfer2013\b", r"""\b(?:emotion|emotions)\b""", r"\.predict\s*\("],
+            [r"\b(?:emotion_?dict|emotion_?labels|emotion_?map)\b", r"\b(?:face_?cascade|detectmultiscale)\b",
+             r"\.predict\s*\("],
+        ],
         "patterns": [r"emotion.?recogn", r"(?:facial|biometric|voice).{0,24}sentiment.?analy", r"affect.?detect", r"mood.?analy"],
         "article": "50",
         "description": "Emotion recognition systems",
@@ -724,6 +754,16 @@ LIMITED_RISK_PATTERNS = {
     },
     "synthetic_content": {
         "requires_all": [
+            # Sample and decode, or request generated media explicitly.
+            [r"\b(?:sampler|ddim|diffusion)\.sample\s*\(", r"\.decode_first_stage\s*\("],
+            [r"\.(?:generate_?content|interactions\.create)\s*\(",
+             r"""response_?modalities\s*[:=]\s*\[[^\]\n]{0,70}["'](?:image|audio)["']"""],
+            [r"\btexttoaudio\w{0,16}\b", r"\.generate\s*\(", r"\b(?:vocoder|audio)\b"],
+            [r"\binfer_process\s*\(", r"\b(?:preprocess_ref_audio_text|load_vocoder)\s*\("],
+            [r"\bmodel\.sample\s*\(", r"\bvocoder\.decode\s*\("],
+            [r"\b\w{0,24}tts(?:forconditionalgeneration|streamer)\b",
+             r"(?:\.generate|\.audio_encoder\.decode)\s*\(\s*[^)\s]", r"\b(?:audio|audio_values|waveform)\b"],
+            [r"\bpyttsx3\.init\s*\(", r"\.say\s*\(", r"\.runandwait\s*\("],
             [r"\.text_to_speech\.(?:convert|convert_as_stream|stream)\s*\("],
             [r"\belevenlabs\w{0,20}\.generate\s*\(\s*text\s*=", r"\bvoice\s*="],
             [r"\.tts\.bytes\s*\(", r"\b(?:voice|transcript)\s*="],

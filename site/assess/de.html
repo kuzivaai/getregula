@@ -1022,12 +1022,12 @@ const scanGuidance = {
 function scanReviewText(c) {
   const signal = c.indicators_matched[0] || c.detector_class;
   const primary = scanGuidance[signal === "medical_devices" ? "safety_components" : signal];
-  const second = { biometrics: "biometric_emotion", chatbots: "synthetic_content" }[signal];
-  if (second && c.indicators_matched.includes(second)) {
-    const other = scanGuidance[second];
-    return [primary[0] + " · " + other[0], primary[1] + " " + other[1]];
-  }
-  return primary;
+  if (!primary) return primary;
+  const related = c.indicators_matched.slice(1)
+    .filter(id => ["biometric_emotion", "education", "education_monitoring", "synthetic_content"].includes(id))
+    .map(id => scanGuidance[id]);
+  const guidance = [primary, ...related];
+  return [guidance.map(g => g[0]).join(" · "), guidance.map(g => g[1]).join(" ")];
 }
 
 function renderScanResults(result) {
@@ -1117,6 +1117,18 @@ function renderScanResults(result) {
           Zu prüfende Vorschriften: ${c.suggested_provisions.join(', ')}
           ${c.match_lines.length ? ' &middot; Zeilen: ' + c.match_lines.join(', ') : ''}
         </div>
+      </div>`;
+    }
+  }
+
+  if (result.additional?.length) {
+    html += '<h2 class="scan-section-title">Zusätzlich nach Artikel 50 prüfen</h2>';
+    for (const {indicator, match_lines} of result.additional) {
+      const [title, detail] = scanGuidance[indicator];
+      html += `<div class="finding-card severity-medium">
+        <div class="finding-title">${title}</div>
+        <div class="finding-desc">${detail}</div>
+        <div class="finding-meta">Zeilen ${match_lines.join(', ')}</div>
       </div>`;
     }
   }
@@ -1262,6 +1274,11 @@ function exportScanJSON() {
     match_lines: c.match_lines,
     description: scanReviewText(c)?.[0] || c.description,
     review_guidance: scanReviewText(c)?.[1] || c.message,
+    additional_article_50: (scanResult.additional || []).map(({indicator, match_lines}) => ({
+      indicator, match_lines,
+      description: scanGuidance[indicator][0],
+      review_guidance: scanGuidance[indicator][1],
+    })),
     security_findings: scanResult.security.length,
     observations: scanResult.observations.length,
     bias_findings: scanResult.bias.length,

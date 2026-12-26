@@ -169,7 +169,45 @@ console.log(`  High-risk disagreements: ${labelStats.high_risk.article5} article
 // or execution of the scanned inputs is required by CI.
 const camera = 'track_eye(feed)\nestimate_head_pose(feed)\ndetect_person_and_phone(feed)';
 const credit = ['high_risk__credit_scoring'];
+const mixedSource = [
+  'import openai', 'rank_candidates(applicants)', 'ui = gr.ChatInterface(ask)',
+  'client.images.generate(prompt=prompt)',
+].join('\n');
+const mixed = scanCode(mixedSource, 'hiring.py');
+assertEq(mixed.classification.detector_class, 'annex_iii_pattern', 'mixed priority retained');
+assertEq(JSON.stringify(mixed.classification.match_lines), '[2]', 'keep primary evidence separate');
+assertEq(JSON.stringify(mixed.additional), JSON.stringify([
+  {indicator:'chatbots', match_lines:[3]}, {indicator:'synthetic_content', match_lines:[4]},
+]), 'independent secondary evidence');
+assertEq(scanCode('client.images.generate(prompt=prompt)', 'image.py').additional.length, 0, 'no duplicate');
+assertEq(scanCode('import openai\nrank_candidates(data)\n# client.images.generate(prompt=x)', 'hr.py').additional.length, 0, 'no comment in additional evidence');
 const probeCases = [
+  ['voice agent', 'python', 'requests.post("https://api.bland.ai/v1/calls", json={"task": prompt})', ['chatbots']],
+  ['voice endpoint only', 'python', 'url = "https://api.bland.ai/v1/calls"', []],
+  ['plain text pipeline', 'python', 'import torch\nclass TextGen:\n    """This can run a conversational model."""\n    def transform(self, x): return model.generate(x)', []],
+  ['agent interaction loop', 'python', 'client=Swarm()\nmessages.append(input())\nclient.run(messages=messages)', ['chatbots']],
+  ['agent fixed example', 'python', 'client=Swarm()\nclient.run(messages=messages)', []],
+  ['real model outputs', 'typescript', 'api.models.generateContent({responseModalities:["TEXT","IMAGE"]})', ['synthetic_content']],
+  ['text response only', 'typescript', 'api.models.generateContent({responseModalities:["TEXT"]})', []],
+  ['sample and decode images', 'python', 'samples = ddim.sample(steps)\nmodel.decode_first_stage(samples)', ['synthetic_content']],
+  ['sample without media', 'python', 'samples = sampler.sample(steps)', []],
+  ['generate waveform', 'python', 'sample = model.sample(input)\nwave = vocoder.decode(sample)', ['synthetic_content']],
+  ['voice inference', 'python', 'load_vocoder()\ninfer_process(audio, text)', ['synthetic_content']],
+  ['speak alert', 'python', 's=pyttsx3.init()\ns.say(text)\ns.runAndWait()', ['synthetic_content']],
+  ['emotion analysis wrapper', 'python', 'a=EmotionAnalyzer()\na.analyze(face_image)', ['emotion_recognition']],
+  ['text emotion wrapper', 'python', 'a=EmotionAnalyzer()\na.analyze(text)', []],
+  ['exam and affect review', 'python', 'smile = metrics.mouth_w - last\nvalence = estimate(smile)\nproctor.flag_violation("no_face")', ['biometric_emotion','education']],
+  ['expression without inference', 'python', 'smile = metrics.mouth_w - last\nanimate(smile)', []],
+  ['exam likelihood', 'python', 'description="Exam P(cheating)"\nm.predict(data)', ['education']],
+  ['gaming likelihood', 'python', 'description="Match P(cheating)"\nm.predict(data)', []],
+  ['resume decision prompt', 'python', 'prompt="Is the resume suitable for the job?"\nclient.responses.create(input=prompt)', ['employment']],
+  ['resume question only', 'python', 'label="Is the resume suitable for the job?"', []],
+  ['applicant retrieval', 'python', 'topic="候选人简历"\nitems=rag_service.query(top_k=5)\nsimilarity_score=item.score', ['employment']],
+  ['document retrieval', 'python', 'topic="产品文档"\nitems=rag_service.query(top_k=5)\nsimilarity_score=item.score', []],
+  ['transform credit odds', 'python', 'label="probability of default"\nscaled_score = math.log(odds)', ['high_risk__credit_scoring']],
+  ['generic odds', 'python', 'scaled_score = math.log(odds)', []],
+  ['grade inference', 'python', 'model=load("student_grades")\nmodel.predict(x)', ['education']],
+  ['grade data', 'python', 'data=load("student_grades")', []],
   ['audio assistant', 'python', 'text = client.speech_to_text.convert(file=audio)\nmessages.append(text)\nclient.chat.completions.create(messages=messages)\nclient.text_to_speech.convert(text=answer)', ['chatbots','synthetic_content'], [1,2,3,4]],
   ['transcribe only', 'python', 'client.speech_to_text.convert(file=audio)', []],
   ['stream TTS', 'python', 'client.tts.bytes(transcript=answer, voice=speaker)', ['synthetic_content']],

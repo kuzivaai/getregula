@@ -2,7 +2,7 @@
 
 *Canonical source of truth for every numeric claim on the landing pages. Regenerate by running `python3 scripts/site_facts.py`.*
 
-Generated: `2026-12-26T20:16:25.774511+00:00`
+Generated: `2026-12-26T20:22:55.308204+00:00`
 
 ## Top-line counts
 
@@ -10,7 +10,7 @@ Generated: `2026-12-26T20:16:25.774511+00:00`
 |---|---|---|
 | CLI commands | **62** | `scripts/cli.py` |
 | Detection patterns (historical bucket) | **482** | see breakdown below |
-| Detection patterns (grand total, inclusive) | **835** | see breakdown below |
+| Detection patterns (grand total, inclusive) | **897** | see breakdown below |
 | Tiered risk pattern groups | 59 | `scripts/risk_patterns.py` |
 | Framework identifiers with selected references | **13** | `references/framework_crosswalk.yaml` + EU AI Act |
 | Programming languages | 8 | `scripts/ast_engine.py` |
@@ -23,8 +23,8 @@ The published tier count covers standalone expressions. A compound rule needs al
 | Category | Source | Count |
 |---|---|---|
 | Standalone tier expressions (including governance) | `risk_patterns.py` | 423 |
-| Compound groups | `risk_patterns.py` | 41 |
-| Component expressions in those groups | `risk_patterns.py` | 107 |
+| Compound groups | `risk_patterns.py` | 64 |
+| Component expressions in those groups | `risk_patterns.py` | 169 |
 | Credential detectors | `credential_check.py` | 17 |
 | OWASP Agentic categories | `agent_monitor.py` | 10 |
 | **Composite (tier + cred + agentic)** | composite | **450** |
@@ -34,7 +34,7 @@ The published tier count covers standalone expressions. A compound rule needs al
 | Data source detectors | `code_analysis.py` | 10 |
 | Logging detectors | `code_analysis.py` | 4 |
 | Oversight detectors | `code_analysis.py` | 4 |
-| **Grand total (inclusive)** | across 4 files | **835** |
+| **Grand total (inclusive)** | across 4 files | **897** |
 | **Historical 330 bucket** | tiered + arch + cred + oversight | **482** |
 
 ## Honesty notes

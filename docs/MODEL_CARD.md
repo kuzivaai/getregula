@@ -18,7 +18,7 @@ for your own project, run `regula model-card --project /path/to/project`.
 | Version | 2.0.0 (this doc updated 2026-08-26) |
 | Type | Rule-based detector plus a separate evidence-gated legal decision kernel |
 | Training data | None — not a machine learning model |
-| Detection patterns | 423 standalone tier expressions and 41 compound groups across 59 categories (11 prohibited + 19 high-risk + 4 limited-risk + 17 AI security + 2 bias + 6 governance observations) + 17 GPAI training regexes. Includes housing (Colorado SB 26-189), transportation (Korea AI Basic Act Art 33), and emotion inference split categories. Regenerate with `python3 scripts/site_facts.py`. |
+| Detection patterns | 423 standalone tier expressions and 64 compound groups across 59 categories (11 prohibited + 19 high-risk + 4 limited-risk + 17 AI security + 2 bias + 6 governance observations) + 17 GPAI training regexes. Includes housing (Colorado SB 26-189), transportation (Korea AI Basic Act Art 33), and emotion inference split categories. Regenerate with `python3 scripts/site_facts.py`. |
 | Languages supported | Python, JavaScript, TypeScript, Java, Go, Rust, C, C++ |
 | Framework references | 13 identifiers with selected crosswalk data (EU AI Act, NIST AI RMF, ISO 42001, NIST CSF, SOC 2, ISO 27001, OWASP LLM Top 10, OWASP Agentic (ASI), MITRE ATLAS, EU CRA, LGPD, pending Marco Legal IA, UK ICO/DSIT). A mapping does not test applicability, control implementation, equivalence, or conformity. |
 | Dependencies | Zero runtime (Python 3.10+ stdlib only); `regula[signing]` extra adds `cryptography` + `asn1crypto` for optional Ed25519 + RFC 3161 manifest signing. |
@@ -272,7 +272,10 @@ The rules distinguish some static widgets from chat, face location from
 matching, and emotion inference from identity. They also check combinations
 of media generation, loan prediction and exam monitoring operations. Names,
 literal strings and proximity cannot prove data flow or purpose. Applications
-using wrappers, aliases or multiple files may be missed. The highest matching tier takes priority, so lower-tier operations can be absent from the reported indicators. A review signal
+using wrappers, aliases or multiple files may be missed. The primary class and indicators refer to the highest matching tier.
+When Article 5 or higher-risk patterns take priority, the web report and
+download show additional chat and media matches separately. This does
+not change the primary indicators scored by the protocol. A review signal
 never establishes that a legal restriction applies.
 
 ## Versioning
