@@ -2,7 +2,7 @@
 
 *Canonical source of truth for every numeric claim on the landing pages. Regenerate by running `python3 scripts/site_facts.py`.*
 
-Generated: `2026-08-27T21:17:49.797132+00:00`
+Generated: `2026-12-26T07:46:11.828460+00:00`
 
 ## Top-line counts
 
@@ -10,19 +10,21 @@ Generated: `2026-08-27T21:17:49.797132+00:00`
 |---|---|---|
 | CLI commands | **62** | `scripts/cli.py` |
 | Detection patterns (historical bucket) | **482** | see breakdown below |
-| Detection patterns (grand total, inclusive) | **728** | see breakdown below |
-| Tiered risk pattern groups | 57 | `scripts/risk_patterns.py` |
+| Detection patterns (grand total, inclusive) | **744** | see breakdown below |
+| Tiered risk pattern groups | 58 | `scripts/risk_patterns.py` |
 | Framework identifiers with selected references | **13** | `references/framework_crosswalk.yaml` + EU AI Act |
 | Programming languages | 8 | `scripts/ast_engine.py` |
 | Test functions (all files) | 2885 | `tests/test_*.py` |
 
 ## Detection pattern breakdown
 
-Regula ships detection patterns across three source files. The landing page risk patterns count corresponds to all individual regexes in risk_patterns.py. The `historical_330_bucket` adds architecture, credential, and oversight detectors from code_analysis.py. The `grand_total` also adds `AI_INDICATORS` and is the inclusive upper bound.
+The published tier count covers standalone expressions. A compound rule needs all its signals. Only the inclusive grand total counts its component expressions, without counting the groups again.
 
 | Category | Source | Count |
 |---|---|---|
-| Tiered risk regexes (prohibited, high-risk, limited-risk, AI security, bias) | `risk_patterns.py` | 423 |
+| Standalone tier expressions (including governance) | `risk_patterns.py` | 423 |
+| Compound groups | `risk_patterns.py` | 5 |
+| Component expressions in those groups | `risk_patterns.py` | 16 |
 | Credential detectors | `credential_check.py` | 17 |
 | OWASP Agentic categories | `agent_monitor.py` | 10 |
 | **Composite (tier + cred + agentic)** | composite | **450** |
@@ -32,7 +34,7 @@ Regula ships detection patterns across three source files. The landing page risk
 | Data source detectors | `code_analysis.py` | 10 |
 | Logging detectors | `code_analysis.py` | 4 |
 | Oversight detectors | `code_analysis.py` | 4 |
-| **Grand total (inclusive)** | across 4 files | **728** |
+| **Grand total (inclusive)** | across 4 files | **744** |
 | **Historical 330 bucket** | tiered + arch + cred + oversight | **482** |
 
 ## Honesty notes

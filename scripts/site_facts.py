@@ -120,13 +120,14 @@ def count_commands_from_registry() -> int:
 def count_patterns() -> dict:
     """Return a full breakdown of detection patterns across every module.
 
-    The landing page claim uses the tier_regexes count — the total individual
-    regexes in risk_patterns.py. The honest view is that Regula ships multiple
-    pattern categories across three files. This function exposes all of them.
+    Count standalone tier expressions separately from groups of required
+    signals. A component of a conjunction cannot trigger a finding by itself.
     """
     out = {
         "tier_groups": 0,
         "tier_regexes": 0,
+        "compound_groups": 0,
+        "compound_components": 0,
         "ai_indicators": 0,
         "gpai_training": 0,
         "architecture": 0,
@@ -149,6 +150,9 @@ def count_patterns() -> dict:
                 for info in d.values():
                     if isinstance(info, dict):
                         out["tier_regexes"] += len(info.get("patterns", []))
+                        groups = info.get("requires_all", [])
+                        out["compound_groups"] += len(groups)
+                        out["compound_components"] += sum(len(group) for group in groups)
         ai_ind = getattr(rp, "AI_INDICATORS", None)
         if isinstance(ai_ind, dict):
             out["ai_indicators"] = sum(
@@ -191,7 +195,8 @@ def count_patterns() -> dict:
         out["agentic_categories"] = 0
 
     out["grand_total"] = (
-        out["tier_regexes"] + out["ai_indicators"] + out["gpai_training"]
+        out["tier_regexes"] + out["compound_components"]
+        + out["ai_indicators"] + out["gpai_training"]
         + out["architecture"] + out["data_source"] + out["logging"]
         + out["oversight"] + out["credential"]
     )
@@ -522,13 +527,11 @@ def compute() -> dict:
         },
         "notes": {
             "pattern_count_methodology": (
-                "Regula's landing pages cite 'tier_regexes risk patterns'. That figure "
-                "is the total individual regexes in risk_patterns.py across "
-                "all tiered groups (prohibited, high-risk, limited-risk, "
-                "AI security, bias, governance, GPAI training). The "
-                "`historical_330_bucket` adds architecture, credential, and "
-                "oversight patterns from code_analysis.py. The `grand_total` "
-                "also includes AI_INDICATORS."
+                "tier_regexes counts standalone tier expressions. Each group in "
+                "requires_all needs every component. The grand total includes "
+                "those components once, along with AI indicators, GPAI training "
+                "expressions and supporting detectors. The historical bucket "
+                "keeps its original standalone counting method."
             ),
             "frameworks_vs_claim": (
                 "Regula's landing pages cite '13 framework identifiers with selected references'. "
@@ -559,15 +562,14 @@ def render_markdown(data: dict) -> str:
         f"| Programming languages | {c['languages']} | `scripts/ast_engine.py` |\n"
         f"| Test functions (all files) | {c['tests']['total_functions']} | `tests/test_*.py` |\n\n"
         "## Detection pattern breakdown\n\n"
-        "Regula ships detection patterns across three source files. The "
-        "landing page risk patterns count corresponds to all "
-        "individual regexes in risk_patterns.py. The `historical_330_bucket` "
-        "adds architecture, credential, and oversight detectors from "
-        "code_analysis.py. The `grand_total` also adds `AI_INDICATORS` and "
-        "is the inclusive upper bound.\n\n"
+        "The published tier count covers standalone expressions. A compound "
+        "rule needs all its signals. Only the inclusive grand total counts "
+        "its component expressions, without counting the groups again.\n\n"
         "| Category | Source | Count |\n"
         "|---|---|---|\n"
-        f"| Tiered risk regexes (prohibited, high-risk, limited-risk, AI security, bias) | `risk_patterns.py` | {p['tier_regexes']} |\n"
+        f"| Standalone tier expressions (including governance) | `risk_patterns.py` | {p['tier_regexes']} |\n"
+        f"| Compound groups | `risk_patterns.py` | {p['compound_groups']} |\n"
+        f"| Component expressions in those groups | `risk_patterns.py` | {p['compound_components']} |\n"
         f"| Credential detectors | `credential_check.py` | {p['credential']} |\n"
         f"| OWASP Agentic categories | `agent_monitor.py` | {p['agentic_categories']} |\n"
         f"| **Composite (tier + cred + agentic)** | composite | **{p['composite_tier_cred_agentic']}** |\n"
