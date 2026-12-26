@@ -173,7 +173,7 @@ HIGH_RISK_PATTERNS = {
                      r"\bvoice[_\W]?(?:biometric|voiceprint|identif|verif|recogn)",
                      r"(?<!hugging )(?<!hugging-)\bface[_\W]?embed(?:ding)?",
                      # Prompt-string templates.
-                     r"\b(?:identify|match|recognise|recognize|verify)\b[^\"\\n]{0,30}(?:face|person|identity|suspect)"],
+                     r"\b(?:identify|match|recognise|recognize|verify)\b[^\"\r\n]{0,30}(?:face|person|identity|suspect)"],
         "articles": ["9", "10", "11", "12", "13", "14", "15"],
         "category": "Annex III, Category 1",
         "description": "Biometric identification and categorisation",
@@ -235,6 +235,8 @@ HIGH_RISK_PATTERNS = {
     "education": {
         "domain": "education",
         "requires_all": [
+            [r"\b(?:student_?absence\w{0,20}|student_?id)\b", r"\b(?:marks class|student grades?|grade id)\b",
+             r"\.predict\s*\("],
             [r"\bviolation_weights\.get\s*\(", r"\b(?:multiple_faces|no_face)\b",
              r"\bphone_detected\b", r"\.risk_score\s*="],
             [r"\bstudent[_ -]?grades?\b", r"\.predict\s*\("],
@@ -270,7 +272,7 @@ HIGH_RISK_PATTERNS = {
                      r"\badmissions?[_\W]?(?:scor|rank|filter|model|predict|classif|decision)",
                      r"\b(?:student|pupil|learner)[_\W]?(?:scor|rank|classif|risk)",
                      # Prompt-string templates for ed-tech AI use cases.
-                     r"(?:grade|score|rank|evaluate|assess)[^\"\\n]{0,30}(?:essay|assignment|homework|student|admission)"],
+                     r"(?:grade|score|rank|evaluate|assess)[^\"\r\n]{0,30}(?:essay|assignment|homework|student|admission)"],
         "articles": ["9", "10", "11", "12", "13", "14", "15"],
         "category": "Annex III, Category 3",
         "description": "Education and vocational training",
@@ -301,6 +303,9 @@ HIGH_RISK_PATTERNS = {
     "employment": {
         "domain": "employment",
         "requires_all": [
+            [r"\btarget_position\b", r"\b(?:weighted_score|candidate_?score)\s*=", r"\bllm\.(?:chat_json|invoke)\s*\("],
+            [r"\bresume_?text\b", r"\b(?:scorer\.score|analyze_resume_job_match)\s*\("],
+            [r"\bresume\w{0,26}\b", r"\bscorer\.score\s*\(", r"\binspect\w{0,18}\.results\b"],
             [r"\b(?:resume|applicant|candidate|cv) (?:is )?(?:suitable|qualified) for (?:this |the )?(?:job|position|role)\b",
              r"\.(?:chatcompletion|chat\.completions|messages|responses)\.create\s*\("],
             [r"(?:\b(?:resume|applicant|candidate)_?(?:state|workflow)\b|简历)", r"\bscreening_?condition\b",
@@ -327,9 +332,9 @@ HIGH_RISK_PATTERNS = {
                      r"\bjob[_\W]?applicants?[_\W]?(?:scor|rank|filter|evaluat|shortlist)",
                      r"\b(?:score|rank|shortlist)[_\W]?job[_\W]?applicants?\b",
                      # Prompt-string templates that embed hiring instructions.
-                     r"(?:score|rank|classify|evaluate)[^\"\\n]{0,30}resumes?\b",
-                     r"\bresumes?[^\"\\n]{0,30}(?:score|rank|classif|evaluat|shortlist)",
-                     r"(?:score|rank|classify|evaluate)[^\"\\n]{0,30}(?:job[_\W]candidate|job[_\W]applicant)"],
+                     r"(?:score|rank|classify|evaluate)[^\"\r\n]{0,30}resumes?\b",
+                     r"\bresumes?[^\"\r\n]{0,30}(?:score|rank|classif|evaluat|shortlist)",
+                     r"(?:score|rank|classify|evaluate)[^\"\r\n]{0,30}(?:job[_\W]candidate|job[_\W]applicant)"],
         "articles": ["9", "10", "11", "12", "13", "14", "15"],
         "category": "Annex III, Category 4",
         "description": "Employment and workers management",
@@ -358,7 +363,7 @@ HIGH_RISK_PATTERNS = {
                      r"\b(?:emergency|911|999|112)[_\W]?(?:dispatch|priorit|triage|routing|severity)",
                      r"\bambulance[_\W]?(?:dispatch|priorit|routing|triage)",
                      # Prompt-string templates for fintech / insurtech / govtech.
-                     r"(?:approve|deny|score|underwrite)[^\"\\n]{0,30}(?:loan|mortgage|credit|claim|application|benefit)"],
+                     r"(?:approve|deny|score|underwrite)[^\"\r\n]{0,30}(?:loan|mortgage|credit|claim|application|benefit)"],
         "articles": ["9", "10", "11", "12", "13", "14", "15"],
         "category": "Annex III, Category 5",
         "description": "Access to essential services",
@@ -392,7 +397,7 @@ HIGH_RISK_PATTERNS = {
                      r"\bthreat[_\W]?(?:assess|score|level|model)[_\W]?(?:individual|suspect|person)",
                      r"\b(?:facial|face)[_\W]?(?:recogn|match|identif)[_\W]?(?:suspect|wanted|fugitive|offender)",
                      # Prompt-string templates for crime analytics.
-                     r"(?:" + "predict" + r"|score|assess)[^\"\\n]{0,30}(?:reoffend|offender|suspect|parole|bail)"],
+                     r"(?:" + "predict" + r"|score|assess)[^\"\r\n]{0,30}(?:reoffend|offender|suspect|parole|bail)"],
         "articles": ["9", "10", "11", "12", "13", "14", "15"],
         "category": "Annex III, Category 6",
         "description": "Law enforcement",
@@ -420,7 +425,7 @@ HIGH_RISK_PATTERNS = {
                      r"\bentry[_\W]?(?:risk|decision|classif|scor)[_\W]?(?:border|immigration|frontier)",
                      r"\bpassport[_\W]?(?:verif|authent|fraud|match|recogn)",
                      # Prompt-string templates.
-                     r"(?:approve|deny|score|assess)[^\"\\n]{0,30}(?:visa|asylum|refugee|immigration|border)"],
+                     r"(?:approve|deny|score|assess)[^\"\r\n]{0,30}(?:visa|asylum|refugee|immigration|border)"],
         "articles": ["9", "10", "11", "12", "13", "14", "15"],
         "category": "Annex III, Category 7",
         "description": "Migration, asylum, and border control",
@@ -447,7 +452,7 @@ HIGH_RISK_PATTERNS = {
                      r"\b(?:campaign|political)[_\W]?(?:micro[_\W]?target|profil|influenc|manipul)[_\W]?(?:voter|user|person)",
                      r"\b(?:referendum|ballot|electoral)[_\W]?(?:influenc|manipul|target|profil)",
                      # Prompt-string templates.
-                     r"(?:predict|recommend|draft|score)[^\"\\n]{0,30}(?:verdict|sentence|judgment|ruling|case[_\W]outcome)",
+                     r"(?:predict|recommend|draft|score)[^\"\r\n]{0,30}(?:verdict|sentence|judgment|ruling|case[_\W]outcome)",
                      r"(?:target|profile|influence)[^\"\n]{0,30}(?<![a-z])(?:voter|election|electorate|referendum)"],
         "articles": ["9", "10", "11", "12", "13", "14", "15"],
         "category": "Annex III, Category 8",
@@ -477,7 +482,7 @@ HIGH_RISK_PATTERNS = {
                      r"\b(?:symptom|diagnosis|disease)[_\W]?(?:predict|classif|recommend|scor|check)[_\W]?(?:ai|model|chatbot)",
                      r"\b(?:medical|health)[_\W]?(?:chatbot|triage[_\W]?bot|symptom[_\W]?checker)",
                      # Prompt-string templates.
-                     r"(?:diagnose|detect|classify|predict)[^\"\\n]{0,30}(?:tumor|tumour|cancer|stroke|sepsis|patient|disease)"],
+                     r"(?:diagnose|detect|classify|predict)[^\"\r\n]{0,30}(?:tumor|tumour|cancer|stroke|sepsis|patient|disease)"],
         "articles": ["9", "10", "11", "12", "13", "14", "15"],
         "category": "Medical Devices",
         "description": "AI components of medical devices",
@@ -496,7 +501,7 @@ HIGH_RISK_PATTERNS = {
                      r"\b(?:life|health)[_\W]?insurance[_\W]?(?:scor|model|predict|assess|classif)",
                      r"\b(?:actuarial|underwriting)[_\W]?(?:ai|automat|model|predict|classif|scor)",
                      # Prompt-string templates.
-                     r"(?:score|assess|predict|price)[^\"\\n]{0,30}(?:insurance|underwriting|actuarial|policy[_\W]risk)"],
+                     r"(?:score|assess|predict|price)[^\"\r\n]{0,30}(?:insurance|underwriting|actuarial|policy[_\W]risk)"],
         "articles": ["9", "10", "11", "12", "13", "14", "15"],
         "category": "Annex III, Category 5(c)",
         "description": "Insurance access and pricing",
@@ -593,7 +598,7 @@ HIGH_RISK_PATTERNS = {
                      r"\b(?:ambulance|fire|police|paramedic)[_\W]?(?:dispatch|routing|priorit|triage|allocat)",
                      r"\b(?:incident|emergency)[_\W]?(?:triage|severity|priorit|classif|scor)[_\W]?(?:ai|model|automat|algorithm)",
                      # Prompt-string templates.
-                     r"(?:dispatch|triage|prioritise|prioritize)[^\"\\n]{0,30}(?:emergency|ambulance|fire|incident|first[_\W]responder)"],
+                     r"(?:dispatch|triage|prioritise|prioritize)[^\"\r\n]{0,30}(?:emergency|ambulance|fire[_ -](?:crew|truck|brigade|engine|service|department)|incident|first[_\W]responder)"],
         "articles": ["9", "10", "11", "12", "13", "14", "15"],
         "category": "Annex III, Category 5(d)",
         "description": "Emergency services dispatch and triage",
@@ -623,7 +628,7 @@ HIGH_RISK_PATTERNS = {
                      r"\b(?:train|rail|metro)[_\W]?(?:automat|ato|atp|autonomous|collision|brake|emergency)[_\W]?(?:ai|model|predict)",
                      r"\b(?:marine|maritime|vessel|ship)[_\W]?(?:autonomous|collision|anti[_\W]?collision|autopilot|dynamic[_\W]?position)",
                      r"\b(?:lift|elevator|escalator|cableway)[_\W]?(?:safety|emergency|brake|fault)[_\W]?(?:ai|predict|classif)",
-                     r"\b(?:tire|tyre|brake|airbag|esp|abs|stability[_\W]?control)[_\W]?(?:ai|predict|classif|model(?![_-]?(?:dir|path|file)))",
+                     r"\b(?:tire|tyre|brake|airbag|esp|abs(?!\s*\()|stability[_\W]?control)[_\W]?(?:ai|predict|classif|model(?![_-]?(?:dir|path|file)))",
                      # Prompt-string templates.
                      r"(?:detect|classify|predict|avoid)[^\"\n]{0,30}(?<![a-z])(?:pedestrian|cyclist|obstacle|(?:vehicle|traffic|road|robot)[_ ]collision|lane\b)"],
         "articles": ["9", "10", "11", "12", "13", "14", "15"],
@@ -665,7 +670,7 @@ HIGH_RISK_PATTERNS = {
                      r"\bproperty[_\W]?(?:valuat|apprais)[_\W]?(?:ai|model|automat|predict|algorithm)",
                      r"\b(?:mortgage|home[_\W]?loan)[_\W]?(?:approv|deny|decision|risk|scor|automat|algorithm)",
                      # Prompt-string templates.
-                     r"(?:screen|score|approve|deny|rank)[^\"\\n]{0,30}(?:tenant|rental|housing|eviction)"],
+                     r"(?:screen|score|approve|deny|rank)[^\"\r\n]{0,30}(?:tenant|rental|housing|eviction)"],
         "articles": [],
         "category": "Housing (Colorado SB 26-189)",
         "description": "Housing and residential real estate decisions",
@@ -712,6 +717,14 @@ LIMITED_RISK_PATTERNS = {
         "display_only": r"\b(?:gr|gradio)\.chatbot\s*\(\s*value\s*=\s*\[|\b(?:bot_message|reply|response)\s*=\s*random\.choice\s*\(\s*\[|\.chatinterface\s*\(\s*(?:fn\s*=\s*)?echo\w*\s*[,)]",
         "inference": r"\.(?:generate|predict|invoke|ainvoke|stream_chat|chat|respond|chat\.completions\.create|responses\.create|messages\.create)\s*\(|\b(?:llm|agent|model|pipeline)\s*\(",
         "requires_all": [
+            [r"\b(?:new\s+|use)realtimesession\s*\(", r"\b(?:sendusertext|\w+\.sendmessage)\s*\("],
+            [r"\binput\s*\(", r"\b\w{0,28}agent\.(?:get_response|invoke|run|stream)\s*\(",
+             r"\bmessages?\s*=\s*user_?input\b"],
+            [r"\busechat(?:state|session)\s*\(", r"\b(?:handlesubmit|processstream)\b", r"\bmessages\b"],
+            [r"\b(?:use|create)streamhandler\s*\(", r"\bprocessstream\s*\(", r"\bassistant\w{0,16}\b"],
+            [r"\.runs\.stream\s*\(", r"\bthread_?id\b", r"""role\s*:\s*["']user["']"""],
+            [r"\b(?:async\s+)?function\s+post\s*\(", r"\b(?:chatengine|agent|engine)\.chat\s*\(",
+             r"\bmessages\b"],
             [r"\bvoicepipeline\s*\(", r"\bpipeline\.run\s*\(", r"\baudio_?player\w{0,10}\b|\bplayer\.add_audio\s*\("],
             [r"\.live\.connect\s*\(", r"\.start_stream\s*\(", r"\baudio/pcm\b"],
             [r"\bwebrtc\s*\(", r"\bmodelturn\b", r"\baudio/pcm\b", r"\.recv\s*\("],
@@ -756,6 +769,9 @@ LIMITED_RISK_PATTERNS = {
     },
     "emotion_recognition": {
         "requires_all": [
+            [r"\b(?:emotion|expression)_?(?:classifier|net|model)\.predict\w{0,12}\s*\(\s*(?:roi|crop\w{0,16})\b",
+             r"\b(?:face_?detection|face_?cascade|haarcascade_frontalface\w{0,16})\b",
+             r"\.detectmultiscale\s*\("],
             [r"\bemotion_?(?:analyzer|classifier|detector)\s*\(", r"\.(?:analyze|predict|detect)\s*\(\s*\w{0,16}face\w{0,18}\b"],
             [r"\bfer2013\b", r"""\b(?:emotion|emotions)\b""", r"\.predict\s*\("],
             [r"\b(?:emotion_?dict|emotion_?labels|emotion_?map)\b", r"\b(?:face_?cascade|detectmultiscale)\b",
@@ -774,6 +790,19 @@ LIMITED_RISK_PATTERNS = {
     },
     "synthetic_content": {
         "requires_all": [
+            [r"\b(?:new\s+|use)realtimesession\s*\(", r"\baudioelement\b",
+             r"\b(?:response\.create|response\.output_audio_transcript)\b"],
+            [r"\bimageparameters\s*\(", r"\.generate\s*\(", r"\b(?:prompt|init_image)\b"],
+            [r"\b(?:stabilityinference|transform_and_generate)\s*\(", r"\.generate\s*\(",
+             r"\bartifact_image\b"],
+            [r"\btts_?(?:pipeline|model)\.run\b", r"\btts\s*\(", r"\b(?:text|audio)\b"],
+            [r"\b(?:tts|synthesizer\w{0,18})\b", r"\.vocoder\s*\("],
+            [r"\.tts\s*\(", r"\.(?:frontend_zero_shot|frontend_sft|frontend_cross_lingual)\s*\("],
+            [r"\.inference_(?:sft|cross_lingual|zero_shot)\s*\(", r"\btts_speech\b"],
+            [r"(?<!def )\btext_to_semantic\s*\(", r"(?<!def )\bsemantic_to_waveform\s*\("],
+            [r"(?<!def )(?<!function )\bgenerate_audio\s*\(", r"\b(?:sample_rate|write_wav|wavfile)\b"],
+            [r"\bmodel\.decoder\s*\(", r"\.add_audio\s*\(", r"\b(?:mel|f0_pred|pitch)\b"],
+            [r"\bself\.generator\s*\(", r"\bf0_curve\b", r"\b(?:hifigan|waveform|sinegen)\b"],
             [r"\bvoicepipeline\s*\(", r"\bpipeline\.run\s*\(", r"\baudio_?player\w{0,10}\b|\bplayer\.add_audio\s*\("],
             [r"\.live\.connect\s*\(", r"\.start_stream\s*\(", r"\baudio/pcm\b"],
             [r"\bwebrtc\s*\(", r"\bmodelturn\b", r"\baudio/pcm\b", r"\.recv\s*\("],

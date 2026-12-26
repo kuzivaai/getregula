@@ -220,7 +220,7 @@ const HIGH_RISK_PATTERNS = {
       "\\bspeaker[_\\W]?(?:biometric|voiceprint)",
       "\\bvoice[_\\W]?(?:biometric|voiceprint|identif|verif|recogn)",
       "(?<!hugging )(?<!hugging-)\\bface[_\\W]?embed(?:ding)?",
-      "\\b(?:identify|match|recognise|recognize|verify)\\b[^\\\"\\\\n]{0,30}(?:face|person|identity|suspect)"
+      "\\b(?:identify|match|recognise|recognize|verify)\\b[^\\\"\\r\\n]{0,30}(?:face|person|identity|suspect)"
     ],
     "articles": [
       "9",
@@ -320,6 +320,11 @@ const HIGH_RISK_PATTERNS = {
     "domain": "education",
     "requires_all": [
       [
+        "\\b(?:student_?absence\\w{0,20}|student_?id)\\b",
+        "\\b(?:marks class|student grades?|grade id)\\b",
+        "\\.predict\\s*\\("
+      ],
+      [
         "\\bviolation_weights\\.get\\s*\\(",
         "\\b(?:multiple_faces|no_face)\\b",
         "\\bphone_detected\\b",
@@ -384,7 +389,7 @@ const HIGH_RISK_PATTERNS = {
       "\\b(?:rank|score|filter|shortlist|classify)[_\\W]?(?:university|college|school)[_\\W]?(?:applicants?|students?|candidates?)",
       "\\badmissions?[_\\W]?(?:scor|rank|filter|model|predict|classif|decision)",
       "\\b(?:student|pupil|learner)[_\\W]?(?:scor|rank|classif|risk)",
-      "(?:grade|score|rank|evaluate|assess)[^\\\"\\\\n]{0,30}(?:essay|assignment|homework|student|admission)"
+      "(?:grade|score|rank|evaluate|assess)[^\\\"\\r\\n]{0,30}(?:essay|assignment|homework|student|admission)"
     ],
     "articles": [
       "9",
@@ -441,6 +446,20 @@ const HIGH_RISK_PATTERNS = {
     "domain": "employment",
     "requires_all": [
       [
+        "\\btarget_position\\b",
+        "\\b(?:weighted_score|candidate_?score)\\s*=",
+        "\\bllm\\.(?:chat_json|invoke)\\s*\\("
+      ],
+      [
+        "\\bresume_?text\\b",
+        "\\b(?:scorer\\.score|analyze_resume_job_match)\\s*\\("
+      ],
+      [
+        "\\bresume\\w{0,26}\\b",
+        "\\bscorer\\.score\\s*\\(",
+        "\\binspect\\w{0,18}\\.results\\b"
+      ],
+      [
         "\\b(?:resume|applicant|candidate|cv) (?:is )?(?:suitable|qualified) for (?:this |the )?(?:job|position|role)\\b",
         "\\.(?:chatcompletion|chat\\.completions|messages|responses)\\.create\\s*\\("
       ],
@@ -480,9 +499,9 @@ const HIGH_RISK_PATTERNS = {
       "(?<!questions to )\\b(?!screening[ \\t]+questions?\\b)(?:evaluate|assess|screen)(?:s|ed|ing|ment)?[^\\\"\\n]{0,30}(?:candidate|applicant)\\b",
       "\\bjob[_\\W]?applicants?[_\\W]?(?:scor|rank|filter|evaluat|shortlist)",
       "\\b(?:score|rank|shortlist)[_\\W]?job[_\\W]?applicants?\\b",
-      "(?:score|rank|classify|evaluate)[^\\\"\\\\n]{0,30}resumes?\\b",
-      "\\bresumes?[^\\\"\\\\n]{0,30}(?:score|rank|classif|evaluat|shortlist)",
-      "(?:score|rank|classify|evaluate)[^\\\"\\\\n]{0,30}(?:job[_\\W]candidate|job[_\\W]applicant)"
+      "(?:score|rank|classify|evaluate)[^\\\"\\r\\n]{0,30}resumes?\\b",
+      "\\bresumes?[^\\\"\\r\\n]{0,30}(?:score|rank|classif|evaluat|shortlist)",
+      "(?:score|rank|classify|evaluate)[^\\\"\\r\\n]{0,30}(?:job[_\\W]candidate|job[_\\W]applicant)"
     ],
     "articles": [
       "9",
@@ -524,7 +543,7 @@ const HIGH_RISK_PATTERNS = {
       "\\butility[_\\W]?(?:disconnect|shutoff|cut[_\\W]?off|deni|priorit)",
       "\\b(?:emergency|911|999|112)[_\\W]?(?:dispatch|priorit|triage|routing|severity)",
       "\\bambulance[_\\W]?(?:dispatch|priorit|routing|triage)",
-      "(?:approve|deny|score|underwrite)[^\\\"\\\\n]{0,30}(?:loan|mortgage|credit|claim|application|benefit)"
+      "(?:approve|deny|score|underwrite)[^\\\"\\r\\n]{0,30}(?:loan|mortgage|credit|claim|application|benefit)"
     ],
     "articles": [
       "9",
@@ -560,7 +579,7 @@ const HIGH_RISK_PATTERNS = {
       "\\bcrime[_\\W]?hotspot",
       "\\bthreat[_\\W]?(?:assess|score|level|model)[_\\W]?(?:individual|suspect|person)",
       "\\b(?:facial|face)[_\\W]?(?:recogn|match|identif)[_\\W]?(?:suspect|wanted|fugitive|offender)",
-      "(?:predict|score|assess)[^\\\"\\\\n]{0,30}(?:reoffend|offender|suspect|parole|bail)"
+      "(?:predict|score|assess)[^\\\"\\r\\n]{0,30}(?:reoffend|offender|suspect|parole|bail)"
     ],
     "articles": [
       "9",
@@ -594,7 +613,7 @@ const HIGH_RISK_PATTERNS = {
       "\\b(?:frontex|e-?gate|iborder|smart[_\\W]?border)",
       "\\bentry[_\\W]?(?:risk|decision|classif|scor)[_\\W]?(?:border|immigration|frontier)",
       "\\bpassport[_\\W]?(?:verif|authent|fraud|match|recogn)",
-      "(?:approve|deny|score|assess)[^\\\"\\\\n]{0,30}(?:visa|asylum|refugee|immigration|border)"
+      "(?:approve|deny|score|assess)[^\\\"\\r\\n]{0,30}(?:visa|asylum|refugee|immigration|border)"
     ],
     "articles": [
       "9",
@@ -627,7 +646,7 @@ const HIGH_RISK_PATTERNS = {
       "\\belection[_\\W]?(?:target|micro[_\\W]?target|influenc|manipul|profil|predict)",
       "\\b(?:campaign|political)[_\\W]?(?:micro[_\\W]?target|profil|influenc|manipul)[_\\W]?(?:voter|user|person)",
       "\\b(?:referendum|ballot|electoral)[_\\W]?(?:influenc|manipul|target|profil)",
-      "(?:predict|recommend|draft|score)[^\\\"\\\\n]{0,30}(?:verdict|sentence|judgment|ruling|case[_\\W]outcome)",
+      "(?:predict|recommend|draft|score)[^\\\"\\r\\n]{0,30}(?:verdict|sentence|judgment|ruling|case[_\\W]outcome)",
       "(?:target|profile|influence)[^\\\"\\n]{0,30}(?<![a-z])(?:voter|election|electorate|referendum)"
     ],
     "articles": [
@@ -663,7 +682,7 @@ const HIGH_RISK_PATTERNS = {
       "\\b(?:prior[_\\W]?authori[sz]ation|utilisation[_\\W]?review|claim[_\\W]?medical)[_\\W]?(?:predict|automat|deny|approv)",
       "\\b(?:symptom|diagnosis|disease)[_\\W]?(?:predict|classif|recommend|scor|check)[_\\W]?(?:ai|model|chatbot)",
       "\\b(?:medical|health)[_\\W]?(?:chatbot|triage[_\\W]?bot|symptom[_\\W]?checker)",
-      "(?:diagnose|detect|classify|predict)[^\\\"\\\\n]{0,30}(?:tumor|tumour|cancer|stroke|sepsis|patient|disease)"
+      "(?:diagnose|detect|classify|predict)[^\\\"\\r\\n]{0,30}(?:tumor|tumour|cancer|stroke|sepsis|patient|disease)"
     ],
     "articles": [
       "9",
@@ -692,7 +711,7 @@ const HIGH_RISK_PATTERNS = {
       "\\bpolicy[_\\W]?risk[_\\W]?scor",
       "\\b(?:life|health)[_\\W]?insurance[_\\W]?(?:scor|model|predict|assess|classif)",
       "\\b(?:actuarial|underwriting)[_\\W]?(?:ai|automat|model|predict|classif|scor)",
-      "(?:score|assess|predict|price)[^\\\"\\\\n]{0,30}(?:insurance|underwriting|actuarial|policy[_\\W]risk)"
+      "(?:score|assess|predict|price)[^\\\"\\r\\n]{0,30}(?:insurance|underwriting|actuarial|policy[_\\W]risk)"
     ],
     "articles": [
       "9",
@@ -865,7 +884,7 @@ const HIGH_RISK_PATTERNS = {
       "\\b(?:emergency|911|999|112)[_\\W]?(?:call|dispatch|priorit|triage|routing|severity|queue)",
       "\\b(?:ambulance|fire|police|paramedic)[_\\W]?(?:dispatch|routing|priorit|triage|allocat)",
       "\\b(?:incident|emergency)[_\\W]?(?:triage|severity|priorit|classif|scor)[_\\W]?(?:ai|model|automat|algorithm)",
-      "(?:dispatch|triage|prioritise|prioritize)[^\\\"\\\\n]{0,30}(?:emergency|ambulance|fire|incident|first[_\\W]responder)"
+      "(?:dispatch|triage|prioritise|prioritize)[^\\\"\\r\\n]{0,30}(?:emergency|ambulance|fire[_ -](?:crew|truck|brigade|engine|service|department)|incident|first[_\\W]responder)"
     ],
     "articles": [
       "9",
@@ -905,7 +924,7 @@ const HIGH_RISK_PATTERNS = {
       "\\b(?:train|rail|metro)[_\\W]?(?:automat|ato|atp|autonomous|collision|brake|emergency)[_\\W]?(?:ai|model|predict)",
       "\\b(?:marine|maritime|vessel|ship)[_\\W]?(?:autonomous|collision|anti[_\\W]?collision|autopilot|dynamic[_\\W]?position)",
       "\\b(?:lift|elevator|escalator|cableway)[_\\W]?(?:safety|emergency|brake|fault)[_\\W]?(?:ai|predict|classif)",
-      "\\b(?:tire|tyre|brake|airbag|esp|abs|stability[_\\W]?control)[_\\W]?(?:ai|predict|classif|model(?![_-]?(?:dir|path|file)))",
+      "\\b(?:tire|tyre|brake|airbag|esp|abs(?!\\s*\\()|stability[_\\W]?control)[_\\W]?(?:ai|predict|classif|model(?![_-]?(?:dir|path|file)))",
       "(?:detect|classify|predict|avoid)[^\\\"\\n]{0,30}(?<![a-z])(?:pedestrian|cyclist|obstacle|(?:vehicle|traffic|road|robot)[_ ]collision|lane\\b)"
     ],
     "articles": [
@@ -954,7 +973,7 @@ const HIGH_RISK_PATTERNS = {
       "\\b(?:eviction|evict)[_\\W]?(?:predict|risk|scor|model|decision)",
       "\\bproperty[_\\W]?(?:valuat|apprais)[_\\W]?(?:ai|model|automat|predict|algorithm)",
       "\\b(?:mortgage|home[_\\W]?loan)[_\\W]?(?:approv|deny|decision|risk|scor|automat|algorithm)",
-      "(?:screen|score|approve|deny|rank)[^\\\"\\\\n]{0,30}(?:tenant|rental|housing|eviction)"
+      "(?:screen|score|approve|deny|rank)[^\\\"\\r\\n]{0,30}(?:tenant|rental|housing|eviction)"
     ],
     "articles": [],
     "category": "Housing (Colorado SB 26-189)",
@@ -971,6 +990,35 @@ const LIMITED_RISK_PATTERNS = {
     "display_only": "\\b(?:gr|gradio)\\.chatbot\\s*\\(\\s*value\\s*=\\s*\\[|\\b(?:bot_message|reply|response)\\s*=\\s*random\\.choice\\s*\\(\\s*\\[|\\.chatinterface\\s*\\(\\s*(?:fn\\s*=\\s*)?echo\\w*\\s*[,)]",
     "inference": "\\.(?:generate|predict|invoke|ainvoke|stream_chat|chat|respond|chat\\.completions\\.create|responses\\.create|messages\\.create)\\s*\\(|\\b(?:llm|agent|model|pipeline)\\s*\\(",
     "requires_all": [
+      [
+        "\\b(?:new\\s+|use)realtimesession\\s*\\(",
+        "\\b(?:sendusertext|\\w+\\.sendmessage)\\s*\\("
+      ],
+      [
+        "\\binput\\s*\\(",
+        "\\b\\w{0,28}agent\\.(?:get_response|invoke|run|stream)\\s*\\(",
+        "\\bmessages?\\s*=\\s*user_?input\\b"
+      ],
+      [
+        "\\busechat(?:state|session)\\s*\\(",
+        "\\b(?:handlesubmit|processstream)\\b",
+        "\\bmessages\\b"
+      ],
+      [
+        "\\b(?:use|create)streamhandler\\s*\\(",
+        "\\bprocessstream\\s*\\(",
+        "\\bassistant\\w{0,16}\\b"
+      ],
+      [
+        "\\.runs\\.stream\\s*\\(",
+        "\\bthread_?id\\b",
+        "role\\s*:\\s*[\"']user[\"']"
+      ],
+      [
+        "\\b(?:async\\s+)?function\\s+post\\s*\\(",
+        "\\b(?:chatengine|agent|engine)\\.chat\\s*\\(",
+        "\\bmessages\\b"
+      ],
       [
         "\\bvoicepipeline\\s*\\(",
         "\\bpipeline\\.run\\s*\\(",
@@ -1106,6 +1154,11 @@ const LIMITED_RISK_PATTERNS = {
   "emotion_recognition": {
     "requires_all": [
       [
+        "\\b(?:emotion|expression)_?(?:classifier|net|model)\\.predict\\w{0,12}\\s*\\(\\s*(?:roi|crop\\w{0,16})\\b",
+        "\\b(?:face_?detection|face_?cascade|haarcascade_frontalface\\w{0,16})\\b",
+        "\\.detectmultiscale\\s*\\("
+      ],
+      [
         "\\bemotion_?(?:analyzer|classifier|detector)\\s*\\(",
         "\\.(?:analyze|predict|detect)\\s*\\(\\s*\\w{0,16}face\\w{0,18}\\b"
       ],
@@ -1146,6 +1199,56 @@ const LIMITED_RISK_PATTERNS = {
   },
   "synthetic_content": {
     "requires_all": [
+      [
+        "\\b(?:new\\s+|use)realtimesession\\s*\\(",
+        "\\baudioelement\\b",
+        "\\b(?:response\\.create|response\\.output_audio_transcript)\\b"
+      ],
+      [
+        "\\bimageparameters\\s*\\(",
+        "\\.generate\\s*\\(",
+        "\\b(?:prompt|init_image)\\b"
+      ],
+      [
+        "\\b(?:stabilityinference|transform_and_generate)\\s*\\(",
+        "\\.generate\\s*\\(",
+        "\\bartifact_image\\b"
+      ],
+      [
+        "\\btts_?(?:pipeline|model)\\.run\\b",
+        "\\btts\\s*\\(",
+        "\\b(?:text|audio)\\b"
+      ],
+      [
+        "\\b(?:tts|synthesizer\\w{0,18})\\b",
+        "\\.vocoder\\s*\\("
+      ],
+      [
+        "\\.tts\\s*\\(",
+        "\\.(?:frontend_zero_shot|frontend_sft|frontend_cross_lingual)\\s*\\("
+      ],
+      [
+        "\\.inference_(?:sft|cross_lingual|zero_shot)\\s*\\(",
+        "\\btts_speech\\b"
+      ],
+      [
+        "(?<!def )\\btext_to_semantic\\s*\\(",
+        "(?<!def )\\bsemantic_to_waveform\\s*\\("
+      ],
+      [
+        "(?<!def )(?<!function )\\bgenerate_audio\\s*\\(",
+        "\\b(?:sample_rate|write_wav|wavfile)\\b"
+      ],
+      [
+        "\\bmodel\\.decoder\\s*\\(",
+        "\\.add_audio\\s*\\(",
+        "\\b(?:mel|f0_pred|pitch)\\b"
+      ],
+      [
+        "\\bself\\.generator\\s*\\(",
+        "\\bf0_curve\\b",
+        "\\b(?:hifigan|waveform|sinegen)\\b"
+      ],
       [
         "\\bvoicepipeline\\s*\\(",
         "\\bpipeline\\.run\\s*\\(",

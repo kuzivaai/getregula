@@ -1111,8 +1111,8 @@ const scanGuidance = {
   biometric_emotion: ["Possible emotion inference from faces", "Check whether the system infers emotions or intentions from biometric data. Article 5(1)(f) prohibits this in workplaces and education except for medical or safety reasons. Review Annex III point 1(c) and the duty to inform people under Article 50(3)."],
   biometrics: ["Biometric identification", "Check who is identified and how. Annex III, point 1(a) excludes verification solely to confirm a claimed identity."],
   synthetic_content: ["Synthetic content", "Check whether the system generates or alters speech, images, video or text. Review provider marking under Article 50(2) and any deployer disclosure under Article 50(4), including exceptions."],
-  no_ai_pattern: ["No AI signal found", "This file did not show a recognised AI signal. Check where the model runs and how its output is used before drawing conclusions."],
-  no_elevated_pattern: ["No elevated indicator found", "The scanner found an AI signal. Check the intended use and decisions that depend on the output. This single file cannot establish legal scope."],
+  no_ai_pattern: ["No AI signal found", "Pattern matching can miss entire features. Check where user messages go, what media is generated and whether outputs affect decisions about people. Use the questionnaire to review the full use case."],
+  no_elevated_pattern: ["No elevated indicator found", "Pattern matching can miss entire features. Check where user messages go, what media is generated and whether outputs affect decisions about people. Use the questionnaire to review the full use case."],
 };
 
 function scanReviewText(c) {

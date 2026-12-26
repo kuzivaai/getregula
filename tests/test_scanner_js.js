@@ -182,6 +182,23 @@ assertEq(JSON.stringify(mixed.additional), JSON.stringify([
 assertEq(scanCode('client.images.generate(prompt=prompt)', 'image.py').additional.length, 0, 'no duplicate');
 assertEq(scanCode('import openai\nrank_candidates(data)\n# client.images.generate(prompt=x)', 'hr.py').additional.length, 0, 'no comment in additional evidence');
 const probeCases = [
+  ['event dispatch', 'python', 'import torch\ns = "dispatch wave must not re-fire the listener"', []],
+  ['fire service dispatch', 'python', 'import torch\ns = "Dispatch the nearest fire engine"', ['high_risk__emergency_services']],
+  ['mock response without image', 'python', 'm=StabilityInference(host=mock)\nm.generate(prompt=test)', []],
+  ['consume generated image', 'python', 'm=StabilityInference()\nm.generate(prompt=q)\nshow(results[ARTIFACT_IMAGE])', ['synthetic_content']],
+  ['speech signatures only', 'python', 'def text_to_semantic(x): pass\ndef semantic_to_waveform(x): pass', []],
+  ['absolute magnitude', 'python', 'import torch\nx = torch.abs(classifier_output)', []],
+  ['anti-lock brakes', 'python', 'import torch\nabs_model.predict(speed)', ['safety_components']],
+  ['different statements', 'python', 'import torch\nscore = predict(x)\nstudent = read_name()', []],
+  ['real student instruction', 'python', 'import torch\nprompt = "Assess an incoming student"', ['education']],
+  ['realtime agent', 'typescript', 'new RealtimeSession(agent, {audioElement}); session.sendMessage(turn); on("response.output_audio_transcript.done")', ['chatbots','synthetic_content']],
+  ['interactive transcript', 'python', 'user_input=input()\nagent.get_response(messages=user_input)', ['chatbots']],
+  ['fixed agent call', 'python', 'agent.get_response(messages=user_input)', []],
+  ['voice synthesis chain', 'python', 'x=text_to_semantic(text)\nreturn semantic_to_waveform(x)', ['synthetic_content']],
+  ['voice synthesis helper only', 'python', 'x=text_to_semantic(text)', []],
+  ['expression on face region', 'python', 'roi=face_detection.detectMultiScale(frame)\nemotion_model.predict(roi)', ['emotion_recognition']],
+  ['expression on unspecified region', 'python', 'emotion_model.predict(roi)', []],
+  ['job fit operation', 'python', 'result=analyze_resume_job_match(resume_text, description)', ['employment']],
   ...['credit card', 'Kreditkarte', 'Cartão de crédito', 'Кредитная карта'].map(title =>
     ['card response ' + title, 'python', 'label="' + title + '"\nres = api.post("/score", application)\nshow(res["approved"])', ['high_risk__credit_scoring']]),
   ['proctor functions only', 'python', 'def estimate_head_pose(x): pass\ndef is_looking_away(x): pass\ndef detect_multiple_faces(x): pass', []],
