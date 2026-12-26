@@ -196,7 +196,7 @@ const HIGH_RISK_PATTERNS = {
     "domain": "biometrics",
     "requires_all": [
       [
-        "\\bface_recognition(?:\\.(?:compare_faces|face_distance)\\s*\\(|\\s+import\\b)",
+        "\\bface_recognition(?:\\.(?:compare_faces|face_distance)\\s*\\(|\\s+(?:import|as)\\b)",
         "\\b(?:compare_faces|face_distance)\\s*\\("
       ],
       [
@@ -245,11 +245,15 @@ const HIGH_RISK_PATTERNS = {
         "\\b(?:emotion|expression)_?(?:classifier|model|net)\\.predict\\w{0,12}\\s*\\(\\s*\\w{0,24}face\\w{0,24}\\b"
       ],
       [
+        "\\b(?:inference|predict)\\s*\\(\\s*(?:\\w{1,32},\\s*)?\\w{0,18}face\\w{0,18}\\s*\\)",
+        "\\b(?:index_emo|emotion_labels?|emotions|emotion_map)\\s*\\[\\w"
+      ],
+      [
         "\\bdeepface\\.analyze\\s*\\(",
         "\\bactions\\s*=\\s*\\[[^\\]\\n]{0,80}[\"']emotion[\"']"
       ]
     ],
-    "within_lines": 5,
+    "within_lines": 8,
     "articles": [
       "9",
       "10",
@@ -309,6 +313,32 @@ const HIGH_RISK_PATTERNS = {
   },
   "education": {
     "domain": "education",
+    "requires_all": [
+      [
+        "(?:\\b|\\\\n)student[_ -]performance[_ -]predict",
+        "\\.fit\\s*\\(",
+        "\\.predict\\s*\\("
+      ],
+      [
+        "\\banalyze_performance\\s*\\(\\s*(?:self,\\s*)?student_id\\b",
+        "\\bexam_results\\b",
+        "\\b(?:call_\\w{0,20}llm|llm\\.invoke)\\s*\\("
+      ],
+      [
+        "\\b(?:exam|test) session behavior\\b",
+        "\\b(?:irregularities|suspicious behaviors)\\b",
+        "\\b(?:call_\\w{0,20}llm|llm\\.invoke)\\s*\\("
+      ],
+      [
+        "\\b(?:proctor(?:ing)?(?:agent|session)?)\\s*\\(",
+        "\\.start_(?:session|monitoring)\\s*\\("
+      ],
+      [
+        "\\b(?:exam_id|student_id)\\b",
+        "\\bproctor\\w{0,20}\\b",
+        "\\.(?:generate|_generate|send)_alert\\s*\\(\\s*[\"'](?:no_face|multiple_faces)"
+      ]
+    ],
     "patterns": [
       "\\badmission.?decision",
       "\\bstudent.?assess",
@@ -389,7 +419,7 @@ const HIGH_RISK_PATTERNS = {
       "\\bscreen.?candidate",
       "\\bjob.?candidate",
       "\\bcandidate.?screen",
-      "\\bresume\\s*[\\W_]?screen",
+      "\\bresume\\s*[\\W_]?screen(?!ing to (?:reduce|improve)\\b)",
       "\\bapplicant.?scor",
       "\\bapplicant.?rank",
       "\\bemployee.?assess",
@@ -632,6 +662,10 @@ const HIGH_RISK_PATTERNS = {
     "domain": "credit",
     "requires_all": [
       [
+        "\\b(?:credit_?profile\\w{0,15}|credit_income_ratio)\\b",
+        "\\b(?:scoring_service|credit_?model|risk_?model)\\.(?:score|predict(?:_proba)?)\\s*\\("
+      ],
+      [
         "\\bpredict_loan\\s*\\(",
         "\\bcredit_history\\b",
         "\\b(?:applicant_?income|loan_amount)\\b"
@@ -852,6 +886,51 @@ const LIMITED_RISK_PATTERNS = {
     "inference": "\\.(?:generate|predict|invoke|ainvoke|stream_chat|chat|respond|chat\\.completions\\.create|responses\\.create|messages\\.create)\\s*\\(|\\b(?:llm|agent|model|pipeline)\\s*\\(",
     "requires_all": [
       [
+        "\\binput\\s*\\(",
+        "\\bmessages\\.append\\s*\\(",
+        "\\.chat\\.completions\\.create\\s*\\(",
+        "[\"']role[\"']\\s*:\\s*[\"']user[\"']"
+      ],
+      [
+        "\\bchat\\.post\\s*\\(",
+        "\\.chat\\.completions\\.create\\s*\\("
+      ],
+      [
+        "\\b(?:aichatprotocolclient|chatclient)\\s*\\(",
+        "\\.get(?:streamed)?completion\\s*\\(",
+        "role\\s*:\\s*[\"']assistant[\"']"
+      ],
+      [
+        "\\.chat\\.completions\\.create\\s*\\(",
+        "\\bmessages\\.append\\s*\\(",
+        "\\.(?:speech_to_text\\.convert|audio\\.transcriptions\\.create)\\s*\\("
+      ],
+      [
+        "\\.(?:route|post)\\s*\\(\\s*[\"']/chat(?:/stream)?[\"']",
+        "(?:request\\.get_json\\s*\\(|request\\.json\\b)",
+        "\\b(?:approach|agent|llm)\\.run(?:_stream)?\\s*\\("
+      ],
+      [
+        "\\.build_conversation\\s*\\(",
+        "\\.create_response\\s*\\(",
+        "role\\s*=\\s*[\"']assistant[\"']"
+      ],
+      [
+        "\\bchatapi\\s*\\(",
+        "role\\s*:\\s*[\"']user[\"']",
+        "role\\s*:\\s*[\"']assistant[\"']"
+      ],
+      [
+        "\\bendpoint\\s*\\(\\s*\\{\\s*messages\\b",
+        "\\bconversationid\\s*:",
+        "\\bassistant\\??\\.generatesettings\\b"
+      ],
+      [
+        "\\.getendpoint\\s*\\(",
+        "\\btextgeneration\\s*\\(",
+        "from\\s*:\\s*[\"']assistant[\"']"
+      ],
+      [
         "\\bsmolagents\\b",
         "\\bgradioui\\s*\\(",
         "\\.launch\\s*\\("
@@ -920,12 +999,41 @@ const LIMITED_RISK_PATTERNS = {
   "synthetic_content": {
     "requires_all": [
       [
+        "\\.text_to_speech\\.(?:convert|convert_as_stream|stream)\\s*\\("
+      ],
+      [
+        "\\belevenlabs\\w{0,20}\\.generate\\s*\\(\\s*text\\s*=",
+        "\\bvoice\\s*="
+      ],
+      [
+        "\\.tts\\.bytes\\s*\\(",
+        "\\b(?:voice|transcript)\\s*="
+      ],
+      [
+        "\\bspeechsynthesizer\\s*\\(",
+        "\\.speak_text(?:_async)?\\s*\\("
+      ],
+      [
+        "\\bdef\\s+tts\\s*\\(\\s*self,\\s*text\\b",
+        "\\.infer\\s*\\(",
+        "\\b(?:speaker|sid)\\b"
+      ],
+      [
+        "\\b\\w{0,24}tts\\w{0,16}\\.tts\\s*\\(",
+        "\\bspeaker\\s*=",
+        "\\blanguage\\s*="
+      ],
+      [
+        "\\bsampler\\s*\\(\\s*denoiser\\b",
+        "\\.decode_first_stage\\s*\\("
+      ],
+      [
         "\\.post\\s*\\(\\s*['\\x22]/(?:v1/)?images/(?:generations|edits)['\\x22]",
         "\\b(?:prompt|multipartformrequestoptions)\\b"
       ],
       [
-        "\\bmodels\\.generate_images\\s*\\(",
-        "\\b(?:prompt|model)\\s*="
+        "\\bmodels\\.generate_?images\\s*\\(",
+        "\\b(?:prompt|model)\\s*[:=]"
       ],
       [
         "\\b(?:synthesizer|tts)\\.tts(?:_to_file)?\\s*\\(",
@@ -1604,6 +1712,17 @@ const GPAI_TRAINING_PATTERNS = [
   "\\bpeft\\b"
 ];
 
+const OPERATION_METADATA = [
+  "^\\s*(\\x22{3}|\\x27{3})\\s*(?:run from |usage:)[\\s\\S]{0,1500}?\\1",
+  "(?:^|\\n)[ \\t]*this (?:package|agent|module|library) (?:contains|handles|includes|supports)[^:\\n]{0,120}:(?:\\n[ \\t]*-[ \\t]+[^\\n]{1,160}){2,16}",
+  "\\b(?:feature_group|data_views?)\\s*=\\s*[\"'][\\w-]{1,128}[\"']",
+  "\\bdescription\\s*=\\s*[\"'][\\w -]{1,60} data for [^\"'\\n]{0,128}[\"']",
+  "\\bsetup\\s*\\(\\s*name\\s*=\\s*[\"'][^\"'\\n]{1,128}[\"'](?:\\s*,\\s*\\w{1,32}\\s*=\\s*[\"'][^\"'\\n]{0,380}[\"']){1,8}",
+  "\\bkeywords\\s*=\\s*\\[\\s*[\"'][\\w -]{1,100}[\"'](?:\\s*,\\s*[\"'][\\w -]{1,100}[\"']){0,23}\\s*(?:,\\s*)?\\]",
+  "[\"'](?:resume screening|hiring decision)(?: rigor| quality| metrics?)[\"']\\s*:",
+  "\\b(?:final )?hiring decisions? must be made by (?:humans?|people)\\b"
+];
+
 const TRANSPARENCY_METADATA = [
   "\\b\\w{1,100}[ \\t]*:[ \\t]*[\"']art(?:icle|\\.)? +\\d{1,3}(?:\\(\\w{1,3}\\)){0,4}[\"']",
   "\\b\\w{0,50}(?:disclosure|notice)\\w{0,50}[ \\t]*:[ \\t]*\\[[ \\t]*\"[^\"\\n]{1,512}\"(?:,[ \\t]*\"[^\"\\n]{1,512}\"){1,12}[ \\t]*\\]",
@@ -1832,12 +1951,14 @@ function isAiRelated(text) {
 
 const [_CHAT_WIDGET, _DISPLAY_ONLY, _INFERENCE] =
   ['widget', 'display_only', 'inference'].map(key => _compileTerm(LIMITED_RISK_PATTERNS.chatbots[key]));
+const _OPERATION_METADATA_C = OPERATION_METADATA.map(pattern => new RegExp(pattern, 'g'));
 const _METADATA_C = TRANSPARENCY_METADATA.map(pattern => new RegExp(pattern, 'g'));
 
 function _checkPatterns(compiledDict, patternsDict, text, strippedText) {
   let textLo = (strippedText ?? text).normalize('NFC').toLowerCase();
-  if (compiledDict === _LIMITED_RISK_C) {
-    for (const rx of _METADATA_C) {
+  if (compiledDict === _HIGH_RISK_C || compiledDict === _LIMITED_RISK_C) {
+    const metadata = compiledDict === _HIGH_RISK_C ? _OPERATION_METADATA_C : [..._OPERATION_METADATA_C, ..._METADATA_C];
+    for (const rx of metadata) {
       textLo = textLo.replace(rx, m => m.replace(/[^\n]/g, ' '));
     }
   }

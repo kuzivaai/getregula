@@ -1012,7 +1012,7 @@ const scanGuidance = {
   essential_services: ["Acesso a serviços essenciais", "Identifique a decisão apoiada pelo sistema. O anexo III, item 5, abrange usos específicos, como avaliação de crédito e triagem em urgências médicas. Confira a finalidade e as exceções."],
   critical_infrastructure: ["Infraestrutura crítica", "Verifique se o sistema atua como componente de segurança na gestão ou operação das infraestruturas indicadas no anexo III, item 2."],
   safety_components: ["Segurança de produtos", "Confira as duas condições do artigo 6(1). A legislação indicada no anexo I exige uma avaliação de conformidade do produto por terceiros?"],
-  employment: ["Decisões sobre emprego", "Verifique se o sistema filtra candidaturas ou influencia decisões sobre trabalhadores. Consulte o anexo III, item 4."],
+  employment: ["Decisões sobre emprego", "Verifique se o sistema filtra candidaturas ou influencia decisões sobre trabalhadores. Consulte o anexo III, item 4. Se a IA entrevista candidatos, verifique também o aviso no primeiro contato, conforme o artigo 50(1)."],
   biometric_emotion: ["Possível inferência de emoções pelo rosto", "Verifique se o sistema infere emoções ou intenções a partir de dados biométricos. O artigo 5(1)(f) proíbe esse uso no trabalho e em instituições de ensino, salvo por motivos médicos ou de segurança. Verifique o anexo III, item 1(c), e o dever de informar as pessoas conforme o artigo 50(3)."],
   biometrics: ["Identificação biométrica", "Verifique quem é identificado e como. O anexo III, item 1(a), exclui a verificação que serve apenas para confirmar a identidade declarada."],
   synthetic_content: ["Conteúdo sintético", "Verifique se o sistema gera ou altera fala, imagens, vídeo ou texto. Confira a marcação pelo fornecedor segundo o artigo 50(2) e a eventual obrigação de divulgação por quem usa o sistema segundo o artigo 50(4), inclusive as exceções."],
@@ -1023,9 +1023,10 @@ const scanGuidance = {
 function scanReviewText(c) {
   const signal = c.indicators_matched[0] || c.detector_class;
   const primary = scanGuidance[signal === "medical_devices" ? "safety_components" : signal];
-  if (signal === "biometrics" && c.indicators_matched.includes("biometric_emotion")) {
-    const emotion = scanGuidance.biometric_emotion;
-    return [primary[0] + " · " + emotion[0], primary[1] + " " + emotion[1]];
+  const second = { biometrics: "biometric_emotion", chatbots: "synthetic_content" }[signal];
+  if (second && c.indicators_matched.includes(second)) {
+    const other = scanGuidance[second];
+    return [primary[0] + " · " + other[0], primary[1] + " " + other[1]];
   }
   return primary;
 }

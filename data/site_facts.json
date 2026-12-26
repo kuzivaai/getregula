@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T20:04:58.511227+00:00",
+  "generated_at": "2026-12-26T20:16:25.774511+00:00",
   "source_of_truth": {
     "commands": "scripts/cli*.py (grep '^def cmd_' across all topic modules)",
     "patterns": "scripts/risk_patterns.py + scripts/code_analysis.py + scripts/credential_check.py",
@@ -12,8 +12,8 @@
     "patterns": {
       "tier_groups": 59,
       "tier_regexes": 423,
-      "compound_groups": 18,
-      "compound_components": 47,
+      "compound_groups": 41,
+      "compound_components": 107,
       "ai_indicators": 215,
       "gpai_training": 17,
       "architecture": 38,
@@ -22,7 +22,7 @@
       "oversight": 4,
       "credential": 17,
       "agentic_categories": 10,
-      "grand_total": 775,
+      "grand_total": 835,
       "composite_tier_cred_agentic": 450,
       "historical_330_bucket": 482
     },

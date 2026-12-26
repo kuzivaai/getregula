@@ -155,7 +155,7 @@ HIGH_RISK_PATTERNS = {
         # matching. Check actual purpose, including the verification exclusion
         # in Annex III point 1(a), separately from these code signals.
         "requires_all": [
-            [r"\bface_recognition(?:\.(?:compare_faces|face_distance)\s*\(|\s+import\b)", r"\b(?:compare_faces|face_distance)\s*\("],
+            [r"\bface_recognition(?:\.(?:compare_faces|face_distance)\s*\(|\s+(?:import|as)\b)", r"\b(?:compare_faces|face_distance)\s*\("],
             [r"\b(?:create)?(?:lbph|fisher|eigen)facerecognizer(?:_create)?\s*\(",
              r"\b\w{0,32}(?:recogni[sz]er|lbph|face_model)\.predict\s*\("],
         ],
@@ -186,9 +186,11 @@ HIGH_RISK_PATTERNS = {
         "patterns": [],
         "requires_all": [
             [r"\b(?:emotion|expression)_?(?:classifier|model|net)\.predict\w{0,12}\s*\(\s*\w{0,24}face\w{0,24}\b"],
+            [r"\b(?:inference|predict)\s*\(\s*(?:\w{1,32},\s*)?\w{0,18}face\w{0,18}\s*\)",
+             r"\b(?:index_emo|emotion_labels?|emotions|emotion_map)\s*\[\w"],
             [r"\bdeepface\.analyze\s*\(", r"""\bactions\s*=\s*\[[^\]\n]{0,80}["']emotion["']"""],
         ],
-        "within_lines": 5,
+        "within_lines": 8,
         "articles": ["9", "10", "11", "12", "13", "14", "15", "50"],
         "category": "Annex III, Category 1(c)",
         "description": "Possible emotion inference from biometric data. Review purpose and setting under Articles 3(39), 5(1)(f) and 50(3).",
@@ -230,6 +232,16 @@ HIGH_RISK_PATTERNS = {
     },
     "education": {
         "domain": "education",
+        "requires_all": [
+            [r"(?:\b|\\n)student[_ -]performance[_ -]predict", r"\.fit\s*\(", r"\.predict\s*\("],
+            [r"\banalyze_performance\s*\(\s*(?:self,\s*)?student_id\b", r"\bexam_results\b",
+             r"\b(?:call_\w{0,20}llm|llm\.invoke)\s*\("],
+            [r"\b(?:exam|test) session behavior\b", r"\b(?:irregularities|suspicious behaviors)\b",
+             r"\b(?:call_\w{0,20}llm|llm\.invoke)\s*\("],
+            [r"\b(?:proctor(?:ing)?(?:agent|session)?)\s*\(", r"\.start_(?:session|monitoring)\s*\("],
+            [r"\b(?:exam_id|student_id)\b", r"\bproctor\w{0,20}\b",
+             r"""\.(?:generate|_generate|send)_alert\s*\(\s*["'](?:no_face|multiple_faces)"""],
+        ],
         "patterns": [r"\badmission.?decision", r"\bstudent.?assess", r"\bexam.?scor",
                      r"\bproctor\w{0,20}.{0,15}(exam|test|monitor|ai|automat|student|cheat|flag)",
                      # Recall expansion (Apr 2026): real-world ed-tech AI phrasings.
@@ -278,7 +290,7 @@ HIGH_RISK_PATTERNS = {
                      r"\bautomat\w*\W{0,3}recruit", r"\bcandidate[_\W]?rank", r"rank[_\W]?candidate",
                      r"\bpromotion.?decision",
                      r"\btermination.?decision", r"\bperformance.?review.{0,30}(ai|automat|model|predict)",
-                     r"\bscreen.?candidate", r"\bjob.?candidate", r"\bcandidate.?screen", r"\bresume\s*[\W_]?screen",
+                     r"\bscreen.?candidate", r"\bjob.?candidate", r"\bcandidate.?screen", r"\bresume\s*[\W_]?screen(?!ing to (?:reduce|improve)\b)",
                      r"\bapplicant.?scor", r"\bapplicant.?rank", r"\bemployee.?assess",
                      # Common real-world phrasings missed by the original list.
                      # Added after recall audit (Apr 2026): Regula was failing to
@@ -471,6 +483,8 @@ HIGH_RISK_PATTERNS = {
     "high_risk__credit_scoring": {
         "domain": "credit",
         "requires_all": [
+            [r"\b(?:credit_?profile\w{0,15}|credit_income_ratio)\b",
+             r"\b(?:scoring_service|credit_?model|risk_?model)\.(?:score|predict(?:_proba)?)\s*\("],
             [r"\bpredict_loan\s*\(", r"\bcredit_history\b", r"\b(?:applicant_?income|loan_amount)\b"],
             [r"""['"/\x60](?:submit|assess|predict|apply)[_-]loan\b""",
              r"""\bml_?prediction\s*={2,3}\s*["'](?:approved|rejected)["']"""],
@@ -632,6 +646,20 @@ HIGH_RISK_PATTERNS = {
 # Local exclusions for weak transparency terms. Mask only the declaration or
 # label itself, so a real operation elsewhere in the file remains visible.
 # The bounds limit how much a malformed declaration can hide.
+# Strip only packaging, usage instructions, feature listings and data
+# catalogue labels. A docstring can be the only evidence of an operation's
+# purpose. Keep function definitions and assigned prompts available.
+OPERATION_METADATA = [
+    r"^\s*(\x22{3}|\x27{3})\s*(?:run from |usage:)[\s\S]{0,1500}?\1",
+    r"(?:^|\n)[ \t]*this (?:package|agent|module|library) (?:contains|handles|includes|supports)[^:\n]{0,120}:(?:\n[ \t]*-[ \t]+[^\n]{1,160}){2,16}",
+    r"""\b(?:feature_group|data_views?)\s*=\s*["'][\w-]{1,128}["']""",
+    r"""\bdescription\s*=\s*["'][\w -]{1,60} data for [^"'\n]{0,128}["']""",
+    r"""\bsetup\s*\(\s*name\s*=\s*["'][^"'\n]{1,128}["'](?:\s*,\s*\w{1,32}\s*=\s*["'][^"'\n]{0,380}["']){1,8}""",
+    r"""\bkeywords\s*=\s*\[\s*["'][\w -]{1,100}["'](?:\s*,\s*["'][\w -]{1,100}["']){0,23}\s*(?:,\s*)?\]""",
+    r"""["'](?:resume screening|hiring decision)(?: rigor| quality| metrics?)["']\s*:""",
+    r"\b(?:final )?hiring decisions? must be made by (?:humans?|people)\b",
+]
+
 TRANSPARENCY_METADATA = [
     # An article citation, a translated disclosure label, or a list of IDs
     # compared with another ID does not implement the named capability.
@@ -653,6 +681,20 @@ LIMITED_RISK_PATTERNS = {
         "display_only": r"\b(?:gr|gradio)\.chatbot\s*\(\s*value\s*=\s*\[|\b(?:bot_message|reply|response)\s*=\s*random\.choice\s*\(\s*\[|\.chatinterface\s*\(\s*(?:fn\s*=\s*)?echo\w*\s*[,)]",
         "inference": r"\.(?:generate|predict|invoke|ainvoke|stream_chat|chat|respond|chat\.completions\.create|responses\.create|messages\.create)\s*\(|\b(?:llm|agent|model|pipeline)\s*\(",
         "requires_all": [
+            # Require a turn or handler and a model/response operation.
+            [r"\binput\s*\(", r"\bmessages\.append\s*\(", r"\.chat\.completions\.create\s*\(",
+             r"""["']role["']\s*:\s*["']user["']"""],
+            [r"\bchat\.post\s*\(", r"\.chat\.completions\.create\s*\("],
+            [r"\b(?:aichatprotocolclient|chatclient)\s*\(", r"\.get(?:streamed)?completion\s*\(",
+             r"""role\s*:\s*["']assistant["']"""],
+            [r"\.chat\.completions\.create\s*\(", r"\bmessages\.append\s*\(",
+             r"\.(?:speech_to_text\.convert|audio\.transcriptions\.create)\s*\("],
+            [r"""\.(?:route|post)\s*\(\s*["']/chat(?:/stream)?["']""",
+             r"""(?:request\.get_json\s*\(|request\.json\b)""", r"\b(?:approach|agent|llm)\.run(?:_stream)?\s*\("],
+            [r"\.build_conversation\s*\(", r"\.create_response\s*\(", r"""role\s*=\s*["']assistant["']"""],
+            [r"\bchatapi\s*\(", r"""role\s*:\s*["']user["']""", r"""role\s*:\s*["']assistant["']"""],
+            [r"\bendpoint\s*\(\s*\{\s*messages\b", r"\bconversationid\s*:", r"\bassistant\??\.generatesettings\b"],
+            [r"\.getendpoint\s*\(", r"\btextgeneration\s*\(", r"""from\s*:\s*["']assistant["']"""],
             [r"\bsmolagents\b", r"\bgradioui\s*\(", r"\.launch\s*\("],
             [r"\.chat_input\s*\(", r"""\.chat_message\s*\(\s*['"]assistant['"]""",
              r"(?:\.chat\.completions\.create|\.stream_chat|\.invoke|\.ainvoke)\s*\("],
@@ -682,8 +724,15 @@ LIMITED_RISK_PATTERNS = {
     },
     "synthetic_content": {
         "requires_all": [
+            [r"\.text_to_speech\.(?:convert|convert_as_stream|stream)\s*\("],
+            [r"\belevenlabs\w{0,20}\.generate\s*\(\s*text\s*=", r"\bvoice\s*="],
+            [r"\.tts\.bytes\s*\(", r"\b(?:voice|transcript)\s*="],
+            [r"\bspeechsynthesizer\s*\(", r"\.speak_text(?:_async)?\s*\("],
+            [r"\bdef\s+tts\s*\(\s*self,\s*text\b", r"\.infer\s*\(", r"\b(?:speaker|sid)\b"],
+            [r"\b\w{0,24}tts\w{0,16}\.tts\s*\(", r"\bspeaker\s*=", r"\blanguage\s*="],
+            [r"\bsampler\s*\(\s*denoiser\b", r"\.decode_first_stage\s*\("],
             [r"\.post\s*\(\s*['\x22]/(?:v1/)?images/(?:generations|edits)['\x22]", r"\b(?:prompt|multipartformrequestoptions)\b"],
-            [r"\bmodels\.generate_images\s*\(", r"\b(?:prompt|model)\s*="],
+            [r"\bmodels\.generate_?images\s*\(", r"\b(?:prompt|model)\s*[:=]"],
             [r"\b(?:synthesizer|tts)\.tts(?:_to_file)?\s*\(", r"\b(?:speaker_(?:name|wav)|language_name|synthesizer)\b"],
             [r"\.get_conditioning_latents\s*\(", r"\.inference\s*\(", r"\bspeaker_embedding\s*=", r"\btext\s*="],
             [r"\b(?:stablediffusion|flux)\w{0,32}pipeline\b", r"\.vae\.decode\s*\(", r"\.encode_prompt\s*\("],

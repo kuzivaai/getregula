@@ -1011,7 +1011,7 @@ const scanGuidance = {
   essential_services: ["Zugang zu wesentlichen Diensten", "Prüfen Sie, welche Entscheidung das System unterstützt. Anhang III Nummer 5 umfasst bestimmte Anwendungen wie Bonitätsprüfung und Triage in der Notfallversorgung. Prüfen Sie Zweck und Ausnahmen."],
   critical_infrastructure: ["Kritische Infrastruktur", "Prüfen Sie, ob das System als Sicherheitsbauteil bei der Verwaltung oder beim Betrieb der in Anhang III Nummer 2 genannten Infrastruktur dient."],
   safety_components: ["Produktsicherheit", "Prüfen Sie beide Voraussetzungen des Artikels 6 Absatz 1. Muss eine unabhängige Stelle die Konformität des Produkts nach einer in Anhang I genannten Vorschrift bewerten?"],
-  employment: ["Personalentscheidungen", "Prüfen Sie, ob das System Bewerbungen filtert oder Entscheidungen über Beschäftigte beeinflusst. Siehe Anhang III Nummer 4."],
+  employment: ["Personalentscheidungen", "Prüfen Sie, ob das System Bewerbungen filtert oder Entscheidungen über Beschäftigte beeinflusst. Siehe Anhang III Nummer 4. Führt eine KI das Bewerbungsgespräch, prüfen Sie auch die Information beim ersten Kontakt nach Artikel 50 Absatz 1."],
   biometric_emotion: ["Mögliche Emotionserkennung anhand von Gesichtern", "Prüfen Sie, ob aus biometrischen Daten Emotionen oder Absichten abgeleitet werden. Artikel 5 Absatz 1 Buchstabe f verbietet dies am Arbeitsplatz und in Bildungseinrichtungen, außer aus medizinischen oder Sicherheitsgründen. Prüfen Sie Anhang III Nummer 1 Buchstabe c und die Informationspflicht nach Artikel 50 Absatz 3."],
   biometrics: ["Biometrische Identifizierung", "Prüfen Sie, wer wie identifiziert wird. Die reine Bestätigung einer angegebenen Identität ist nach Anhang III Nummer 1 Buchstabe a ausgenommen."],
   synthetic_content: ["Synthetische Inhalte", "Prüfen Sie, ob das System Sprache, Bilder, Videos oder Text erzeugt oder verändert. Prüfen Sie die Kennzeichnung durch Anbieter nach Artikel 50 Absatz 2 und mögliche Offenlegungspflichten der Betreiber nach Absatz 4 sowie die Ausnahmen."],
@@ -1022,9 +1022,10 @@ const scanGuidance = {
 function scanReviewText(c) {
   const signal = c.indicators_matched[0] || c.detector_class;
   const primary = scanGuidance[signal === "medical_devices" ? "safety_components" : signal];
-  if (signal === "biometrics" && c.indicators_matched.includes("biometric_emotion")) {
-    const emotion = scanGuidance.biometric_emotion;
-    return [primary[0] + " · " + emotion[0], primary[1] + " " + emotion[1]];
+  const second = { biometrics: "biometric_emotion", chatbots: "synthetic_content" }[signal];
+  if (second && c.indicators_matched.includes(second)) {
+    const other = scanGuidance[second];
+    return [primary[0] + " · " + other[0], primary[1] + " " + other[1]];
   }
   return primary;
 }
