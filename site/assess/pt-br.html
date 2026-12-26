@@ -931,6 +931,11 @@ document.getElementById("fileUpload").addEventListener("change", function(e) {
   const reader = new FileReader();
   reader.onload = function(ev) {
     if (revision !== scanRevision) return;
+    if (!ev.target.result.trim()) {
+      resetScanner();
+      document.getElementById("fileName").textContent = "O arquivo está vazio. Escolha outro arquivo ou cole o código.";
+      return;
+    }
     document.getElementById("codeInput").value = ev.target.result;
     document.getElementById("scanBtn").disabled = false;
   };

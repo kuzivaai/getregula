@@ -344,12 +344,24 @@ def test_article50_disclosures_fail_open_questions_not_compliance_ready():
 def test_assess_scanner_failure_state_is_localised_and_recovers_controls():
     root = Path(__file__).resolve().parent.parent
     expected = {
-        "site/assess/index.html": "Scan could not complete.",
-        "site/assess/de.html": "Der Scan konnte nicht abgeschlossen werden.",
-        "site/assess/pt-br.html": "Não foi possível concluir a análise.",
+        "site/assess/index.html": (
+            "Scan could not complete.",
+            "The file is empty. Choose another file or paste code.",
+        ),
+        "site/assess/de.html": (
+            "Der Scan konnte nicht abgeschlossen werden.",
+            "Die Datei ist leer. Wählen Sie eine andere Datei oder fügen Sie Code ein.",
+        ),
+        "site/assess/pt-br.html": (
+            "Não foi possível concluir a análise.",
+            "O arquivo está vazio. Escolha outro arquivo ou cole o código.",
+        ),
     }
-    for relative, message in expected.items():
+    for relative, (message, empty_message) in expected.items():
         text = (root / relative).read_text(encoding="utf-8")
+        assert 'id="fileName" role="status"' in text
+        assert 'if (!ev.target.result.trim())' in text
+        assert empty_message in text
         assert 'id="scanError" role="alert" tabindex="-1"' in text
         assert message in text
         assert 'errorElement.focus();' in text

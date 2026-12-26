@@ -1026,6 +1026,11 @@ document.getElementById("fileUpload").addEventListener("change", function(e) {
   const reader = new FileReader();
   reader.onload = function(ev) {
     if (revision !== scanRevision) return;
+    if (!ev.target.result.trim()) {
+      resetScanner();
+      document.getElementById("fileName").textContent = "The file is empty. Choose another file or paste code.";
+      return;
+    }
     document.getElementById("codeInput").value = ev.target.result;
     document.getElementById("scanBtn").disabled = false;
   };

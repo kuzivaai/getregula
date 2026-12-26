@@ -930,6 +930,11 @@ document.getElementById("fileUpload").addEventListener("change", function(e) {
   const reader = new FileReader();
   reader.onload = function(ev) {
     if (revision !== scanRevision) return;
+    if (!ev.target.result.trim()) {
+      resetScanner();
+      document.getElementById("fileName").textContent = "Die Datei ist leer. Wählen Sie eine andere Datei oder fügen Sie Code ein.";
+      return;
+    }
     document.getElementById("codeInput").value = ev.target.result;
     document.getElementById("scanBtn").disabled = false;
   };
