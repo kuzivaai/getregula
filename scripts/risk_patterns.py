@@ -235,6 +235,10 @@ HIGH_RISK_PATTERNS = {
     "education": {
         "domain": "education",
         "requires_all": [
+            [r"\bpredict_student(?:_performance|_score|_risk)?\s*\(", r"\b(?:attendance|grades|exam_score)\b",
+             r"\.predict(?:_proba)?\s*\("],
+            [r"\bgenerate_recommendations?\s*\(", r"\b(?:midterm|final exam)\b", r"\bhomework\b",
+             r"\bpredicted_score\b", r"\brisk_level\b"],
             [r"\b(?:student_?absence\w{0,20}|student_?id)\b", r"\b(?:marks class|student grades?|grade id)\b",
              r"\.predict\s*\("],
             [r"\bviolation_weights\.get\s*\(", r"\b(?:multiple_faces|no_face)\b",
@@ -446,13 +450,13 @@ HIGH_RISK_PATTERNS = {
                      r"\b(?:verdict|ruling|judgement|judgment)[_\W]?(?:predict|recommend|draft|score|classif)",
                      r"\b(?:case|claim|dispute|lawsuit)[_\W]?(?:outcome|predict|score|classif|triage|recommend)",
                      r"\b(?:legal|statute|precedent)[_\W]?(?:search|retriev|interpret|classif|recommend)[_\W]?(?:ai|automat|model)",
-                     r"\b(?:predict|forecast|recommend)[_\W]?(?:sentence|verdict|ruling|judgment|judgement|settlement)",
+                     r"\b(?:predict|forecast|recommend)[_\W]?(?:sentence(?![_ -](?:similarity|embed|transformer|pair|token|vector|encoder|completion))|verdict|ruling|judgment|judgement|settlement)",
                      r"\b(?:voter|electorate|constituent)[_\W]?(?:target|profil|micro[_\W]?target|influenc|persuad|predict)",
                      r"\belection[_\W]?(?:target|micro[_\W]?target|influenc|manipul|profil|predict)",
                      r"\b(?:campaign|political)[_\W]?(?:micro[_\W]?target|profil|influenc|manipul)[_\W]?(?:voter|user|person)",
                      r"\b(?:referendum|ballot|electoral)[_\W]?(?:influenc|manipul|target|profil)",
                      # Prompt-string templates.
-                     r"(?:predict|recommend|draft|score)[^\"\r\n]{0,30}(?:verdict|sentence|judgment|ruling|case[_\W]outcome)",
+                     r"(?:predict|recommend|draft|score)[^\"\r\n]{0,30}(?:verdict|sentence(?![_ -](?:similarity|embed|transformer|pair|token|vector|encoder|completion))|judgment|ruling|case[_\W]outcome)",
                      r"(?:target|profile|influence)[^\"\n]{0,30}(?<![a-z])(?:voter|election|electorate|referendum)"],
         "articles": ["9", "10", "11", "12", "13", "14", "15"],
         "category": "Annex III, Category 8",
@@ -493,23 +497,36 @@ HIGH_RISK_PATTERNS = {
         # Annex III point 5(c): AI systems used to assess risk and pricing
         # for natural persons in the case of life and health insurance.
         # Complements the broader essential_services category with patterns
-        # specific to insurance underwriting and claims AI.
+        # specific to insurance underwriting and claims AI. A loan can also
+        # go through underwriting. Require an insurance cue for this term.
+        "requires_all": [
+            [r"\bunderwriting[_\W]?(?:ai|automat|model|predict|classif|scor)",
+             r"\b(?:insurance|insurer|policyholder|premium)\b"],
+        ],
         "patterns": [r"\binsurance[_\W]?scor", r"\binsurance[_\W]?risk",
-                     r"\bunderwriting[_\W]?model", r"\bclaim[_\W]?predict",
+                     r"\bclaim[_\W]?predict",
                      r"\bactuarial[_\W]?model", r"\binsurance[_\W]?pricing",
                      r"\bpolicy[_\W]?risk[_\W]?scor",
                      r"\b(?:life|health)[_\W]?insurance[_\W]?(?:scor|model|predict|assess|classif)",
-                     r"\b(?:actuarial|underwriting)[_\W]?(?:ai|automat|model|predict|classif|scor)",
+                     r"\bactuarial[_\W]?(?:ai|automat|model|predict|classif|scor)",
                      # Prompt-string templates.
-                     r"(?:score|assess|predict|price)[^\"\r\n]{0,30}(?:insurance|underwriting|actuarial|policy[_\W]risk)"],
+                     r"(?:score|assess|predict|price)[^\"\r\n]{0,30}(?:insurance|actuarial|policy[_\W]risk)"],
         "articles": ["9", "10", "11", "12", "13", "14", "15"],
         "category": "Annex III, Category 5(c)",
         "description": "Insurance access and pricing",
         "confidence": "medium", "likelihood": "high", "impact": "high",
     },
     "high_risk__credit_scoring": {
+        "inference": r"\.(?:predict|predict_proba|score|invoke|transform_and_predict)\s*\(",
+        "column_metadata": [
+            # Target and column declarations alone cannot show a lending decision.
+            r"""\b(?:target|label|target_column)\s*=\s*["'](?:loan_approved|credit_score)["']""",
+            r"""(?:^|\n)[ \t]*["'](?:credit_score|loan_approved)["'][ \t]*,(?=[ \t]*(?:\n|$))""",
+        ],
         "domain": "credit",
         "requires_all": [
+            [r"\b(?:loans?|lending|borrowers?)\b", r"""\[\s*["'](?:rejected|loan_approved)["']\s*\]""",
+             r"\.predict(?:_proba)?\s*\("],
             [r"\b\w{0,25}credit_?scoring\w{0,30}\b", r"\.predict(?:_proba)?\s*\("],
             [r"\bcredit_?data_?preprocessor\s*\(", r"\b\w{0,10}borrower\b", r"\.predict(?:_proba)?\s*\("],
             [r"""\b\w{0,25}scoring\.csv\b""", r"""\[\s*["']default["']\s*\]""", r"\.predict(?:_proba)?\s*\("],
@@ -696,6 +713,7 @@ OPERATION_METADATA = [
 ]
 
 TRANSPARENCY_METADATA = [
+    r"""\bsuper\(\)\.__init__\(\s*["'](?:text-to-image|image-generation)["']\s*\)""",
     r"""\.(?:slug|category|tag)\s*={2,3}\s*["'][\w-]{1,100}["']""",
     # An article citation, a translated disclosure label, or a list of IDs
     # compared with another ID does not implement the named capability.
@@ -717,6 +735,12 @@ LIMITED_RISK_PATTERNS = {
         "display_only": r"\b(?:gr|gradio)\.chatbot\s*\(\s*value\s*=\s*\[|\b(?:bot_message|reply|response)\s*=\s*random\.choice\s*\(\s*\[|\.chatinterface\s*\(\s*(?:fn\s*=\s*)?echo\w*\s*[,)]",
         "inference": r"\.(?:generate|predict|invoke|ainvoke|stream_chat|chat|respond|chat\.completions\.create|responses\.create|messages\.create)\s*\(|\b(?:llm|agent|model|pipeline)\s*\(",
         "requires_all": [
+            [r"\binput\s*\(", r"\b\w{0,20}runner\.run_async\s*\(", r"\bnew_message\s*=",
+             r"\bsession_id\s*="],
+            [r"\bprocess_requests\s*\(", r"\btranslatorwithhistory\s*\(",
+             r"\.translate\s*\(\s*message\b", r"\bagent_message\b"],
+            [r"\bclarify_with_user\w{0,16}\b", r"\.a?invoke\s*\(\s*\[\s*humanmessage\s*\(",
+             r"""["']messages["']\s*:\s*\[\s*aimessage\s*\("""],
             [r"\b(?:new\s+|use)realtimesession\s*\(", r"\b(?:sendusertext|\w+\.sendmessage)\s*\("],
             [r"\binput\s*\(", r"\b\w{0,28}agent\.(?:get_response|invoke|run|stream)\s*\(",
              r"\bmessages?\s*=\s*user_?input\b"],
@@ -790,6 +814,14 @@ LIMITED_RISK_PATTERNS = {
     },
     "synthetic_content": {
         "requires_all": [
+            # Audio must be requested or received, not just supplied as input.
+            [r"\b(?:session|response)\.output_audio\.delta\b", r"\.send\s*\(", r"\bvoice\b"],
+            [r"\.(?:run_live|live\.connect)\s*\(",
+             r"""response_modalities\s*=\s*\[[^\]\n]{0,70}(?:["']audio["']|\bmodality\.audio\b)"""],
+            # Sample a latent variable, generate an image and use the result.
+            [r"\btorch\.randn\s*\(", r"\b(?:netg|generator|model\.decode)\s*\(\s*(?:fixed_)?(?:noise|sample|latent|z)\b",
+             r"\bsave_image\s*\("],
+            [r"\btorch::randn\s*\(", r"\bfake_images?\s*=\s*(?:generator|netg)->forward\s*\(\s*noise\b"],
             [r"\b(?:new\s+|use)realtimesession\s*\(", r"\baudioelement\b",
              r"\b(?:response\.create|response\.output_audio_transcript)\b"],
             [r"\bimageparameters\s*\(", r"\.generate\s*\(", r"\b(?:prompt|init_image)\b"],

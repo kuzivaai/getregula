@@ -320,6 +320,18 @@ const HIGH_RISK_PATTERNS = {
     "domain": "education",
     "requires_all": [
       [
+        "\\bpredict_student(?:_performance|_score|_risk)?\\s*\\(",
+        "\\b(?:attendance|grades|exam_score)\\b",
+        "\\.predict(?:_proba)?\\s*\\("
+      ],
+      [
+        "\\bgenerate_recommendations?\\s*\\(",
+        "\\b(?:midterm|final exam)\\b",
+        "\\bhomework\\b",
+        "\\bpredicted_score\\b",
+        "\\brisk_level\\b"
+      ],
+      [
         "\\b(?:student_?absence\\w{0,20}|student_?id)\\b",
         "\\b(?:marks class|student grades?|grade id)\\b",
         "\\.predict\\s*\\("
@@ -641,12 +653,12 @@ const HIGH_RISK_PATTERNS = {
       "\\b(?:verdict|ruling|judgement|judgment)[_\\W]?(?:predict|recommend|draft|score|classif)",
       "\\b(?:case|claim|dispute|lawsuit)[_\\W]?(?:outcome|predict|score|classif|triage|recommend)",
       "\\b(?:legal|statute|precedent)[_\\W]?(?:search|retriev|interpret|classif|recommend)[_\\W]?(?:ai|automat|model)",
-      "\\b(?:predict|forecast|recommend)[_\\W]?(?:sentence|verdict|ruling|judgment|judgement|settlement)",
+      "\\b(?:predict|forecast|recommend)[_\\W]?(?:sentence(?![_ -](?:similarity|embed|transformer|pair|token|vector|encoder|completion))|verdict|ruling|judgment|judgement|settlement)",
       "\\b(?:voter|electorate|constituent)[_\\W]?(?:target|profil|micro[_\\W]?target|influenc|persuad|predict)",
       "\\belection[_\\W]?(?:target|micro[_\\W]?target|influenc|manipul|profil|predict)",
       "\\b(?:campaign|political)[_\\W]?(?:micro[_\\W]?target|profil|influenc|manipul)[_\\W]?(?:voter|user|person)",
       "\\b(?:referendum|ballot|electoral)[_\\W]?(?:influenc|manipul|target|profil)",
-      "(?:predict|recommend|draft|score)[^\\\"\\r\\n]{0,30}(?:verdict|sentence|judgment|ruling|case[_\\W]outcome)",
+      "(?:predict|recommend|draft|score)[^\\\"\\r\\n]{0,30}(?:verdict|sentence(?![_ -](?:similarity|embed|transformer|pair|token|vector|encoder|completion))|judgment|ruling|case[_\\W]outcome)",
       "(?:target|profile|influence)[^\\\"\\n]{0,30}(?<![a-z])(?:voter|election|electorate|referendum)"
     ],
     "articles": [
@@ -701,17 +713,22 @@ const HIGH_RISK_PATTERNS = {
   },
   "high_risk__insurance": {
     "domain": "insurance",
+    "requires_all": [
+      [
+        "\\bunderwriting[_\\W]?(?:ai|automat|model|predict|classif|scor)",
+        "\\b(?:insurance|insurer|policyholder|premium)\\b"
+      ]
+    ],
     "patterns": [
       "\\binsurance[_\\W]?scor",
       "\\binsurance[_\\W]?risk",
-      "\\bunderwriting[_\\W]?model",
       "\\bclaim[_\\W]?predict",
       "\\bactuarial[_\\W]?model",
       "\\binsurance[_\\W]?pricing",
       "\\bpolicy[_\\W]?risk[_\\W]?scor",
       "\\b(?:life|health)[_\\W]?insurance[_\\W]?(?:scor|model|predict|assess|classif)",
-      "\\b(?:actuarial|underwriting)[_\\W]?(?:ai|automat|model|predict|classif|scor)",
-      "(?:score|assess|predict|price)[^\\\"\\r\\n]{0,30}(?:insurance|underwriting|actuarial|policy[_\\W]risk)"
+      "\\bactuarial[_\\W]?(?:ai|automat|model|predict|classif|scor)",
+      "(?:score|assess|predict|price)[^\\\"\\r\\n]{0,30}(?:insurance|actuarial|policy[_\\W]risk)"
     ],
     "articles": [
       "9",
@@ -729,8 +746,18 @@ const HIGH_RISK_PATTERNS = {
     "impact": "high"
   },
   "high_risk__credit_scoring": {
+    "inference": "\\.(?:predict|predict_proba|score|invoke|transform_and_predict)\\s*\\(",
+    "column_metadata": [
+      "\\b(?:target|label|target_column)\\s*=\\s*[\"'](?:loan_approved|credit_score)[\"']",
+      "(?:^|\\n)[ \\t]*[\"'](?:credit_score|loan_approved)[\"'][ \\t]*,(?=[ \\t]*(?:\\n|$))"
+    ],
     "domain": "credit",
     "requires_all": [
+      [
+        "\\b(?:loans?|lending|borrowers?)\\b",
+        "\\[\\s*[\"'](?:rejected|loan_approved)[\"']\\s*\\]",
+        "\\.predict(?:_proba)?\\s*\\("
+      ],
       [
         "\\b\\w{0,25}credit_?scoring\\w{0,30}\\b",
         "\\.predict(?:_proba)?\\s*\\("
@@ -991,6 +1018,23 @@ const LIMITED_RISK_PATTERNS = {
     "inference": "\\.(?:generate|predict|invoke|ainvoke|stream_chat|chat|respond|chat\\.completions\\.create|responses\\.create|messages\\.create)\\s*\\(|\\b(?:llm|agent|model|pipeline)\\s*\\(",
     "requires_all": [
       [
+        "\\binput\\s*\\(",
+        "\\b\\w{0,20}runner\\.run_async\\s*\\(",
+        "\\bnew_message\\s*=",
+        "\\bsession_id\\s*="
+      ],
+      [
+        "\\bprocess_requests\\s*\\(",
+        "\\btranslatorwithhistory\\s*\\(",
+        "\\.translate\\s*\\(\\s*message\\b",
+        "\\bagent_message\\b"
+      ],
+      [
+        "\\bclarify_with_user\\w{0,16}\\b",
+        "\\.a?invoke\\s*\\(\\s*\\[\\s*humanmessage\\s*\\(",
+        "[\"']messages[\"']\\s*:\\s*\\[\\s*aimessage\\s*\\("
+      ],
+      [
         "\\b(?:new\\s+|use)realtimesession\\s*\\(",
         "\\b(?:sendusertext|\\w+\\.sendmessage)\\s*\\("
       ],
@@ -1199,6 +1243,24 @@ const LIMITED_RISK_PATTERNS = {
   },
   "synthetic_content": {
     "requires_all": [
+      [
+        "\\b(?:session|response)\\.output_audio\\.delta\\b",
+        "\\.send\\s*\\(",
+        "\\bvoice\\b"
+      ],
+      [
+        "\\.(?:run_live|live\\.connect)\\s*\\(",
+        "response_modalities\\s*=\\s*\\[[^\\]\\n]{0,70}(?:[\"']audio[\"']|\\bmodality\\.audio\\b)"
+      ],
+      [
+        "\\btorch\\.randn\\s*\\(",
+        "\\b(?:netg|generator|model\\.decode)\\s*\\(\\s*(?:fixed_)?(?:noise|sample|latent|z)\\b",
+        "\\bsave_image\\s*\\("
+      ],
+      [
+        "\\btorch::randn\\s*\\(",
+        "\\bfake_images?\\s*=\\s*(?:generator|netg)->forward\\s*\\(\\s*noise\\b"
+      ],
       [
         "\\b(?:new\\s+|use)realtimesession\\s*\\(",
         "\\baudioelement\\b",
@@ -2052,6 +2114,7 @@ const OPERATION_METADATA = [
 ];
 
 const TRANSPARENCY_METADATA = [
+  "\\bsuper\\(\\)\\.__init__\\(\\s*[\"'](?:text-to-image|image-generation)[\"']\\s*\\)",
   "\\.(?:slug|category|tag)\\s*={2,3}\\s*[\"'][\\w-]{1,100}[\"']",
   "\\b\\w{1,100}[ \\t]*:[ \\t]*[\"']art(?:icle|\\.)? +\\d{1,3}(?:\\(\\w{1,3}\\)){0,4}[\"']",
   "\\b\\w{0,50}(?:disclosure|notice)\\w{0,50}[ \\t]*:[ \\t]*\\[[ \\t]*\"[^\"\\n]{1,512}\"(?:,[ \\t]*\"[^\"\\n]{1,512}\"){1,12}[ \\t]*\\]",
@@ -2280,13 +2343,17 @@ function isAiRelated(text) {
 
 const [_CHAT_WIDGET, _DISPLAY_ONLY, _INFERENCE] =
   ['widget', 'display_only', 'inference'].map(key => _compileTerm(LIMITED_RISK_PATTERNS.chatbots[key]));
+const _CREDIT_INFERENCE = _compileTerm(HIGH_RISK_PATTERNS.high_risk__credit_scoring.inference);
+const _CREDIT_COLUMNS = HIGH_RISK_PATTERNS.high_risk__credit_scoring.column_metadata.map(pattern => new RegExp(pattern, 'g'));
 const _OPERATION_METADATA_C = OPERATION_METADATA.map(pattern => new RegExp(pattern, 'g'));
 const _METADATA_C = TRANSPARENCY_METADATA.map(pattern => new RegExp(pattern, 'g'));
 
 function _checkPatterns(compiledDict, patternsDict, text, strippedText) {
   let textLo = (strippedText ?? text).normalize('NFC').toLowerCase();
   if (compiledDict === _HIGH_RISK_C || compiledDict === _LIMITED_RISK_C) {
-    const metadata = compiledDict === _HIGH_RISK_C ? _OPERATION_METADATA_C : [..._OPERATION_METADATA_C, ..._METADATA_C];
+    const metadata = [..._OPERATION_METADATA_C];
+    if (compiledDict === _HIGH_RISK_C && !_CREDIT_INFERENCE.test(textLo)) metadata.push(..._CREDIT_COLUMNS);
+    if (compiledDict === _LIMITED_RISK_C) metadata.push(..._METADATA_C);
     for (const rx of metadata) {
       textLo = textLo.replace(rx, m => m.replace(/[^\n]/g, ' '));
     }

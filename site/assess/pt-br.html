@@ -1008,6 +1008,8 @@ const scanGuidance = {
   education: ["Educação e formação", "Verifique como o sistema afeta o ingresso, a avaliação da aprendizagem, a classificação ou a supervisão de provas. Consulte o anexo III, item 3."],
   emotion_recognition: ["Possível reconhecimento de emoções", "Verifique se o sistema infere emoções ou intenções a partir de dados biométricos, conforme os artigos 3(39) e 50(3). A análise de sentimento em texto, por si só, não comprova esse uso."],
   high_risk__worker_management: ["Avaliação de trabalhadores", "Verifique se o sistema avalia pessoas no trabalho ou atribui tarefas a elas. Diferencie trabalhadores de agentes de software. Consulte o anexo III, item 4(b)."],
+  justice: ["Justiça e processos democráticos", "Verifique se a IA ajuda uma autoridade judicial a aplicar a lei a fatos concretos, tem função semelhante na resolução alternativa de litígios ou influencia eleições, referendos ou votos. Consulte o anexo III, item 8. A mera comparação entre frases não basta."],
+  high_risk__insurance: ["Seguro de vida e de saúde", "Confira se o sistema avalia riscos e define preços de seguros de vida ou saúde para pessoas físicas segundo o anexo III, item 5(c). A análise de crédito é outra finalidade."],
   high_risk__credit_scoring: ["Pontuação de crédito", "Verifique se o sistema avalia a capacidade de crédito de uma pessoa física. O anexo III, item 5(b), exclui sistemas usados para detectar fraudes financeiras."],
   essential_services: ["Acesso a serviços essenciais", "Identifique a decisão apoiada pelo sistema. O anexo III, item 5, abrange usos específicos, como avaliação de crédito e triagem em urgências médicas. Confira a finalidade e as exceções."],
   critical_infrastructure: ["Infraestrutura crítica", "Verifique se o sistema atua como componente de segurança na gestão ou operação das infraestruturas indicadas no anexo III, item 2."],
@@ -1025,7 +1027,7 @@ function scanReviewText(c) {
   const primary = scanGuidance[signal === "medical_devices" ? "safety_components" : signal];
   if (!primary) return primary;
   const related = c.indicators_matched.slice(1)
-    .filter(id => ["biometric_emotion", "education", "education_monitoring", "synthetic_content"].includes(id))
+    .filter(id => ["biometric_emotion", "education", "education_monitoring", "synthetic_content", "high_risk__credit_scoring", "high_risk__insurance"].includes(id))
     .map(id => scanGuidance[id]);
   const guidance = [primary, ...related];
   return [guidance.map(g => g[0]).join(" · "), guidance.map(g => g[1]).join(" ")];
@@ -1088,7 +1090,7 @@ function renderScanResults(result) {
 
   // Summary stats
   html += `<div class="scan-summary">`;
-  html += `<div class="scan-stat"><div class="scan-stat-value" style="color:${c.detector_class === 'article_5_pattern' ? 'var(--red)' : c.detector_class === 'annex_iii_pattern' ? 'var(--red)' : c.detector_class === 'article_50_pattern' ? 'var(--amber)' : 'var(--green)'};">${c.indicators_matched.length}</div><div class="scan-stat-label">Indicadores de risco</div></div>`;
+  html += `<div class="scan-stat"><div class="scan-stat-value" style="color:${c.detector_class === 'article_5_pattern' ? 'var(--red)' : c.detector_class === 'annex_iii_pattern' ? 'var(--red)' : c.detector_class === 'article_50_pattern' ? 'var(--amber)' : 'var(--green)'};">${c.indicators_matched.length + (result.additional?.length || 0)}</div><div class="scan-stat-label">Indicadores de risco</div></div>`;
   html += `<div class="scan-stat"><div class="scan-stat-value" style="color:${result.security.length > 0 ? 'var(--amber)' : 'var(--green)'};">${result.security.length}</div><div class="scan-stat-label">Achados de segurança</div></div>`;
   html += `<div class="scan-stat"><div class="scan-stat-value">${result.observations.length + result.bias.length}</div><div class="scan-stat-label">Observações</div></div>`;
   html += `<div class="scan-stat"><div class="scan-stat-value">${result.is_training ? 'Sim' : 'Não'}</div><div class="scan-stat-label">Atividade de treinamento</div></div>`;

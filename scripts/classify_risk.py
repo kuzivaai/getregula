@@ -604,6 +604,8 @@ _CHAT_WIDGET, _DISPLAY_ONLY, _INFERENCE = (
     re.compile(LIMITED_RISK_PATTERNS["chatbots"][key])
     for key in ("widget", "display_only", "inference")
 )
+_CREDIT_INFERENCE = re.compile(HIGH_RISK_PATTERNS["high_risk__credit_scoring"]["inference"])
+_CREDIT_COLUMNS = [re.compile(pattern) for pattern in HIGH_RISK_PATTERNS["high_risk__credit_scoring"]["column_metadata"]]
 _OPERATION_METADATA = [re.compile(pattern) for pattern in OPERATION_METADATA]
 _METADATA_COMPILED = [re.compile(pattern) for pattern in TRANSPARENCY_METADATA]
 
@@ -636,6 +638,8 @@ def _check_patterns(compiled_dict: dict, patterns_dict: dict,
     evidence = text_lower
     if custom_key in {"high_risk", "limited_risk"}:
         evidence = _without_metadata(evidence, _OPERATION_METADATA)
+    if custom_key == "high_risk" and not _CREDIT_INFERENCE.search(evidence):
+        evidence = _without_metadata(evidence, _CREDIT_COLUMNS)
     if custom_key == "limited_risk":
         evidence = _without_metadata(evidence, _METADATA_COMPILED)
     for name, compiled_patterns in compiled_dict.items():

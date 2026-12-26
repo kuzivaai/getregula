@@ -1007,6 +1007,8 @@ const scanGuidance = {
   education: ["Bildung und Ausbildung", "Prüfen Sie, welche Rolle das System bei Zulassung, Lernergebnissen, Einstufung oder Prüfungsaufsicht spielt. Siehe Anhang III Nummer 3."],
   emotion_recognition: ["Mögliche Emotionserkennung", "Prüfen Sie nach Artikel 3 Nummer 39 und Artikel 50 Absatz 3, ob das System aus biometrischen Daten Emotionen oder Absichten ableitet. Eine Textanalyse allein belegt das nicht."],
   high_risk__worker_management: ["Bewertung von Beschäftigten", "Prüfen Sie, ob das System Beschäftigte bewertet oder ihnen Aufgaben zuweist. Unterscheiden Sie Menschen von Softwareagenten. Siehe Anhang III Nummer 4 Buchstabe b."],
+  justice: ["Justiz und demokratische Prozesse", "Prüfen Sie, ob die KI eine Justizbehörde bei der Rechtsanwendung im Einzelfall unterstützt, eine ähnliche Aufgabe bei der alternativen Streitbeilegung erfüllt oder Wahlen, Referenden oder das Abstimmungsverhalten beeinflusst. Siehe Anhang III Nummer 8. Der bloße Vergleich von Sätzen reicht nicht aus."],
+  high_risk__insurance: ["Lebens- und Krankenversicherung", "Prüfen Sie nach Anhang III Nummer 5 Buchstabe c, ob das System bei Lebens- oder Krankenversicherungen für natürliche Personen Risiken bewertet und Preise festlegt. Die Kreditprüfung ist ein anderer Anwendungsfall."],
   high_risk__credit_scoring: ["Bewertung der Kreditwürdigkeit", "Prüfen Sie, ob das System die Kreditwürdigkeit natürlicher Personen bewertet. Die Erkennung von Finanzbetrug ist nach Anhang III Nummer 5 Buchstabe b ausgenommen."],
   essential_services: ["Zugang zu wesentlichen Diensten", "Prüfen Sie, welche Entscheidung das System unterstützt. Anhang III Nummer 5 umfasst bestimmte Anwendungen wie Bonitätsprüfung und Triage in der Notfallversorgung. Prüfen Sie Zweck und Ausnahmen."],
   critical_infrastructure: ["Kritische Infrastruktur", "Prüfen Sie, ob das System als Sicherheitsbauteil bei der Verwaltung oder beim Betrieb der in Anhang III Nummer 2 genannten Infrastruktur dient."],
@@ -1024,7 +1026,7 @@ function scanReviewText(c) {
   const primary = scanGuidance[signal === "medical_devices" ? "safety_components" : signal];
   if (!primary) return primary;
   const related = c.indicators_matched.slice(1)
-    .filter(id => ["biometric_emotion", "education", "education_monitoring", "synthetic_content"].includes(id))
+    .filter(id => ["biometric_emotion", "education", "education_monitoring", "synthetic_content", "high_risk__credit_scoring", "high_risk__insurance"].includes(id))
     .map(id => scanGuidance[id]);
   const guidance = [primary, ...related];
   return [guidance.map(g => g[0]).join(" · "), guidance.map(g => g[1]).join(" ")];
@@ -1087,7 +1089,7 @@ function renderScanResults(result) {
 
   // Summary stats
   html += `<div class="scan-summary">`;
-  html += `<div class="scan-stat"><div class="scan-stat-value" style="color:${c.detector_class === 'article_5_pattern' ? 'var(--red)' : c.detector_class === 'annex_iii_pattern' ? 'var(--red)' : c.detector_class === 'article_50_pattern' ? 'var(--amber)' : 'var(--green)'};">${c.indicators_matched.length}</div><div class="scan-stat-label">Risikoindikatoren</div></div>`;
+  html += `<div class="scan-stat"><div class="scan-stat-value" style="color:${c.detector_class === 'article_5_pattern' ? 'var(--red)' : c.detector_class === 'annex_iii_pattern' ? 'var(--red)' : c.detector_class === 'article_50_pattern' ? 'var(--amber)' : 'var(--green)'};">${c.indicators_matched.length + (result.additional?.length || 0)}</div><div class="scan-stat-label">Risikoindikatoren</div></div>`;
   html += `<div class="scan-stat"><div class="scan-stat-value" style="color:${result.security.length > 0 ? 'var(--amber)' : 'var(--green)'};">${result.security.length}</div><div class="scan-stat-label">Sicherheitsbefunde</div></div>`;
   html += `<div class="scan-stat"><div class="scan-stat-value">${result.observations.length + result.bias.length}</div><div class="scan-stat-label">Beobachtungen</div></div>`;
   html += `<div class="scan-stat"><div class="scan-stat-value">${result.is_training ? 'Ja' : 'Nein'}</div><div class="scan-stat-label">Trainingsaktivität</div></div>`;

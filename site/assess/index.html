@@ -1103,6 +1103,8 @@ const scanGuidance = {
   education: ["Education and training", "Check what the system decides about admission, learning outcomes, placement or conduct during tests under Annex III, point 3."],
   emotion_recognition: ["Possible emotion recognition", "Check whether the system infers emotions or intentions from biometric data under Articles 3(39) and 50(3). Text sentiment alone does not establish this."],
   high_risk__worker_management: ["Worker evaluation", "Check whether the system evaluates people at work or assigns their tasks under Annex III, point 4(b). Distinguish human workers from software agents."],
+  justice: ["Justice and democratic processes", "Check whether AI helps a judicial authority apply the law to specific facts, serves a similar role in alternative dispute resolution or influences an election, referendum or vote. See Annex III, point 8. Comparing the wording of sentences alone is insufficient."],
+  high_risk__insurance: ["Life and health insurance", "Check whether the system assesses risk and sets prices for life or health insurance for individuals under Annex III, point 5(c). Loan underwriting is a separate use."],
   high_risk__credit_scoring: ["Credit scoring", "Check whether the system evaluates a person’s creditworthiness. Annex III, point 5(b) excludes systems used to detect financial fraud."],
   essential_services: ["Access to essential services", "Identify which decision the system supports. Annex III, point 5 covers specific uses including creditworthiness and emergency healthcare triage. Check the intended use and exceptions."],
   critical_infrastructure: ["Critical infrastructure", "Check whether the system is a safety component in the management or operation of infrastructure listed in Annex III, point 2."],
@@ -1120,7 +1122,7 @@ function scanReviewText(c) {
   const primary = scanGuidance[signal === "medical_devices" ? "safety_components" : signal];
   if (!primary) return primary;
   const related = c.indicators_matched.slice(1)
-    .filter(id => ["biometric_emotion", "education", "education_monitoring", "synthetic_content"].includes(id))
+    .filter(id => ["biometric_emotion", "education", "education_monitoring", "synthetic_content", "high_risk__credit_scoring", "high_risk__insurance"].includes(id))
     .map(id => scanGuidance[id]);
   const guidance = [primary, ...related];
   return [guidance.map(g => g[0]).join(" · "), guidance.map(g => g[1]).join(" ")];
@@ -1182,7 +1184,7 @@ function renderScanResults(result) {
 
   // Summary stats
   html += `<div class="scan-summary">`;
-  html += `<div class="scan-stat"><div class="scan-stat-value" style="color:${c.detector_class === 'article_5_pattern' ? 'var(--red)' : c.detector_class === 'annex_iii_pattern' ? 'var(--red)' : c.detector_class === 'article_50_pattern' ? 'var(--amber)' : 'var(--green)'};">${c.indicators_matched.length}</div><div class="scan-stat-label">Risk indicators</div></div>`;
+  html += `<div class="scan-stat"><div class="scan-stat-value" style="color:${c.detector_class === 'article_5_pattern' ? 'var(--red)' : c.detector_class === 'annex_iii_pattern' ? 'var(--red)' : c.detector_class === 'article_50_pattern' ? 'var(--amber)' : 'var(--green)'};">${c.indicators_matched.length + (result.additional?.length || 0)}</div><div class="scan-stat-label">Risk indicators</div></div>`;
   html += `<div class="scan-stat"><div class="scan-stat-value" style="color:${result.security.length > 0 ? 'var(--amber)' : 'var(--green)'};">${result.security.length}</div><div class="scan-stat-label">Security findings</div></div>`;
   html += `<div class="scan-stat"><div class="scan-stat-value">${result.observations.length + result.bias.length}</div><div class="scan-stat-label">Observations</div></div>`;
   html += `<div class="scan-stat"><div class="scan-stat-value">${result.is_training ? 'Yes' : 'No'}</div><div class="scan-stat-label">Training activity</div></div>`;
