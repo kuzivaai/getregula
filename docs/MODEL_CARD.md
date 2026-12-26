@@ -266,7 +266,10 @@ accuracy. Full available methodology:
 The [source-file protocol](../benchmarks/external/operations/PROTOCOL.md)
 separates development from evaluation by repository. It measures agreement
 with one reading of the code. The unit is a complete file submitted to the
-web scanner, without project-wide policy or runtime context.
+web scanner, without project-wide policy or runtime context. The
+[external results and retained errors](../benchmarks/external/operations/README.md)
+show how often common operations were missed on unseen files and how
+reusing examples during development inflated agreement.
 
 The rules distinguish some static widgets from chat, face location from
 matching, and emotion inference from identity. They also check combinations
