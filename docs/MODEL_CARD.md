@@ -18,7 +18,7 @@ for your own project, run `regula model-card --project /path/to/project`.
 | Version | 2.0.0 (this doc updated 2026-08-26) |
 | Type | Rule-based detector plus a separate evidence-gated legal decision kernel |
 | Training data | None — not a machine learning model |
-| Detection patterns | 423 tiered risk regexes across 57 categories (10 prohibited + 18 high-risk + 4 limited-risk + 17 AI security + 2 bias + 6 governance observations) + 17 GPAI training regexes. Includes housing (Colorado SB 26-189), transportation (Korea AI Basic Act Art 33), and emotion inference split categories. Regenerate with `python3 scripts/site_facts.py`. |
+| Detection patterns | 422 standalone tier expressions and 120 compound groups across 59 categories (11 prohibited + 19 high-risk + 4 limited-risk + 17 AI security + 2 bias + 6 governance observations) + 17 GPAI training regexes. Includes housing (Colorado SB 26-189), transportation (Korea AI Basic Act Art 33), and emotion inference split categories. Regenerate with `python3 scripts/site_facts.py`. |
 | Languages supported | Python, JavaScript, TypeScript, Java, Go, Rust, C, C++ |
 | Framework references | 13 identifiers with selected crosswalk data (EU AI Act, NIST AI RMF, ISO 42001, NIST CSF, SOC 2, ISO 27001, OWASP LLM Top 10, OWASP Agentic (ASI), MITRE ATLAS, EU CRA, LGPD, pending Marco Legal IA, UK ICO/DSIT). A mapping does not test applicability, control implementation, equivalence, or conformity. |
 | Dependencies | Zero runtime (Python 3.10+ stdlib only); `regula[signing]` extra adds `cryptography` + `asn1crypto` for optional Ed25519 + RFC 3161 manifest signing. |
@@ -261,10 +261,30 @@ accuracy. Full available methodology:
 
 ---
 
+### Single-file operations
+
+The [source-file protocol](../benchmarks/external/operations/PROTOCOL.md)
+separates development from evaluation by repository. It measures agreement
+with one reading of the code. The unit is a complete file submitted to the
+web scanner, without project-wide policy or runtime context. The
+[external results and retained errors](../benchmarks/external/operations/README.md)
+show how often common operations were missed on unseen files and how
+reusing examples during development inflated agreement.
+
+The rules distinguish some static widgets from chat, face location from
+matching, and emotion inference from identity. They also check combinations
+of media generation, loan prediction and exam monitoring operations. Names,
+literal strings and proximity cannot prove data flow or purpose. Applications
+using wrappers, aliases or multiple files may be missed. The primary class and indicators refer to the highest matching tier.
+When Article 5 or higher-risk patterns take priority, the web report and
+download show additional chat and media matches separately. This does
+not change the primary indicators scored by the protocol. A review signal
+never establishes that a legal restriction applies.
+
 ## Versioning
 
 This model card describes Regula v2.0.0. If the detection patterns, classification logic, or evaluation methodology change, this document should be updated in the same commit.
 
 ---
 
-*Last updated: 26 August 2026.*
+*Last updated 26 December 2026.*

@@ -44,7 +44,7 @@
       "@type": "WebApplication",
       "name": "Regula AI Regulation Assessment",
       "url": "https://getregula.com/assess/",
-      "description": "Free AI regulation risk assessment. Check your obligations under the EU AI Act, South Korea AI Basic Act, or Colorado SB 26-189. Scan code against 423 detection patterns.",
+      "description": "Free AI regulation risk assessment. Check your obligations under the EU AI Act, South Korea AI Basic Act, or Colorado SB 26-189. Scan code against 422 detection patterns.",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Any (web browser)",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
@@ -373,7 +373,7 @@
       </div>
     </div>
     <div class="region-other">
-      <div>Development teams can also <button type="button" onclick="startScanner()">scan source code</button> against 423 detection patterns.</div>
+      <div>Development teams can also <button type="button" onclick="startScanner()">scan source code</button> against 422 detection patterns.</div>
       <p><a href="/#quick-check">Prefer the five-question EU check?</a></p>
     </div>
   </div>
@@ -1099,24 +1099,33 @@ function runScan() {
 const scanGuidance = {
   social_scoring: ["Social scoring over time in public or private use", "Check evaluation of people or groups over time based on social behaviour or personal characteristics. Verify detrimental treatment in an unrelated context or unjustified or disproportionate treatment relative to the behaviour or its gravity."],
   chatbots: ["Conversation with an AI system", "Does a person interact directly with the AI? Check whether this is obvious or disclosed at first contact under Article 50(1). A chat endpoint alone cannot answer that."],
-  education_monitoring: ["Possible exam monitoring", "The code combines gaze, head pose and phone or person detection. Check whether an education or training institution uses it to detect prohibited student behaviour during tests under Annex III, point 3(d)."],
+  education_monitoring: ["Possible exam monitoring", "The code combines video monitoring signals. Check whether an education or training institution uses them to detect prohibited student behaviour during tests under Annex III, point 3(d)."],
   education: ["Education and training", "Check what the system decides about admission, learning outcomes, placement or conduct during tests under Annex III, point 3."],
   emotion_recognition: ["Possible emotion recognition", "Check whether the system infers emotions or intentions from biometric data under Articles 3(39) and 50(3). Text sentiment alone does not establish this."],
   high_risk__worker_management: ["Worker evaluation", "Check whether the system evaluates people at work or assigns their tasks under Annex III, point 4(b). Distinguish human workers from software agents."],
+  justice: ["Justice and democratic processes", "Check whether AI helps a judicial authority apply the law to specific facts, serves a similar role in alternative dispute resolution or influences an election, referendum or vote. See Annex III, point 8. Comparing the wording of sentences alone is insufficient."],
+  high_risk__insurance: ["Life and health insurance", "Check whether the system assesses risk and sets prices for life or health insurance for individuals under Annex III, point 5(c). Loan underwriting is a separate use."],
   high_risk__credit_scoring: ["Credit scoring", "Check whether the system evaluates a person’s creditworthiness. Annex III, point 5(b) excludes systems used to detect financial fraud."],
   essential_services: ["Access to essential services", "Identify which decision the system supports. Annex III, point 5 covers specific uses including creditworthiness and emergency healthcare triage. Check the intended use and exceptions."],
   critical_infrastructure: ["Critical infrastructure", "Check whether the system is a safety component in the management or operation of infrastructure listed in Annex III, point 2."],
   safety_components: ["Product safety", "Check both conditions in Article 6(1), including whether the product requires a third-party conformity assessment under legislation listed in Annex I."],
-  employment: ["Hiring and work decisions", "Check whether the system screens applicants or influences decisions about people at work under Annex III, point 4."],
+  employment: ["Hiring and work decisions", "Check whether the system screens applicants or influences decisions about people at work under Annex III, point 4. If an AI interviews applicants, also check the first-contact disclosure in Article 50(1)."],
+  biometric_emotion: ["Possible emotion inference from faces", "Check whether the system infers emotions or intentions from biometric data. Article 5(1)(f) prohibits this in workplaces and education except for medical or safety reasons. Review Annex III point 1(c) and the duty to inform people under Article 50(3)."],
   biometrics: ["Biometric identification", "Check who is identified and how. Annex III, point 1(a) excludes verification solely to confirm a claimed identity."],
-  synthetic_content: ["Synthetic content", "Check whether the system generates or manipulates media and who publishes it. Review the relevant marking and disclosure rules in Article 50(2) and (4)."],
-  no_ai_pattern: ["No AI signal found", "This file did not show a recognised AI signal. Check where the model runs and how its output is used before drawing conclusions."],
-  no_elevated_pattern: ["No elevated indicator found", "The scanner found an AI signal. Check the intended use and decisions that depend on the output. This single file cannot establish legal scope."],
+  synthetic_content: ["Synthetic content", "Check whether the system generates or alters speech, images, video or text. Review provider marking under Article 50(2) and any deployer disclosure under Article 50(4), including exceptions."],
+  no_ai_pattern: ["No AI signal found", "Pattern matching can miss entire features. Check where user messages go, what media is generated and whether outputs affect decisions about people. Use the questionnaire to review the full use case."],
+  no_elevated_pattern: ["No elevated indicator found", "Pattern matching can miss entire features. Check where user messages go, what media is generated and whether outputs affect decisions about people. Use the questionnaire to review the full use case."],
 };
 
 function scanReviewText(c) {
   const signal = c.indicators_matched[0] || c.detector_class;
-  return scanGuidance[signal === "medical_devices" ? "safety_components" : signal];
+  const primary = scanGuidance[signal === "medical_devices" ? "safety_components" : signal];
+  if (!primary) return primary;
+  const related = c.indicators_matched.slice(1)
+    .filter(id => ["biometric_emotion", "education", "education_monitoring", "synthetic_content", "high_risk__credit_scoring", "high_risk__insurance"].includes(id))
+    .map(id => scanGuidance[id]);
+  const guidance = [primary, ...related];
+  return [guidance.map(g => g[0]).join(" · "), guidance.map(g => g[1]).join(" ")];
 }
 
 function renderScanResults(result) {
@@ -1175,7 +1184,7 @@ function renderScanResults(result) {
 
   // Summary stats
   html += `<div class="scan-summary">`;
-  html += `<div class="scan-stat"><div class="scan-stat-value" style="color:${c.detector_class === 'article_5_pattern' ? 'var(--red)' : c.detector_class === 'annex_iii_pattern' ? 'var(--red)' : c.detector_class === 'article_50_pattern' ? 'var(--amber)' : 'var(--green)'};">${c.indicators_matched.length}</div><div class="scan-stat-label">Risk indicators</div></div>`;
+  html += `<div class="scan-stat"><div class="scan-stat-value" style="color:${c.detector_class === 'article_5_pattern' ? 'var(--red)' : c.detector_class === 'annex_iii_pattern' ? 'var(--red)' : c.detector_class === 'article_50_pattern' ? 'var(--amber)' : 'var(--green)'};">${c.indicators_matched.length + (result.additional?.length || 0)}</div><div class="scan-stat-label">Risk indicators</div></div>`;
   html += `<div class="scan-stat"><div class="scan-stat-value" style="color:${result.security.length > 0 ? 'var(--amber)' : 'var(--green)'};">${result.security.length}</div><div class="scan-stat-label">Security findings</div></div>`;
   html += `<div class="scan-stat"><div class="scan-stat-value">${result.observations.length + result.bias.length}</div><div class="scan-stat-label">Observations</div></div>`;
   html += `<div class="scan-stat"><div class="scan-stat-value">${result.is_training ? 'Yes' : 'No'}</div><div class="scan-stat-label">Training activity</div></div>`;
@@ -1205,6 +1214,18 @@ function renderScanResults(result) {
           Provisions to review: ${c.suggested_provisions.join(', ')}
           ${c.match_lines.length ? ' &middot; Lines: ' + c.match_lines.join(', ') : ''}
         </div>
+      </div>`;
+    }
+  }
+
+  if (result.additional?.length) {
+    html += '<h2 class="scan-section-title">Also review under Article 50</h2>';
+    for (const {indicator, match_lines} of result.additional) {
+      const [title, detail] = scanGuidance[indicator];
+      html += `<div class="finding-card severity-medium">
+        <div class="finding-title">${title}</div>
+        <div class="finding-desc">${detail}</div>
+        <div class="finding-meta">Lines ${match_lines.join(', ')}</div>
       </div>`;
     }
   }
@@ -1350,6 +1371,11 @@ function exportScanJSON() {
     match_lines: c.match_lines,
     description: scanReviewText(c)?.[0] || c.description,
     review_guidance: scanReviewText(c)?.[1] || c.message,
+    additional_article_50: (scanResult.additional || []).map(({indicator, match_lines}) => ({
+      indicator, match_lines,
+      description: scanGuidance[indicator][0],
+      review_guidance: scanGuidance[indicator][1],
+    })),
     security_findings: scanResult.security.length,
     observations: scanResult.observations.length,
     bias_findings: scanResult.bias.length,

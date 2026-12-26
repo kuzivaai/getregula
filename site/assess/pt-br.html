@@ -43,7 +43,7 @@
       "@type": "WebApplication",
       "name": "Regula :  Avaliação de Regulamentação de IA",
       "url": "https://getregula.com/assess/pt-br.html",
-      "description": "Ferramenta gratuita de avaliação de risco de regulamentação de IA. Verifique suas obrigações sob a Lei de IA da UE, Lei Básica de IA da Coreia do Sul, ou Colorado SB 26-189. Equipes de desenvolvimento também podem analisar código contra 423 padrões de detecção.",
+      "description": "Ferramenta gratuita de avaliação de risco de regulamentação de IA. Verifique suas obrigações sob a Lei de IA da UE, Lei Básica de IA da Coreia do Sul, ou Colorado SB 26-189. Equipes de desenvolvimento também podem analisar código contra 422 padrões de detecção.",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Any (web browser)",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
@@ -372,7 +372,7 @@
       </div>
     </div>
     <div class="region-other">
-      <div>Equipes de desenvolvimento também podem <button type="button" onclick="startScanner()">analisar código-fonte</button> contra 423 padrões de detecção.</div>
+      <div>Equipes de desenvolvimento também podem <button type="button" onclick="startScanner()">analisar código-fonte</button> contra 422 padrões de detecção.</div>
       <p><a href="/locales/pt-br.html#quick-check">Prefere a verificação da UE com cinco perguntas?</a></p>
     </div>
   </div>
@@ -1004,24 +1004,33 @@ function runScan() {
 const scanGuidance = {
   social_scoring: ["Pontuação social ao longo do tempo em uso público ou privado", "Verifique a avaliação de pessoas ou grupos ao longo do tempo por comportamento social ou características pessoais. Confira tratamento desfavorável em contexto sem relação com a coleta ou tratamento injustificado ou desproporcional à conduta ou à sua gravidade."],
   chatbots: ["Conversa com um sistema de IA", "Uma pessoa interage diretamente com a IA? Verifique se isso fica evidente ou é informado no primeiro contato, conforme o artigo 50(1). Uma API de chat não basta para confirmar isso."],
-  education_monitoring: ["Possível monitoramento de provas", "O código combina direção do olhar, posição da cabeça e detecção de celulares ou pessoas. Verifique se uma instituição de ensino ou formação usa esses dados para detectar condutas proibidas de estudantes durante provas. Consulte o anexo III, item 3(d)."],
+  education_monitoring: ["Possível monitoramento de provas", "O código combina sinais de monitoramento por vídeo. Verifique se uma instituição de ensino ou formação usa esses dados para detectar condutas proibidas de estudantes durante provas. Consulte o anexo III, item 3(d)."],
   education: ["Educação e formação", "Verifique como o sistema afeta o ingresso, a avaliação da aprendizagem, a classificação ou a supervisão de provas. Consulte o anexo III, item 3."],
   emotion_recognition: ["Possível reconhecimento de emoções", "Verifique se o sistema infere emoções ou intenções a partir de dados biométricos, conforme os artigos 3(39) e 50(3). A análise de sentimento em texto, por si só, não comprova esse uso."],
   high_risk__worker_management: ["Avaliação de trabalhadores", "Verifique se o sistema avalia pessoas no trabalho ou atribui tarefas a elas. Diferencie trabalhadores de agentes de software. Consulte o anexo III, item 4(b)."],
+  justice: ["Justiça e processos democráticos", "Verifique se a IA ajuda uma autoridade judicial a aplicar a lei a fatos concretos, tem função semelhante na resolução alternativa de litígios ou influencia eleições, referendos ou votos. Consulte o anexo III, item 8. A mera comparação entre frases não basta."],
+  high_risk__insurance: ["Seguro de vida e de saúde", "Confira se o sistema avalia riscos e define preços de seguros de vida ou saúde para pessoas físicas segundo o anexo III, item 5(c). A análise de crédito é outra finalidade."],
   high_risk__credit_scoring: ["Pontuação de crédito", "Verifique se o sistema avalia a capacidade de crédito de uma pessoa física. O anexo III, item 5(b), exclui sistemas usados para detectar fraudes financeiras."],
   essential_services: ["Acesso a serviços essenciais", "Identifique a decisão apoiada pelo sistema. O anexo III, item 5, abrange usos específicos, como avaliação de crédito e triagem em urgências médicas. Confira a finalidade e as exceções."],
   critical_infrastructure: ["Infraestrutura crítica", "Verifique se o sistema atua como componente de segurança na gestão ou operação das infraestruturas indicadas no anexo III, item 2."],
   safety_components: ["Segurança de produtos", "Confira as duas condições do artigo 6(1). A legislação indicada no anexo I exige uma avaliação de conformidade do produto por terceiros?"],
-  employment: ["Decisões sobre emprego", "Verifique se o sistema filtra candidaturas ou influencia decisões sobre trabalhadores. Consulte o anexo III, item 4."],
+  employment: ["Decisões sobre emprego", "Verifique se o sistema filtra candidaturas ou influencia decisões sobre trabalhadores. Consulte o anexo III, item 4. Se a IA entrevista candidatos, verifique também o aviso no primeiro contato, conforme o artigo 50(1)."],
+  biometric_emotion: ["Possível inferência de emoções pelo rosto", "Verifique se o sistema infere emoções ou intenções a partir de dados biométricos. O artigo 5(1)(f) proíbe esse uso no trabalho e em instituições de ensino, salvo por motivos médicos ou de segurança. Verifique o anexo III, item 1(c), e o dever de informar as pessoas conforme o artigo 50(3)."],
   biometrics: ["Identificação biométrica", "Verifique quem é identificado e como. O anexo III, item 1(a), exclui a verificação que serve apenas para confirmar a identidade declarada."],
-  synthetic_content: ["Conteúdo sintético", "Verifique se o sistema gera ou altera conteúdo e quem o publica. Confira as regras de marcação e divulgação do artigo 50, parágrafos 2 e 4."],
-  no_ai_pattern: ["Nenhum indício de IA encontrado", "O scanner não reconheceu indícios de IA neste arquivo. Confira também onde o modelo é executado e como o resultado é usado."],
-  no_elevated_pattern: ["Nenhum indício de risco elevado", "O scanner encontrou um indício de IA. Confira a finalidade e as decisões que dependem do resultado. Um único arquivo não determina o enquadramento legal."],
+  synthetic_content: ["Conteúdo sintético", "Verifique se o sistema gera ou altera fala, imagens, vídeo ou texto. Confira a marcação pelo fornecedor segundo o artigo 50(2) e a eventual obrigação de divulgação por quem usa o sistema segundo o artigo 50(4), inclusive as exceções."],
+  no_ai_pattern: ["Nenhum indício de IA encontrado", "A busca por padrões pode deixar funções inteiras de fora. Verifique para onde vão as mensagens, quais mídias são geradas e se as respostas afetam decisões sobre pessoas. Use o questionário para analisar o caso completo."],
+  no_elevated_pattern: ["Nenhum indício de risco elevado", "A busca por padrões pode deixar funções inteiras de fora. Verifique para onde vão as mensagens, quais mídias são geradas e se as respostas afetam decisões sobre pessoas. Use o questionário para analisar o caso completo."],
 };
 
 function scanReviewText(c) {
   const signal = c.indicators_matched[0] || c.detector_class;
-  return scanGuidance[signal === "medical_devices" ? "safety_components" : signal];
+  const primary = scanGuidance[signal === "medical_devices" ? "safety_components" : signal];
+  if (!primary) return primary;
+  const related = c.indicators_matched.slice(1)
+    .filter(id => ["biometric_emotion", "education", "education_monitoring", "synthetic_content", "high_risk__credit_scoring", "high_risk__insurance"].includes(id))
+    .map(id => scanGuidance[id]);
+  const guidance = [primary, ...related];
+  return [guidance.map(g => g[0]).join(" · "), guidance.map(g => g[1]).join(" ")];
 }
 
 function renderScanResults(result) {
@@ -1081,7 +1090,7 @@ function renderScanResults(result) {
 
   // Summary stats
   html += `<div class="scan-summary">`;
-  html += `<div class="scan-stat"><div class="scan-stat-value" style="color:${c.detector_class === 'article_5_pattern' ? 'var(--red)' : c.detector_class === 'annex_iii_pattern' ? 'var(--red)' : c.detector_class === 'article_50_pattern' ? 'var(--amber)' : 'var(--green)'};">${c.indicators_matched.length}</div><div class="scan-stat-label">Indicadores de risco</div></div>`;
+  html += `<div class="scan-stat"><div class="scan-stat-value" style="color:${c.detector_class === 'article_5_pattern' ? 'var(--red)' : c.detector_class === 'annex_iii_pattern' ? 'var(--red)' : c.detector_class === 'article_50_pattern' ? 'var(--amber)' : 'var(--green)'};">${c.indicators_matched.length + (result.additional?.length || 0)}</div><div class="scan-stat-label">Indicadores de risco</div></div>`;
   html += `<div class="scan-stat"><div class="scan-stat-value" style="color:${result.security.length > 0 ? 'var(--amber)' : 'var(--green)'};">${result.security.length}</div><div class="scan-stat-label">Achados de segurança</div></div>`;
   html += `<div class="scan-stat"><div class="scan-stat-value">${result.observations.length + result.bias.length}</div><div class="scan-stat-label">Observações</div></div>`;
   html += `<div class="scan-stat"><div class="scan-stat-value">${result.is_training ? 'Sim' : 'Não'}</div><div class="scan-stat-label">Atividade de treinamento</div></div>`;
@@ -1111,6 +1120,18 @@ function renderScanResults(result) {
           Dispositivos para revisão: ${c.suggested_provisions.join(', ')}
           ${c.match_lines.length ? ' &middot; Linhas: ' + c.match_lines.join(', ') : ''}
         </div>
+      </div>`;
+    }
+  }
+
+  if (result.additional?.length) {
+    html += '<h2 class="scan-section-title">Verifique também o artigo 50</h2>';
+    for (const {indicator, match_lines} of result.additional) {
+      const [title, detail] = scanGuidance[indicator];
+      html += `<div class="finding-card severity-medium">
+        <div class="finding-title">${title}</div>
+        <div class="finding-desc">${detail}</div>
+        <div class="finding-meta">Linhas ${match_lines.join(', ')}</div>
       </div>`;
     }
   }
@@ -1257,6 +1278,11 @@ function exportScanJSON() {
     match_lines: c.match_lines,
     description: scanReviewText(c)?.[0] || c.description,
     review_guidance: scanReviewText(c)?.[1] || c.message,
+    additional_article_50: (scanResult.additional || []).map(({indicator, match_lines}) => ({
+      indicator, match_lines,
+      description: scanGuidance[indicator][0],
+      review_guidance: scanGuidance[indicator][1],
+    })),
     security_findings: scanResult.security.length,
     observations: scanResult.observations.length,
     bias_findings: scanResult.bias.length,

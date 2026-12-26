@@ -51,7 +51,7 @@ from risk_types import RiskTier, Classification
 from risk_patterns import (
     PROHIBITED_PATTERNS, HIGH_RISK_PATTERNS, LIMITED_RISK_PATTERNS,
     AI_SECURITY_PATTERNS, AI_INDICATORS, GPAI_TRAINING_PATTERNS,
-    GOVERNANCE_OBSERVATIONS, BIAS_RISK_PATTERNS, TRANSPARENCY_METADATA,
+    GOVERNANCE_OBSERVATIONS, BIAS_RISK_PATTERNS, OPERATION_METADATA, TRANSPARENCY_METADATA,
 )
 
 # Policy configuration
@@ -600,11 +600,18 @@ def is_ai_related(text: str, stripped_text: str = None) -> bool:
     return False
 
 
+_CHAT_WIDGET, _DISPLAY_ONLY, _INFERENCE = (
+    re.compile(LIMITED_RISK_PATTERNS["chatbots"][key])
+    for key in ("widget", "display_only", "inference")
+)
+_CREDIT_INFERENCE = re.compile(HIGH_RISK_PATTERNS["high_risk__credit_scoring"]["inference"])
+_CREDIT_COLUMNS = [re.compile(pattern) for pattern in HIGH_RISK_PATTERNS["high_risk__credit_scoring"]["column_metadata"]]
+_OPERATION_METADATA = [re.compile(pattern) for pattern in OPERATION_METADATA]
 _METADATA_COMPILED = [re.compile(pattern) for pattern in TRANSPARENCY_METADATA]
 
 
-def _without_metadata(source: str) -> str:
-    for rx in _METADATA_COMPILED:
+def _without_metadata(source: str, patterns: list) -> str:
+    for rx in patterns:
         source = rx.sub(lambda m: re.sub(r"[^\n]", " ", m[0]), source)
     return source
 
@@ -628,11 +635,21 @@ def _check_patterns(compiled_dict: dict, patterns_dict: dict,
     text_lower = unicodedata.normalize("NFC", stripped_text if stripped_text is not None else text).lower()
     matches = []
 
-    evidence = _without_metadata(text_lower) if custom_key == "limited_risk" else text_lower
+    evidence = text_lower
+    if custom_key in {"high_risk", "limited_risk"}:
+        evidence = _without_metadata(evidence, _OPERATION_METADATA)
+    if custom_key == "high_risk" and not _CREDIT_INFERENCE.search(evidence):
+        evidence = _without_metadata(evidence, _CREDIT_COLUMNS)
+    if custom_key == "limited_risk":
+        evidence = _without_metadata(evidence, _METADATA_COMPILED)
     for name, compiled_patterns in compiled_dict.items():
         first_match = None
         all_lines = []
-        for rx in compiled_patterns:
+        # Only discount weak widget terms. Compound evidence and other
+        # operations in this file remain eligible for review.
+        display_only = (name == "chatbots" and _CHAT_WIDGET.search(evidence)
+                        and _DISPLAY_ONLY.search(evidence) and not _INFERENCE.search(evidence))
+        for rx in (() if display_only else compiled_patterns):
             m = rx.search(evidence)
             if m:
                 line_num = evidence[:m.start()].count("\n") + 1

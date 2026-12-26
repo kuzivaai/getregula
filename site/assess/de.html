@@ -43,7 +43,7 @@
       "@type": "WebApplication",
       "name": "Regula KI-Regulierung-Bewertung",
       "url": "https://getregula.com/assess/de.html",
-      "description": "Kostenlose KI-Regulierung-Risikobewertung. Prüfen Sie Ihre Pflichten unter dem EU AI Act, dem südkoreanischen KI-Grundgesetz oder Colorado SB 26-189. Entwicklungsteams können auch Code gegen 423 Erkennungsmuster scannen.",
+      "description": "Kostenlose KI-Regulierung-Risikobewertung. Prüfen Sie Ihre Pflichten unter dem EU AI Act, dem südkoreanischen KI-Grundgesetz oder Colorado SB 26-189. Entwicklungsteams können auch Code gegen 422 Erkennungsmuster scannen.",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Any (web browser)",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
@@ -372,7 +372,7 @@
       </div>
     </div>
     <div class="region-other">
-      <div>Entwicklungsteams können <button type="button" onclick="startScanner()">Quellcode auf 423 Erkennungsmuster prüfen</button>.</div>
+      <div>Entwicklungsteams können <button type="button" onclick="startScanner()">Quellcode auf 422 Erkennungsmuster prüfen</button>.</div>
       <p><a href="/locales/de.html#quick-check">Zum EU-Kurzcheck mit fünf Fragen</a></p>
     </div>
   </div>
@@ -1003,24 +1003,33 @@ function runScan() {
 const scanGuidance = {
   social_scoring: ["Soziale Bewertung im Zeitverlauf bei öffentlichem oder privatem Einsatz", "Prüfen Sie die Bewertung von Menschen oder Gruppen über einen Zeitraum anhand von Sozialverhalten oder persönlichen Merkmalen. Prüfen Sie Nachteile in sachfremden Zusammenhängen oder im Verhältnis zum Verhalten oder dessen Schwere ungerechtfertigte oder unverhältnismäßige Nachteile."],
   chatbots: ["Gespräch mit einem KI-System", "Interagiert ein Mensch direkt mit der KI? Prüfen Sie nach Artikel 50 Absatz 1, ob das beim ersten Kontakt offensichtlich ist oder mitgeteilt wird. Ein Chat-Endpunkt allein belegt das nicht."],
-  education_monitoring: ["Mögliche Prüfungsaufsicht", "Der Code kombiniert Blick- und Kopfposition mit der Erkennung von Telefonen oder Personen. Prüfen Sie, ob eine Bildungseinrichtung damit bei Prüfungen unerlaubtes Verhalten von Lernenden erkennt. Siehe Anhang III Nummer 3 Buchstabe d."],
+  education_monitoring: ["Mögliche Prüfungsüberwachung", "Der Code kombiniert Signale der Videoüberwachung. Prüfen Sie, ob eine Bildungseinrichtung damit bei Prüfungen unerlaubtes Verhalten von Lernenden erkennt. Siehe Anhang III Nummer 3 Buchstabe d."],
   education: ["Bildung und Ausbildung", "Prüfen Sie, welche Rolle das System bei Zulassung, Lernergebnissen, Einstufung oder Prüfungsaufsicht spielt. Siehe Anhang III Nummer 3."],
   emotion_recognition: ["Mögliche Emotionserkennung", "Prüfen Sie nach Artikel 3 Nummer 39 und Artikel 50 Absatz 3, ob das System aus biometrischen Daten Emotionen oder Absichten ableitet. Eine Textanalyse allein belegt das nicht."],
   high_risk__worker_management: ["Bewertung von Beschäftigten", "Prüfen Sie, ob das System Beschäftigte bewertet oder ihnen Aufgaben zuweist. Unterscheiden Sie Menschen von Softwareagenten. Siehe Anhang III Nummer 4 Buchstabe b."],
+  justice: ["Justiz und demokratische Prozesse", "Prüfen Sie, ob die KI eine Justizbehörde bei der Rechtsanwendung im Einzelfall unterstützt, eine ähnliche Aufgabe bei der alternativen Streitbeilegung erfüllt oder Wahlen, Referenden oder das Abstimmungsverhalten beeinflusst. Siehe Anhang III Nummer 8. Der bloße Vergleich von Sätzen reicht nicht aus."],
+  high_risk__insurance: ["Lebens- und Krankenversicherung", "Prüfen Sie nach Anhang III Nummer 5 Buchstabe c, ob das System bei Lebens- oder Krankenversicherungen für natürliche Personen Risiken bewertet und Preise festlegt. Die Kreditprüfung ist ein anderer Anwendungsfall."],
   high_risk__credit_scoring: ["Bewertung der Kreditwürdigkeit", "Prüfen Sie, ob das System die Kreditwürdigkeit natürlicher Personen bewertet. Die Erkennung von Finanzbetrug ist nach Anhang III Nummer 5 Buchstabe b ausgenommen."],
   essential_services: ["Zugang zu wesentlichen Diensten", "Prüfen Sie, welche Entscheidung das System unterstützt. Anhang III Nummer 5 umfasst bestimmte Anwendungen wie Bonitätsprüfung und Triage in der Notfallversorgung. Prüfen Sie Zweck und Ausnahmen."],
   critical_infrastructure: ["Kritische Infrastruktur", "Prüfen Sie, ob das System als Sicherheitsbauteil bei der Verwaltung oder beim Betrieb der in Anhang III Nummer 2 genannten Infrastruktur dient."],
   safety_components: ["Produktsicherheit", "Prüfen Sie beide Voraussetzungen des Artikels 6 Absatz 1. Muss eine unabhängige Stelle die Konformität des Produkts nach einer in Anhang I genannten Vorschrift bewerten?"],
-  employment: ["Personalentscheidungen", "Prüfen Sie, ob das System Bewerbungen filtert oder Entscheidungen über Beschäftigte beeinflusst. Siehe Anhang III Nummer 4."],
+  employment: ["Personalentscheidungen", "Prüfen Sie, ob das System Bewerbungen filtert oder Entscheidungen über Beschäftigte beeinflusst. Siehe Anhang III Nummer 4. Führt eine KI das Bewerbungsgespräch, prüfen Sie auch die Information beim ersten Kontakt nach Artikel 50 Absatz 1."],
+  biometric_emotion: ["Mögliche Emotionserkennung anhand von Gesichtern", "Prüfen Sie, ob aus biometrischen Daten Emotionen oder Absichten abgeleitet werden. Artikel 5 Absatz 1 Buchstabe f verbietet dies am Arbeitsplatz und in Bildungseinrichtungen, außer aus medizinischen oder Sicherheitsgründen. Prüfen Sie Anhang III Nummer 1 Buchstabe c und die Informationspflicht nach Artikel 50 Absatz 3."],
   biometrics: ["Biometrische Identifizierung", "Prüfen Sie, wer wie identifiziert wird. Die reine Bestätigung einer angegebenen Identität ist nach Anhang III Nummer 1 Buchstabe a ausgenommen."],
-  synthetic_content: ["Synthetische Inhalte", "Prüfen Sie, ob das System Medien erzeugt oder verändert und wer sie veröffentlicht. Beachten Sie die Kennzeichnung und Offenlegung nach Artikel 50 Absätze 2 und 4."],
-  no_ai_pattern: ["Kein KI-Hinweis gefunden", "In dieser Datei wurde kein KI-Hinweis erkannt. Prüfen Sie auch, wo das Modell ausgeführt und wie die Ausgabe verwendet wird."],
-  no_elevated_pattern: ["Kein erhöhter Prüfhinweis", "Der Scanner hat einen KI-Hinweis erkannt. Prüfen Sie den Zweck und die Entscheidungen, die von der Ausgabe abhängen. Eine Datei allein klärt den rechtlichen Geltungsbereich nicht."],
+  synthetic_content: ["Synthetische Inhalte", "Prüfen Sie, ob das System Sprache, Bilder, Videos oder Text erzeugt oder verändert. Prüfen Sie die Kennzeichnung durch Anbieter nach Artikel 50 Absatz 2 und mögliche Offenlegungspflichten der Betreiber nach Absatz 4 sowie die Ausnahmen."],
+  no_ai_pattern: ["Kein KI-Hinweis gefunden", "Die Mustersuche kann ganze Funktionen übersehen. Prüfen Sie, wohin Nachrichten gesendet werden, welche Medien entstehen und ob Ausgaben Entscheidungen über Menschen beeinflussen. Prüfen Sie den gesamten Anwendungsfall mit dem Fragebogen."],
+  no_elevated_pattern: ["Kein erhöhter Prüfhinweis", "Die Mustersuche kann ganze Funktionen übersehen. Prüfen Sie, wohin Nachrichten gesendet werden, welche Medien entstehen und ob Ausgaben Entscheidungen über Menschen beeinflussen. Prüfen Sie den gesamten Anwendungsfall mit dem Fragebogen."],
 };
 
 function scanReviewText(c) {
   const signal = c.indicators_matched[0] || c.detector_class;
-  return scanGuidance[signal === "medical_devices" ? "safety_components" : signal];
+  const primary = scanGuidance[signal === "medical_devices" ? "safety_components" : signal];
+  if (!primary) return primary;
+  const related = c.indicators_matched.slice(1)
+    .filter(id => ["biometric_emotion", "education", "education_monitoring", "synthetic_content", "high_risk__credit_scoring", "high_risk__insurance"].includes(id))
+    .map(id => scanGuidance[id]);
+  const guidance = [primary, ...related];
+  return [guidance.map(g => g[0]).join(" · "), guidance.map(g => g[1]).join(" ")];
 }
 
 function renderScanResults(result) {
@@ -1080,7 +1089,7 @@ function renderScanResults(result) {
 
   // Summary stats
   html += `<div class="scan-summary">`;
-  html += `<div class="scan-stat"><div class="scan-stat-value" style="color:${c.detector_class === 'article_5_pattern' ? 'var(--red)' : c.detector_class === 'annex_iii_pattern' ? 'var(--red)' : c.detector_class === 'article_50_pattern' ? 'var(--amber)' : 'var(--green)'};">${c.indicators_matched.length}</div><div class="scan-stat-label">Risikoindikatoren</div></div>`;
+  html += `<div class="scan-stat"><div class="scan-stat-value" style="color:${c.detector_class === 'article_5_pattern' ? 'var(--red)' : c.detector_class === 'annex_iii_pattern' ? 'var(--red)' : c.detector_class === 'article_50_pattern' ? 'var(--amber)' : 'var(--green)'};">${c.indicators_matched.length + (result.additional?.length || 0)}</div><div class="scan-stat-label">Risikoindikatoren</div></div>`;
   html += `<div class="scan-stat"><div class="scan-stat-value" style="color:${result.security.length > 0 ? 'var(--amber)' : 'var(--green)'};">${result.security.length}</div><div class="scan-stat-label">Sicherheitsbefunde</div></div>`;
   html += `<div class="scan-stat"><div class="scan-stat-value">${result.observations.length + result.bias.length}</div><div class="scan-stat-label">Beobachtungen</div></div>`;
   html += `<div class="scan-stat"><div class="scan-stat-value">${result.is_training ? 'Ja' : 'Nein'}</div><div class="scan-stat-label">Trainingsaktivität</div></div>`;
@@ -1110,6 +1119,18 @@ function renderScanResults(result) {
           Zu prüfende Vorschriften: ${c.suggested_provisions.join(', ')}
           ${c.match_lines.length ? ' &middot; Zeilen: ' + c.match_lines.join(', ') : ''}
         </div>
+      </div>`;
+    }
+  }
+
+  if (result.additional?.length) {
+    html += '<h2 class="scan-section-title">Zusätzlich nach Artikel 50 prüfen</h2>';
+    for (const {indicator, match_lines} of result.additional) {
+      const [title, detail] = scanGuidance[indicator];
+      html += `<div class="finding-card severity-medium">
+        <div class="finding-title">${title}</div>
+        <div class="finding-desc">${detail}</div>
+        <div class="finding-meta">Zeilen ${match_lines.join(', ')}</div>
       </div>`;
     }
   }
@@ -1255,6 +1276,11 @@ function exportScanJSON() {
     match_lines: c.match_lines,
     description: scanReviewText(c)?.[0] || c.description,
     review_guidance: scanReviewText(c)?.[1] || c.message,
+    additional_article_50: (scanResult.additional || []).map(({indicator, match_lines}) => ({
+      indicator, match_lines,
+      description: scanGuidance[indicator][0],
+      review_guidance: scanGuidance[indicator][1],
+    })),
     security_findings: scanResult.security.length,
     observations: scanResult.observations.length,
     bias_findings: scanResult.bias.length,

@@ -183,6 +183,7 @@ _A5_LETTER_RE = re.compile(r"5\(1\)\(([a-z]{1,2})\)")
 #   A6-1  high-risk via sectoral laws in Annex I (safety component route)
 HIGH_RISK_CATEGORY_MAP = {
     # Unambiguous single Annex III / Annex I points
+    "Annex III, Category 1(c)": ("HighRiskAISystem-AnnexIII-1-c", "EU", "specific", "1"),
     "Annex III, Category 2":    ("HighRiskAISystem-AnnexIII-2", "EU", "specific", "2"),
     "Annex III, Category 4(b)": ("HighRiskAISystem-AnnexIII-4-b", "EU", "specific", "4"),
     "Annex III, Category 5(b)": ("HighRiskAISystem-AnnexIII-5-b", "EU", "specific", "5"),

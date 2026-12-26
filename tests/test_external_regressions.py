@@ -80,6 +80,11 @@ def test_employment_prompt_requires_and_responds_to_declared_context():
 
 def test_domain_sensitive_signals_require_and_respond_to_declared_context():
     cases = (
+        ("biometrics", "biometric_emotion", "emotion_model.predict(face_crop)\n"),
+        ("education", "education_monitoring",
+         "m.track_eyes(frame)\nm.detect_multiple_faces(frame)\nm.capture_violation()\n"),
+        ("finance", "high_risk__credit_scoring",
+         "predict_loan(credit_history, loan_amount)\n"),
         ("finance", "high_risk__credit_scoring",
          "from sklearn.linear_model import LogisticRegression\n"
          "target = data['Receive or not receive credit']\n"

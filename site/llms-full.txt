@@ -120,7 +120,7 @@ risk tier, a compliance score, a readiness percentage or an effort estimate.
 
 **Want to scan your code?**
 ```bash
-regula check .              # 423 tier patterns, 8 language families; runtime varies
+regula check .              # 422 tier patterns, 8 language families; runtime varies
 regula check . --jurisdictions eu,korea,colorado  # selected reference mappings
 ```
 
@@ -360,7 +360,7 @@ Regula performs **pattern-based risk indication**, not legal risk classification
 | What | Count |
 |------|------:|
 | CLI commands | 62 |
-| Risk detection patterns (regexes) | 423 |
+| Risk detection patterns (regexes) | 422 |
 | Language families scanned | 8 (Python, JS, TS, Java, Go, Rust, C/C++, Jupyter) |
 | Framework identifiers with selected references | 13 |
 | Tests (pytest --collect-only) | 2,936 |

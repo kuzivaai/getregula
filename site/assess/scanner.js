@@ -194,23 +194,33 @@ const PROHIBITED_PATTERNS = {
 const HIGH_RISK_PATTERNS = {
   "biometrics": {
     "domain": "biometrics",
+    "requires_all": [
+      [
+        "\\bface_recognition(?:\\.(?:compare_faces|face_distance)\\s*\\(|\\s+(?:import|as)\\b)",
+        "\\b(?:compare_faces|face_distance)\\s*\\("
+      ],
+      [
+        "\\b(?:create)?(?:lbph|fisher|eigen)facerecognizer(?:_create)?\\s*\\(",
+        "\\b\\w{0,32}(?:recogni[sz]er|lbph|face_model)\\.predict\\s*\\("
+      ]
+    ],
     "patterns": [
       "\\bbiometric.?ident",
-      "\\bfac(?:ial|e)\\s*[\\W_]?recogn",
+      "\\bfac(?:ial|e)(?!_recognition\\b)\\s*[\\W_]?recogn",
       "\\bfingerprint\\s*[\\W_]?recogn",
       "\\bvoice\\s*[\\W_]?recogn",
       "\\biris\\s*[\\W_]?(?:recogn|scan|match|identif)",
       "\\bretina\\s*[\\W_]?(?:scan|recogn)",
       "\\bpalm\\s*[\\W_]?(?:print|recogn|scan)",
       "\\bgait\\s*[\\W_]?(?:recogn|analysis|identif)",
-      "\\b(?:face|voice|fingerprint|iris)[_\\W]?(?:match|compar|identif|recogn)",
+      "\\b(?:face(?!_recognition\\b)|voice|fingerprint|iris)[_\\W]?(?:match|compar|identif|recogn)",
       "\\b(?:identify|recognise|recognize)[_\\W]?(?:face|faces|person|people)\\b",
       "\\bbiometric[_\\W]?(?:categoris|categoriz|classif|template|verif|match|enrol)",
       "\\b(?:detect|infer|classify|predict)[_\\W]?(?:age|gender|ethnicity|race)[_\\W]?from[_\\W]?(?:face|image|photo|voice)",
       "\\bspeaker[_\\W]?(?:biometric|voiceprint)",
       "\\bvoice[_\\W]?(?:biometric|voiceprint|identif|verif|recogn)",
       "(?<!hugging )(?<!hugging-)\\bface[_\\W]?embed(?:ding)?",
-      "\\b(?:identify|match|recognise|recognize|verify)\\b[^\\\"\\\\n]{0,30}(?:face|person|identity|suspect)"
+      "\\b(?:identify|match|recognise|recognize|verify)\\b[^\\\"\\r\\n]{0,30}(?:face|person|identity|suspect)"
     ],
     "articles": [
       "9",
@@ -225,6 +235,44 @@ const HIGH_RISK_PATTERNS = {
     "description": "Biometric identification and categorisation",
     "confidence": "medium",
     "likelihood": "high",
+    "impact": "high"
+  },
+  "biometric_emotion": {
+    "domain": "biometrics",
+    "patterns": [],
+    "requires_all": [
+      [
+        "\\b(?:mouth_w|brow_gap|brow_raise)\\b",
+        "\\b\\w{0,12}valence\\w{0,12}\\s*=",
+        "\\b(?:smile|frown|surprise)\\s*="
+      ],
+      [
+        "\\b(?:emotion|expression)_?(?:classifier|model|net)\\.predict\\w{0,12}\\s*\\(\\s*\\w{0,24}face\\w{0,24}\\b"
+      ],
+      [
+        "\\b(?:inference|predict)\\s*\\(\\s*(?:\\w{1,32},\\s*)?\\w{0,18}face\\w{0,18}\\s*\\)",
+        "\\b(?:index_emo|emotion_labels?|emotions|emotion_map)\\s*\\[\\w"
+      ],
+      [
+        "\\bdeepface\\.analyze\\s*\\(",
+        "\\bactions\\s*=\\s*\\[[^\\]\\n]{0,80}[\"']emotion[\"']"
+      ]
+    ],
+    "within_lines": 8,
+    "articles": [
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "50"
+    ],
+    "category": "Annex III, Category 1(c)",
+    "description": "Possible emotion inference from biometric data. Review purpose and setting under Articles 3(39), 5(1)(f) and 50(3).",
+    "confidence": "medium",
+    "likelihood": "medium",
     "impact": "high"
   },
   "critical_infrastructure": {
@@ -270,6 +318,73 @@ const HIGH_RISK_PATTERNS = {
   },
   "education": {
     "domain": "education",
+    "requires_all": [
+      [
+        "\\bpredict_student(?:_performance|_score|_risk)?\\s*\\(",
+        "\\b(?:attendance|grades|exam_score)\\b",
+        "\\.predict(?:_proba)?\\s*\\("
+      ],
+      [
+        "\\bgenerate_recommendations?\\s*\\(",
+        "\\b(?:midterm|final exam)\\b",
+        "\\bhomework\\b",
+        "\\bpredicted_score\\b",
+        "\\brisk_level\\b"
+      ],
+      [
+        "\\b(?:student_?absence\\w{0,20}|student_?id)\\b",
+        "\\b(?:marks class|student grades?|grade id)\\b",
+        "\\.predict\\s*\\("
+      ],
+      [
+        "\\bviolation_weights\\.get\\s*\\(",
+        "\\b(?:multiple_faces|no_face)\\b",
+        "\\bphone_detected\\b",
+        "\\.risk_score\\s*="
+      ],
+      [
+        "\\bstudent[_ -]?grades?\\b",
+        "\\.predict\\s*\\("
+      ],
+      [
+        "\\b(?:proctor\\w{0,18}|cheating)\\b",
+        "\\b(?:violation|log_violation|flag_violation)\\s*\\(\\s*[\"'](?:multiple_faces|looking_away|no_face)"
+      ],
+      [
+        "\\b(?:seat_id|student_id|exam_id|proctor\\w{0,18})\\b",
+        "\\b(?:adjusted_)?p_cheat\\b",
+        "\\b(?:verify|process_seat|db_incident|verdict)\\s*\\("
+      ],
+      [
+        "\\b(?:exam|proctor\\w{0,18})\\b",
+        "\\b(?:p\\s*\\(\\s*cheating\\s*\\)|cheating_probability\\b)",
+        "\\.predict\\s*\\("
+      ],
+      [
+        "(?:\\b|\\\\n)student[_ -]performance[_ -]predict",
+        "\\.fit\\s*\\(",
+        "\\.predict\\s*\\("
+      ],
+      [
+        "\\banalyze_performance\\s*\\(\\s*(?:self,\\s*)?student_id\\b",
+        "\\bexam_results\\b",
+        "\\b(?:call_\\w{0,20}llm|llm\\.invoke)\\s*\\("
+      ],
+      [
+        "\\b(?:exam|test) session behavior\\b",
+        "\\b(?:irregularities|suspicious behaviors)\\b",
+        "\\b(?:call_\\w{0,20}llm|llm\\.invoke)\\s*\\("
+      ],
+      [
+        "\\b(?:proctor(?:ing)?(?:agent|session)?)\\s*\\(",
+        "\\.start_(?:session|monitoring)\\s*\\("
+      ],
+      [
+        "\\b(?:exam_id|student_id)\\b",
+        "\\bproctor\\w{0,20}\\b",
+        "\\.(?:generate|_generate|send)_alert\\s*\\(\\s*[\"'](?:no_face|multiple_faces)"
+      ]
+    ],
     "patterns": [
       "\\badmission.?decision",
       "\\bstudent.?assess",
@@ -286,7 +401,7 @@ const HIGH_RISK_PATTERNS = {
       "\\b(?:rank|score|filter|shortlist|classify)[_\\W]?(?:university|college|school)[_\\W]?(?:applicants?|students?|candidates?)",
       "\\badmissions?[_\\W]?(?:scor|rank|filter|model|predict|classif|decision)",
       "\\b(?:student|pupil|learner)[_\\W]?(?:scor|rank|classif|risk)",
-      "(?:grade|score|rank|evaluate|assess)[^\\\"\\\\n]{0,30}(?:essay|assignment|homework|student|admission)"
+      "(?:grade|score|rank|evaluate|assess)[^\\\"\\r\\n]{0,30}(?:essay|assignment|homework|student|admission)"
     ],
     "articles": [
       "9",
@@ -308,12 +423,22 @@ const HIGH_RISK_PATTERNS = {
     "patterns": [],
     "requires_all": [
       [
+        "(?<!def )(?<!function )\\bestimate_head_pose\\s*\\(",
+        "(?<!def )(?<!function )\\bis_looking_away\\s*\\(",
+        "(?<!def )(?<!function )\\bdetect_multiple_faces\\s*\\("
+      ],
+      [
         "(?<!def )(?<!function )\\b(?:track[_]?eyes?|eye[_]?track(?:ing)?|track[_]?gaze|gaze[_]?track(?:ing)?)\\s*\\(",
         "(?<!def )(?<!function )\\b(?:(?:detect|estimate)_?)?head_?pose(?:_?estimation)?\\s*\\(",
         "(?<!def )(?<!function )\\b(?:detect|count)_?(?:phones?_?(?:and_?)?persons?|persons?_?(?:and_?)?phones?)\\s*\\("
+      ],
+      [
+        "\\.(?:track_eyes|track_gaze)\\s*\\(",
+        "\\.detect_multiple_faces\\s*\\(",
+        "\\.(?:log|capture)_violation\\s*\\("
       ]
     ],
-    "within_lines": 12,
+    "within_lines": 16,
     "articles": [
       "9",
       "10",
@@ -331,6 +456,37 @@ const HIGH_RISK_PATTERNS = {
   },
   "employment": {
     "domain": "employment",
+    "requires_all": [
+      [
+        "\\btarget_position\\b",
+        "\\b(?:weighted_score|candidate_?score)\\s*=",
+        "\\bllm\\.(?:chat_json|invoke)\\s*\\("
+      ],
+      [
+        "\\bresume_?text\\b",
+        "\\b(?:scorer\\.score|analyze_resume_job_match)\\s*\\("
+      ],
+      [
+        "\\bresume\\w{0,26}\\b",
+        "\\bscorer\\.score\\s*\\(",
+        "\\binspect\\w{0,18}\\.results\\b"
+      ],
+      [
+        "\\b(?:resume|applicant|candidate|cv) (?:is )?(?:suitable|qualified) for (?:this |the )?(?:job|position|role)\\b",
+        "\\.(?:chatcompletion|chat\\.completions|messages|responses)\\.create\\s*\\("
+      ],
+      [
+        "(?:\\b(?:resume|applicant|candidate)_?(?:state|workflow)\\b|\u7b80\u5386)",
+        "\\bscreening_?condition\\b",
+        "\\bfilter_node\\s*\\("
+      ],
+      [
+        "(?:\\b(?:resume|applicant|job candidate)s?\\b|\u7b80\u5386|\u5019\u9009\u4eba)",
+        "\\brag_service\\.query\\s*\\(",
+        "\\btop_k\\s*=",
+        "\\bsimilarity_score\\s*="
+      ]
+    ],
     "patterns": [
       "\\bcv.?screen",
       "\\bresume.?filt",
@@ -345,19 +501,19 @@ const HIGH_RISK_PATTERNS = {
       "\\bscreen.?candidate",
       "\\bjob.?candidate",
       "\\bcandidate.?screen",
-      "\\bresume\\s*[\\W_]?screen",
+      "\\bresume\\s*[\\W_]?screen(?!ing to (?:reduce|improve)\\b)",
       "\\bapplicant.?scor",
       "\\bapplicant.?rank",
       "\\bemployee.?assess",
       "\\b(?:classify|score|rank|evaluate|assess|filter|shortlist)[_\\W]?resumes?\\b",
       "\\bresumes?[_\\W]?(?:classif|scor|rank|evaluat|filter|shortlist|match)",
       "\\b(?:score|rank|evaluate|shortlist)[_\\W]?(?:job[_\\W]?)?candidates?\\b",
-      "\\b(?:evaluate|assess|screen)(?:s|ed|ing|ment)?[^\\\"\\\\n]{0,30}(?:candidate|applicant)\\b",
+      "(?<!questions to )\\b(?!screening[ \\t]+questions?\\b)(?:evaluate|assess|screen)(?:s|ed|ing|ment)?[^\\\"\\n]{0,30}(?:candidate|applicant)\\b",
       "\\bjob[_\\W]?applicants?[_\\W]?(?:scor|rank|filter|evaluat|shortlist)",
       "\\b(?:score|rank|shortlist)[_\\W]?job[_\\W]?applicants?\\b",
-      "(?:score|rank|classify|evaluate)[^\\\"\\\\n]{0,30}resumes?\\b",
-      "\\bresumes?[^\\\"\\\\n]{0,30}(?:score|rank|classif|evaluat|shortlist)",
-      "(?:score|rank|classify|evaluate)[^\\\"\\\\n]{0,30}(?:job[_\\W]candidate|job[_\\W]applicant)"
+      "(?:score|rank|classify|evaluate)[^\\\"\\r\\n]{0,30}resumes?\\b",
+      "\\bresumes?[^\\\"\\r\\n]{0,30}(?:score|rank|classif|evaluat|shortlist)",
+      "(?:score|rank|classify|evaluate)[^\\\"\\r\\n]{0,30}(?:job[_\\W]candidate|job[_\\W]applicant)"
     ],
     "articles": [
       "9",
@@ -399,7 +555,7 @@ const HIGH_RISK_PATTERNS = {
       "\\butility[_\\W]?(?:disconnect|shutoff|cut[_\\W]?off|deni|priorit)",
       "\\b(?:emergency|911|999|112)[_\\W]?(?:dispatch|priorit|triage|routing|severity)",
       "\\bambulance[_\\W]?(?:dispatch|priorit|routing|triage)",
-      "(?:approve|deny|score|underwrite)[^\\\"\\\\n]{0,30}(?:loan|mortgage|credit|claim|application|benefit)"
+      "(?:approve|deny|score|underwrite)[^\\\"\\r\\n]{0,30}(?:loan|mortgage|credit|claim|application|benefit)"
     ],
     "articles": [
       "9",
@@ -435,7 +591,7 @@ const HIGH_RISK_PATTERNS = {
       "\\bcrime[_\\W]?hotspot",
       "\\bthreat[_\\W]?(?:assess|score|level|model)[_\\W]?(?:individual|suspect|person)",
       "\\b(?:facial|face)[_\\W]?(?:recogn|match|identif)[_\\W]?(?:suspect|wanted|fugitive|offender)",
-      "(?:predict|score|assess)[^\\\"\\\\n]{0,30}(?:reoffend|offender|suspect|parole|bail)"
+      "(?:predict|score|assess)[^\\\"\\r\\n]{0,30}(?:reoffend|offender|suspect|parole|bail)"
     ],
     "articles": [
       "9",
@@ -469,7 +625,7 @@ const HIGH_RISK_PATTERNS = {
       "\\b(?:frontex|e-?gate|iborder|smart[_\\W]?border)",
       "\\bentry[_\\W]?(?:risk|decision|classif|scor)[_\\W]?(?:border|immigration|frontier)",
       "\\bpassport[_\\W]?(?:verif|authent|fraud|match|recogn)",
-      "(?:approve|deny|score|assess)[^\\\"\\\\n]{0,30}(?:visa|asylum|refugee|immigration|border)"
+      "(?:approve|deny|score|assess)[^\\\"\\r\\n]{0,30}(?:visa|asylum|refugee|immigration|border)"
     ],
     "articles": [
       "9",
@@ -497,12 +653,12 @@ const HIGH_RISK_PATTERNS = {
       "\\b(?:verdict|ruling|judgement|judgment)[_\\W]?(?:predict|recommend|draft|score|classif)",
       "\\b(?:case|claim|dispute|lawsuit)[_\\W]?(?:outcome|predict|score|classif|triage|recommend)",
       "\\b(?:legal|statute|precedent)[_\\W]?(?:search|retriev|interpret|classif|recommend)[_\\W]?(?:ai|automat|model)",
-      "\\b(?:predict|forecast|recommend)[_\\W]?(?:sentence|verdict|ruling|judgment|judgement|settlement)",
+      "\\b(?:predict|forecast|recommend)[_\\W]?(?:sentence(?![_ -](?:similarity|embed|transformer|pair|token|vector|encoder|completion))|verdict|ruling|judgment|judgement|settlement)",
       "\\b(?:voter|electorate|constituent)[_\\W]?(?:target|profil|micro[_\\W]?target|influenc|persuad|predict)",
       "\\belection[_\\W]?(?:target|micro[_\\W]?target|influenc|manipul|profil|predict)",
       "\\b(?:campaign|political)[_\\W]?(?:micro[_\\W]?target|profil|influenc|manipul)[_\\W]?(?:voter|user|person)",
       "\\b(?:referendum|ballot|electoral)[_\\W]?(?:influenc|manipul|target|profil)",
-      "(?:predict|recommend|draft|score)[^\\\"\\\\n]{0,30}(?:verdict|sentence|judgment|ruling|case[_\\W]outcome)",
+      "(?:predict|recommend|draft|score)[^\\\"\\r\\n]{0,30}(?:verdict|sentence(?![_ -](?:similarity|embed|transformer|pair|token|vector|encoder|completion))|judgment|ruling|case[_\\W]outcome)",
       "(?:target|profile|influence)[^\\\"\\n]{0,30}(?<![a-z])(?:voter|election|electorate|referendum)"
     ],
     "articles": [
@@ -538,7 +694,7 @@ const HIGH_RISK_PATTERNS = {
       "\\b(?:prior[_\\W]?authori[sz]ation|utilisation[_\\W]?review|claim[_\\W]?medical)[_\\W]?(?:predict|automat|deny|approv)",
       "\\b(?:symptom|diagnosis|disease)[_\\W]?(?:predict|classif|recommend|scor|check)[_\\W]?(?:ai|model|chatbot)",
       "\\b(?:medical|health)[_\\W]?(?:chatbot|triage[_\\W]?bot|symptom[_\\W]?checker)",
-      "(?:diagnose|detect|classify|predict)[^\\\"\\\\n]{0,30}(?:tumor|tumour|cancer|stroke|sepsis|patient|disease)"
+      "(?:diagnose|detect|classify|predict)[^\\\"\\r\\n]{0,30}(?:tumor|tumour|cancer|stroke|sepsis|patient|disease)"
     ],
     "articles": [
       "9",
@@ -557,17 +713,22 @@ const HIGH_RISK_PATTERNS = {
   },
   "high_risk__insurance": {
     "domain": "insurance",
+    "requires_all": [
+      [
+        "\\bunderwriting[_\\W]?(?:ai|automat|model|predict|classif|scor)",
+        "\\b(?:insurance|insurer|policyholder|premium)\\b"
+      ]
+    ],
     "patterns": [
       "\\binsurance[_\\W]?scor",
       "\\binsurance[_\\W]?risk",
-      "\\bunderwriting[_\\W]?model",
       "\\bclaim[_\\W]?predict",
       "\\bactuarial[_\\W]?model",
       "\\binsurance[_\\W]?pricing",
       "\\bpolicy[_\\W]?risk[_\\W]?scor",
       "\\b(?:life|health)[_\\W]?insurance[_\\W]?(?:scor|model|predict|assess|classif)",
-      "\\b(?:actuarial|underwriting)[_\\W]?(?:ai|automat|model|predict|classif|scor)",
-      "(?:score|assess|predict|price)[^\\\"\\\\n]{0,30}(?:insurance|underwriting|actuarial|policy[_\\W]risk)"
+      "\\bactuarial[_\\W]?(?:ai|automat|model|predict|classif|scor)",
+      "(?:score|assess|predict|price)[^\\\"\\r\\n]{0,30}(?:insurance|actuarial|policy[_\\W]risk)"
     ],
     "articles": [
       "9",
@@ -585,7 +746,67 @@ const HIGH_RISK_PATTERNS = {
     "impact": "high"
   },
   "high_risk__credit_scoring": {
+    "inference": "\\.(?:predict|predict_proba|score|invoke|transform_and_predict)\\s*\\(",
+    "column_metadata": [
+      "\\b(?:target|label|target_column)\\s*=\\s*[\"'](?:loan_approved|credit_score)[\"']",
+      "(?:^|\\n)[ \\t]*[\"'](?:credit_score|loan_approved)[\"'][ \\t]*,(?=[ \\t]*(?:\\n|$))"
+    ],
     "domain": "credit",
+    "requires_all": [
+      [
+        "\\b(?:loans?|lending|borrowers?)\\b",
+        "\\[\\s*[\"'](?:rejected|loan_approved)[\"']\\s*\\]",
+        "\\.predict(?:_proba)?\\s*\\("
+      ],
+      [
+        "\\b\\w{0,25}credit_?scoring\\w{0,30}\\b",
+        "\\.predict(?:_proba)?\\s*\\("
+      ],
+      [
+        "\\bcredit_?data_?preprocessor\\s*\\(",
+        "\\b\\w{0,10}borrower\\b",
+        "\\.predict(?:_proba)?\\s*\\("
+      ],
+      [
+        "\\b\\w{0,25}scoring\\.csv\\b",
+        "\\[\\s*[\"']default[\"']\\s*\\]",
+        "\\.predict(?:_proba)?\\s*\\("
+      ],
+      [
+        "[\"']is_bad_loan[\"']\\s*:",
+        "\\brequests\\.post\\s*\\(",
+        "\\.json\\s*\\("
+      ],
+      [
+        "(?:\u043a\u0440\u0435\u0434\u0438\u0442\u043d[\u0430-\u044f\u0451]{1,6} \u043a\u0430\u0440\u0442[\u0430-\u044f\u0451]{1,4}|credit card|cart\u00e3o de cr\u00e9dito|kreditkarte)",
+        "/score[\"']",
+        "\\[\\s*[\"']approved[\"']\\s*\\]",
+        "\\.post\\s*\\("
+      ],
+      [
+        "\\bprobability of default\\b",
+        "\\bscaled_score\\b",
+        "\\b(?:np|math)\\.log\\s*\\(\\s*odds\\s*\\)"
+      ],
+      [
+        "\\bdefault_?(?:classifier|clf)\\s*\\(",
+        "\\.predict_proba\\s*\\(",
+        "\\b(?:prob_default\\w*|loss)\\b"
+      ],
+      [
+        "\\b(?:credit_?profile\\w{0,15}|credit_income_ratio)\\b",
+        "\\b(?:scoring_service|credit_?model|risk_?model)\\.(?:score|predict(?:_proba)?)\\s*\\("
+      ],
+      [
+        "\\bpredict_loan\\s*\\(",
+        "\\bcredit_history\\b",
+        "\\b(?:applicant_?income|loan_amount)\\b"
+      ],
+      [
+        "['\"/\\x60](?:submit|assess|predict|apply)[_-]loan\\b",
+        "\\bml_?prediction\\s*={2,3}\\s*[\"'](?:approved|rejected)[\"']"
+      ]
+    ],
     "patterns": [
       "\\bcredit[_\\W]?scor",
       "\\bcredit[_\\W]?risk",
@@ -690,7 +911,7 @@ const HIGH_RISK_PATTERNS = {
       "\\b(?:emergency|911|999|112)[_\\W]?(?:call|dispatch|priorit|triage|routing|severity|queue)",
       "\\b(?:ambulance|fire|police|paramedic)[_\\W]?(?:dispatch|routing|priorit|triage|allocat)",
       "\\b(?:incident|emergency)[_\\W]?(?:triage|severity|priorit|classif|scor)[_\\W]?(?:ai|model|automat|algorithm)",
-      "(?:dispatch|triage|prioritise|prioritize)[^\\\"\\\\n]{0,30}(?:emergency|ambulance|fire|incident|first[_\\W]responder)"
+      "(?:dispatch|triage|prioritise|prioritize)[^\\\"\\r\\n]{0,30}(?:emergency|ambulance|fire[_ -](?:crew|truck|brigade|engine|service|department)|incident|first[_\\W]responder)"
     ],
     "articles": [
       "9",
@@ -721,7 +942,7 @@ const HIGH_RISK_PATTERNS = {
       "\\b(?:level[_\\W]?[2-5]|l[2-5])[_\\W]?(?:autonomy|automat|driv)",
       "\\b(?:lane[_\\W]?keep|lane[_\\W]?assist|lane[_\\W]?departure|automatic[_\\W]?emergency[_\\W]?brak|aeb|collision[_\\W]?avoid|adaptive[_\\W]?cruise|autopilot)",
       "\\b(?:pedestrian|cyclist)[_\\W]?detect(?:ion|or)?\\b",
-      "\\b(?:obstacle|vehicle|object)[_\\W]?detect(?:ion|or)?[_\\W]?(?:ai|model|classif|lidar|radar|camera|adas|autonom)",
+      "\\b(?:(?:obstacle|vehicle)[_ -]?detect(?:ion|or)?[_ -]?(?:ai|model|classif|lidar|radar|camera|adas|autonom)|object[_ -]?detect(?:ion|or)?[_ -]?(?:lidar|radar|adas|autonom))",
       "\\b(?:perception|planning|prediction|control)[_\\W]?stack[_\\W]?(?:av|autonomous|self[_\\W]?driv)",
       "\\b(?:drone|uav|uas)[_\\W]?(?:autonomous|obstacle|collision|flight[_\\W]?control|safety)",
       "\\b(?:robot|cobot|industrial[_\\W]?robot|manipulator)[_\\W]?(?:safety|collision|safe[_\\W]?stop|force[_\\W]?limit)",
@@ -730,7 +951,7 @@ const HIGH_RISK_PATTERNS = {
       "\\b(?:train|rail|metro)[_\\W]?(?:automat|ato|atp|autonomous|collision|brake|emergency)[_\\W]?(?:ai|model|predict)",
       "\\b(?:marine|maritime|vessel|ship)[_\\W]?(?:autonomous|collision|anti[_\\W]?collision|autopilot|dynamic[_\\W]?position)",
       "\\b(?:lift|elevator|escalator|cableway)[_\\W]?(?:safety|emergency|brake|fault)[_\\W]?(?:ai|predict|classif)",
-      "\\b(?:tire|tyre|brake|airbag|esp|abs|stability[_\\W]?control)[_\\W]?(?:ai|predict|classif|model(?![_-]?(?:dir|path|file)))",
+      "\\b(?:tire|tyre|brake|airbag|esp|abs(?!\\s*\\()|stability[_\\W]?control)[_\\W]?(?:ai|predict|classif|model(?![_-]?(?:dir|path|file)))",
       "(?:detect|classify|predict|avoid)[^\\\"\\n]{0,30}(?<![a-z])(?:pedestrian|cyclist|obstacle|(?:vehicle|traffic|road|robot)[_ ]collision|lane\\b)"
     ],
     "articles": [
@@ -779,7 +1000,7 @@ const HIGH_RISK_PATTERNS = {
       "\\b(?:eviction|evict)[_\\W]?(?:predict|risk|scor|model|decision)",
       "\\bproperty[_\\W]?(?:valuat|apprais)[_\\W]?(?:ai|model|automat|predict|algorithm)",
       "\\b(?:mortgage|home[_\\W]?loan)[_\\W]?(?:approv|deny|decision|risk|scor|automat|algorithm)",
-      "(?:screen|score|approve|deny|rank)[^\\\"\\\\n]{0,30}(?:tenant|rental|housing|eviction)"
+      "(?:screen|score|approve|deny|rank)[^\\\"\\r\\n]{0,30}(?:tenant|rental|housing|eviction)"
     ],
     "articles": [],
     "category": "Housing (Colorado SB 26-189)",
@@ -792,7 +1013,152 @@ const HIGH_RISK_PATTERNS = {
 
 const LIMITED_RISK_PATTERNS = {
   "chatbots": {
+    "widget": "\\b(?:gr|gradio)\\.chat(?:bot|interface)\\s*\\(",
+    "display_only": "\\b(?:gr|gradio)\\.chatbot\\s*\\(\\s*value\\s*=\\s*\\[|\\b(?:bot_message|reply|response)\\s*=\\s*random\\.choice\\s*\\(\\s*\\[|\\.chatinterface\\s*\\(\\s*(?:fn\\s*=\\s*)?echo\\w*\\s*[,)]",
+    "inference": "\\.(?:generate|predict|invoke|ainvoke|stream_chat|chat|respond|chat\\.completions\\.create|responses\\.create|messages\\.create)\\s*\\(|\\b(?:llm|agent|model|pipeline)\\s*\\(",
     "requires_all": [
+      [
+        "\\binput\\s*\\(",
+        "\\b\\w{0,20}runner\\.run_async\\s*\\(",
+        "\\bnew_message\\s*=",
+        "\\bsession_id\\s*="
+      ],
+      [
+        "\\bprocess_requests\\s*\\(",
+        "\\btranslatorwithhistory\\s*\\(",
+        "\\.translate\\s*\\(\\s*message\\b",
+        "\\bagent_message\\b"
+      ],
+      [
+        "\\bclarify_with_user\\w{0,16}\\b",
+        "\\.a?invoke\\s*\\(\\s*\\[\\s*humanmessage\\s*\\(",
+        "[\"']messages[\"']\\s*:\\s*\\[\\s*aimessage\\s*\\("
+      ],
+      [
+        "\\b(?:new\\s+|use)realtimesession\\s*\\(",
+        "\\b(?:sendusertext|\\w+\\.sendmessage)\\s*\\("
+      ],
+      [
+        "\\binput\\s*\\(",
+        "\\b\\w{0,28}agent\\.(?:get_response|invoke|run|stream)\\s*\\(",
+        "\\bmessages?\\s*=\\s*user_?input\\b"
+      ],
+      [
+        "\\busechat(?:state|session)\\s*\\(",
+        "\\b(?:handlesubmit|processstream)\\b",
+        "\\bmessages\\b"
+      ],
+      [
+        "\\b(?:use|create)streamhandler\\s*\\(",
+        "\\bprocessstream\\s*\\(",
+        "\\bassistant\\w{0,16}\\b"
+      ],
+      [
+        "\\.runs\\.stream\\s*\\(",
+        "\\bthread_?id\\b",
+        "role\\s*:\\s*[\"']user[\"']"
+      ],
+      [
+        "\\b(?:async\\s+)?function\\s+post\\s*\\(",
+        "\\b(?:chatengine|agent|engine)\\.chat\\s*\\(",
+        "\\bmessages\\b"
+      ],
+      [
+        "\\bvoicepipeline\\s*\\(",
+        "\\bpipeline\\.run\\s*\\(",
+        "\\baudio_?player\\w{0,10}\\b|\\bplayer\\.add_audio\\s*\\("
+      ],
+      [
+        "\\.live\\.connect\\s*\\(",
+        "\\.start_stream\\s*\\(",
+        "\\baudio/pcm\\b"
+      ],
+      [
+        "\\bwebrtc\\s*\\(",
+        "\\bmodelturn\\b",
+        "\\baudio/pcm\\b",
+        "\\.recv\\s*\\("
+      ],
+      [
+        "\\busestream(?:<[^>]{1,300}>)?\\s*\\(",
+        "\\bassistantid\\s*:",
+        "\\bthread\\.submit\\s*\\("
+      ],
+      [
+        "\\bstate\\s*\\[\\s*[\"']messages[\"']\\s*\\]",
+        "\\bllm\\.(?:invoke|ainvoke)\\s*\\(",
+        "[\"']messages[\"']\\s*:\\s*\\[\\s*aimessage\\s*\\("
+      ],
+      [
+        "\\bdef\\s+(?:a?chat|a?stream_chat)\\s*\\(",
+        "\\bmessagerole\\.assistant\\b",
+        "\\.(?:a?query|a?synthesize)\\s*\\("
+      ],
+      [
+        "\\bapi\\.bland\\.ai/v1/calls\\b",
+        "[\"']task[\"']\\s*:",
+        "\\.(?:post\\s*\\(|request\\s*\\(\\s*[\"']post[\"'])"
+      ],
+      [
+        "\\bfrom\\s+swarm\\.repl\\s+import\\b",
+        "\\brun_demo_loop\\s*\\("
+      ],
+      [
+        "\\b(?:agent|swarm)\\s*\\(",
+        "\\binput\\s*\\(",
+        "\\b(?:client|agent|runner)\\.run(?:_sync)?\\s*\\(",
+        "\\bmessages\\.append\\s*\\("
+      ],
+      [
+        "\\binput\\s*\\(",
+        "\\bmessages\\.append\\s*\\(",
+        "\\.chat\\.completions\\.create\\s*\\(",
+        "[\"']role[\"']\\s*:\\s*[\"']user[\"']"
+      ],
+      [
+        "\\bchat\\.post\\s*\\(",
+        "\\.chat\\.completions\\.create\\s*\\("
+      ],
+      [
+        "\\b(?:aichatprotocolclient|chatclient)\\s*\\(",
+        "\\.get(?:streamed)?completion\\s*\\(",
+        "role\\s*:\\s*[\"']assistant[\"']"
+      ],
+      [
+        "\\.chat\\.completions\\.create\\s*\\(",
+        "\\bmessages\\.append\\s*\\(",
+        "\\.(?:speech_to_text\\.convert|audio\\.transcriptions\\.create)\\s*\\("
+      ],
+      [
+        "\\.(?:route|post)\\s*\\(\\s*[\"']/chat(?:/stream)?[\"']",
+        "(?:request\\.get_json\\s*\\(|request\\.json\\b)",
+        "\\b(?:approach|agent|llm)\\.run(?:_stream)?\\s*\\("
+      ],
+      [
+        "\\.build_conversation\\s*\\(",
+        "\\.create_response\\s*\\(",
+        "role\\s*=\\s*[\"']assistant[\"']"
+      ],
+      [
+        "\\bchatapi\\s*\\(",
+        "role\\s*:\\s*[\"']user[\"']",
+        "role\\s*:\\s*[\"']assistant[\"']"
+      ],
+      [
+        "\\bendpoint\\s*\\(\\s*\\{\\s*messages\\b",
+        "\\bconversationid\\s*:",
+        "\\bassistant\\??\\.generatesettings\\b"
+      ],
+      [
+        "\\.getendpoint\\s*\\(",
+        "\\btextgeneration\\s*\\(",
+        "from\\s*:\\s*[\"']assistant[\"']"
+      ],
+      [
+        "\\bsmolagents\\b",
+        "\\bgradioui\\s*\\(",
+        "\\.launch\\s*\\("
+      ],
       [
         "\\.chat_input\\s*\\(",
         "\\.chat_message\\s*\\(\\s*['\"]assistant['\"]",
@@ -818,7 +1184,7 @@ const LIMITED_RISK_PATTERNS = {
     "patterns": [
       "(?<![=/])\\bchatbots?(?![a-z0-9]|\\.(?:py|ts|js)\\b|_(?:token|error|api_key)\\b|\\s*=\\s*[\"']<\\|)",
       "conversational.?ai",
-      "conversational.?model",
+      "(?:conversational[_-]model|\\b(?:train|tune|use|build|deploy|host)(?:s|ing)? (?:an? )?conversational model\\b)",
       "virtual.?assist",
       "dialogue.?system",
       "support.?bot\\b|(?:gr|gradio)\\.chatinterface\\s*\\("
@@ -830,6 +1196,27 @@ const LIMITED_RISK_PATTERNS = {
     "impact": "medium"
   },
   "emotion_recognition": {
+    "requires_all": [
+      [
+        "\\b(?:emotion|expression)_?(?:classifier|net|model)\\.predict\\w{0,12}\\s*\\(\\s*(?:roi|crop\\w{0,16})\\b",
+        "\\b(?:face_?detection|face_?cascade|haarcascade_frontalface\\w{0,16})\\b",
+        "\\.detectmultiscale\\s*\\("
+      ],
+      [
+        "\\bemotion_?(?:analyzer|classifier|detector)\\s*\\(",
+        "\\.(?:analyze|predict|detect)\\s*\\(\\s*\\w{0,16}face\\w{0,18}\\b"
+      ],
+      [
+        "\\bfer2013\\b",
+        "\\b(?:emotion|emotions)\\b",
+        "\\.predict\\s*\\("
+      ],
+      [
+        "\\b(?:emotion_?dict|emotion_?labels|emotion_?map)\\b",
+        "\\b(?:face_?cascade|detectmultiscale)\\b",
+        "\\.predict\\s*\\("
+      ]
+    ],
     "patterns": [
       "emotion.?recogn",
       "(?:facial|biometric|voice).{0,24}sentiment.?analy",
@@ -855,6 +1242,205 @@ const LIMITED_RISK_PATTERNS = {
     "impact": "medium"
   },
   "synthetic_content": {
+    "requires_all": [
+      [
+        "\\b(?:session|response)\\.output_audio\\.delta\\b",
+        "\\.send\\s*\\(",
+        "\\bvoice\\b"
+      ],
+      [
+        "\\.(?:run_live|live\\.connect)\\s*\\(",
+        "response_modalities\\s*=\\s*\\[[^\\]\\n]{0,70}(?:[\"']audio[\"']|\\bmodality\\.audio\\b)"
+      ],
+      [
+        "\\btorch\\.randn\\s*\\(",
+        "\\b(?:netg|generator|model\\.decode)\\s*\\(\\s*(?:fixed_)?(?:noise|sample|latent|z)\\b",
+        "\\bsave_image\\s*\\("
+      ],
+      [
+        "\\btorch::randn\\s*\\(",
+        "\\bfake_images?\\s*=\\s*(?:generator|netg)->forward\\s*\\(\\s*noise\\b"
+      ],
+      [
+        "\\b(?:new\\s+|use)realtimesession\\s*\\(",
+        "\\baudioelement\\b",
+        "\\b(?:response\\.create|response\\.output_audio_transcript)\\b"
+      ],
+      [
+        "\\bimageparameters\\s*\\(",
+        "\\.generate\\s*\\(",
+        "\\b(?:prompt|init_image)\\b"
+      ],
+      [
+        "\\b(?:stabilityinference|transform_and_generate)\\s*\\(",
+        "\\.generate\\s*\\(",
+        "\\bartifact_image\\b"
+      ],
+      [
+        "\\btts_?(?:pipeline|model)\\.run\\b",
+        "\\btts\\s*\\(",
+        "\\b(?:text|audio)\\b"
+      ],
+      [
+        "\\b(?:tts|synthesizer\\w{0,18})\\b",
+        "\\.vocoder\\s*\\("
+      ],
+      [
+        "\\.tts\\s*\\(",
+        "\\.(?:frontend_zero_shot|frontend_sft|frontend_cross_lingual)\\s*\\("
+      ],
+      [
+        "\\.inference_(?:sft|cross_lingual|zero_shot)\\s*\\(",
+        "\\btts_speech\\b"
+      ],
+      [
+        "(?<!def )\\btext_to_semantic\\s*\\(",
+        "(?<!def )\\bsemantic_to_waveform\\s*\\("
+      ],
+      [
+        "(?<!def )(?<!function )\\bgenerate_audio\\s*\\(",
+        "\\b(?:sample_rate|write_wav|wavfile)\\b"
+      ],
+      [
+        "\\bmodel\\.decoder\\s*\\(",
+        "\\.add_audio\\s*\\(",
+        "\\b(?:mel|f0_pred|pitch)\\b"
+      ],
+      [
+        "\\bself\\.generator\\s*\\(",
+        "\\bf0_curve\\b",
+        "\\b(?:hifigan|waveform|sinegen)\\b"
+      ],
+      [
+        "\\bvoicepipeline\\s*\\(",
+        "\\bpipeline\\.run\\s*\\(",
+        "\\baudio_?player\\w{0,10}\\b|\\bplayer\\.add_audio\\s*\\("
+      ],
+      [
+        "\\.live\\.connect\\s*\\(",
+        "\\.start_stream\\s*\\(",
+        "\\baudio/pcm\\b"
+      ],
+      [
+        "\\bwebrtc\\s*\\(",
+        "\\bmodelturn\\b",
+        "\\baudio/pcm\\b",
+        "\\.recv\\s*\\("
+      ],
+      [
+        "\\bdef\\s+ddim_sample\\s*\\(",
+        "\\bimage_size\\b",
+        "\\.(?:sample|save_image)\\s*\\("
+      ],
+      [
+        "\\.tts_to_file\\s*\\("
+      ],
+      [
+        "\\.images\\.(?:generate|edit)streaming\\s*\\("
+      ],
+      [
+        "\\bdef\\s+tts_to_file\\s*\\(",
+        "\\.infer\\s*\\(",
+        "\\bspeaker_id\\b"
+      ],
+      [
+        "\\b\\w{0,28}(?:tts|voiceconverter|chatterboxvc)\\.from_pretrained\\s*\\(",
+        "\\b(?:wav|audio|waveform)\\s*=\\s*\\w{1,48}\\.generate\\s*\\("
+      ],
+      [
+        "\\b(?:voice_?conversion|chatterboxvc)\\b",
+        "\\.inference\\s*\\(",
+        "\\bwav\\b"
+      ],
+      [
+        "\\btacotron\\w{0,8}\\.infer\\s*\\(",
+        "\\b(?:waveglow|vocoder)\\.infer\\s*\\(",
+        "\\btorchaudio\\.save\\s*\\("
+      ],
+      [
+        "\\b(?:sampler|ddim|diffusion)\\.sample\\s*\\(",
+        "\\.decode_first_stage\\s*\\("
+      ],
+      [
+        "\\.(?:generate_?content|interactions\\.create)\\s*\\(",
+        "response_?modalities\\s*[:=]\\s*\\[[^\\]\\n]{0,70}(?:[\"'](?:image|audio)[\"']|\\bmodality\\.(?:image|audio)\\b)"
+      ],
+      [
+        "\\btexttoaudio\\w{0,16}\\b",
+        "\\.generate\\s*\\(",
+        "\\b(?:vocoder|audio)\\b"
+      ],
+      [
+        "\\binfer_process\\s*\\(",
+        "\\b(?:preprocess_ref_audio_text|load_vocoder)\\s*\\("
+      ],
+      [
+        "\\bmodel\\.sample\\s*\\(",
+        "\\bvocoder\\.decode\\s*\\("
+      ],
+      [
+        "\\b\\w{0,24}tts(?:forconditionalgeneration|streamer)\\b",
+        "(?:\\.generate|\\.audio_encoder\\.decode)\\s*\\(\\s*[^)\\s]",
+        "\\b(?:audio|audio_values|waveform)\\b"
+      ],
+      [
+        "\\bpyttsx3\\.init\\s*\\(",
+        "\\.say\\s*\\(",
+        "\\.runandwait\\s*\\("
+      ],
+      [
+        "\\.text_to_speech\\.(?:convert|convert_as_stream|stream)\\s*\\("
+      ],
+      [
+        "\\belevenlabs\\w{0,20}\\.generate\\s*\\(\\s*text\\s*=",
+        "\\bvoice\\s*="
+      ],
+      [
+        "\\.tts\\.bytes\\s*\\(",
+        "\\b(?:voice|transcript)\\s*="
+      ],
+      [
+        "\\bspeechsynthesizer\\s*\\(",
+        "\\.speak_text(?:_async)?\\s*\\("
+      ],
+      [
+        "\\bdef\\s+tts\\s*\\(\\s*self,\\s*text\\b",
+        "\\.infer\\s*\\(",
+        "\\b(?:speaker|sid)\\b"
+      ],
+      [
+        "\\b\\w{0,24}tts\\w{0,16}\\.tts\\s*\\(",
+        "\\bspeaker\\s*=",
+        "\\blanguage\\s*="
+      ],
+      [
+        "\\bsampler\\s*\\(\\s*denoiser\\b",
+        "\\.decode_first_stage\\s*\\("
+      ],
+      [
+        "\\.post\\s*\\(\\s*['\\x22]/(?:v1/)?images/(?:generations|edits)['\\x22]",
+        "\\b(?:prompt|multipartformrequestoptions)\\b"
+      ],
+      [
+        "\\bmodels\\.generate_?images\\s*\\(",
+        "\\b(?:prompt|model)\\s*[:=]"
+      ],
+      [
+        "\\b(?:synthesizer|tts)\\.tts(?:_to_file)?\\s*\\(",
+        "\\b(?:speaker_(?:name|wav)|language_name|synthesizer)\\b"
+      ],
+      [
+        "\\.get_conditioning_latents\\s*\\(",
+        "\\.inference\\s*\\(",
+        "\\bspeaker_embedding\\s*=",
+        "\\btext\\s*="
+      ],
+      [
+        "\\b(?:stablediffusion|flux)\\w{0,32}pipeline\\b",
+        "\\.vae\\.decode\\s*\\(",
+        "\\.encode_prompt\\s*\\("
+      ]
+    ],
     "patterns": [
       "deepfake",
       "synthetic.?media",
@@ -1516,7 +2102,20 @@ const GPAI_TRAINING_PATTERNS = [
   "\\bpeft\\b"
 ];
 
+const OPERATION_METADATA = [
+  "^\\s*(\\x22{3}|\\x27{3})\\s*(?:run from |usage:)[\\s\\S]{0,1500}?\\1",
+  "(?:^|\\n)[ \\t]*this (?:package|agent|module|library) (?:contains|handles|includes|supports)[^:\\n]{0,120}:(?:\\n[ \\t]*-[ \\t]+[^\\n]{1,160}){2,16}",
+  "\\b(?:feature_group|data_views?)\\s*=\\s*[\"'][\\w-]{1,128}[\"']",
+  "\\bdescription\\s*=\\s*[\"'][\\w -]{1,60} data for [^\"'\\n]{0,128}[\"']",
+  "\\bsetup\\s*\\(\\s*name\\s*=\\s*[\"'][^\"'\\n]{1,128}[\"'](?:\\s*,\\s*\\w{1,32}\\s*=\\s*[\"'][^\"'\\n]{0,380}[\"']){1,8}",
+  "\\bkeywords\\s*=\\s*\\[\\s*[\"'][\\w -]{1,100}[\"'](?:\\s*,\\s*[\"'][\\w -]{1,100}[\"']){0,23}\\s*(?:,\\s*)?\\]",
+  "[\"'](?:resume screening|hiring decision)(?: rigor| quality| metrics?)[\"']\\s*:",
+  "\\b(?:final )?hiring decisions? must be made by (?:humans?|people)\\b"
+];
+
 const TRANSPARENCY_METADATA = [
+  "\\bsuper\\(\\)\\.__init__\\(\\s*[\"'](?:text-to-image|image-generation)[\"']\\s*\\)",
+  "\\.(?:slug|category|tag)\\s*={2,3}\\s*[\"'][\\w-]{1,100}[\"']",
   "\\b\\w{1,100}[ \\t]*:[ \\t]*[\"']art(?:icle|\\.)? +\\d{1,3}(?:\\(\\w{1,3}\\)){0,4}[\"']",
   "\\b\\w{0,50}(?:disclosure|notice)\\w{0,50}[ \\t]*:[ \\t]*\\[[ \\t]*\"[^\"\\n]{1,512}\"(?:,[ \\t]*\"[^\"\\n]{1,512}\"){1,12}[ \\t]*\\]",
   "\\[\\s*[\"']\\w{1,100}[\"'](?:\\s*,\\s*[\"']\\w{1,100}[\"']){1,31}\\s*\\]\\.includes\\(\\w{1,80}\\.id\\)",
@@ -1742,12 +2341,20 @@ function isAiRelated(text) {
 // Core pattern matching — _check_patterns()
 // =====================================================================
 
+const [_CHAT_WIDGET, _DISPLAY_ONLY, _INFERENCE] =
+  ['widget', 'display_only', 'inference'].map(key => _compileTerm(LIMITED_RISK_PATTERNS.chatbots[key]));
+const _CREDIT_INFERENCE = _compileTerm(HIGH_RISK_PATTERNS.high_risk__credit_scoring.inference);
+const _CREDIT_COLUMNS = HIGH_RISK_PATTERNS.high_risk__credit_scoring.column_metadata.map(pattern => new RegExp(pattern, 'g'));
+const _OPERATION_METADATA_C = OPERATION_METADATA.map(pattern => new RegExp(pattern, 'g'));
 const _METADATA_C = TRANSPARENCY_METADATA.map(pattern => new RegExp(pattern, 'g'));
 
 function _checkPatterns(compiledDict, patternsDict, text, strippedText) {
   let textLo = (strippedText ?? text).normalize('NFC').toLowerCase();
-  if (compiledDict === _LIMITED_RISK_C) {
-    for (const rx of _METADATA_C) {
+  if (compiledDict === _HIGH_RISK_C || compiledDict === _LIMITED_RISK_C) {
+    const metadata = [..._OPERATION_METADATA_C];
+    if (compiledDict === _HIGH_RISK_C && !_CREDIT_INFERENCE.test(textLo)) metadata.push(..._CREDIT_COLUMNS);
+    if (compiledDict === _LIMITED_RISK_C) metadata.push(..._METADATA_C);
+    for (const rx of metadata) {
       textLo = textLo.replace(rx, m => m.replace(/[^\n]/g, ' '));
     }
   }
@@ -1757,7 +2364,9 @@ function _checkPatterns(compiledDict, patternsDict, text, strippedText) {
     let first = null;
     const allLines = [];
 
-    for (const rx of rxList) {
+    const displayOnly = name === 'chatbots' && _CHAT_WIDGET.test(textLo)
+      && _DISPLAY_ONLY.test(textLo) && !_INFERENCE.test(textLo);
+    for (const rx of displayOnly ? [] : rxList) {
       // Reset lastIndex for non-global regexes (safety)
       rx.lastIndex = 0;
       const m = rx.exec(textLo);
@@ -2026,7 +2635,18 @@ function scanCode(text, filename, languageOverride) {
     ? checkBiasRisk(source) : [];
   const training = isTrainingActivity(source);
 
-  return { classification, security, observations, bias, is_training: training, language };
+  // Keep the primary tier and its source lines intact. A separate review of
+  // conversation and media signals must not turn those signals into Annex III
+  // or Article 5 indicators, or change the decision or its priority.
+  const additional = [];
+  if (['annex_iii_pattern', 'article_5_pattern'].includes(classification.detector_class)) {
+    for (const match of _checkPatterns(_LIMITED_RISK_C, LIMITED_RISK_PATTERNS, text, source)) {
+      if (['chatbots', 'synthetic_content'].includes(match.indicator)) {
+        additional.push({indicator: match.indicator, match_lines: _collectLines([match])});
+      }
+    }
+  }
+  return { classification, security, observations, bias, is_training: training, language, additional };
 }
 
 // Export for Node.js testing; browser uses globals

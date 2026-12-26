@@ -2,16 +2,16 @@
 
 *Canonical source of truth for every numeric claim on the landing pages. Regenerate by running `python3 scripts/site_facts.py`.*
 
-Generated: `2026-12-26T07:46:11.828460+00:00`
+Generated: `2026-12-26T20:47:21.269812+00:00`
 
 ## Top-line counts
 
 | Claim | Count | Source file |
 |---|---|---|
 | CLI commands | **62** | `scripts/cli.py` |
-| Detection patterns (historical bucket) | **482** | see breakdown below |
-| Detection patterns (grand total, inclusive) | **744** | see breakdown below |
-| Tiered risk pattern groups | 58 | `scripts/risk_patterns.py` |
+| Detection patterns (historical bucket) | **481** | see breakdown below |
+| Detection patterns (grand total, inclusive) | **1056** | see breakdown below |
+| Tiered risk pattern groups | 59 | `scripts/risk_patterns.py` |
 | Framework identifiers with selected references | **13** | `references/framework_crosswalk.yaml` + EU AI Act |
 | Programming languages | 8 | `scripts/ast_engine.py` |
 | Test functions (all files) | 2885 | `tests/test_*.py` |
@@ -22,20 +22,20 @@ The published tier count covers standalone expressions. A compound rule needs al
 
 | Category | Source | Count |
 |---|---|---|
-| Standalone tier expressions (including governance) | `risk_patterns.py` | 423 |
-| Compound groups | `risk_patterns.py` | 5 |
-| Component expressions in those groups | `risk_patterns.py` | 16 |
+| Standalone tier expressions (including governance) | `risk_patterns.py` | 422 |
+| Compound groups | `risk_patterns.py` | 120 |
+| Component expressions in those groups | `risk_patterns.py` | 329 |
 | Credential detectors | `credential_check.py` | 17 |
 | OWASP Agentic categories | `agent_monitor.py` | 10 |
-| **Composite (tier + cred + agentic)** | composite | **450** |
+| **Composite (tier + cred + agentic)** | composite | **449** |
 | AI_INDICATORS (libraries, model files, API endpoints, ML patterns, domain keywords) | `risk_patterns.py` | 215 |
 | GPAI training code detectors | `risk_patterns.py` | 17 |
 | Architecture detectors | `code_analysis.py` | 38 |
 | Data source detectors | `code_analysis.py` | 10 |
 | Logging detectors | `code_analysis.py` | 4 |
 | Oversight detectors | `code_analysis.py` | 4 |
-| **Grand total (inclusive)** | across 4 files | **744** |
-| **Historical 330 bucket** | tiered + arch + cred + oversight | **482** |
+| **Grand total (inclusive)** | across 4 files | **1056** |
+| **Historical 330 bucket** | tiered + arch + cred + oversight | **481** |
 
 ## Honesty notes
 

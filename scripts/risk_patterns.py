@@ -151,20 +151,21 @@ HIGH_RISK_PATTERNS = {
     "biometrics": {
         "domain": "biometrics",
         # regula-ignore (pattern definitions, not practice).
-        # Recall expansion (Apr 2026): Annex III point 1 covers biometric
-        # identification, categorisation of natural persons, and biometric
-        # verification. Article 5(1)(g) prohibits untargeted facial scraping
-        # and Article 5(1)(h) restricts real-time remote biometric identification
-        # in publicly accessible spaces — those are handled in PROHIBITED_PATTERNS.
-        # The high-risk patterns below cover the broader LAWFUL biometric uses
-        # that still require Articles 9–15 compliance.
-        "patterns": [r"\bbiometric.?ident", r"\bfac(?:ial|e)\s*[\W_]?recogn",
+        # Face localisation and an imported package do not establish identity
+        # matching. Check actual purpose, including the verification exclusion
+        # in Annex III point 1(a), separately from these code signals.
+        "requires_all": [
+            [r"\bface_recognition(?:\.(?:compare_faces|face_distance)\s*\(|\s+(?:import|as)\b)", r"\b(?:compare_faces|face_distance)\s*\("],
+            [r"\b(?:create)?(?:lbph|fisher|eigen)facerecognizer(?:_create)?\s*\(",
+             r"\b\w{0,32}(?:recogni[sz]er|lbph|face_model)\.predict\s*\("],
+        ],
+        "patterns": [r"\bbiometric.?ident", r"\bfac(?:ial|e)(?!_recognition\b)\s*[\W_]?recogn",
                      r"\bfingerprint\s*[\W_]?recogn", r"\bvoice\s*[\W_]?recogn",
                      r"\biris\s*[\W_]?(?:recogn|scan|match|identif)",
                      r"\bretina\s*[\W_]?(?:scan|recogn)",
                      r"\bpalm\s*[\W_]?(?:print|recogn|scan)",
                      r"\bgait\s*[\W_]?(?:recogn|analysis|identif)",
-                     r"\b(?:face|voice|fingerprint|iris)[_\W]?(?:match|compar|identif|recogn)",
+                     r"\b(?:face(?!_recognition\b)|voice|fingerprint|iris)[_\W]?(?:match|compar|identif|recogn)",
                      r"\b(?:identify|recognise|recognize)[_\W]?(?:face|faces|person|people)\b",
                      r"\bbiometric[_\W]?(?:categoris|categoriz|classif|template|verif|match|enrol)",
                      r"\b(?:detect|infer|classify|predict)[_\W]?(?:age|gender|ethnicity|race)[_\W]?from[_\W]?(?:face|image|photo|voice)",
@@ -172,11 +173,30 @@ HIGH_RISK_PATTERNS = {
                      r"\bvoice[_\W]?(?:biometric|voiceprint|identif|verif|recogn)",
                      r"(?<!hugging )(?<!hugging-)\bface[_\W]?embed(?:ding)?",
                      # Prompt-string templates.
-                     r"\b(?:identify|match|recognise|recognize|verify)\b[^\"\\n]{0,30}(?:face|person|identity|suspect)"],
+                     r"\b(?:identify|match|recognise|recognize|verify)\b[^\"\r\n]{0,30}(?:face|person|identity|suspect)"],
         "articles": ["9", "10", "11", "12", "13", "14", "15"],
         "category": "Annex III, Category 1",
         "description": "Biometric identification and categorisation",
         "confidence": "medium", "likelihood": "high", "impact": "high",
+    },
+    "biometric_emotion": {
+        "domain": "biometrics",
+        # Inferring affect from facial measurements and matching identities
+        # are separate operations, including when both occur in one file.
+        "patterns": [],
+        "requires_all": [
+            [r"\b(?:mouth_w|brow_gap|brow_raise)\b", r"\b\w{0,12}valence\w{0,12}\s*=",
+             r"\b(?:smile|frown|surprise)\s*="],
+            [r"\b(?:emotion|expression)_?(?:classifier|model|net)\.predict\w{0,12}\s*\(\s*\w{0,24}face\w{0,24}\b"],
+            [r"\b(?:inference|predict)\s*\(\s*(?:\w{1,32},\s*)?\w{0,18}face\w{0,18}\s*\)",
+             r"\b(?:index_emo|emotion_labels?|emotions|emotion_map)\s*\[\w"],
+            [r"\bdeepface\.analyze\s*\(", r"""\bactions\s*=\s*\[[^\]\n]{0,80}["']emotion["']"""],
+        ],
+        "within_lines": 8,
+        "articles": ["9", "10", "11", "12", "13", "14", "15", "50"],
+        "category": "Annex III, Category 1(c)",
+        "description": "Possible emotion inference from biometric data. Review purpose and setting under Articles 3(39), 5(1)(f) and 50(3).",
+        "confidence": "medium", "likelihood": "medium", "impact": "high",
     },
     "critical_infrastructure": {
         "domain": "critical_infrastructure",
@@ -214,6 +234,31 @@ HIGH_RISK_PATTERNS = {
     },
     "education": {
         "domain": "education",
+        "requires_all": [
+            [r"\bpredict_student(?:_performance|_score|_risk)?\s*\(", r"\b(?:attendance|grades|exam_score)\b",
+             r"\.predict(?:_proba)?\s*\("],
+            [r"\bgenerate_recommendations?\s*\(", r"\b(?:midterm|final exam)\b", r"\bhomework\b",
+             r"\bpredicted_score\b", r"\brisk_level\b"],
+            [r"\b(?:student_?absence\w{0,20}|student_?id)\b", r"\b(?:marks class|student grades?|grade id)\b",
+             r"\.predict\s*\("],
+            [r"\bviolation_weights\.get\s*\(", r"\b(?:multiple_faces|no_face)\b",
+             r"\bphone_detected\b", r"\.risk_score\s*="],
+            [r"\bstudent[_ -]?grades?\b", r"\.predict\s*\("],
+            [r"\b(?:proctor\w{0,18}|cheating)\b",
+             r"""\b(?:violation|log_violation|flag_violation)\s*\(\s*["'](?:multiple_faces|looking_away|no_face)"""],
+            [r"\b(?:seat_id|student_id|exam_id|proctor\w{0,18})\b", r"\b(?:adjusted_)?p_cheat\b",
+             r"\b(?:verify|process_seat|db_incident|verdict)\s*\("],
+            [r"\b(?:exam|proctor\w{0,18})\b", r"\b(?:p\s*\(\s*cheating\s*\)|cheating_probability\b)",
+             r"\.predict\s*\("],
+            [r"(?:\b|\\n)student[_ -]performance[_ -]predict", r"\.fit\s*\(", r"\.predict\s*\("],
+            [r"\banalyze_performance\s*\(\s*(?:self,\s*)?student_id\b", r"\bexam_results\b",
+             r"\b(?:call_\w{0,20}llm|llm\.invoke)\s*\("],
+            [r"\b(?:exam|test) session behavior\b", r"\b(?:irregularities|suspicious behaviors)\b",
+             r"\b(?:call_\w{0,20}llm|llm\.invoke)\s*\("],
+            [r"\b(?:proctor(?:ing)?(?:agent|session)?)\s*\(", r"\.start_(?:session|monitoring)\s*\("],
+            [r"\b(?:exam_id|student_id)\b", r"\bproctor\w{0,20}\b",
+             r"""\.(?:generate|_generate|send)_alert\s*\(\s*["'](?:no_face|multiple_faces)"""],
+        ],
         "patterns": [r"\badmission.?decision", r"\bstudent.?assess", r"\bexam.?scor",
                      r"\bproctor\w{0,20}.{0,15}(exam|test|monitor|ai|automat|student|cheat|flag)",
                      # Recall expansion (Apr 2026): real-world ed-tech AI phrasings.
@@ -231,7 +276,7 @@ HIGH_RISK_PATTERNS = {
                      r"\badmissions?[_\W]?(?:scor|rank|filter|model|predict|classif|decision)",
                      r"\b(?:student|pupil|learner)[_\W]?(?:scor|rank|classif|risk)",
                      # Prompt-string templates for ed-tech AI use cases.
-                     r"(?:grade|score|rank|evaluate|assess)[^\"\\n]{0,30}(?:essay|assignment|homework|student|admission)"],
+                     r"(?:grade|score|rank|evaluate|assess)[^\"\r\n]{0,30}(?:essay|assignment|homework|student|admission)"],
         "articles": ["9", "10", "11", "12", "13", "14", "15"],
         "category": "Annex III, Category 3",
         "description": "Education and vocational training",
@@ -244,11 +289,16 @@ HIGH_RISK_PATTERNS = {
         # gaze estimator or phone detector alone. Project domain gating still
         # applies. Annex III point 3(d) requires the actual testing context.
         "requires_all": [
+            [r"(?<!def )(?<!function )\bestimate_head_pose\s*\(",
+             r"(?<!def )(?<!function )\bis_looking_away\s*\(",
+             r"(?<!def )(?<!function )\bdetect_multiple_faces\s*\("],
             [r"(?<!def )(?<!function )\b(?:track[_]?eyes?|eye[_]?track(?:ing)?|track[_]?gaze|gaze[_]?track(?:ing)?)\s*\(",
              r"(?<!def )(?<!function )\b(?:(?:detect|estimate)_?)?head_?pose(?:_?estimation)?\s*\(",
              r"(?<!def )(?<!function )\b(?:detect|count)_?(?:phones?_?(?:and_?)?persons?|persons?_?(?:and_?)?phones?)\s*\("],
+            [r"\.(?:track_eyes|track_gaze)\s*\(", r"\.detect_multiple_faces\s*\(",
+             r"\.(?:log|capture)_violation\s*\("],
         ],
-        "within_lines": 12,
+        "within_lines": 16,
         "articles": ["9", "10", "11", "12", "13", "14", "15"],
         "category": "Annex III, Category 3",
         "description": "Combined video monitoring signals. Check whether these detect prohibited student behaviour during tests in education or vocational training.",
@@ -256,11 +306,22 @@ HIGH_RISK_PATTERNS = {
     },
     "employment": {
         "domain": "employment",
+        "requires_all": [
+            [r"\btarget_position\b", r"\b(?:weighted_score|candidate_?score)\s*=", r"\bllm\.(?:chat_json|invoke)\s*\("],
+            [r"\bresume_?text\b", r"\b(?:scorer\.score|analyze_resume_job_match)\s*\("],
+            [r"\bresume\w{0,26}\b", r"\bscorer\.score\s*\(", r"\binspect\w{0,18}\.results\b"],
+            [r"\b(?:resume|applicant|candidate|cv) (?:is )?(?:suitable|qualified) for (?:this |the )?(?:job|position|role)\b",
+             r"\.(?:chatcompletion|chat\.completions|messages|responses)\.create\s*\("],
+            [r"(?:\b(?:resume|applicant|candidate)_?(?:state|workflow)\b|简历)", r"\bscreening_?condition\b",
+             r"\bfilter_node\s*\("],
+            [r"(?:\b(?:resume|applicant|job candidate)s?\b|简历|候选人)", r"\brag_service\.query\s*\(",
+             r"\btop_k\s*=", r"\bsimilarity_score\s*="],
+        ],
         "patterns": [r"\bcv.?screen", r"\bresume.?filt", r"\bhiring.?decision", r"\brecruit\w*\W{0,3}automat",
                      r"\bautomat\w*\W{0,3}recruit", r"\bcandidate[_\W]?rank", r"rank[_\W]?candidate",
                      r"\bpromotion.?decision",
                      r"\btermination.?decision", r"\bperformance.?review.{0,30}(ai|automat|model|predict)",
-                     r"\bscreen.?candidate", r"\bjob.?candidate", r"\bcandidate.?screen", r"\bresume\s*[\W_]?screen",
+                     r"\bscreen.?candidate", r"\bjob.?candidate", r"\bcandidate.?screen", r"\bresume\s*[\W_]?screen(?!ing to (?:reduce|improve)\b)",
                      r"\bapplicant.?scor", r"\bapplicant.?rank", r"\bemployee.?assess",
                      # Common real-world phrasings missed by the original list.
                      # Added after recall audit (Apr 2026): Regula was failing to
@@ -271,13 +332,13 @@ HIGH_RISK_PATTERNS = {
                      r"\b(?:classify|score|rank|evaluate|assess|filter|shortlist)[_\W]?resumes?\b",
                      r"\bresumes?[_\W]?(?:classif|scor|rank|evaluat|filter|shortlist|match)",
                      r"\b(?:score|rank|evaluate|shortlist)[_\W]?(?:job[_\W]?)?candidates?\b",
-                     r"\b(?:evaluate|assess|screen)(?:s|ed|ing|ment)?[^\"\\n]{0,30}(?:candidate|applicant)\b",
+                     r"(?<!questions to )\b(?!screening[ \t]+questions?\b)(?:evaluate|assess|screen)(?:s|ed|ing|ment)?[^\"\n]{0,30}(?:candidate|applicant)\b",
                      r"\bjob[_\W]?applicants?[_\W]?(?:scor|rank|filter|evaluat|shortlist)",
                      r"\b(?:score|rank|shortlist)[_\W]?job[_\W]?applicants?\b",
                      # Prompt-string templates that embed hiring instructions.
-                     r"(?:score|rank|classify|evaluate)[^\"\\n]{0,30}resumes?\b",
-                     r"\bresumes?[^\"\\n]{0,30}(?:score|rank|classif|evaluat|shortlist)",
-                     r"(?:score|rank|classify|evaluate)[^\"\\n]{0,30}(?:job[_\W]candidate|job[_\W]applicant)"],
+                     r"(?:score|rank|classify|evaluate)[^\"\r\n]{0,30}resumes?\b",
+                     r"\bresumes?[^\"\r\n]{0,30}(?:score|rank|classif|evaluat|shortlist)",
+                     r"(?:score|rank|classify|evaluate)[^\"\r\n]{0,30}(?:job[_\W]candidate|job[_\W]applicant)"],
         "articles": ["9", "10", "11", "12", "13", "14", "15"],
         "category": "Annex III, Category 4",
         "description": "Employment and workers management",
@@ -306,7 +367,7 @@ HIGH_RISK_PATTERNS = {
                      r"\b(?:emergency|911|999|112)[_\W]?(?:dispatch|priorit|triage|routing|severity)",
                      r"\bambulance[_\W]?(?:dispatch|priorit|routing|triage)",
                      # Prompt-string templates for fintech / insurtech / govtech.
-                     r"(?:approve|deny|score|underwrite)[^\"\\n]{0,30}(?:loan|mortgage|credit|claim|application|benefit)"],
+                     r"(?:approve|deny|score|underwrite)[^\"\r\n]{0,30}(?:loan|mortgage|credit|claim|application|benefit)"],
         "articles": ["9", "10", "11", "12", "13", "14", "15"],
         "category": "Annex III, Category 5",
         "description": "Access to essential services",
@@ -340,7 +401,7 @@ HIGH_RISK_PATTERNS = {
                      r"\bthreat[_\W]?(?:assess|score|level|model)[_\W]?(?:individual|suspect|person)",
                      r"\b(?:facial|face)[_\W]?(?:recogn|match|identif)[_\W]?(?:suspect|wanted|fugitive|offender)",
                      # Prompt-string templates for crime analytics.
-                     r"(?:" + "predict" + r"|score|assess)[^\"\\n]{0,30}(?:reoffend|offender|suspect|parole|bail)"],
+                     r"(?:" + "predict" + r"|score|assess)[^\"\r\n]{0,30}(?:reoffend|offender|suspect|parole|bail)"],
         "articles": ["9", "10", "11", "12", "13", "14", "15"],
         "category": "Annex III, Category 6",
         "description": "Law enforcement",
@@ -368,7 +429,7 @@ HIGH_RISK_PATTERNS = {
                      r"\bentry[_\W]?(?:risk|decision|classif|scor)[_\W]?(?:border|immigration|frontier)",
                      r"\bpassport[_\W]?(?:verif|authent|fraud|match|recogn)",
                      # Prompt-string templates.
-                     r"(?:approve|deny|score|assess)[^\"\\n]{0,30}(?:visa|asylum|refugee|immigration|border)"],
+                     r"(?:approve|deny|score|assess)[^\"\r\n]{0,30}(?:visa|asylum|refugee|immigration|border)"],
         "articles": ["9", "10", "11", "12", "13", "14", "15"],
         "category": "Annex III, Category 7",
         "description": "Migration, asylum, and border control",
@@ -389,13 +450,13 @@ HIGH_RISK_PATTERNS = {
                      r"\b(?:verdict|ruling|judgement|judgment)[_\W]?(?:predict|recommend|draft|score|classif)",
                      r"\b(?:case|claim|dispute|lawsuit)[_\W]?(?:outcome|predict|score|classif|triage|recommend)",
                      r"\b(?:legal|statute|precedent)[_\W]?(?:search|retriev|interpret|classif|recommend)[_\W]?(?:ai|automat|model)",
-                     r"\b(?:predict|forecast|recommend)[_\W]?(?:sentence|verdict|ruling|judgment|judgement|settlement)",
+                     r"\b(?:predict|forecast|recommend)[_\W]?(?:sentence(?![_ -](?:similarity|embed|transformer|pair|token|vector|encoder|completion))|verdict|ruling|judgment|judgement|settlement)",
                      r"\b(?:voter|electorate|constituent)[_\W]?(?:target|profil|micro[_\W]?target|influenc|persuad|predict)",
                      r"\belection[_\W]?(?:target|micro[_\W]?target|influenc|manipul|profil|predict)",
                      r"\b(?:campaign|political)[_\W]?(?:micro[_\W]?target|profil|influenc|manipul)[_\W]?(?:voter|user|person)",
                      r"\b(?:referendum|ballot|electoral)[_\W]?(?:influenc|manipul|target|profil)",
                      # Prompt-string templates.
-                     r"(?:predict|recommend|draft|score)[^\"\\n]{0,30}(?:verdict|sentence|judgment|ruling|case[_\W]outcome)",
+                     r"(?:predict|recommend|draft|score)[^\"\r\n]{0,30}(?:verdict|sentence(?![_ -](?:similarity|embed|transformer|pair|token|vector|encoder|completion))|judgment|ruling|case[_\W]outcome)",
                      r"(?:target|profile|influence)[^\"\n]{0,30}(?<![a-z])(?:voter|election|electorate|referendum)"],
         "articles": ["9", "10", "11", "12", "13", "14", "15"],
         "category": "Annex III, Category 8",
@@ -425,7 +486,7 @@ HIGH_RISK_PATTERNS = {
                      r"\b(?:symptom|diagnosis|disease)[_\W]?(?:predict|classif|recommend|scor|check)[_\W]?(?:ai|model|chatbot)",
                      r"\b(?:medical|health)[_\W]?(?:chatbot|triage[_\W]?bot|symptom[_\W]?checker)",
                      # Prompt-string templates.
-                     r"(?:diagnose|detect|classify|predict)[^\"\\n]{0,30}(?:tumor|tumour|cancer|stroke|sepsis|patient|disease)"],
+                     r"(?:diagnose|detect|classify|predict)[^\"\r\n]{0,30}(?:tumor|tumour|cancer|stroke|sepsis|patient|disease)"],
         "articles": ["9", "10", "11", "12", "13", "14", "15"],
         "category": "Medical Devices",
         "description": "AI components of medical devices",
@@ -436,22 +497,50 @@ HIGH_RISK_PATTERNS = {
         # Annex III point 5(c): AI systems used to assess risk and pricing
         # for natural persons in the case of life and health insurance.
         # Complements the broader essential_services category with patterns
-        # specific to insurance underwriting and claims AI.
+        # specific to insurance underwriting and claims AI. A loan can also
+        # go through underwriting. Require an insurance cue for this term.
+        "requires_all": [
+            [r"\bunderwriting[_\W]?(?:ai|automat|model|predict|classif|scor)",
+             r"\b(?:insurance|insurer|policyholder|premium)\b"],
+        ],
         "patterns": [r"\binsurance[_\W]?scor", r"\binsurance[_\W]?risk",
-                     r"\bunderwriting[_\W]?model", r"\bclaim[_\W]?predict",
+                     r"\bclaim[_\W]?predict",
                      r"\bactuarial[_\W]?model", r"\binsurance[_\W]?pricing",
                      r"\bpolicy[_\W]?risk[_\W]?scor",
                      r"\b(?:life|health)[_\W]?insurance[_\W]?(?:scor|model|predict|assess|classif)",
-                     r"\b(?:actuarial|underwriting)[_\W]?(?:ai|automat|model|predict|classif|scor)",
+                     r"\bactuarial[_\W]?(?:ai|automat|model|predict|classif|scor)",
                      # Prompt-string templates.
-                     r"(?:score|assess|predict|price)[^\"\\n]{0,30}(?:insurance|underwriting|actuarial|policy[_\W]risk)"],
+                     r"(?:score|assess|predict|price)[^\"\r\n]{0,30}(?:insurance|actuarial|policy[_\W]risk)"],
         "articles": ["9", "10", "11", "12", "13", "14", "15"],
         "category": "Annex III, Category 5(c)",
         "description": "Insurance access and pricing",
         "confidence": "medium", "likelihood": "high", "impact": "high",
     },
     "high_risk__credit_scoring": {
+        "inference": r"\.(?:predict|predict_proba|score|invoke|transform_and_predict)\s*\(",
+        "column_metadata": [
+            # Target and column declarations alone cannot show a lending decision.
+            r"""\b(?:target|label|target_column)\s*=\s*["'](?:loan_approved|credit_score)["']""",
+            r"""(?:^|\n)[ \t]*["'](?:credit_score|loan_approved)["'][ \t]*,(?=[ \t]*(?:\n|$))""",
+        ],
         "domain": "credit",
+        "requires_all": [
+            [r"\b(?:loans?|lending|borrowers?)\b", r"""\[\s*["'](?:rejected|loan_approved)["']\s*\]""",
+             r"\.predict(?:_proba)?\s*\("],
+            [r"\b\w{0,25}credit_?scoring\w{0,30}\b", r"\.predict(?:_proba)?\s*\("],
+            [r"\bcredit_?data_?preprocessor\s*\(", r"\b\w{0,10}borrower\b", r"\.predict(?:_proba)?\s*\("],
+            [r"""\b\w{0,25}scoring\.csv\b""", r"""\[\s*["']default["']\s*\]""", r"\.predict(?:_proba)?\s*\("],
+            [r"""["']is_bad_loan["']\s*:""", r"\brequests\.post\s*\(", r"\.json\s*\("],
+            [r"(?:кредитн[а-яё]{1,6} карт[а-яё]{1,4}|credit card|cartão de crédito|kreditkarte)",
+             r"""/score["']""", r"""\[\s*["']approved["']\s*\]""", r"\.post\s*\("],
+            [r"\bprobability of default\b", r"\bscaled_score\b", r"\b(?:np|math)\.log\s*\(\s*odds\s*\)"],
+            [r"\bdefault_?(?:classifier|clf)\s*\(", r"\.predict_proba\s*\(", r"""\b(?:prob_default\w*|loss)\b"""],
+            [r"\b(?:credit_?profile\w{0,15}|credit_income_ratio)\b",
+             r"\b(?:scoring_service|credit_?model|risk_?model)\.(?:score|predict(?:_proba)?)\s*\("],
+            [r"\bpredict_loan\s*\(", r"\bcredit_history\b", r"\b(?:applicant_?income|loan_amount)\b"],
+            [r"""['"/\x60](?:submit|assess|predict|apply)[_-]loan\b""",
+             r"""\bml_?prediction\s*={2,3}\s*["'](?:approved|rejected)["']"""],
+        ],
         # Annex III point 5(b): AI systems used to evaluate the
         # creditworthiness of natural persons (excluding fraud detection).
         # Complements the broader essential_services category with patterns
@@ -526,7 +615,7 @@ HIGH_RISK_PATTERNS = {
                      r"\b(?:ambulance|fire|police|paramedic)[_\W]?(?:dispatch|routing|priorit|triage|allocat)",
                      r"\b(?:incident|emergency)[_\W]?(?:triage|severity|priorit|classif|scor)[_\W]?(?:ai|model|automat|algorithm)",
                      # Prompt-string templates.
-                     r"(?:dispatch|triage|prioritise|prioritize)[^\"\\n]{0,30}(?:emergency|ambulance|fire|incident|first[_\W]responder)"],
+                     r"(?:dispatch|triage|prioritise|prioritize)[^\"\r\n]{0,30}(?:emergency|ambulance|fire[_ -](?:crew|truck|brigade|engine|service|department)|incident|first[_\W]responder)"],
         "articles": ["9", "10", "11", "12", "13", "14", "15"],
         "category": "Annex III, Category 5(d)",
         "description": "Emergency services dispatch and triage",
@@ -547,7 +636,7 @@ HIGH_RISK_PATTERNS = {
                      r"\badas\b", r"\b(?:level[_\W]?[2-5]|l[2-5])[_\W]?(?:autonomy|automat|driv)",
                      r"\b(?:lane[_\W]?keep|lane[_\W]?assist|lane[_\W]?departure|automatic[_\W]?emergency[_\W]?brak|aeb|collision[_\W]?avoid|adaptive[_\W]?cruise|autopilot)",
                      r"\b(?:pedestrian|cyclist)[_\W]?detect(?:ion|or)?\b",
-                     r"\b(?:obstacle|vehicle|object)[_\W]?detect(?:ion|or)?[_\W]?(?:ai|model|classif|lidar|radar|camera|adas|autonom)",
+                     r"\b(?:(?:obstacle|vehicle)[_ -]?detect(?:ion|or)?[_ -]?(?:ai|model|classif|lidar|radar|camera|adas|autonom)|object[_ -]?detect(?:ion|or)?[_ -]?(?:lidar|radar|adas|autonom))",
                      r"\b(?:perception|planning|prediction|control)[_\W]?stack[_\W]?(?:av|autonomous|self[_\W]?driv)",
                      r"\b(?:drone|uav|uas)[_\W]?(?:autonomous|obstacle|collision|flight[_\W]?control|safety)",
                      r"\b(?:robot|cobot|industrial[_\W]?robot|manipulator)[_\W]?(?:safety|collision|safe[_\W]?stop|force[_\W]?limit)",
@@ -556,7 +645,7 @@ HIGH_RISK_PATTERNS = {
                      r"\b(?:train|rail|metro)[_\W]?(?:automat|ato|atp|autonomous|collision|brake|emergency)[_\W]?(?:ai|model|predict)",
                      r"\b(?:marine|maritime|vessel|ship)[_\W]?(?:autonomous|collision|anti[_\W]?collision|autopilot|dynamic[_\W]?position)",
                      r"\b(?:lift|elevator|escalator|cableway)[_\W]?(?:safety|emergency|brake|fault)[_\W]?(?:ai|predict|classif)",
-                     r"\b(?:tire|tyre|brake|airbag|esp|abs|stability[_\W]?control)[_\W]?(?:ai|predict|classif|model(?![_-]?(?:dir|path|file)))",
+                     r"\b(?:tire|tyre|brake|airbag|esp|abs(?!\s*\()|stability[_\W]?control)[_\W]?(?:ai|predict|classif|model(?![_-]?(?:dir|path|file)))",
                      # Prompt-string templates.
                      r"(?:detect|classify|predict|avoid)[^\"\n]{0,30}(?<![a-z])(?:pedestrian|cyclist|obstacle|(?:vehicle|traffic|road|robot)[_ ]collision|lane\b)"],
         "articles": ["9", "10", "11", "12", "13", "14", "15"],
@@ -598,7 +687,7 @@ HIGH_RISK_PATTERNS = {
                      r"\bproperty[_\W]?(?:valuat|apprais)[_\W]?(?:ai|model|automat|predict|algorithm)",
                      r"\b(?:mortgage|home[_\W]?loan)[_\W]?(?:approv|deny|decision|risk|scor|automat|algorithm)",
                      # Prompt-string templates.
-                     r"(?:screen|score|approve|deny|rank)[^\"\\n]{0,30}(?:tenant|rental|housing|eviction)"],
+                     r"(?:screen|score|approve|deny|rank)[^\"\r\n]{0,30}(?:tenant|rental|housing|eviction)"],
         "articles": [],
         "category": "Housing (Colorado SB 26-189)",
         "description": "Housing and residential real estate decisions",
@@ -609,7 +698,23 @@ HIGH_RISK_PATTERNS = {
 # Local exclusions for weak transparency terms. Mask only the declaration or
 # label itself, so a real operation elsewhere in the file remains visible.
 # The bounds limit how much a malformed declaration can hide.
+# Strip only packaging, usage instructions, feature listings and data
+# catalogue labels. A docstring can be the only evidence of an operation's
+# purpose. Keep function definitions and assigned prompts available.
+OPERATION_METADATA = [
+    r"^\s*(\x22{3}|\x27{3})\s*(?:run from |usage:)[\s\S]{0,1500}?\1",
+    r"(?:^|\n)[ \t]*this (?:package|agent|module|library) (?:contains|handles|includes|supports)[^:\n]{0,120}:(?:\n[ \t]*-[ \t]+[^\n]{1,160}){2,16}",
+    r"""\b(?:feature_group|data_views?)\s*=\s*["'][\w-]{1,128}["']""",
+    r"""\bdescription\s*=\s*["'][\w -]{1,60} data for [^"'\n]{0,128}["']""",
+    r"""\bsetup\s*\(\s*name\s*=\s*["'][^"'\n]{1,128}["'](?:\s*,\s*\w{1,32}\s*=\s*["'][^"'\n]{0,380}["']){1,8}""",
+    r"""\bkeywords\s*=\s*\[\s*["'][\w -]{1,100}["'](?:\s*,\s*["'][\w -]{1,100}["']){0,23}\s*(?:,\s*)?\]""",
+    r"""["'](?:resume screening|hiring decision)(?: rigor| quality| metrics?)["']\s*:""",
+    r"\b(?:final )?hiring decisions? must be made by (?:humans?|people)\b",
+]
+
 TRANSPARENCY_METADATA = [
+    r"""\bsuper\(\)\.__init__\(\s*["'](?:text-to-image|image-generation)["']\s*\)""",
+    r"""\.(?:slug|category|tag)\s*={2,3}\s*["'][\w-]{1,100}["']""",
     # An article citation, a translated disclosure label, or a list of IDs
     # compared with another ID does not implement the named capability.
     r"""\b\w{1,100}[ \t]*:[ \t]*["']art(?:icle|\.)? +\d{1,3}(?:\(\w{1,3}\)){0,4}["']""",
@@ -625,7 +730,53 @@ LIMITED_RISK_PATTERNS = {
     "chatbots": {
         # Alternatives of jointly required signals. A chat client or a generic
         # streaming call alone does not show a conversational interface.
+        # A scripted UI demo can use the same widgets as a model-backed app.
+        "widget": r"\b(?:gr|gradio)\.chat(?:bot|interface)\s*\(",
+        "display_only": r"\b(?:gr|gradio)\.chatbot\s*\(\s*value\s*=\s*\[|\b(?:bot_message|reply|response)\s*=\s*random\.choice\s*\(\s*\[|\.chatinterface\s*\(\s*(?:fn\s*=\s*)?echo\w*\s*[,)]",
+        "inference": r"\.(?:generate|predict|invoke|ainvoke|stream_chat|chat|respond|chat\.completions\.create|responses\.create|messages\.create)\s*\(|\b(?:llm|agent|model|pipeline)\s*\(",
         "requires_all": [
+            [r"\binput\s*\(", r"\b\w{0,20}runner\.run_async\s*\(", r"\bnew_message\s*=",
+             r"\bsession_id\s*="],
+            [r"\bprocess_requests\s*\(", r"\btranslatorwithhistory\s*\(",
+             r"\.translate\s*\(\s*message\b", r"\bagent_message\b"],
+            [r"\bclarify_with_user\w{0,16}\b", r"\.a?invoke\s*\(\s*\[\s*humanmessage\s*\(",
+             r"""["']messages["']\s*:\s*\[\s*aimessage\s*\("""],
+            [r"\b(?:new\s+|use)realtimesession\s*\(", r"\b(?:sendusertext|\w+\.sendmessage)\s*\("],
+            [r"\binput\s*\(", r"\b\w{0,28}agent\.(?:get_response|invoke|run|stream)\s*\(",
+             r"\bmessages?\s*=\s*user_?input\b"],
+            [r"\busechat(?:state|session)\s*\(", r"\b(?:handlesubmit|processstream)\b", r"\bmessages\b"],
+            [r"\b(?:use|create)streamhandler\s*\(", r"\bprocessstream\s*\(", r"\bassistant\w{0,16}\b"],
+            [r"\.runs\.stream\s*\(", r"\bthread_?id\b", r"""role\s*:\s*["']user["']"""],
+            [r"\b(?:async\s+)?function\s+post\s*\(", r"\b(?:chatengine|agent|engine)\.chat\s*\(",
+             r"\bmessages\b"],
+            [r"\bvoicepipeline\s*\(", r"\bpipeline\.run\s*\(", r"\baudio_?player\w{0,10}\b|\bplayer\.add_audio\s*\("],
+            [r"\.live\.connect\s*\(", r"\.start_stream\s*\(", r"\baudio/pcm\b"],
+            [r"\bwebrtc\s*\(", r"\bmodelturn\b", r"\baudio/pcm\b", r"\.recv\s*\("],
+            [r"\busestream(?:<[^>]{1,300}>)?\s*\(", r"\bassistantid\s*:", r"\bthread\.submit\s*\("],
+            [r"""\bstate\s*\[\s*["']messages["']\s*\]""", r"\bllm\.(?:invoke|ainvoke)\s*\(",
+             r"""["']messages["']\s*:\s*\[\s*aimessage\s*\("""],
+            [r"\bdef\s+(?:a?chat|a?stream_chat)\s*\(", r"\bmessagerole\.assistant\b",
+             r"\.(?:a?query|a?synthesize)\s*\("],
+            [r"\bapi\.bland\.ai/v1/calls\b", r"""["']task["']\s*:""",
+             r"""\.(?:post\s*\(|request\s*\(\s*["']post["'])"""],
+            [r"\bfrom\s+swarm\.repl\s+import\b", r"\brun_demo_loop\s*\("],
+            [r"\b(?:agent|swarm)\s*\(", r"\binput\s*\(", r"\b(?:client|agent|runner)\.run(?:_sync)?\s*\(",
+             r"\bmessages\.append\s*\("],
+            # Require a turn or handler and a model/response operation.
+            [r"\binput\s*\(", r"\bmessages\.append\s*\(", r"\.chat\.completions\.create\s*\(",
+             r"""["']role["']\s*:\s*["']user["']"""],
+            [r"\bchat\.post\s*\(", r"\.chat\.completions\.create\s*\("],
+            [r"\b(?:aichatprotocolclient|chatclient)\s*\(", r"\.get(?:streamed)?completion\s*\(",
+             r"""role\s*:\s*["']assistant["']"""],
+            [r"\.chat\.completions\.create\s*\(", r"\bmessages\.append\s*\(",
+             r"\.(?:speech_to_text\.convert|audio\.transcriptions\.create)\s*\("],
+            [r"""\.(?:route|post)\s*\(\s*["']/chat(?:/stream)?["']""",
+             r"""(?:request\.get_json\s*\(|request\.json\b)""", r"\b(?:approach|agent|llm)\.run(?:_stream)?\s*\("],
+            [r"\.build_conversation\s*\(", r"\.create_response\s*\(", r"""role\s*=\s*["']assistant["']"""],
+            [r"\bchatapi\s*\(", r"""role\s*:\s*["']user["']""", r"""role\s*:\s*["']assistant["']"""],
+            [r"\bendpoint\s*\(\s*\{\s*messages\b", r"\bconversationid\s*:", r"\bassistant\??\.generatesettings\b"],
+            [r"\.getendpoint\s*\(", r"\btextgeneration\s*\(", r"""from\s*:\s*["']assistant["']"""],
+            [r"\bsmolagents\b", r"\bgradioui\s*\(", r"\.launch\s*\("],
             [r"\.chat_input\s*\(", r"""\.chat_message\s*\(\s*['"]assistant['"]""",
              r"(?:\.chat\.completions\.create|\.stream_chat|\.invoke|\.ainvoke)\s*\("],
             [r"@ai-sdk/react\b", r"\busechat(?:<[^>\n]{1,100}>)?\s*\(", r"\bsendmessage\s*\("],
@@ -634,13 +785,22 @@ LIMITED_RISK_PATTERNS = {
              r"\breturn\s+(?:await\s+)?[\w.]+\.(?:stream_)?chat\s*\(",
              r"""\b(?:ai models?|llm)\b|['"]role['"]\s*:\s*['"]assistant['"]"""],
         ],
-        "patterns": [r"""(?<![=/])\bchatbots?(?![a-z0-9]|\.(?:py|ts|js)\b|_(?:token|error|api_key)\b|\s*=\s*["']<\|)""", r"conversational.?ai", r"conversational.?model", r"virtual.?assist",
+        "patterns": [r"""(?<![=/])\bchatbots?(?![a-z0-9]|\.(?:py|ts|js)\b|_(?:token|error|api_key)\b|\s*=\s*["']<\|)""", r"conversational.?ai", r"(?:conversational[_-]model|\b(?:train|tune|use|build|deploy|host)(?:s|ing)? (?:an? )?conversational model\b)", r"virtual.?assist",
                      r"dialogue.?system", r"support.?bot\b|(?:gr|gradio)\.chatinterface\s*\("],
         "article": "50",
         "description": "Chatbots and conversational AI",
         "confidence": "high", "likelihood": "high", "impact": "medium",
     },
     "emotion_recognition": {
+        "requires_all": [
+            [r"\b(?:emotion|expression)_?(?:classifier|net|model)\.predict\w{0,12}\s*\(\s*(?:roi|crop\w{0,16})\b",
+             r"\b(?:face_?detection|face_?cascade|haarcascade_frontalface\w{0,16})\b",
+             r"\.detectmultiscale\s*\("],
+            [r"\bemotion_?(?:analyzer|classifier|detector)\s*\(", r"\.(?:analyze|predict|detect)\s*\(\s*\w{0,16}face\w{0,18}\b"],
+            [r"\bfer2013\b", r"""\b(?:emotion|emotions)\b""", r"\.predict\s*\("],
+            [r"\b(?:emotion_?dict|emotion_?labels|emotion_?map)\b", r"\b(?:face_?cascade|detectmultiscale)\b",
+             r"\.predict\s*\("],
+        ],
         "patterns": [r"emotion.?recogn", r"(?:facial|biometric|voice).{0,24}sentiment.?analy", r"affect.?detect", r"mood.?analy"],
         "article": "50",
         "description": "Emotion recognition systems",
@@ -653,6 +813,62 @@ LIMITED_RISK_PATTERNS = {
         "confidence": "high", "likelihood": "high", "impact": "medium",
     },
     "synthetic_content": {
+        "requires_all": [
+            # Audio must be requested or received, not just supplied as input.
+            [r"\b(?:session|response)\.output_audio\.delta\b", r"\.send\s*\(", r"\bvoice\b"],
+            [r"\.(?:run_live|live\.connect)\s*\(",
+             r"""response_modalities\s*=\s*\[[^\]\n]{0,70}(?:["']audio["']|\bmodality\.audio\b)"""],
+            # Sample a latent variable, generate an image and use the result.
+            [r"\btorch\.randn\s*\(", r"\b(?:netg|generator|model\.decode)\s*\(\s*(?:fixed_)?(?:noise|sample|latent|z)\b",
+             r"\bsave_image\s*\("],
+            [r"\btorch::randn\s*\(", r"\bfake_images?\s*=\s*(?:generator|netg)->forward\s*\(\s*noise\b"],
+            [r"\b(?:new\s+|use)realtimesession\s*\(", r"\baudioelement\b",
+             r"\b(?:response\.create|response\.output_audio_transcript)\b"],
+            [r"\bimageparameters\s*\(", r"\.generate\s*\(", r"\b(?:prompt|init_image)\b"],
+            [r"\b(?:stabilityinference|transform_and_generate)\s*\(", r"\.generate\s*\(",
+             r"\bartifact_image\b"],
+            [r"\btts_?(?:pipeline|model)\.run\b", r"\btts\s*\(", r"\b(?:text|audio)\b"],
+            [r"\b(?:tts|synthesizer\w{0,18})\b", r"\.vocoder\s*\("],
+            [r"\.tts\s*\(", r"\.(?:frontend_zero_shot|frontend_sft|frontend_cross_lingual)\s*\("],
+            [r"\.inference_(?:sft|cross_lingual|zero_shot)\s*\(", r"\btts_speech\b"],
+            [r"(?<!def )\btext_to_semantic\s*\(", r"(?<!def )\bsemantic_to_waveform\s*\("],
+            [r"(?<!def )(?<!function )\bgenerate_audio\s*\(", r"\b(?:sample_rate|write_wav|wavfile)\b"],
+            [r"\bmodel\.decoder\s*\(", r"\.add_audio\s*\(", r"\b(?:mel|f0_pred|pitch)\b"],
+            [r"\bself\.generator\s*\(", r"\bf0_curve\b", r"\b(?:hifigan|waveform|sinegen)\b"],
+            [r"\bvoicepipeline\s*\(", r"\bpipeline\.run\s*\(", r"\baudio_?player\w{0,10}\b|\bplayer\.add_audio\s*\("],
+            [r"\.live\.connect\s*\(", r"\.start_stream\s*\(", r"\baudio/pcm\b"],
+            [r"\bwebrtc\s*\(", r"\bmodelturn\b", r"\baudio/pcm\b", r"\.recv\s*\("],
+            [r"\bdef\s+ddim_sample\s*\(", r"\bimage_size\b", r"\.(?:sample|save_image)\s*\("],
+            [r"\.tts_to_file\s*\("],
+            [r"\.images\.(?:generate|edit)streaming\s*\("],
+            [r"\bdef\s+tts_to_file\s*\(", r"\.infer\s*\(", r"\bspeaker_id\b"],
+            [r"\b\w{0,28}(?:tts|voiceconverter|chatterboxvc)\.from_pretrained\s*\(",
+             r"\b(?:wav|audio|waveform)\s*=\s*\w{1,48}\.generate\s*\("],
+            [r"\b(?:voice_?conversion|chatterboxvc)\b", r"\.inference\s*\(", r"\bwav\b"],
+            [r"\btacotron\w{0,8}\.infer\s*\(", r"\b(?:waveglow|vocoder)\.infer\s*\(", r"\btorchaudio\.save\s*\("],
+            # Sample and decode, or request generated media explicitly.
+            [r"\b(?:sampler|ddim|diffusion)\.sample\s*\(", r"\.decode_first_stage\s*\("],
+            [r"\.(?:generate_?content|interactions\.create)\s*\(",
+             r"""response_?modalities\s*[:=]\s*\[[^\]\n]{0,70}(?:["'](?:image|audio)["']|\bmodality\.(?:image|audio)\b)"""],
+            [r"\btexttoaudio\w{0,16}\b", r"\.generate\s*\(", r"\b(?:vocoder|audio)\b"],
+            [r"\binfer_process\s*\(", r"\b(?:preprocess_ref_audio_text|load_vocoder)\s*\("],
+            [r"\bmodel\.sample\s*\(", r"\bvocoder\.decode\s*\("],
+            [r"\b\w{0,24}tts(?:forconditionalgeneration|streamer)\b",
+             r"(?:\.generate|\.audio_encoder\.decode)\s*\(\s*[^)\s]", r"\b(?:audio|audio_values|waveform)\b"],
+            [r"\bpyttsx3\.init\s*\(", r"\.say\s*\(", r"\.runandwait\s*\("],
+            [r"\.text_to_speech\.(?:convert|convert_as_stream|stream)\s*\("],
+            [r"\belevenlabs\w{0,20}\.generate\s*\(\s*text\s*=", r"\bvoice\s*="],
+            [r"\.tts\.bytes\s*\(", r"\b(?:voice|transcript)\s*="],
+            [r"\bspeechsynthesizer\s*\(", r"\.speak_text(?:_async)?\s*\("],
+            [r"\bdef\s+tts\s*\(\s*self,\s*text\b", r"\.infer\s*\(", r"\b(?:speaker|sid)\b"],
+            [r"\b\w{0,24}tts\w{0,16}\.tts\s*\(", r"\bspeaker\s*=", r"\blanguage\s*="],
+            [r"\bsampler\s*\(\s*denoiser\b", r"\.decode_first_stage\s*\("],
+            [r"\.post\s*\(\s*['\x22]/(?:v1/)?images/(?:generations|edits)['\x22]", r"\b(?:prompt|multipartformrequestoptions)\b"],
+            [r"\bmodels\.generate_?images\s*\(", r"\b(?:prompt|model)\s*[:=]"],
+            [r"\b(?:synthesizer|tts)\.tts(?:_to_file)?\s*\(", r"\b(?:speaker_(?:name|wav)|language_name|synthesizer)\b"],
+            [r"\.get_conditioning_latents\s*\(", r"\.inference\s*\(", r"\bspeaker_embedding\s*=", r"\btext\s*="],
+            [r"\b(?:stablediffusion|flux)\w{0,32}pipeline\b", r"\.vae\.decode\s*\(", r"\.encode_prompt\s*\("],
+        ],
         "patterns": [r"deepfake", r"synthetic.?media", r"face.?swap", r"voice.?clon",
                      r"ai[\s_-]generated[\s_-]image", r"text[\s_-]to[\s_-]image",
                      r"generate_(?:deepfake|synthetic)", r"""(?<!`)image_generat(?:or|ion)(?!:\s*optional\[)""",
@@ -1192,6 +1408,7 @@ CATEGORY_LIFECYCLE_PHASES = {
     "csam_generation": ["plan"],
     # High-risk (Annex III) — primarily plan + develop
     "biometrics": ["plan", "develop"],
+    "biometric_emotion": ["plan", "develop", "deploy"],
     "critical_infrastructure": ["plan", "develop"],
     "education": ["plan", "develop"],
     "education_monitoring": ["plan", "develop"],
