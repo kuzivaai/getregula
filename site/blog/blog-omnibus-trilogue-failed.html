@@ -135,10 +135,6 @@
             margin: var(--s10) 0 var(--s8);
             text-align: center;
         }
-        .blog-cta .install-box {
-            display: inline-flex;
-            margin-bottom: var(--s4);
-        }
         .blog-cta p {
             font-size: 13px;
             color: var(--text-faint);
@@ -186,6 +182,7 @@
     </div>
 </nav>
 <script src="/assets/navigation.js" defer></script>
+<script src="/assets/copy.js" defer></script>
 
 <main id="main">
 
@@ -273,12 +270,13 @@
     </ol>
 
     <div class="blog-cta">
-        <div class="install-box" onclick="copyInstall(this)">
-            <span class="dollar">$</span>
-            <span class="cmd">pipx install git+https://github.com/kuzivaai/getregula.git@main && regula check .</span>
-            <span class="cp">copy</span>
+        <p>Use Python 3.10+, Git and pipx to download Regula from GitHub and scan the current directory.</p>
+        <div class="copy-block">
+            <code id="install-command">pipx install git+https://github.com/kuzivaai/getregula.git@main &amp;&amp; regula check .</code>
+            <button type="button" hidden aria-describedby="install-command">Copy command</button>
+            <span role="status"></span>
         </div>
-        <p>Shows your EU AI Act risk classification and compliance gaps.</p>
+        <p>Review the code indicators alongside the system’s intended use. A scan alone cannot determine the legal classification.</p>
     </div>
 
     <h2>Where Regula fits</h2>
@@ -350,17 +348,6 @@
         updateNav();
     }, { passive: true });
 
-    // Copy install command
-    function copyInstall(el) {
-        navigator.clipboard.writeText('pipx install git+https://github.com/kuzivaai/getregula.git@main && regula check .').then(() => {
-            el.classList.add('copied');
-            el.querySelector('.cp').textContent = 'copied';
-            setTimeout(() => {
-                el.classList.remove('copied');
-                el.querySelector('.cp').textContent = 'copy';
-            }, 2000);
-        });
-    }
 </script>
 
 </body>

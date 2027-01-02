@@ -155,7 +155,6 @@
         .final { max-width: 640px; padding: 80px 32px; }
         .final h2 { font-size: 36px; margin-bottom: 10px; }
         .final p { font-size: 15px; margin-bottom: 28px; line-height: 1.6; }
-        .final .install-box { margin: 0 auto 24px; }
         .foot { max-width: 1200px; margin: 0 auto; padding: 28px 32px; border-top: 1px solid rgba(255,255,255,0.06); }
         .foot-brand { font-size: 14px; }
         .foot-links { margin-bottom: 8px; }
@@ -202,6 +201,7 @@
     </div>
 </nav>
 <script src="/assets/navigation.js" defer></script>
+<script src="/assets/copy.js" defer></script>
 
 <!-- HERO -->
 <main id="main">
@@ -224,10 +224,11 @@
             <div class="audience-label">If you run the business</div>
             <h3>Start with deployment context</h3>
             <p>If your team builds or uses AI, jurisdiction, intended purpose, role and deployment context determine which rules may apply. Record that context in <code>regula assess</code>, then have the result reviewed by the appropriate technical and legal owners.</p>
-            <button type="button" class="audience-fwd" onclick="copyPageUrl(this)">
-                <span class="fwd-icon">&#8599;</span>
-                <span class="fwd-txt">Copy link to send to your developer</span>
-            </button>
+            <div class="copy-block">
+                <code id="product-link">https://getregula.com/product.html</code>
+                <button type="button" hidden aria-describedby="product-link">Copy link</button>
+                <span role="status"></span>
+            </div>
             <a class="audience-fwd" href="/assess/">
                 <span class="fwd-icon">&#8594;</span>
                 <span class="fwd-txt">Assess in your browser (no install, no terminal)</span>
@@ -248,10 +249,12 @@
             <div class="audience-label">If you audit compliance</div>
             <h3>Reviewable evidence scaffolds</h3>
             <p>Regula can generate evidence-pack scaffolds with SHA-256 manifests; optional commands can add signatures or timestamps when their prerequisites are configured. Packs require human completion and do not establish legal sufficiency. <a href="/sample-report.html">See a sample report &rarr;</a> &middot; <a href="/pricing.html">Evidence pack tiers &rarr;</a></p>
-            <button type="button" class="audience-fwd" aria-live="polite" onclick="copyPill(this, 'pipx install git+https://github.com/kuzivaai/getregula.git@main &amp;&amp; regula conform --sign .')">
-                <span class="fwd-icon">&#9654;</span>
-                <span class="fwd-txt">regula conform --sign .</span>
-            </button>
+            <p>Signing requires the optional signing package. The first run can create a local signing key.</p>
+            <div class="copy-block">
+                <code id="sign-command">regula conform --sign .</code>
+                <button type="button" hidden aria-describedby="sign-command">Copy command</button>
+                <span role="status"></span>
+            </div>
         </div>
     </div>
 </div>
@@ -544,48 +547,6 @@
     // with `.active`, so the outgoing panel started its opacity-fade to 0
     // *before* the incoming one started fading in :  visible as a flash.
 
-
-    // ===== COPY BUTTON =====
-    function copyInstall(el) {
-        const cp = el.querySelector('.cp');
-        navigator.clipboard.writeText('pipx install git+https://github.com/kuzivaai/getregula.git@main').then(() => {
-            el.classList.add('copied');
-            cp.innerHTML = '&#10003;&nbsp;copied';
-            setTimeout(() => {
-                el.classList.remove('copied');
-                cp.textContent = 'copy';
-            }, 2000);
-        }).catch(() => {
-            cp.textContent = 'copy failed';
-            setTimeout(() => { cp.textContent = 'copy'; }, 2000);
-        });
-    }
-
-    // ===== COPY ARBITRARY COMMAND =====
-    // ===== PILL BUTTON COPY =====
-    function copyPill(el, cmd) {
-        const original = el.innerHTML;
-        navigator.clipboard.writeText(cmd).then(() => {
-            el.classList.add('copied');
-            el.innerHTML = '<span>&#10003;</span> Copied! Paste it in your terminal';
-            setTimeout(() => {
-                el.classList.remove('copied');
-                el.innerHTML = original;
-            }, 2500);
-        }).catch(() => {
-            el.innerHTML = '<span>&#9888;</span> Copy failed. Type:' + cmd;
-            setTimeout(() => { el.innerHTML = original; }, 2500);
-        });
-    }
-
-    // ===== COPY PAGE URL (for business owner CTA) =====
-    function copyPageUrl(el) {
-        navigator.clipboard.writeText('https://getregula.com/product.html').then(() => {
-            const txt = el.querySelector('.fwd-txt');
-            txt.textContent = '✓ Link copied! Send it to your developer';
-            setTimeout(() => { txt.textContent = 'Copy link to send to your developer'; }, 3000);
-        });
-    }
 
     // ===== SCROLL REVEAL =====
     const revealObserver = new IntersectionObserver((entries) => {

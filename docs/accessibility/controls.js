@@ -136,6 +136,36 @@ async function controls(page) {
       await direct.close();
     }
   }
+  // Check in both directions. A page can publish FAQ markup without showing a FAQ.
+  await page.evaluate(() => {
+    const schemas = [...document.querySelectorAll('script[type="application/ld+json"]')]
+      .map(tag => JSON.parse(tag.textContent)).filter(obj => obj['@type'] === 'FAQPage');
+    const rows = [...document.querySelectorAll('#faq .faq details')];
+    if (!schemas.length && !rows.length) return;
+    const answers = schemas[0]?.mainEntity;
+    const text = node => node.textContent.trim().replace(/\s+/g, ' ');
+    const matches = (q, p, entry) => q && p && text(q) === entry.name &&
+      text(p) === entry.acceptedAnswer.text;
+    if (schemas.length !== 1 || !Array.isArray(answers) || !answers.length) {
+      throw Error('Missing, duplicate or empty FAQ metadata');
+    }
+    if (rows.length) {
+      if (answers.length !== rows.length || rows.some((row, i) =>
+        !matches(row.querySelector('summary'), row.querySelector('p'), answers[i]))) {
+        throw Error('FAQ metadata disagrees with visible answers');
+      }
+    } else {
+      // Some articles use question headings followed by a direct answer.
+      const headings = [...document.querySelectorAll('main section > h2')];
+      for (const answer of answers) {
+        if (!headings.some(h => {
+          const p = h.nextElementSibling;
+          return p?.matches('p') && h.getClientRects().length && p.getClientRects().length &&
+            matches(h, p, answer);
+        })) throw Error('FAQ metadata has no corresponding article answer');
+      }
+    }
+  });
   if (await page.locator('#qual-form').count()) {
     const viewport = page.viewportSize();
     try {
@@ -145,7 +175,63 @@ async function controls(page) {
       await page.emulateMedia({ reducedMotion: null });
     }
   }
+  await checkCopyActions(page);
   return checks;
+}
+
+// Exercise the keyboard and both permission outcomes without touching a real clipboard.
+async function checkCopyActions(page) {
+  const path = new URL(page.url()).pathname;
+  const product = /^\/product(?:-de|-pt-br)?\.html$/.test(path);
+  const uae = path === '/regions/uae.html';
+  const blog = /^\/blog\/blog-(?:article-5-prohibited-practices|omnibus-decision-framework|omnibus-delay|omnibus-trilogue-failed|risk-tiers-in-code)\.html$/.test(path);
+  if (!product && !uae && !blog) return;
+  if (uae && !await page.locator('a.cta-pill[href="/assess/#scanner"]').isVisible()) {
+    throw Error('The scanner link must open the browser scanner');
+  }
+  const blocks = page.locator('.copy-block');
+  if (await blocks.count() !== (product ? 2 : 1)) throw Error('Missing copy action');
+  await page.evaluate(() => {
+    window.copyAttempts = [];
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: async text => {
+        window.copyAttempts.push(text);
+        if (window.denyCopy) throw new DOMException('Denied', 'NotAllowedError');
+      } },
+    });
+  });
+  for (const block of await blocks.all()) {
+    const source = block.locator('code');
+    const button = block.getByRole('button');
+    const status = block.getByRole('status');
+    await button.scrollIntoViewIfNeeded();
+    const value = await source.innerText();
+    if (!await source.isVisible() || !value || await button.getAttribute('aria-describedby') !== await source.getAttribute('id')) {
+      throw Error('Missing visible copy value');
+    }
+    if (product && value !== (await source.getAttribute('id') === 'product-link'
+        ? 'https://getregula.com' + path : 'regula conform --sign .')) {
+      throw Error('Unexpected product link or signing command');
+    }
+    // Reproduce tabbing to a button aligned with the bottom of the viewport.
+    await button.evaluate(b => b.scrollIntoView({ block: 'end', behavior: 'instant' }));
+    await page.evaluate(() => { window.copyAttempts = []; window.denyCopy = false; });
+    await button.press('Enter');
+    const success = await status.innerText();
+    const attempts = await page.evaluate(() => window.copyAttempts);
+    if (!success || attempts.length !== 1 || attempts[0] !== value) throw Error('Copy mismatch');
+    await page.evaluate(() => { window.denyCopy = true; });
+    await button.press('Space');
+    const failure = await status.innerText();
+    if (!failure || failure === success || !await button.evaluate(b => b === document.activeElement)) {
+      throw Error('Missing clipboard recovery');
+    }
+    if (!await status.evaluate(s => {
+      const r = s.getBoundingClientRect();
+      return r.top >= document.querySelector('nav').getBoundingClientRect().bottom && r.bottom <= innerHeight;
+    })) throw Error('Copy instructions are outside the viewport');
+  }
 }
 
 // The browser scrolls the native radio into view. The adjacent label is what
@@ -179,6 +265,14 @@ async function checkAnswerVisibility(page) {
     }
     await page.keyboard.press('Space');
   }
+  await page.locator('.qual-go').press('Enter');
+  const link = page.locator('.brief-handoff a');
+  await link.waitFor({ timeout: 3000 });
+  if (!(await link.evaluate(a => {
+    const note = document.getElementById(a.getAttribute('aria-describedby'));
+    return note?.innerText.trim() && a.href === document.querySelector('.brief-link[href^="/assess/"]').href &&
+      !a.search && !a.hash;
+  }))) throw Error('Expected a separate, localised regional review with no answers in the URL');
 }
 
 // Focus is the announcement for both reports. A second live region repeats
@@ -241,6 +335,26 @@ async function checkResultAnnouncements(page) {
   await checkReport('#scanResults', 'h2');
   if (await page.locator('#scanBtn[aria-busy=true], #scanProgress[aria-live], #scanProgress:visible').count()) {
     throw Error('Stale scan progress announcement');
+  }
+
+  // A rejected replacement and a cancelled exit must retain the same result.
+  await page.locator('#fileUpload').setInputFiles({
+    name: 'empty.py', mimeType: 'text/plain', buffer: Buffer.alloc(0),
+  });
+  await page.locator('#fileName:focus').waitFor({ timeout: 3000 });
+  const review = page.locator('#scanDecisionNext button');
+  await review.press('Enter');
+  await page.locator('#scanExit [autofocus]:focus').waitFor({ timeout: 3000 });
+  if (!(await page.locator('#saveBeforeExit').isVisible())) throw Error('Missing result download');
+  await page.keyboard.press('Escape');
+  await page.locator('#scanDecisionNext button:focus').waitFor({ timeout: 3000 });
+  if ((await page.locator('#codeInput').inputValue()) !== 'print("example")' ||
+      !await page.locator('#scanResults').isVisible()) throw Error('Lost scan without consent');
+  await review.press('Enter');
+  await page.locator('#discardScan').press('Enter');
+  await page.locator('#jur-eu:focus').waitFor({ timeout: 3000 });
+  if (await page.locator('#codeInput').inputValue() || await page.locator('#scanResults').textContent()) {
+    throw Error('Confirmed exit retained code or results');
   }
 }
 

@@ -254,6 +254,19 @@
     });
     actions.appendChild(edit);
     task.appendChild(actions);
+    // Offer the next check beside Save and Edit as well as after the long
+    // reference list. Keep this a plain link. The questions have different
+    // meanings, so no answers or query parameters belong in this handoff.
+    var regional = copy.routes.free;
+    var handoff = el('div', 'brief-handoff');
+    var link = el('a', 'brief-link', regional.title);
+    link.href = regional.href;
+    link.setAttribute('aria-describedby', 'regional-note');
+    var explanation = el('p', null, regional.body);
+    explanation.id = 'regional-note';
+    handoff.appendChild(link);
+    handoff.appendChild(explanation);
+    task.appendChild(handoff);
     resultBox.appendChild(task);
     resultBox.appendChild(answerList(a));
     resultBox.appendChild(el('h3', null, copy.pointsHeading));

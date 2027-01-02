@@ -179,10 +179,6 @@
             margin: var(--s10) 0 var(--s8);
             text-align: center;
         }
-        .blog-cta .install-box {
-            display: inline-flex;
-            margin-bottom: var(--s4);
-        }
         .blog-cta p {
             font-size: 13px;
             color: var(--text-faint);
@@ -230,6 +226,7 @@
     </div>
 </nav>
 <script src="/assets/navigation.js" defer></script>
+<script src="/assets/copy.js" defer></script>
 
 <main id="main">
 
@@ -388,12 +385,13 @@
     </ol>
 
     <div class="blog-cta">
-        <div class="install-box" onclick="copyInstall(this)">
-            <span class="dollar">$</span>
-            <span class="cmd">pipx install git+https://github.com/kuzivaai/getregula.git@main && regula timeline</span>
-            <span class="cp">copy</span>
+        <p>Use Python 3.10+, Git and pipx to download Regula from GitHub and display the timeline.</p>
+        <div class="copy-block">
+            <code id="install-command">pipx install git+https://github.com/kuzivaai/getregula.git@main &amp;&amp; regula timeline</code>
+            <button type="button" hidden aria-describedby="install-command">Copy command</button>
+            <span role="status"></span>
         </div>
-        <p>Shows your current EU AI Act deadlines based on your codebase.</p>
+        <p>Regula displays a general EU AI Act timeline. It does not inspect your code or calculate your deadlines.</p>
     </div>
 
     <p style="color:var(--text-dim);font-size:0.85rem;margin-top:32px;">
@@ -461,17 +459,6 @@
         updateNav();
     }, { passive: true });
 
-    // Copy install command
-    function copyInstall(el) {
-        navigator.clipboard.writeText('pipx install git+https://github.com/kuzivaai/getregula.git@main && regula timeline').then(() => {
-            el.classList.add('copied');
-            el.querySelector('.cp').textContent = 'copied';
-            setTimeout(() => {
-                el.classList.remove('copied');
-                el.querySelector('.cp').textContent = 'copy';
-            }, 2000);
-        });
-    }
 </script>
 
 </body>

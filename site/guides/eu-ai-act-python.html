@@ -100,39 +100,6 @@
     }
     </script>
 
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Does the EU AI Act apply to Python projects?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The EU AI Act does not regulate programming languages. It regulates AI systems that affect people in the EU. If your Python project uses machine learning to make or inform decisions about people — hiring, lending, content moderation, medical triage — and those people are in the EU, the Act applies regardless of the language your code is written in."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How do I scan my Python code for EU AI Act compliance?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Install Regula with pipx install git+https://github.com/kuzivaai/getregula.git@main, then run regula check . in your project directory. Regula scans Python files for import patterns, function calls, and variable names that indicate AI system behaviour covered by the EU AI Act. It reports a risk tier (prohibited, high-risk, limited-risk, or minimal) and lists specific findings with article references."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What Python AI frameworks does Regula detect?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Regula detects patterns from PyTorch, TensorFlow, Keras, scikit-learn, Hugging Face transformers, LangChain, LlamaIndex, OpenAI SDK, Anthropic SDK, and other common Python AI/ML libraries. Detection is based on import statements, function calls such as model.predict() or pipeline(), and variable naming patterns that indicate AI system behaviour."
-          }
-        }
-      ]
-    }
-    </script>
-
     <script>
     </script>
 </head>

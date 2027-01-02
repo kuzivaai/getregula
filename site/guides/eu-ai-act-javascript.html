@@ -101,39 +101,6 @@
     }
     </script>
 
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Does the EU AI Act apply to JavaScript and TypeScript projects?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The EU AI Act does not regulate programming languages. It regulates AI systems that affect people in the EU. If your JavaScript or TypeScript project uses AI libraries to make or inform decisions about people — hiring, lending, content moderation, medical triage — and those people are in the EU, the Act applies regardless of the language your code is written in."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How do I scan my JavaScript project for EU AI Act compliance?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Install Regula with pipx install git+https://github.com/kuzivaai/getregula.git@main, then run regula check . in your project directory. Regula scans JavaScript and TypeScript files for import patterns, function calls, and variable names that indicate AI system behaviour covered by the EU AI Act. It reports a risk tier (prohibited, high-risk, limited-risk, or minimal) and lists specific findings with article references. You can also scan code directly in your browser at getregula.com/assess/."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What JavaScript AI libraries does Regula detect?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Regula detects patterns from the OpenAI SDK, @anthropic-ai/sdk, @langchain, transformers.js, @tensorflow/tfjs, brain.js, @ai-sdk (Vercel AI SDK), @mastra, and other common JavaScript and TypeScript AI/ML libraries. Detection is based on import and require statements, function calls, and variable naming patterns that indicate AI system behaviour."
-          }
-        }
-      ]
-    }
-    </script>
-
     <script>
     </script>
 </head>
