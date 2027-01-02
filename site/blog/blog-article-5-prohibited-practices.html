@@ -26,10 +26,10 @@
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Article 5 Prohibited AI Practices &mdash; Regula</title>
-    <meta name="description" content="A developer guide to Article 5 prohibited AI practices and reviewing related code indicators.">
+    <meta name="description" content="See how Regula flags possible Article 5 code patterns, how to identify false positives and what to review before acting on a match.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <meta property="og:title" content="Article 5 Prohibited AI Practices — Regula">
-    <meta property="og:description" content="A developer guide to Article 5 prohibited AI practices and reviewing related code indicators.">
+    <meta property="og:description" content="See how Regula flags possible Article 5 code patterns, how to identify false positives and what to review before acting on a match.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://getregula.com/blog/blog-article-5-prohibited-practices.html">
     <meta property="og:locale" content="en_GB">
@@ -40,7 +40,7 @@
     <meta property="article:author" content="Regula maintainers">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Article 5 Prohibited AI Practices — Regula">
-    <meta name="twitter:description" content="A developer guide to Article 5 prohibited AI practices and related code indicators.">
+    <meta name="twitter:description" content="See how Regula flags possible Article 5 code patterns, how to identify false positives and what to review before acting on a match.">
     <meta name="twitter:image" content="https://getregula.com/assets/og-image.png">
     <link rel="canonical" href="https://getregula.com/blog/blog-article-5-prohibited-practices.html">
     <link rel="alternate" hreflang="en" href="https://getregula.com/blog/blog-article-5-prohibited-practices.html">
@@ -50,7 +50,7 @@
         "@context": "https://schema.org",
         "@type": "BlogPosting",
         "headline": "Article 5 Prohibited AI Practices — Regula",
-        "description": "Article 5 prohibited AI practices have been enforceable since 2 February 2025, with fines up to EUR 35 million or 7% of turnover. Here's how to scan your codebase for them.",
+        "description": "See how Regula flags possible Article 5 code patterns, how to identify false positives and what to review before acting on a match.",
         "url": "https://getregula.com/blog/blog-article-5-prohibited-practices.html",
         "datePublished": "2026-04-25",
         "dateModified": "2026-04-25",
@@ -150,10 +150,6 @@
             margin: var(--s10) 0 var(--s8);
             text-align: center;
         }
-        .blog-cta .install-box {
-            display: inline-flex;
-            margin-bottom: var(--s4);
-        }
         .blog-cta p {
             font-size: 13px;
             color: var(--text-faint);
@@ -201,6 +197,7 @@
     </div>
 </nav>
 <script src="/assets/navigation.js" defer></script>
+<script src="/assets/copy.js" defer></script>
 
 <main id="main">
 
@@ -422,12 +419,13 @@ user_social_score = calculate_engagement_points(activity_log)</code></pre>
     <p>Install Regula, point it at your project, and review the output. A clean scan means only that the current pattern set found no match in the scanned files; it does not prove that no prohibited practice exists or that no obligation applies. A match is an indicator for contextual review, not proof of a legal breach.</p>
 
     <div class="blog-cta">
-        <div class="install-box" onclick="copyInstall(this)">
-            <span class="dollar">$</span>
-            <span class="cmd">pipx install git+https://github.com/kuzivaai/getregula.git@main && regula check .</span>
-            <span class="cp">copy</span>
+        <p>Use Python 3.10+, Git and pipx to download Regula from GitHub and scan the current directory.</p>
+        <div class="copy-block">
+            <code id="install-command">pipx install git+https://github.com/kuzivaai/getregula.git@main &amp;&amp; regula check .</code>
+            <button type="button" hidden aria-describedby="install-command">Copy command</button>
+            <span role="status"></span>
         </div>
-        <p>Scans your project for prohibited, high-risk, and limited-risk AI practices.</p>
+        <p>Review the code indicators alongside the system’s intended use. A scan alone cannot determine the legal classification.</p>
     </div>
 
     <p>If you want only prohibited findings, filter with <code>regula check . --format json | python3 -c "import sys,json; d=json.load(sys.stdin); [print(f['file'],f['description']) for f in d['data']['findings'] if f['tier']=='prohibited']"</code>. But honestly, just read the full output. It isn't long, and you should know your full risk profile.</p>
@@ -499,17 +497,6 @@ user_social_score = calculate_engagement_points(activity_log)</code></pre>
         updateNav();
     }, { passive: true });
 
-    // Copy install command
-    function copyInstall(el) {
-        navigator.clipboard.writeText('pipx install git+https://github.com/kuzivaai/getregula.git@main && regula check .').then(() => {
-            el.classList.add('copied');
-            el.querySelector('.cp').textContent = 'copied';
-            setTimeout(() => {
-                el.classList.remove('copied');
-                el.querySelector('.cp').textContent = 'copy';
-            }, 2000);
-        });
-    }
 </script>
 
 </body>

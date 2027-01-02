@@ -118,7 +118,15 @@
         "mainEntity": [
             {
                 "@type": "Question",
-                "name": "Ist meine KI-App nach dem EU-KI-Gesetz verboten?",
+                "name": "Gilt die KI-Verordnung der EU für mein Unternehmen außerhalb der EU?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Das ist möglich. Nach Artikel 2 Absatz 1 Buchstabe c können Anbieter und Betreiber außerhalb der EU erfasst sein, wenn die Ausgaben ihres KI-Systems in der EU verwendet werden. Prüfen Sie Ihre Rolle, die tatsächliche Verwendung und die Ausnahmen in Artikel 2. Der Firmensitz allein entscheidet diese Frage nicht."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Ist meine KI-Anwendung nach der EU-KI-Verordnung verboten?",
                 "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Artikel 5 verbietet bestimmte Praktiken, darunter bestimmte Formen von Social Scoring, Manipulation, biometrischer Identifizierung und Emotionserkennung. Der genaue Umfang, die Bedingungen und die Ausnahmen sind entscheidend. Regula markiert zugehörige Codemuster zur Prüfung; es stellt keine verbotene Praxis fest."
@@ -126,26 +134,18 @@
             },
             {
                 "@type": "Question",
-                "name": "Gilt das EU-KI-Gesetz für mein Unternehmen, wenn ich außerhalb der EU bin?",
+                "name": "Wann wird die KI-Verordnung der EU durchgesetzt?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Ja. Artikel 2 Absatz 1 Buchstabe c gilt extraterritorial. Wenn die Ausgabe Ihres KI-Systems in der EU verwendet wird, gilt die Verordnung unabhängig davon, wo Ihr Unternehmen ansässig ist. Dies betrifft VAE, UK, USA, Brasilien und jeden Nicht-EU-Anbieter oder -Betreiber."
+                    "text": "Die Verbote nach Artikel 5 gelten seit dem 2. Februar 2025. GPAI-Pflichten gelten seit dem 2. August 2025. Hochrisiko-Pflichten (Anhang III) gelten nun ab dem 2. Dezember 2027, gemäß der vorläufigen Einigung zum Digital-Omnibus vom 7. Mai 2026, vom Europäischen Parlament am 16. Juni 2026 gebilligt. Der Rat hat am 29. Juni 2026 zugestimmt; veröffentlicht im Amtsblatt am 24. Juli 2026 als Verordnung (EU) 2026/1744, in Kraft ab dem 27. Juli 2026."
                 }
             },
             {
                 "@type": "Question",
-                "name": "Was macht ein KI-System nach dem EU-KI-Gesetz hochriskant?",
+                "name": "Welche Strafen sieht die KI-Verordnung vor?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Anhang III listet acht Hochrisiko-Kategorien auf, darunter Kreditbewertung, Personaleinstellung, Gesundheitsdienstleistungen, Bildungsbewertung, Strafverfolgung, Grenzkontrolle, wesentliche Dienstleistungen und Integrität demokratischer Prozesse. Regula erkennt Codemuster, die jeder Kategorie entsprechen."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Wann wird das EU-KI-Gesetz durchgesetzt?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Artikel-5-Verbote gelten seit dem 2. Februar 2025. GPAI-Pflichten (Artikel 51-55) gelten seit dem 2. August 2025. Hochrisiko-Pflichten (Artikel 9-15) waren ursprünglich ab 2. August 2026 fällig. Die vorläufige Einigung zum Digital Omnibus vom 7. Mai 2026, vom Europäischen Parlament am 16. Juni 2026 gebilligt, verschiebt Anhang III auf den 2. Dezember 2027 und Anhang I auf den 2. August 2028. Der Rat hat am 29. Juni 2026 zugestimmt; veröffentlicht im Amtsblatt am 24. Juli 2026 als Verordnung (EU) 2026/1744, in Kraft ab dem 27. Juli 2026."
+                    "text": "Artikel 99 sieht je nach Verstoß unterschiedliche Bußgeldobergrenzen vor, darunter umsatzbezogene Grenzen. Primärtext: Artikel 99."
                 }
             },
             {
@@ -153,47 +153,7 @@
                 "name": "Ist Regula kostenlos?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Ja. Regula ist Open Source unter der Apache-2.0- oder EUPL-1.2-Lizenz (Erkennungsregeln unter DRL 1.1, siehe NOTICE-Datei). Kein Konto, kein API-Schlüssel, kein Verkaufsgespräch. Installieren Sie mit pipx install git+https://github.com/kuzivaai/getregula.git@main (siehe docs/installation.md für uv- und pip-Alternativen) und führen Sie es lokal auf Ihrer Codebasis aus. Die vollständige CLI, alle 62 Befehle, alle 422 Risikomuster und ausgewählte Referenzzuordnungen in 13 Framework-Kennungen sind kostenlos."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Welche Bußgelder drohen nach dem EU-KI-Gesetz?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Verbotene KI-Praktiken (Artikel 5) werden mit Bußgeldern bis zu 35 Millionen Euro oder 7% des weltweiten Jahresumsatzes bestraft, je nachdem, welcher Betrag höher ist. Hochrisiko-Verstöße werden mit bis zu 15 Millionen Euro oder 3% des Umsatzes bestraft. Verstöße gegen Informationspflichten werden mit bis zu 7,5 Millionen Euro oder 1% des Umsatzes bestraft."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Kann Regula KI-Modelle auf Bias testen?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Regula enthält einen optionalen Bias-Evaluierungsbefehl (regula bias), der CrowS-Pairs- und BBQ-Stereotyp-Benchmarks gegen ein lokales Ollama-Modell ausführt, mit statistischen Konfidenzintervallen. Es ist ein Entwicklungszeit-Ausgangspunkt für die Artikel-10-Bias-Dokumentation, kein Produktions-Fairness-Testing-Tool. Für produktionsreife Bias-Messung nutzen Sie dedizierte Plattformen wie IBM watsonx.governance oder Fiddler AI."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Überschneidet sich das EU-KI-Gesetz mit DSGVO, DORA oder NIS2?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Möglicherweise. DSGVO, DORA, NIS2 und Branchenregeln haben jeweils eigene Anwendungsbedingungen. Regula verknüpft ausgewählte Pflichtenbereiche der KI-Verordnung mit ausgewählten ISO-, NIST-, SOC-2-, OWASP- und weiteren Referenzen. Der Crosswalk ist eine Navigationshilfe; er belegt weder Anwendbarkeit noch Gleichwertigkeit oder Umsetzung."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Funktioniert Regula mit KI-generiertem Code von Cursor, Claude Code oder Lovable?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Ja. Regula scannt Quellcode-Dateien unabhängig davon, wer oder was sie geschrieben hat. KI-generierter Code unterliegt denselben EU-KI-Gesetz-Pflichten wie handgeschriebener Code :  Artikel 2 unterscheidet nicht nach Urheberschaft. Führen Sie regula check . für jedes Projekt aus. Wenn Sie Cursor oder Claude Code verwenden, fügen Sie regula assess in Ihren Chat ein, um schnell die Anwendbarkeit zu prüfen, ohne Ihren Editor zu verlassen."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Was sollte ich jetzt tun, um mich auf das EU-KI-Gesetz vorzubereiten?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Drei Schritte: (1) Installieren Sie mit pipx install git+https://github.com/kuzivaai/getregula.git@main, (2) führen Sie regula assess für einen vorläufigen Hinweis aus, (3) prüfen Sie Befunde, Verwendungszweck und Einsatzkontext menschlich. Regula bestimmt weder die rechtliche Klassifizierung noch die Compliance. Der lokale Kern lädt gescannte Dateien nicht hoch; optionale Integrationen und die Ausführungsplattform sind separat zu prüfen."
+                    "text": "Ja. Regula ist Open Source unter der Apache-2.0- oder EUPL-1.2-Lizenz. Kein Konto, kein API-Schlüssel, kein Verkaufsgespräch. Installation mit pipx install git+https://github.com/kuzivaai/getregula.git@main. Alle 62 Befehle, alle 422 Risikomuster und ausgewählte Referenzzuordnungen in 13 Framework-Kennungen sind kostenlos."
                 }
             }
         ]
@@ -600,7 +560,7 @@ Article observations emitted: 0; held pending applicability: 8</pre>
     <div class="faq" style="max-width:760px;margin:0 auto;">
         <details>
             <summary>Gilt die KI-Verordnung der EU f&uuml;r mein Unternehmen au&szlig;erhalb der EU?</summary>
-            <p>Ja. Artikel 2 Absatz 1 Buchstabe c gilt extraterritorial. Wenn die Ergebnisse Ihres KI-Systems in der EU genutzt werden, gilt die Verordnung unabh&auml;ngig davon, wo Ihr Unternehmen ans&auml;ssig ist. Das betrifft VAE, Vereinigtes K&ouml;nigreich, USA, Brasilien und alle Nicht-EU-Anbieter oder -Betreiber.</p>
+            <p>Das ist möglich. Nach Artikel 2 Absatz 1 Buchstabe c können Anbieter und Betreiber außerhalb der EU erfasst sein, wenn die Ausgaben ihres KI-Systems in der EU verwendet werden. Prüfen Sie Ihre Rolle, die tatsächliche Verwendung und die Ausnahmen in Artikel 2. Der Firmensitz allein entscheidet diese Frage nicht.</p>
         </details>
         <details>
             <summary>Ist meine KI-Anwendung nach der EU-KI-Verordnung verboten?</summary>

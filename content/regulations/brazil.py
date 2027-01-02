@@ -296,17 +296,11 @@ REGION = {
         },
     ],
     "faq": [
-        # Structured-data-only entries: the visible FAQ lives in
-        # sections_html (bespoke markup carried verbatim from the
-        # hand-maintained page, incl. PT-BR pairs for search).
+        # The accordion is in sections_html alongside the linked sources.
+        # Browser checks compare every question and answer with that text.
         {
             "q": "What is PL 2338/2023 (Marco Legal da IA)?",
-            "a": "PL 2338/2023, known as the Marco Legal da Inteligência Artificial, is a bill that would establish a legal framework for AI in Brazil. The Senate approved it by symbolic vote on 10 December 2024. The official Chamber status page, rechecked on 26 August 2026, records that the bill is awaiting the rapporteur's report in the Special Commission. It is not yet law.",
-            "jsonld_only": True,
-        },
-        {
-            "q": "O que é o PL 2338/2023 (Marco Legal da IA)?",
-            "a": "O PL 2338/2023, conhecido como Marco Legal da Inteligência Artificial, é um projeto de lei que estabeleceria um marco regulatório para IA no Brasil. O Senado aprovou por votação simbólica em 10 de dezembro de 2024. Foi enviado à Câmara dos Deputados, onde uma Comissão Especial foi criada em 4 de abril de 2025. Em abril de 2026, aguarda relatório do relator na Comissão Especial. Ainda não é lei.",
+            "a": "PL 2338/2023, known as the Marco Legal da Inteligencia Artificial, is a bill that would establish a legal framework for AI in Brazil. The Senate approved it by symbolic vote on 10 December 2024. It was sent to the Chamber of Deputies, where a Special Commission was created on 4 April 2025. The official Chamber status page, rechecked on 26 August 2026, records that the bill is awaiting the rapporteur's report. It is not yet law.",
             "jsonld_only": True,
         },
         {
@@ -316,12 +310,12 @@ REGION = {
         },
         {
             "q": "How does the LGPD apply to AI systems?",
-            "a": "The LGPD applies to any AI system that processes personal data of individuals in Brazil. Article 20 gives data subjects the right to request a review of decisions made solely by automated processing that affect their interests (note: the original draft required human review, but a legislative amendment removed that requirement — Article 20 requires a review but does not mandate it be performed by a human). Article 38 requires a RIPD (Relatório de Impacto à Proteção de Dados Pessoais) for high-risk processing. Article 11 imposes stricter rules when sensitive personal data is involved. The ANPD has signalled that AI and automated decisions are enforcement priorities for 2026–2027.",
+            "a": "The LGPD applies to any AI system that processes personal data of individuals in Brazil. Article 20 gives data subjects the right to request a review of decisions made solely by automated processing that affect their interests (note: the original draft required human review, but that requirement was removed by legislative amendment). Article 38 requires a RIPD (data protection impact report) for high-risk processing. Article 11 imposes stricter rules when sensitive personal data is involved. The ANPD has signalled that AI and automated decisions are enforcement priorities for 2026–2027.",
             "jsonld_only": True,
         },
         {
             "q": "What are the penalties under the Marco Legal da IA?",
-            "a": "If PL 2338/2023 is enacted as currently drafted, penalties include fines of up to R$50,000,000 (fifty million reais) or 2% of the gross revenue of the group or conglomerate in Brazil, per infraction (Senado Noticias, 10 Dec 2024). These penalty ranges are subject to change during Chamber deliberation.",
+            "a": "The Senate-approved bill specifies financial penalties, but those provisions may change during Chamber deliberation and are not current law. Senado Federal: bill text and status.",
             "jsonld_only": True,
         },
         {
@@ -330,13 +324,18 @@ REGION = {
             "jsonld_only": True,
         },
         {
-            "q": "Quais são as penalidades previstas no Marco Legal da IA?",
-            "a": "Conforme aprovado pelo Senado, as sanções incluem multa de até R$50.000.000 (cinquenta milhões de reais) ou 2% do faturamento anual por infração, o que for maior. Esses valores podem ser alterados durante a tramitação na Câmara dos Deputados.",
+            "q": "What should Brazilian developers do now?",
+            "a": "Inventory AI systems in production. Map every automated decision to its LGPD Article 20 review mechanism. Assess whether a RIPD is needed under Article 38. Review sensitive data processing against Article 11. Prepare documentation for Marco Legal high-risk obligations. Track the Special Commission proceedings at the Chamber of Deputies.",
             "jsonld_only": True,
         },
         {
             "q": "Can Regula scan for LGPD and Marco Legal compliance?",
-            "a": "No. Regula's framework crosswalk can link selected findings to LGPD and pending Marco Legal da IA references, and its gap commands produce reviewer-completable scaffolds. It does not implement a Brazil decision jurisdiction or determine Brazilian compliance.",
+            "a": "No. Regula can flag source-code indicators and its framework crosswalk can link selected findings to LGPD and pending PL 2338/2023 references. The regula gap --framework lgpd and regula gap --framework marco-legal-ia outputs are reviewer-completable crosswalk scaffolds, not Brazilian applicability or compliance decisions. Regula does not implement a brazil decision jurisdiction.",
+            "jsonld_only": True,
+        },
+        {
+            "q": "How does the Marco Legal compare to the EU AI Act?",
+            "a": "Both use a risk-based approach, but their categories, institutions, and procedures differ. The Brazilian bill remains subject to Chamber amendment. Senado Federal bill record.",
             "jsonld_only": True,
         },
     ],
@@ -418,7 +417,6 @@ REGION = {
     <meta property="article:tag" content="Marco Legal da IA">
     <meta property="article:tag" content="AI Regulation">
     <meta property="article:tag" content="ANPD">
-    <link rel="alternate" hreflang="pt-br" href="https://getregula.com/regions/brazil-ai-regulation.html">
 """,
     "extra_html": """
 

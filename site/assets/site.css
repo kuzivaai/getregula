@@ -189,34 +189,47 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
     gap: var(--s4);
     flex-wrap: wrap;
 }
-button.install-box {
-    font-family: inherit;
-    border: none;
-}
-.install-box {
-    display: inline-flex;
+/* Keep the full value selectable, including when the Clipboard API is unavailable. */
+.copy-block {
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: var(--s3);
-    background: var(--bg-elev);
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: var(--r-md);
-    padding: var(--s3) 18px;
+    gap: 0 1rem;
+    margin: 1rem auto;
+    padding: 0.75rem;
+    background: #101e2b;
+    border: 1px solid #496073;
+    border-radius: 0.75rem;
+    max-width: 48rem;
+    text-align: left;
+}
+.copy-block code {
+    flex: 1 1 16rem;
+    min-width: 0;
+    padding: 0.5rem 0;
+    color: #dcf7fa;
+    background: transparent;
+    font: 0.875rem/1.6 var(--font-mono);
+    white-space: normal;
+    overflow-wrap: anywhere;
+    user-select: all;
+}
+.copy-block button {
+    scroll-margin-block: 8px;
+    min-height: 44px;
+    border: 1px solid transparent;
+    border-radius: 0.5rem;
+    padding: 0.5rem 0.875rem;
+    background: #9debd1;
+    color: #092922;
+    font: inherit;
+    font-weight: 600;
     cursor: pointer;
-    transition: border-color 0.2s, background 0.2s;
-    font-family: var(--font-mono);
 }
-.install-box:hover {
-    border-color: var(--border-strong);
-    background: var(--bg-elev-2);
-}
-.install-box .dollar { color: var(--text-faint); font-size: 0.875rem; }
-.install-box .cmd { color: var(--cyan); font-size: 0.875rem; }
-.install-box .cp {
-    color: var(--text-faint);
-    font-size: var(--fs-xs);
-    transition: color 0.2s;
-}
-.install-box.copied .cp { color: var(--success); }
+.copy-block button:hover { background: #c8f8e8; }
+.copy-block button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.copy-block [role="status"] { flex-basis: 100%; color: #dcf7fa; font-size: 0.9375rem; }
+.copy-block [role="status"]:not(:empty) { margin-top: 0.625rem; }
 .gh-link {
     display: inline-flex;
     align-items: center;
@@ -2146,6 +2159,10 @@ footer p a:hover {
 .brief-task { border-left: 4px solid var(--mint); background: #142e32; padding: 24px; margin: 24px 0; }
 .brief-task h3 { margin: 0 0 10px; }
 .brief-task p { font-size: 1.2rem; line-height: 1.45; margin-bottom: 20px; }
+.brief-handoff { border-top: 1px solid #65868c; margin-top: 16px; padding-top: 4px; }
+.brief-handoff .brief-link { text-align: start; }
+.brief-handoff .brief-link::after { content: "→" / ""; }
+.brief-handoff p { color: #d2e2df; margin: 0; font-size: .96rem; line-height: 1.5; }
 .brief-research { border-top: 1px solid #385055; padding: 42px 0; }
 .brief-research div + div p { font-size: .9rem; margin-top: 4px; }
 @media screen and (min-width: 861px) and (min-height: 600px) {
@@ -2210,12 +2227,6 @@ footer p a:hover {
 /* Keep long references and install commands readable without widening the page.
    Preserve code indentation and table columns inside their own scroll areas. */
 main :is(a, code, .provenance-note) { overflow-wrap: anywhere; }
-.install-box { max-width: 100%; }
-.install-box .cmd, .install-block .cmd {
-    min-width: 0;
-    white-space: normal;
-    overflow-wrap: anywhere;
-}
 @media screen {
     main pre, .table-scroll { max-width: 100%; overflow-x: auto; }
     .table-scroll table { min-width: 32rem; }

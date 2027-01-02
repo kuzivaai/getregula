@@ -293,6 +293,23 @@
   #resultsSection .share-url { color: var(--ink); background: var(--canvas); }
   #scannerSection .q-card { background: var(--ocean); border-color: #526f81; }
   #codeInput { background: #081b2b; }
+  #scannerSection .btn { white-space: normal; max-width: 100%; }
+  .scan-controls { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+  #scanDecisionNext { margin: 12px 0 20px; }
+  #scanDecisionNext .btn { color: var(--accent); border-color: var(--accent); }
+  #scanExit {
+    color: var(--text); background: var(--ocean); border: 1px solid var(--border);
+    border-radius: 16px; margin: auto; padding: clamp(18px, 5vw, 28px);
+    width: min(26rem, 92vw); max-height: 92dvh; overflow: auto; overscroll-behavior: contain;
+    font: inherit; overflow-wrap: anywhere;
+  }
+  #scanExit::backdrop { background: rgb(2 13 22 / 80%); }
+  #scanExit h2 { font: 600 1.6rem/1.16 Fraunces, Georgia, serif; margin: 0; }
+  #scanExit p { margin: 12px 0; line-height: 1.5; color: var(--text-dim); }
+  #scanExit .btn { width: 100%; margin-top: 12px; }
+  #scanExit .btn[hidden] { display: none; }
+  #discardScan { border-color: var(--red); color: var(--red); }
+  #discardScan:hover { background: #4f2428; color: white; }
 }
 @media screen and (max-width: 800px) {
   #tierResult { grid-template-columns: minmax(0,1fr); gap: 16px; }
@@ -326,6 +343,8 @@
 }
 @media print {
   .shell { margin: 0; padding: 0; max-width: none; }
+  /* Print the finding without the source editor or local filename. */
+  #scannerSection > .q-card, #scanExit, #scanDecisionNext, .scan-controls { display: none !important; }
   #resultsSection *, #scannerSection * { color: #111 !important; background: white !important; opacity: 1; }
   .report-actions, .review-next details, .results button, .nav, #resultsSection .export-section, footer, .skip-link, #linkStatus { display: none !important; }
   .review-task, .result-tier, .obl-card, #resultsSection li { break-inside: avoid; }

@@ -529,6 +529,52 @@
     scannerNav(true);
   }
 
+  // Keep the editor as the only copy of the source. Guard navigation only
+  // while the tab has work to lose. Browsers control cross-document prompts.
+  function warnOnUnload(event) {
+    event.preventDefault();
+    event.returnValue = true;
+  }
+
+  function updateScanGuard() {
+    const input = byId("codeInput");
+    const occupied = Boolean(input.value);
+    const choose = byId("chooseFile");
+    choose.textContent = occupied ? choose.dataset.replace : choose.dataset.choose;
+    if (occupied) window.addEventListener("beforeunload", warnOnUnload);
+    else window.removeEventListener("beforeunload", warnOnUnload);
+  }
+
+  function requestScanExit(next = leaveScanner) {
+    const dialog = byId("scanExit");
+    if (dialog.open) return;
+
+    function finish() {
+      window.resetScanner();
+      if (window.location.hash === "#scanner") {
+        try { history.replaceState(null, "", location.pathname + location.search); }
+        catch (_) { /* History may be disabled. */ }
+      }
+      byId("scannerSection").style.display = "none";
+      next();
+    }
+
+    if (!byId("codeInput").value) return finish();
+    if (!dialog.showModal) {
+      if (window.confirm(byId("scanExitDetail").textContent)) finish();
+      return;
+    }
+    // Always start on the reversible choice. Escape and Stay close the
+    // native dialog without invalidating the scan or touching the draft.
+    byId("saveBeforeExit").hidden = byId("scanResults").style.display !== "block";
+    byId("discardScan").onclick = () => {
+      dialog.close();
+      finish();
+    };
+    dialog.onclose = () => { if (!dialog.open) byId("discardScan").onclick = null; };
+    dialog.showModal();
+  }
+
   function leaveScanner() {
     const view = scannerReturn;
     scannerReturn = null;
@@ -630,13 +676,17 @@
     const readShared = () => {
       const link = window.RegulaLinks.take(window.location, window.history, "r");
       if (!link) return false;
+      if (byId("scannerSection").style.display === "block") {
+        requestScanExit(() => openShared(link));
+      } else openShared(link);
+      return true;
+    };
+
+    function openShared(link) {
       byId("main").classList.remove("review-mode");
       edit = null;
       scannerReturn = null;
       scannerNav(false);
-      // A shared link may be the initial URL, before the scanner has
-      // initialised its state. Only clear an editor we are actually leaving.
-      if (byId("scannerSection").style.display === "block") window.resetScanner();
       const decoded = link.code && (link.legacy || /^[45]/.test(link.code)) &&
         window.RegulaDecisionAdapters.decodeAnswers(link.region, link.code, questionsFor(link.region));
       clearResult();
@@ -658,8 +708,7 @@
       } else {
         byId("linkStatus").focus();
       }
-      return true;
-    };
+    }
     window.addEventListener("hashchange", () => {
       if (readShared()) return;
       if (window.location.hash === "#scanner") window.startScanner();
@@ -697,7 +746,7 @@
   }
 
   return {
-    install, focusNewView, enterScanner, leaveScanner,
+    install, focusNewView, enterScanner, requestScanExit, updateScanGuard,
     // Exposed for contract tests: these derive from the adapter at runtime,
     // so a test can assert the split without copying any question list.
     partitionFor,

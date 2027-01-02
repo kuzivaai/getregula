@@ -151,7 +151,6 @@
         .final { max-width: 640px; padding: 80px 32px; }
         .final h2 { font-size: 36px; margin-bottom: 10px; }
         .final p { font-size: 15px; margin-bottom: 28px; line-height: 1.6; }
-        .final .install-box { margin: 0 auto 24px; }
         .foot { max-width: 1200px; margin: 0 auto; padding: 28px 32px; border-top: 1px solid rgba(255,255,255,0.06); }
         .foot-brand { font-size: 14px; }
         .foot-links { margin-bottom: 8px; }
@@ -198,6 +197,7 @@
     </div>
 </nav>
 <script src="/assets/navigation.js" defer></script>
+<script src="/assets/copy.js" defer></script>
 
 <!-- HERO -->
 <main id="main">
@@ -220,10 +220,11 @@
             <div class="audience-label">Wenn Sie das Unternehmen leiten</div>
             <h3>Beginnen Sie mit dem Einsatzkontext</h3>
             <p>Wenn Ihr Team KI entwickelt oder einsetzt, bestimmen Rechtsraum, Verwendungszweck, Rolle und Einsatzkontext, welche Vorschriften gelten k&ouml;nnten. Erfassen Sie diesen Kontext mit <code>regula assess</code> und lassen Sie das Ergebnis von den zust&auml;ndigen technischen und rechtlichen Verantwortlichen pr&uuml;fen.</p>
-            <button type="button" class="audience-fwd" onclick="copyPageUrl(this)">
-                <span class="fwd-icon">&#8599;</span>
-                <span class="fwd-txt">Link kopieren und an Ihren Entwickler senden</span>
-            </button>
+            <div class="copy-block">
+                <code id="product-link">https://getregula.com/product-de.html</code>
+                <button type="button" hidden aria-describedby="product-link">Link kopieren</button>
+                <span role="status"></span>
+            </div>
             <a class="audience-fwd" href="/assess/de.html">
                 <span class="fwd-icon">&#8594;</span>
                 <span class="fwd-txt">Im Browser bewerten (keine Installation, kein Terminal)</span>
@@ -244,10 +245,12 @@
             <div class="audience-label">Wenn Sie Compliance pr&uuml;fen</div>
             <h3>Pr&uuml;fbare Nachweisger&uuml;ste</h3>
             <p>Regula kann Nachweispaket-Ger&uuml;ste mit SHA-256-Manifesten erzeugen; optionale Befehle erg&auml;nzen Signaturen oder Zeitstempel, wenn deren Voraussetzungen konfiguriert sind. Die Pakete m&uuml;ssen von Menschen vervollst&auml;ndigt werden und belegen keine rechtliche Hinl&auml;nglichkeit. <a href="/sample-report.html" hreflang="en">Beispielbericht ansehen (auf Englisch) &rarr;</a> &middot; <a href="/pricing.html" hreflang="en">Kostenlose Fragen und geplante Beratung (auf Englisch) &rarr;</a></p>
-            <button type="button" class="audience-fwd" onclick="copyPill(this, 'pipx install git+https://github.com/kuzivaai/getregula.git@main &amp;&amp; regula conform --sign .')">
-                <span class="fwd-icon">&#9654;</span>
-                <span class="fwd-txt">regula conform --sign .</span>
-            </button>
+            <p>Zum Signieren ist das optionale Signaturpaket erforderlich. Beim ersten Aufruf kann ein lokaler Signaturschlüssel erstellt werden.</p>
+            <div class="copy-block">
+                <code id="sign-command">regula conform --sign .</code>
+                <button type="button" hidden aria-describedby="sign-command">Befehl kopieren</button>
+                <span role="status"></span>
+            </div>
         </div>
     </div>
 </div>
@@ -545,48 +548,6 @@
     // with `.active`, so the outgoing panel started its opacity-fade to 0
     // *before* the incoming one started fading in :  visible as a flash.
 
-
-    // ===== COPY BUTTON =====
-    function copyInstall(el) {
-        const cp = el.querySelector('.cp');
-        navigator.clipboard.writeText('pipx install git+https://github.com/kuzivaai/getregula.git@main').then(() => {
-            el.classList.add('copied');
-            cp.innerHTML = '&#10003;&nbsp;kopiert';
-            setTimeout(() => {
-                el.classList.remove('copied');
-                cp.textContent = 'kopieren';
-            }, 2000);
-        }).catch(() => {
-            cp.textContent = 'Fehler';
-            setTimeout(() => { cp.textContent = 'kopieren'; }, 2000);
-        });
-    }
-
-    // ===== COPY ARBITRARY COMMAND =====
-    // ===== PILL BUTTON COPY =====
-    function copyPill(el, cmd) {
-        const original = el.innerHTML;
-        navigator.clipboard.writeText(cmd).then(() => {
-            el.classList.add('copied');
-            el.innerHTML = '<span>&#10003;</span> Kopiert! In Ihr Terminal einf\u00fcgen';
-            setTimeout(() => {
-                el.classList.remove('copied');
-                el.innerHTML = original;
-            }, 2500);
-        }).catch(() => {
-            el.innerHTML = '<span>&#9888;</span> Kopieren fehlgeschlagen. Eingeben:' + cmd;
-            setTimeout(() => { el.innerHTML = original; }, 2500);
-        });
-    }
-
-    // ===== COPY PAGE URL (for business owner CTA) =====
-    function copyPageUrl(el) {
-        navigator.clipboard.writeText('https://getregula.com/product-de.html').then(() => {
-            const txt = el.querySelector('.fwd-txt');
-            txt.textContent = '\u2713 Link kopiert! An Ihren Entwickler senden';
-            setTimeout(() => { txt.textContent = 'Link kopieren und an Ihren Entwickler senden'; }, 3000);
-        });
-    }
 
     // ===== SCROLL REVEAL =====
     const revealObserver = new IntersectionObserver((entries) => {

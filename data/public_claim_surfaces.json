@@ -8022,6 +8022,17 @@
       "reason": "deployed non-claim asset"
     },
     {
+      "stable_id": "website:9456fa7b77d87df8",
+      "channel": "website",
+      "source": "site/assets/copy.js",
+      "destination": "/assets/copy.js",
+      "discovery_basis": "GitHub Pages workflow uploads tracked site/ as artifact root",
+      "content_kind": "asset",
+      "claim_capable": false,
+      "classification": "non_claim_asset",
+      "reason": "deployed non-claim asset"
+    },
+    {
       "stable_id": "website:30f8fdea8360590f",
       "channel": "website",
       "source": "site/assets/fonts.css",
@@ -8986,12 +8997,12 @@
       "mcp": 3,
       "package": 2,
       "repository_docs": 47,
-      "website": 103
+      "website": 104
     },
     "classification": {
       "active_product": 785,
       "historical_record": 1,
-      "non_claim_asset": 30
+      "non_claim_asset": 31
     }
   },
   "exclusions": [

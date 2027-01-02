@@ -119,7 +119,15 @@
         "mainEntity": [
             {
                 "@type": "Question",
-                "name": "Meu aplicativo de IA é proibido pela Lei de IA da UE?",
+                "name": "O Regulamento de IA da UE se aplica à minha empresa fora da UE?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Pode se aplicar. O artigo 2º, nº 1, alínea c, abrange fornecedores e operadores de fora da UE quando os resultados do sistema de IA são usados na União, observadas as condições e exceções do artigo 2º. Verifique o papel da empresa e o uso efetivo dos resultados. A sede, por si só, não resolve a questão."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Minha aplicação de IA é proibida pelo Regulamento de IA da UE?",
                 "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "O Artigo 5 proíbe práticas específicas, incluindo certas formas de pontuação social, manipulação, identificação biométrica e inferência de emoções. O escopo exato, as condições e as exceções são importantes. O Regula sinaliza padrões de código relacionados para revisão; ele não determina que existe uma prática proibida."
@@ -127,26 +135,18 @@
             },
             {
                 "@type": "Question",
-                "name": "A Lei de IA da UE se aplica à minha empresa se estou fora da UE?",
+                "name": "Quando o Regulamento de IA da UE começa a ser aplicado?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Sim. O Artigo 2(1)(c) se aplica extraterritorialmente. Se a saída do seu sistema de IA é utilizada na UE, a regulamentação se aplica independentemente de onde sua empresa está estabelecida. Isso abrange EAU, Reino Unido, EUA, Brasil e qualquer fornecedor ou implantador fora da UE."
+                    "text": "As proibições do Artigo 5 entraram em vigor em 2 de fevereiro de 2025. As obrigações para GPAI entraram em vigor em 2 de agosto de 2025. As obrigações de alto risco (Anexo III) agora vencem em 2 de dezembro de 2027, conforme o acordo provisório do Digital Omnibus de 7 de maio de 2026, aprovado pelo Parlamento Europeu em 16 de junho de 2026. O Conselho aprovou em 29 de junho de 2026; publicado no Jornal Oficial em 24 de julho de 2026 como Regulamento (UE) 2026/1744, em vigor a partir de 27 de julho de 2026."
                 }
             },
             {
                 "@type": "Question",
-                "name": "O que torna um sistema de IA de alto risco segundo a Lei de IA da UE?",
+                "name": "Quais são as multas do Regulamento de IA da UE?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "O Anexo III lista oito categorias de alto risco, incluindo pontuação de crédito, contratação, serviços de saúde, avaliação educacional, aplicação da lei, controle de fronteiras, serviços essenciais e integridade do processo democrático. O Regula identifica padrões de código que correspondem a cada categoria."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Quando a Lei de IA da UE começa a ser aplicada?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "As proibições do Artigo 5 entraram em vigor em 2 de fevereiro de 2025. As obrigações de GPAI (Artigos 51-55) entraram em vigor em 2 de agosto de 2025. As obrigações de alto risco (Artigos 9-15) eram originalmente devidas em 2 de agosto de 2026. O acordo provisório do Digital Omnibus de 7 de maio de 2026, aprovado pelo Parlamento Europeu em 16 de junho de 2026, adia o Anexo III para 2 de dezembro de 2027 e o Anexo I para 2 de agosto de 2028. O Conselho aprovou em 29 de junho de 2026; publicado no Jornal Oficial em 24 de julho de 2026 como Regulamento (UE) 2026/1744, em vigor a partir de 27 de julho de 2026."
+                    "text": "O Artigo 99 estabelece diferentes limites de coima conforme a infração, incluindo limites baseados no volume de negócios. Texto primário: Artigo 99."
                 }
             },
             {
@@ -154,55 +154,7 @@
                 "name": "O Regula é gratuito?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Sim. O Regula é open source sob a licença Apache 2.0 ou EUPL 1.2 (as regras de detecção possuem a licença DRL 1.1, consulte o arquivo NOTICE). Sem conta, sem chave de API, sem ligação comercial. Instale com pipx install git+https://github.com/kuzivaai/getregula.git@main e execute localmente no seu código. A CLI completa, todos os 62 comandos, todos os 422 padrões de risco e referências selecionadas em 13 identificadores de frameworks são gratuitos."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Quais são as multas da Lei de IA da UE?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Práticas de IA proibidas (Artigo 5) acarretam multas de até 35 milhões de euros ou 7% do faturamento anual global, o que for maior. Violações de alto risco acarretam multas de até 15 milhões de euros ou 3% do faturamento. Não conformidade com requisitos de informação acarreta multas de até 7,5 milhões de euros ou 1% do faturamento."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "O Regula pode testar modelos de IA para viés?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "O Regula inclui um comando opcional de avaliação de viés (regula bias) que executa benchmarks de estereótipos CrowS-Pairs e BBQ contra um modelo Ollama local, com intervalos de confiança estatísticos. É um ponto de partida em tempo de desenvolvimento para documentação de viés do Artigo 10, não uma ferramenta de teste de fairness em produção. Para medição de viés em produção, use plataformas dedicadas como IBM watsonx.governance ou Fiddler AI."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "A LGPD e o Marco Legal da IA se aplicam ao meu sistema de IA?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "A LGPD (Lei 13.709/2018) já está em vigor e o Artigo 20 garante ao titular dos dados o direito de solicitar revisão de decisões tomadas exclusivamente por tratamento automatizado. O Marco Legal da IA (PL 2338/2023) foi aprovado no Senado em dezembro de 2024 e está em Comissão Especial na Câmara. Se aprovado, criará um regime de classificação de risco semelhante à Lei de IA da UE. O Regula suporta ambos: regula gap --framework lgpd e regula gap --framework marco-legal-ia."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "A Lei de IA da UE se sobrepõe à LGPD, DORA ou NIS2?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Possivelmente. LGPD, GDPR, DORA, NIS2 e regras setoriais têm condições próprias de aplicação. O Regula liga áreas selecionadas da Lei de IA a referências selecionadas em ISO, NIST, SOC 2, OWASP e outros frameworks. O crosswalk auxilia a navegação; não demonstra aplicabilidade, equivalência ou implementação."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "O Regula funciona com código gerado por IA do Cursor, Claude Code ou Lovable?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Sim. O Regula escaneia arquivos de código-fonte independentemente de quem ou o que os escreveu. Código gerado por IA tem as mesmas obrigações da Lei de IA da UE que código escrito manualmente :  o Artigo 2 não distingue por autoria. Execute regula check . em qualquer projeto. Se você usa Cursor ou Claude Code, cole regula assess no seu chat para uma verificação rápida de aplicabilidade sem sair do seu editor."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "O que devo fazer agora para me preparar para a Lei de IA da UE?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Três passos: (1) instale com pipx install git+https://github.com/kuzivaai/getregula.git@main, (2) execute regula assess para obter uma indicação preliminar, (3) revise os achados, a finalidade pretendida e o contexto de implantação. O Regula não determina classificação jurídica nem conformidade. O núcleo local não envia os arquivos analisados; integrações opcionais e a plataforma de execução devem ser avaliadas separadamente."
+                    "text": "Sim. O Regula é open source sob a licença Apache 2.0 ou EUPL 1.2. Sem conta, sem chave de API, sem ligação de vendas. Instale com pipx install git+https://github.com/kuzivaai/getregula.git@main. Todos os 62 comandos, todos os 422 padrões de risco e referências selecionadas em 13 identificadores de frameworks são gratuitos."
                 }
             }
         ]
@@ -609,7 +561,7 @@ Article observations emitted: 0; held pending applicability: 8</pre>
     <div class="faq" style="max-width:760px;margin:0 auto;">
         <details>
             <summary>O Regulamento de IA da UE se aplica &agrave; minha empresa fora da UE?</summary>
-            <p>Sim. O Artigo 2(1)(c) tem aplica&ccedil;&atilde;o extraterritorial. Se o resultado do seu sistema de IA &eacute; utilizado na UE, o regulamento se aplica independentemente de onde a sua empresa est&aacute; sediada. Isso abrange EAU, Reino Unido, EUA, Brasil e qualquer fornecedor ou operador fora da UE.</p>
+            <p>Pode se aplicar. O artigo 2º, nº 1, alínea c, abrange fornecedores e operadores de fora da UE quando os resultados do sistema de IA são usados na União, observadas as condições e exceções do artigo 2º. Verifique o papel da empresa e o uso efetivo dos resultados. A sede, por si só, não resolve a questão.</p>
         </details>
         <details>
             <summary>Minha aplica&ccedil;&atilde;o de IA &eacute; proibida pelo Regulamento de IA da UE?</summary>

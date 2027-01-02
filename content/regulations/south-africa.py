@@ -262,47 +262,46 @@ REGION = {
         },
     ],
     "faq": [
-        # Structured-data-only entries: the visible FAQ lives in
-        # sections_html (bespoke markup carried verbatim from the
-        # hand-maintained page, incl. PT-BR pairs for search).
+        # The accordion is in sections_html alongside the linked sources.
+        # Browser checks compare every question and answer with that text.
         {
             "q": "What did Cabinet approve on 2 April 2026?",
             "a": "The draft National Artificial Intelligence Policy was published in Government Gazette No. 54477 on 10 April 2026. After fictitious references were identified, the Minister announced the withdrawal on 26 April 2026, Cabinet approved it on 5 June 2026, and Notice 3880 was withdrawn by gazette on 12 June 2026, which is the act that withdrew it. It is not current policy or law.",
             "jsonld_only": True,
         },
         {
-            "q": "What happened to South Africa's draft AI policy?",
-            "a": "The draft was gazetted on 10 April 2026. After fictitious references were identified, the Minister announced the withdrawal on 26 April 2026, Cabinet approved it on 5 June 2026, and Notice 3880 was withdrawn by gazette on 12 June 2026, which is the act that withdrew it. The proposed comment window was superseded by withdrawal; no replacement date is asserted here without an official record.",
+            "q": "Has South Africa's draft AI policy been gazetted?",
+            "a": "It was gazetted on 10 April 2026 (No. 54477, Notice 3880). The Minister announced its withdrawal on 26 April 2026 after fabricated citations were found, Cabinet approved the withdrawal on 5 June 2026, and the notice was withdrawn by gazette on 12 June 2026. No replacement consultation date is treated here as authoritative until the responsible department publishes it.",
             "jsonld_only": True,
         },
         {
             "q": "Does South Africa have an AI Act?",
-            "a": "No. The policy Cabinet approved is a policy, not an Act. Sector-specific regulations based on the policy are targeted for the 2027/2028 financial year. Until then, AI systems are governed by existing law: POPIA Section 71, the Copyright Act, the Competition Act, the Patents Act, and the King IV/King V Codes on Corporate Governance.",
+            "a": "No. The policy Cabinet approved is a policy, not an Act. Sector-specific regulations based on the policy are targeted for the 2027/2028 financial year. Until then, AI systems are governed by existing law: POPIA Section 71 (automated decision-making), the Copyright Act, the Competition Act, the Patents Act, and the King IV / King V Codes on Corporate Governance.",
             "jsonld_only": True,
         },
         {
             "q": "Will South Africa have a single AI regulator?",
-            "a": "The withdrawn draft described a sector-specific approach. That historical proposal is not current policy, and this page does not assert the model of any future replacement.",
+            "a": "Reporting on the draft policy indicates government has chosen a sector-specific, multi-regulator model rather than creating a single dedicated AI regulator. AI governance will be embedded within existing supervisory frameworks — financial services (FSCA), data protection (Information Regulator), health (Council for Medical Schemes), telecoms (ICASA), education (DHET), and others. Pragmatic, but creates a patchwork for organisations operating across sectors. This claim will be verified against the gazetted text when it publishes.",
             "jsonld_only": True,
         },
         {
             "q": "When does the public comment window open and close?",
-            "a": "The gazette proposed a comment window ending on 10 June 2026, but withdrawal superseded that process. Any new consultation requires a new official publication.",
+            "a": "The comment window opened with the 10 April 2026 gazette and closed on 10 June 2026 at 16h00. The Minister had already announced the withdrawal on 26 April 2026, so submissions made after that date were made against a draft the department had said it would withdraw, and the withdrawal notice was gazetted on 12 June 2026, two days after the window closed. Check the responsible department for any replacement consultation.",
             "jsonld_only": True,
         },
         {
             "q": "How does POPIA apply to AI systems?",
-            "a": "POPIA Section 71 governs decisions based solely on automated processing of personal information, including profiling. A data subject is entitled not to be subject to such a decision unless specific exceptions apply. Any AI system deployed in South Africa that processes personal data already falls under POPIA, regardless of whether the draft AI policy has been gazetted.",
+            "a": "POPIA Section 71 governs decisions based solely on automated processing of personal information, including profiling. A data subject is entitled not to be subject to such a decision unless specific exceptions apply — contract conclusion/execution, protective measures, or a law or code of conduct that safeguards their interests. Any AI system deployed in South Africa that processes personal data already falls under POPIA, regardless of whether the draft AI policy has been gazetted.",
             "jsonld_only": True,
         },
         {
             "q": "What does King V require for AI governance?",
-            "a": "King V was adopted by the Institute of Directors in South Africa on 31 October 2025 and is in force for financial years commencing on or after January 2026. It consolidates King IV's 17 principles into 13 and introduces explicit AI governance principles alongside enhanced cyber risk provisions. Governing bodies are now expected to oversee AI use and AI-related risk as a board-level matter.",
+            "a": "King V was adopted by the Institute of Directors in South Africa on 31 October 2025 and is in force for financial years commencing on or after January 2026. It consolidates King IV's 17 principles into 13 and introduces explicit AI governance principles alongside enhanced cyber risk provisions. Governing bodies are now expected to oversee AI use and AI-related risk as a board-level matter under King V's \"apply and explain\" regime.",
             "jsonld_only": True,
         },
         {
             "q": "What should South African organisations do now?",
-            "a": "Inventory AI systems in production. Document data flows and lawful bases. Identify high-stakes deployments and the human function that reviews or can override them. Map existing POPIA, Competition Act, and sector-regulator obligations. Monitor official DCDT and Gazette publications for any replacement policy.",
+            "a": "Inventory AI systems in production. Document data flows and lawful bases. Identify high-stakes deployments and the human function that reviews or can override them. Map existing POPIA, Competition Act, Copyright Act, and sector-regulator obligations. Monitor official DCDT and Gazette publications for any replacement policy.",
             "jsonld_only": True,
         },
     ],

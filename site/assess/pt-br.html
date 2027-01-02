@@ -425,7 +425,7 @@
       </div>
 
       <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-        <button type="button" class="btn btn-secondary" id="chooseFile" onclick="document.getElementById('fileUpload').click()">Escolher arquivo</button>
+        <button type="button" class="btn btn-secondary" id="chooseFile" data-choose="Escolher arquivo" data-replace="Substituir código por arquivo" onclick="document.getElementById('fileUpload').click()">Escolher arquivo</button>
         <input type="file" id="fileUpload" accept=".py,.js,.ts,.jsx,.tsx,.java,.go,.rs,.c,.cpp,.h,.hpp,.rb,.r,.yml,.yaml,.sh,.kt,.kts,.scala,.mjs,.cjs" hidden>
         <span id="fileName" role="status" tabindex="-1" style="font-size:0.8rem;color:var(--text-dim);"></span>
         <div style="flex:1;"></div>
@@ -444,10 +444,18 @@
     <div id="scanResults" tabindex="-1" role="region" aria-labelledby="scanLabel scanTitle"
          aria-describedby="scanDecisionSummary" style="display:none;"></div>
 
-    <div style="margin-top:16px;display:flex;gap:10px;">
+    <div class="scan-controls">
       <button type="button" class="btn btn-secondary" onclick="resetScanner()">Limpar</button>
       <button type="button" class="btn btn-secondary" onclick="backToHero()">Voltar</button>
     </div>
+
+    <dialog id="scanExit" aria-labelledby="scanExitTitle" aria-describedby="scanExitDetail">
+      <h2 id="scanExitTitle">Sair do analisador?</h2>
+      <p id="scanExitDetail">Ao continuar, você apaga o código e o resultado desta aba. A avaliação usa respostas separadas.</p>
+      <button type="button" class="btn btn-primary" autofocus onclick="this.closest('dialog').close()">Ficar no analisador</button>
+      <button type="button" class="btn btn-secondary" id="saveBeforeExit" onclick="exportScanJSON()">Baixar resultado (JSON)</button>
+      <button type="button" class="btn btn-secondary" id="discardScan">Limpar e continuar</button>
+    </dialog>
   </div>
 
   <!-- RESULTS -->
@@ -847,6 +855,7 @@ let scanResult = null;
 let uploadedFileName = null;
 
 let scanRevision = 0;
+let fileRevision = 0;
 function invalidateScan() {
   scanRevision++;
   scanResult = null;
@@ -884,12 +893,7 @@ function startScanner() {
 }
 
 function backToHero() {
-  resetScanner();
-  if (location.hash === "#scanner") {
-    try { history.replaceState(null, "", location.pathname + location.search); } catch (_) { /* disabled */ }
-  }
-  document.getElementById("scannerSection").style.display = "none";
-  RegulaAssessFlow.leaveScanner();
+  RegulaAssessFlow.requestScanExit();
 }
 
 function resetScanner() {
@@ -903,6 +907,7 @@ function resetScanner() {
   document.getElementById("scanBtn").disabled = true;
   uploadedFileName = null;
   scanResult = null;
+  RegulaAssessFlow.updateScanGuard();
 }
 
 // Keyboard navigation for questionnaire
@@ -914,38 +919,46 @@ document.getElementById("codeInput").addEventListener("input", function() {
   document.getElementById("fileUpload").value = "";
   document.getElementById("fileName").textContent = "";
   uploadedFileName = null;
+  RegulaAssessFlow.updateScanGuard();
 });
 
 // File upload handler
 document.getElementById("fileUpload").addEventListener("change", function(e) {
   const file = e.target.files[0];
-  resetScanner();
-  const revision = scanRevision;
   if (!file) return;
+  e.target.value = "";
+  const revision = ++fileRevision;
+  const scan = scanRevision;
+  const status = document.getElementById("fileName");
+  function obsolete() {
+    return revision !== fileRevision || scan !== scanRevision || document.getElementById("scanExit").open;
+  }
+  function failed(message) {
+    const kept = document.getElementById("codeInput").value ? " O código atual foi mantido." : "";
+    status.textContent = message + kept + (uploadedFileName ? " (" + uploadedFileName + ")" : "");
+    status.focus();
+  }
   if (file.size > 5 * 1024 * 1024) {
-    alert("Arquivo muito grande (máximo 5 MB).");
+    failed("Arquivo muito grande (máximo 5 MB).");
     return;
   }
-  uploadedFileName = file.name;
-  document.getElementById("fileName").textContent = file.name;
   const reader = new FileReader();
   reader.onload = function(ev) {
-    if (revision !== scanRevision) return;
+    if (obsolete()) return;
     if (!ev.target.result.trim()) {
-      resetScanner();
-      const status = document.getElementById("fileName");
-      status.textContent = "O arquivo está vazio. Escolha outro arquivo ou cole o código.";
-      status.focus();
+      failed("O arquivo está vazio. Escolha outro arquivo ou cole o código.");
       return;
     }
+    resetScanner();
+    uploadedFileName = file.name;
+    status.textContent = file.name;
     document.getElementById("codeInput").value = ev.target.result;
     document.getElementById("scanBtn").disabled = false;
+    RegulaAssessFlow.updateScanGuard();
   };
   reader.onerror = function() {
-    if (revision !== scanRevision) return;
-    resetScanner();
-    document.getElementById("scanError").style.display = "block";
-    document.getElementById("scanError").focus();
+    if (obsolete()) return;
+    failed("Não foi possível ler o arquivo. Escolha outro arquivo.");
   };
   reader.readAsText(file);
 });
@@ -1040,7 +1053,7 @@ function renderScanResults(result) {
   const findingTitle = guidance?.[0] || c.description;
   const findingDetail = guidance?.[1] || c.message;
   const container = document.getElementById("scanResults");
-  let html = '<div id="scanDecisionSummary"></div><div id="scanDecisionDetails"></div><div id="scanDecisionNext"></div>';
+  let html = '<div id="scanDecisionSummary"></div><div id="scanDecisionDetails"></div><div id="scanDecisionNext"><button type="button" class="btn btn-secondary" onclick="backToHero()">Verificar o escopo regional</button></div>';
 
   // Jurisdiction-scope notice: the code scanner currently ships EU AI Act
   // patterns only. Don't silently return an EU verdict when a user picked

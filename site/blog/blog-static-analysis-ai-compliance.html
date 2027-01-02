@@ -84,46 +84,6 @@
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-            {
-                "@type": "Question",
-                "name": "Can code scanning replace questionnaires for EU AI Act compliance?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "No. Code scanning finds risk indicators in source code (prohibited practice patterns, unsafe deserialisation, missing oversight gates) but cannot assess organisational processes, deployment context, or post-market monitoring plans. Questionnaires cover those areas. Most teams need both."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "What does static analysis detect that a compliance questionnaire misses?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Static analysis detects concrete code-level signals: AI framework imports, prohibited practice indicators under Article 5, credential exposure, unsafe deserialisation, and agent autonomy patterns without human oversight gates. These exist in the code regardless of how questionnaire answers are worded."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Which AI Act compliance tools use code scanning versus questionnaires?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Examples of code scanners include Regula, AIR Blackbox, and Systima Comply. Questionnaire-based approaches include the European Commission's ALTAI. Their observable scope differs by language, runtime path, rules, and required user declarations, so compare each project's documented method rather than treating feature counts as accuracy."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Is Regula a replacement for legal advice on the EU AI Act?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "No. Regula is a code scanning tool that identifies risk indicators for developer review. It does not provide legal advice, does not determine your system's final risk classification, and cannot assess organisational or contextual compliance obligations."
-                }
-            }
-        ]
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Regula", "item": "https://getregula.com/"},

@@ -136,14 +136,6 @@
         "mainEntity": [
             {
                 "@type": "Question",
-                "name": "Is my AI app prohibited under the EU AI Act?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Article 5 prohibits specified practices, including certain forms of social scoring, manipulation, biometric identification, and emotion inference. The exact scope, conditions, and exceptions matter. Regula flags related code patterns for review; it does not determine that a prohibited practice exists."
-                }
-            },
-            {
-                "@type": "Question",
                 "name": "Does the EU AI Act apply to my company if I'm outside the EU?",
                 "acceptedAnswer": {
                     "@type": "Answer",
@@ -152,7 +144,15 @@
             },
             {
                 "@type": "Question",
-                "name": "What makes an AI system high-risk under the EU AI Act?",
+                "name": "Is my AI app prohibited under the EU AI Act?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Article 5 prohibits specified practices, including certain forms of social scoring, manipulation, biometric identification, and emotion inference. The exact scope, conditions, and exceptions matter. Regula flags related code patterns for review; it does not determine that a prohibited practice exists."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What makes an AI system high-risk?",
                 "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Article 6 contains the classification routes and Annex III lists specified intended uses across eight areas. Conditions, exceptions, intended purpose, and deployment context matter. Regula reports related code indicators but does not determine high-risk status."
@@ -163,15 +163,7 @@
                 "name": "When does the EU AI Act start being enforced?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "The original Article 5 prohibitions have applied since 2 February 2025. GPAI provisions began applying on 2 August 2025, subject to transition rules. Regulation (EU) 2026/1744 sets 2 December 2027 for Annex III high-risk provisions and 2 August 2028 for the Annex I product path. Article 50 generally has applied since 2 August 2026, with a specific 2 December 2026 transition for providers of Article 50(2) systems already on the market."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Is Regula free?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Yes. Regula is open-source under the Apache 2.0 or EUPL 1.2 licence (your choice). Detection rule patterns carry a separate Detection Rule Licence (DRL 1.1) requiring attribution on redistribution :  see the NOTICE file. No account, no API key, no sales call. Install with pipx install git+https://github.com/kuzivaai/getregula.git@main (see docs/installation.md for uv and pip alternatives) and run it locally on your codebase. The full CLI, all 62 commands (including `regula handoff` for Garak/Giskard/Promptfoo scoping and `regula regwatch` for delta-log drift warnings), all 422 risk patterns, and selected reference mappings across 13 framework identifiers are free."
+                    "text": "The original Article 5 prohibitions have applied since 2 February 2025. GPAI provisions began applying on 2 August 2025, subject to transition rules. Regulation (EU) 2026/1744 sets 2 December 2027 for Annex III and 2 August 2028 for the Annex I product path. Article 50 generally has applied since 2 August 2026, with a specific transition for providers of Article 50(2) systems already on the market."
                 }
             },
             {
@@ -179,15 +171,15 @@
                 "name": "What are the fines under the EU AI Act?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Prohibited AI practices (Article 5) carry fines up to €35 million or 7% of global annual turnover, whichever is higher. High-risk violations carry fines up to €15 million or 3% of turnover. Non-compliance with information requirements carries fines up to €7.5 million or 1% of turnover."
+                    "text": "Article 99 provides for fines up to €35 million or 7% of global annual turnover for prohibited-practice infringements; up to €15 million or 3% for certain other infringements; and up to €7.5 million or 1% for supplying incorrect, incomplete, or misleading information. Read Article 99 in the primary legislation."
                 }
             },
             {
                 "@type": "Question",
-                "name": "Can Regula test AI models for bias?",
+                "name": "Is Regula free?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Regula includes an optional bias evaluation command (regula bias) that runs CrowS-Pairs and BBQ stereotype benchmarks against a local Ollama model, with statistical confidence intervals. It is a development-time starting point for Article 10 bias documentation, not a production fairness testing tool. For production bias measurement, use dedicated platforms like IBM watsonx.governance or Fiddler AI."
+                    "text": "Yes. Regula is open-source under the Apache 2.0 or EUPL 1.2 licence. No account or API key is required for local use. Install with pipx install git+https://github.com/kuzivaai/getregula.git@main and run it locally. The CLI reference and framework crosswalk document the shipped surface."
                 }
             },
             {
@@ -195,23 +187,23 @@
                 "name": "Does the EU AI Act overlap with GDPR, DORA, or NIS2?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Potentially. GDPR, DORA, NIS2 and sector rules each have their own scope and conditions. Regula links selected AI Act obligation areas to selected ISO 42001, NIST, SOC 2, OWASP and other references. The crosswalk is a navigation aid: it does not establish that another framework applies, that provisions are equivalent, or that a control is implemented."
+                    "text": "Potentially. GDPR, DORA, NIS2 and sector rules each have their own scope and conditions. Regula links selected AI Act obligation areas to selected ISO 42001, NIST, SOC 2, OWASP and other references. The crosswalk helps a reviewer navigate; it does not establish applicability, equivalence or implementation."
                 }
             },
             {
                 "@type": "Question",
-                "name": "Does Regula work with AI-generated code from Cursor, Claude Code, or Lovable?",
+                "name": "Does Regula work with AI-generated code?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Yes. Regula scans source code files regardless of who or what wrote them. Authorship alone does not determine whether the EU AI Act applies: Article 2 scope, the actor's role, intended purpose, deployment context, and applicable exclusions still require review. Run regula check . for code-observable indicators and regula assess to record context."
+                    "text": "Yes. Regula scans source files regardless of who or what wrote them. Authorship alone does not determine whether the EU AI Act applies: Article 2 scope, the actor's role, intended purpose, deployment context, and applicable exclusions still require review. Run regula check . for code-observable indicators and regula assess to record context."
                 }
             },
             {
                 "@type": "Question",
-                "name": "What should I do right now to prepare for the EU AI Act?",
+                "name": "What should I do right now to prepare?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Install Regula, run the declared-context questionnaire, then scan for code-observable indicators. Findings require human review and do not determine legal classification or compliance. Runtime varies by repository and environment."
+                    "text": "Install with pipx install git+https://github.com/kuzivaai/getregula.git@main, use regula assess to record declared context, then run regula check . for code-observable indicators. Human review is required; these outputs do not determine legal classification or compliance."
                 }
             }
         ]
